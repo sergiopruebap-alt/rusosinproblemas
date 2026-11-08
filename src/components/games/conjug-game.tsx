@@ -1,0 +1,193 @@
+"use client";
+
+import { useState } from "react";
+import { Sparkles } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { CONJUGATIONS, ConjugationQuiz } from "@/lib/russian-data";
+import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
+import { useSrs } from "@/lib/store";
+import { cn } from "@/lib/utils";
+
+interface Question {
+  quiz: ConjugationQuiz;
+  formIdx: number; // qué pronombre se pregunta
+  options: string[];
+  correct: string;
+}
+
+const TOTAL = 10;
+
+function makeQuestions(): Question[] {
+  const qs: Question[] = [];
+  const seen = new Set<string>();
+  let attempts = 0;
+  while (qs.length < TOTAL && attempts < 100) {
+    attempts++;
+    const quiz = CONJUGATIONS[Math.floor(Math.random() * CONJUGATIONS.length)];
+    const formIdx = Math.floor(Math.random() * quiz.forms.length);
+    const key = `${quiz.id}-${formIdx}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const correct = quiz.forms[formIdx].form;
+
+    // distractores: otras formas del mismo quiz + de otros
+    const allForms = CONJUGATIONS.flatMap((q) => q.forms.map((f) => f.form));
+    const distractors = shuffle(
+      allForms.filter((f) => f !== correct)
+    ).slice(0, 3);
+
+    qs.push({
+      quiz,
+      formIdx,
+      options: shuffle([correct, ...distractors]),
+      correct,
+    });
+  }
+  return qs;
+}
+
+export function ConjugGame() {
+  const { recordGame } = useSrs();
+  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
+  const [idx, setIdx] = useState(0);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [score, setScore] = useState(0);
+  const [finished, setFinished] = useState(false);
+
+  const restart = () => {
+    setQuestions(makeQuestions());
+    setIdx(0);
+    setSelected(null);
+    setScore(0);
+    setFinished(false);
+  };
+
+  const submit = (opt: string) => {
+    if (selected) return;
+    setSelected(opt);
+    if (opt === questions[idx].correct) setScore((s) => s + 1);
+  };
+
+  const next = () => {
+    if (idx + 1 >= questions.length) {
+      recordGame("conjug", score);
+      setFinished(true);
+    } else {
+      setIdx((i) => i + 1);
+      setSelected(null);
+    }
+  };
+
+  if (questions.length === 0) {
+    return <div className="text-center py-12 text-stone-500">Cargando…</div>;
+  }
+
+  if (finished) {
+    return (
+      <GameShell
+        gameId="conjug"
+        title="Conjugaciones"
+        description="Completa la conjugación del verbo en presente (НСВ) o futuro simple (СВ)."
+        icon={Sparkles}
+        totalQuestions={questions.length}
+        currentQuestion={questions.length}
+        score={score}
+        onRestart={restart}
+      >
+        <GameResults
+          score={score}
+          total={questions.length}
+          onRestart={restart}
+          feedback="Consejo: aprende los verbos НСВ / СВ en pares. La mayoría de verbos en -ать son regulares (1ª conjugación)."
+        />
+      </GameShell>
+    );
+  }
+
+  const q = questions[idx];
+  const pron = q.quiz.forms[q.formIdx];
+  const status =
+    selected === null
+      ? null
+      : selected === q.correct
+      ? "correct"
+      : "incorrect";
+
+  return (
+    <GameShell
+      gameId="conjug"
+      title="Conjugaciones"
+      description="Completa la conjugación del verbo en presente (НСВ) o futuro simple (СВ)."
+      icon={Sparkles}
+      totalQuestions={questions.length}
+      currentQuestion={idx}
+      score={score}
+      onRestart={restart}
+    >
+      <div className="space-y-4">
+        <div className="rounded-lg border border-stone-200 p-4 bg-white text-center">
+          <div className="flex items-center justify-center gap-2 mb-3">
+            <Badge className={q.quiz.aspect === "НСВ" ? "bg-amber-100 text-amber-800 border-0 hover:bg-amber-100" : "bg-rose-100 text-rose-800 border-0 hover:bg-rose-100"}>
+              {q.quiz.aspect}
+            </Badge>
+            <Badge variant="outline" className="text-xs capitalize">
+              {q.quiz.tense}
+            </Badge>
+          </div>
+          <div className="text-xs text-stone-500 mb-1">
+            Verbo:
+          </div>
+          <div className="font-serif text-3xl font-bold mb-1">
+            {q.quiz.infinitive}
+          </div>
+          <div className="text-sm text-stone-600 italic mb-4">
+            «{q.quiz.translation}»
+          </div>
+
+          <div className="border-t border-stone-200 pt-4">
+            <div className="text-sm text-stone-700 mb-2">
+              Conjugado con el pronombre:
+            </div>
+            <div className="font-serif text-2xl text-red-700 mb-3">
+              {pron.pronounRu}
+              <span className="text-stone-400 text-base ml-2">({pron.pronounEs})</span>
+            </div>
+            <div className="text-xs text-stone-500">
+              Elige la forma correcta del verbo:
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          {q.options.map((opt) => {
+            const isCorrect = opt === q.correct;
+            const isPicked = opt === selected;
+            return (
+              <button
+                key={opt}
+                onClick={() => submit(opt)}
+                disabled={!!selected}
+                className={cn(
+                  "rounded-md border-2 px-4 py-3 font-serif text-xl transition-all",
+                  !selected && "border-stone-200 hover:border-red-300 hover:bg-red-50",
+                  selected && isCorrect && "border-emerald-400 bg-emerald-50 text-emerald-800",
+                  selected && isPicked && !isCorrect && "border-rose-400 bg-rose-50 text-rose-800",
+                  selected && !isCorrect && !isPicked && "border-stone-200 opacity-50"
+                )}
+              >
+                {opt}
+              </button>
+            );
+          })}
+        </div>
+
+        <AnswerFeedback
+          status={status}
+          correctAnswer={q.correct}
+          explanation={`${pron.pronounRu} (${pron.pronounEs}) + ${q.quiz.infinitive} → ${q.correct}`}
+          onNext={next}
+        />
+      </div>
+    </GameShell>
+  );
+}

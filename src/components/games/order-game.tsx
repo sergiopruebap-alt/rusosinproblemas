@@ -1,0 +1,217 @@
+"use client";
+
+import { useState } from "react";
+import { BookOpen, RotateCcw } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ORDERING_SENTENCES, CASES, OrderingSentence } from "@/lib/russian-data";
+import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
+import { useSrs } from "@/lib/store";
+import { cn } from "@/lib/utils";
+
+const TOTAL = ORDERING_SENTENCES.length;
+
+interface GameState {
+  queue: OrderingSentence[];
+  pool: string[]; // palabras de la pregunta actual
+}
+
+function makeInitialState(): GameState {
+  const queue = shuffle(ORDERING_SENTENCES);
+  return {
+    queue,
+    pool: shuffle(queue[0].words),
+  };
+}
+
+export function OrderGame() {
+  const { recordGame } = useSrs();
+  const [state, setState] = useState<GameState>(makeInitialState);
+  const { queue, pool } = state;
+
+  const [idx, setIdx] = useState(0);
+  const [placed, setPlaced] = useState<string[]>([]);
+  const [submitted, setSubmitted] = useState(false);
+  const [score, setScore] = useState(0);
+  const [finished, setFinished] = useState(false);
+
+  function resetQuestion(s: OrderingSentence) {
+    setPlaced([]);
+    setSubmitted(false);
+    setState((prev) => ({ ...prev, pool: shuffle(s.words) }));
+  }
+
+  const restart = () => {
+    setState(makeInitialState());
+    setIdx(0);
+    setPlaced([]);
+    setSubmitted(false);
+    setScore(0);
+    setFinished(false);
+  };
+
+  const current = queue[idx];
+
+  const placeWord = (w: string, fromIdx: number) => {
+    if (submitted) return;
+    setPlaced((p) => [...p, w]);
+    setState((prev) => ({
+      ...prev,
+      pool: prev.pool.filter((_, i) => i !== fromIdx),
+    }));
+  };
+
+  const removePlaced = (i: number) => {
+    if (submitted) return;
+    const w = placed[i];
+    setPlaced((p) => p.filter((_, idx) => idx !== i));
+    setState((prev) => ({ ...prev, pool: [...prev.pool, w] }));
+  };
+
+  const submit = () => {
+    if (submitted || placed.length !== current.words.length) return;
+    setSubmitted(true);
+    const isCorrect = placed.every((w, i) => w === current.words[i]);
+    if (isCorrect) setScore((s) => s + 1);
+  };
+
+  const next = () => {
+    if (idx + 1 >= queue.length) {
+      recordGame("order", score);
+      setFinished(true);
+    } else {
+      const ni = idx + 1;
+      setIdx(ni);
+      resetQuestion(queue[ni]);
+    }
+  };
+
+  if (finished) {
+    return (
+      <GameShell
+        gameId="order"
+        title="Ordenar oraciones"
+        description="Coloca las palabras en el orden correcto para formar la oración."
+        icon={BookOpen}
+        totalQuestions={queue.length}
+        currentQuestion={queue.length}
+        score={score}
+        onRestart={restart}
+      >
+        <GameResults
+          score={score}
+          total={queue.length}
+          onRestart={restart}
+          feedback="Consejo: en ruso el orden SVO (Sujeto-Verbo-Objeto) es el más neutro, pero es flexible: el énfasis cambia según el orden."
+        />
+      </GameShell>
+    );
+  }
+
+  const caso = CASES.find((c) => c.id === current.caseUsed)!;
+  const isCorrect =
+    submitted &&
+    placed.length === current.words.length &&
+    placed.every((w, i) => w === current.words[i]);
+
+  const status = submitted ? (isCorrect ? "correct" : "incorrect") : null;
+
+  return (
+    <GameShell
+      gameId="order"
+      title="Ordenar oraciones"
+      description="Coloca las palabras en el orden correcto para formar la oración."
+      icon={BookOpen}
+      totalQuestions={queue.length}
+      currentQuestion={idx}
+      score={score}
+      onRestart={restart}
+    >
+      <div className="space-y-4">
+        {/* Pista */}
+        <div className="rounded-md bg-stone-50 border border-stone-200 p-3 flex items-center justify-between flex-wrap gap-2">
+          <div className="text-sm">
+            <span className="text-stone-500">Traducción:</span>{" "}
+            <span className="text-stone-800 italic">{current.es}</span>
+          </div>
+          <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">
+            Caso: {caso.nameEs}
+          </Badge>
+        </div>
+
+        {/* Zona de construcción */}
+        <div className="rounded-lg border-2 border-dashed border-stone-300 p-4 min-h-[80px] bg-white">
+          {placed.length === 0 ? (
+            <div className="text-center text-stone-400 text-sm py-3">
+              Toca las palabras de abajo para colocarlas aquí en orden…
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-2 justify-center">
+              {placed.map((w, i) => (
+                <button
+                  key={`${w}-${i}`}
+                  onClick={() => removePlaced(i)}
+                  disabled={submitted}
+                  className={cn(
+                    "rounded-md px-3 py-1.5 font-serif text-lg border-2 transition-all",
+                    !submitted && "border-red-200 bg-red-50 text-red-900 hover:bg-red-100",
+                    submitted && correctAt(i, placed, current.words) && "border-emerald-300 bg-emerald-50 text-emerald-800",
+                    submitted && !correctAt(i, placed, current.words) && "border-rose-300 bg-rose-50 text-rose-800 line-through"
+                  )}
+                >
+                  {w}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Pool de palabras */}
+        {pool.length > 0 && (
+          <div className="flex flex-wrap gap-2 justify-center">
+            {pool.map((w, i) => (
+              <button
+                key={`${w}-${i}`}
+                onClick={() => placeWord(w, i)}
+                disabled={submitted}
+                className="rounded-md px-3 py-1.5 font-serif text-lg border border-stone-200 bg-white text-stone-900 hover:border-red-300 hover:bg-red-50 transition-colors"
+              >
+                {w}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Botón enviar */}
+        {!submitted && placed.length === current.words.length && (
+          <div className="flex justify-center">
+            <Button onClick={submit}>
+              Comprobar
+            </Button>
+          </div>
+        )}
+        {!submitted && placed.length !== current.words.length && placed.length > 0 && (
+          <div className="flex justify-center">
+            <Button variant="ghost" size="sm" onClick={() => resetQuestion(current)}>
+              <RotateCcw className="h-3.5 w-3.5 mr-1" /> Vaciar
+            </Button>
+          </div>
+        )}
+
+        {/* Feedback */}
+        {submitted && (
+          <AnswerFeedback
+            status={status}
+            correctAnswer={current.words.join(" ")}
+            explanation={current.explanation}
+            onNext={next}
+          />
+        )}
+      </div>
+    </GameShell>
+  );
+}
+
+function correctAt(i: number, placed: string[], correct: string[]): boolean {
+  return placed[i] === correct[i];
+}
