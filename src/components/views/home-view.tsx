@@ -38,7 +38,8 @@ type ViewId =
   | "game-order"
   | "game-case"
   | "game-question"
-  | "game-match";
+  | "game-match"
+  | "game-aspect";
 
 interface Props {
   onNavigate: (v: ViewId, caseId?: string) => void;
@@ -175,10 +176,11 @@ export function HomeView({ onNavigate }: Props) {
           Minijuegos
         </h2>
         <p className="text-stone-600 mb-4">
-          Practica lo aprendido con 7 minijuegos diferentes. Tu mejor
+          Practica lo aprendido con 8 minijuegos diferentes. Tu mejor
           puntuación se guarda automáticamente.
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <GameTile id="game-aspect" label="Pares НСВ/СВ" desc="Identifica la pareja aspectual del verbo" icon={Sparkles} onNavigate={onNavigate} />
           <GameTile id="game-vocab" label="Vocabulario por caso" desc="Identifica la forma correcta del sustantivo" icon={Layers} onNavigate={onNavigate} />
           <GameTile id="game-conjug" label="Conjugaciones" desc="Completa la conjugación de los verbos" icon={Sparkles} onNavigate={onNavigate} />
           <GameTile id="game-fill" label="Completar oraciones" desc="Elige la forma declinada correcta" icon={BookText} onNavigate={onNavigate} />

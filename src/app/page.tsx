@@ -41,6 +41,7 @@ import { OrderGame } from "@/components/games/order-game";
 import { CaseGame } from "@/components/games/case-game";
 import { QuestionGame } from "@/components/games/question-game";
 import { MatchGame } from "@/components/games/match-game";
+import { AspectGame } from "@/components/games/aspect-game";
 
 type ViewId =
   | "home"
@@ -54,7 +55,8 @@ type ViewId =
   | "game-order"
   | "game-case"
   | "game-question"
-  | "game-match";
+  | "game-match"
+  | "game-aspect";
 
 interface NavItem {
   id: ViewId;
@@ -68,6 +70,7 @@ const THEORY_ITEMS: { id: ViewId; caseId?: string; label: string }[] = [
 ];
 
 const GAME_ITEMS: NavItem[] = [
+  { id: "game-aspect", label: "Pares НСВ/СВ", icon: Sparkles },
   { id: "game-vocab", label: "Vocabulario por caso", icon: Layers },
   { id: "game-conjug", label: "Conjugaciones", icon: Sparkles },
   { id: "game-fill", label: "Completar oraciones", icon: BookText },
@@ -266,6 +269,7 @@ export default function RusoApp() {
           {view === "game-case" && <CaseGame />}
           {view === "game-question" && <QuestionGame />}
           {view === "game-match" && <MatchGame />}
+          {view === "game-aspect" && <AspectGame />}
         </main>
       </div>
 

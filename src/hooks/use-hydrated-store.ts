@@ -13,6 +13,7 @@ export function useHydratedStore() {
   useEffect(() => {
     // Rehidrata el store de Zustand después del montaje
     useSrs.persist.rehydrate();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHydrated(true);
   }, []);
 
