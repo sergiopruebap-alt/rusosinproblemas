@@ -10,7 +10,6 @@ import {
   Brain,
   Sparkles,
   BookText,
-  Filter,
   Flame,
   Trophy,
   Clock,
@@ -18,21 +17,21 @@ import {
 import {
   Card,
   CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { FLASHCARDS, CASES, Flashcard } from "@/lib/russian-data";
+import { FLASHCARDS, CASES, Flashcard, SENTENCES, VOCAB } from "@/lib/russian-data";
 import { useSrs, ReviewAnswer } from "@/lib/store";
 import { HighlightText } from "@/components/shared/highlight";
+import { useLang, t } from "@/lib/i18n";
+import { pickSentence, pickVocab, pickAspect, CASES_EN } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
 
 type FilterType = "due" | "all" | "vocab" | "verb" | "sentence" | "case-form";
 
 export function FlashcardsView() {
+  const { lang } = useLang();
   const { getDueCards, reviewCard, getCard, stats } = useSrs();
   const [filter, setFilter] = useState<FilterType>("due");
   const [flipped, setFlipped] = useState(false);
@@ -46,7 +45,7 @@ export function FlashcardsView() {
     if (filter === "due") return getDueCards(FLASHCARDS);
     if (filter === "all") return FLASHCARDS;
     return FLASHCARDS.filter((c) => c.type === filter);
-  }, [filter, getDueCards, stats.totalReviewed]); // recompute after review
+  }, [filter, getDueCards, stats.totalReviewed]);
 
   const [index, setIndex] = useState(0);
   const current = cards[index];
@@ -86,6 +85,32 @@ export function FlashcardsView() {
     setSessionStats({ reviewed: 0, correct: 0 });
   };
 
+  // Localize card back text
+  const getCardBack = (card: Flashcard): string => {
+    if (card.type === "verb") {
+      return card.back;
+    }
+    if (card.type === "sentence") {
+      const s = SENTENCES.find((x) => `fc-s-${x.id}` === card.id);
+      if (s) return pickSentence(s, lang);
+    }
+    if (card.type === "case-form" || card.type === "vocab") {
+      const w = VOCAB.find(
+        (x) => `fc-${x.id}-${card.caseId}` === card.id || `fc-${x.id}-nom` === card.id
+      );
+      if (w) {
+        const tr = pickVocab(w, lang);
+        if (card.caseId && card.caseId !== "nominative") {
+          const caso = CASES.find((c) => c.id === card.caseId);
+          const shortEn = caso ? (lang === "es" ? caso.shortEs : CASES_EN[caso.id].short) : "";
+          return `${tr} (${shortEn})`;
+        }
+        return tr;
+      }
+    }
+    return card.back;
+  };
+
   if (cards.length === 0 || completed) {
     return (
       <div className="space-y-6">
@@ -99,16 +124,16 @@ export function FlashcardsView() {
                 </div>
                 <div>
                   <h3 className="font-serif text-2xl font-bold mb-1">
-                    ¡Sesión completada!
+                    {t("sessionComplete", lang)}
                   </h3>
                   <p className="text-stone-600">
-                    Has repasado {sessionStats.reviewed} tarjetas con{" "}
-                    {sessionStats.correct} aciertos.
+                    {t("sessionCompleteDesc", lang)} {sessionStats.reviewed} {lang === "es" ? "tarjetas con" : "cards with"}{" "}
+                    {sessionStats.correct} {t("withHits", lang)}.
                   </p>
                 </div>
                 <div className="flex justify-center gap-3">
                   <Button onClick={restart} variant="default">
-                    <RotateCcw className="h-4 w-4 mr-1" /> Repetir sesión
+                    <RotateCcw className="h-4 w-4 mr-1" /> {t("repeatSession", lang)}
                   </Button>
                 </div>
               </>
@@ -119,16 +144,15 @@ export function FlashcardsView() {
                 </div>
                 <div>
                   <h3 className="font-serif text-2xl font-bold mb-1">
-                    No hay tarjetas pendientes
+                    {t("noCardsTitle", lang)}
                   </h3>
                   <p className="text-stone-600">
-                    ¡Felicidades! Has repasado todas las tarjetas de esta
-                    categoría. Vuelve más tarde o cambia el filtro.
+                    {t("noCardsDesc", lang)}
                   </p>
                 </div>
                 <div className="flex justify-center gap-2 flex-wrap">
                   <Button onClick={() => changeFilter("all")} variant="default">
-                    Repasar todas
+                    {t("reviewAll", lang)}
                   </Button>
                 </div>
               </>
@@ -149,12 +173,10 @@ export function FlashcardsView() {
         <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
           <div>
             <h2 className="font-serif text-2xl font-bold flex items-center gap-2">
-              <Layers className="h-6 w-6 text-red-700" /> Flashcards
-              inteligentes
+              <Layers className="h-6 w-6 text-red-700" /> {t("flashcardsTitle", lang)}
             </h2>
             <p className="text-sm text-stone-600">
-              Repetición espaciada (SRS): la app decide cuándo volver a
-              preguntarte según tu memoria.
+              {t("flashcardsDesc", lang)}
             </p>
           </div>
           <div className="flex items-center gap-2 text-sm">
@@ -169,18 +191,18 @@ export function FlashcardsView() {
 
         {/* Filtros */}
         <div className="flex flex-wrap gap-1.5 mb-3">
-          <FilterChip active={filter === "due"} onClick={() => changeFilter("due")} icon={Clock} label={`Pendientes (${getDueCards(FLASHCARDS).length})`} />
-          <FilterChip active={filter === "all"} onClick={() => changeFilter("all")} icon={Layers} label={`Todas (${FLASHCARDS.length})`} />
-          <FilterChip active={filter === "vocab"} onClick={() => changeFilter("vocab")} icon={Layers} label="Vocabulario" />
-          <FilterChip active={filter === "case-form"} onClick={() => changeFilter("case-form")} icon={BookText} label="Formas declinadas" />
-          <FilterChip active={filter === "verb"} onClick={() => changeFilter("verb")} icon={Sparkles} label="Verbos НСВ/СВ" />
-          <FilterChip active={filter === "sentence"} onClick={() => changeFilter("sentence")} icon={Brain} label="Frases" />
+          <FilterChip active={filter === "due"} onClick={() => changeFilter("due")} icon={Clock} label={`${t("filterDue", lang)} (${getDueCards(FLASHCARDS).length})`} />
+          <FilterChip active={filter === "all"} onClick={() => changeFilter("all")} icon={Layers} label={`${t("filterAll", lang)} (${FLASHCARDS.length})`} />
+          <FilterChip active={filter === "vocab"} onClick={() => changeFilter("vocab")} icon={Layers} label={t("filterVocab", lang)} />
+          <FilterChip active={filter === "case-form"} onClick={() => changeFilter("case-form")} icon={BookText} label={t("filterForms", lang)} />
+          <FilterChip active={filter === "verb"} onClick={() => changeFilter("verb")} icon={Sparkles} label={t("filterVerbs", lang)} />
+          <FilterChip active={filter === "sentence"} onClick={() => changeFilter("sentence")} icon={Brain} label={t("filterSentences", lang)} />
         </div>
 
         {/* Progreso */}
         <div className="mb-2 flex justify-between text-xs text-stone-500">
-          <span>Tarjeta {index + 1} de {cards.length}</span>
-          <span>Sesión: {sessionStats.correct}/{sessionStats.reviewed} ✓</span>
+          <span>{t("cardOf", lang)} {index + 1} {t("of", lang)} {cards.length}</span>
+          <span>{t("sessionScore", lang)}: {sessionStats.correct}/{sessionStats.reviewed} ✓</span>
         </div>
         <Progress value={progressVal} className="h-1.5" />
       </div>
@@ -209,13 +231,13 @@ export function FlashcardsView() {
                   </div>
                 )}
                 <div className="pt-4 text-xs text-stone-400 flex items-center justify-center gap-1">
-                  <RotateCcw className="h-3 w-3" /> Toca para ver la respuesta
+                  <RotateCcw className="h-3 w-3" /> {t("tapToFlip", lang)}
                 </div>
                 {cardState && cardState.reps > 0 && (
                   <div className="flex justify-center gap-1.5 text-xs text-stone-400">
-                    <span>Repeticiones: {cardState.reps}</span>
+                    <span>{t("reps", lang)}: {cardState.reps}</span>
                     <span>·</span>
-                    <span>Próxima: {formatDue(cardState.due)}</span>
+                    <span>{t("nextReview", lang)}: {formatDue(cardState.due, lang)}</span>
                   </div>
                 )}
               </div>
@@ -226,7 +248,7 @@ export function FlashcardsView() {
                 </div>
                 <div className="border-t border-stone-200 my-2 mx-auto w-12" />
                 <div className="text-2xl md:text-3xl font-medium text-red-700">
-                  {current.back}
+                  {getCardBack(current)}
                 </div>
                 {current.example && (
                   <div className="rounded-md bg-stone-50 p-3 text-sm font-serif">
@@ -234,7 +256,7 @@ export function FlashcardsView() {
                   </div>
                 )}
                 <div className="text-xs text-stone-400 italic">
-                  Toca para volver
+                  {t("tapToFlipBack", lang)}
                 </div>
               </div>
             )}
@@ -245,10 +267,10 @@ export function FlashcardsView() {
       {/* Botones de respuesta (solo cuando está volteada) */}
       {flipped && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-          <AnswerButton answer="again" label="Otra vez" hint="< 1 min" color="red" onClick={handleAnswer} />
-          <AnswerButton answer="hard" label="Difícil" hint="1 día" color="orange" onClick={handleAnswer} />
-          <AnswerButton answer="good" label="Bien" hint={`${nextInterval(cardState, "good")} días`} color="amber" onClick={handleAnswer} />
-          <AnswerButton answer="easy" label="Fácil" hint={`${nextInterval(cardState, "easy")} días`} color="emerald" onClick={handleAnswer} />
+          <AnswerButton answer="again" label={t("again", lang)} hint="< 1 min" color="red" onClick={handleAnswer} />
+          <AnswerButton answer="hard" label={t("hard", lang)} hint="1d" color="orange" onClick={handleAnswer} />
+          <AnswerButton answer="good" label={t("good", lang)} hint={`${nextInterval(cardState, "good")}d`} color="amber" onClick={handleAnswer} />
+          <AnswerButton answer="easy" label={t("easy", lang)} hint={`${nextInterval(cardState, "easy")}d`} color="emerald" onClick={handleAnswer} />
         </div>
       )}
 
@@ -263,7 +285,7 @@ export function FlashcardsView() {
               else setIndex((i) => i + 1);
             }}
           >
-            Saltar <ChevronRight className="h-4 w-4 ml-1" />
+            {t("skip", lang)} <ChevronRight className="h-4 w-4 ml-1" />
           </Button>
         </div>
       )}
@@ -299,11 +321,12 @@ function FilterChip({
 }
 
 function TypeBadge({ type }: { type: Flashcard["type"] }) {
+  const { lang } = useLang();
   const map: Record<string, { label: string; class: string }> = {
-    vocab: { label: "Vocabulario", class: "bg-stone-100 text-stone-700" },
-    "case-form": { label: "Forma declinada", class: "bg-violet-100 text-violet-700" },
-    verb: { label: "Verbo НСВ/СВ", class: "bg-amber-100 text-amber-700" },
-    sentence: { label: "Frase", class: "bg-teal-100 text-teal-700" },
+    vocab: { label: t("typeVocab", lang), class: "bg-stone-100 text-stone-700" },
+    "case-form": { label: t("typeForm", lang), class: "bg-violet-100 text-violet-700" },
+    verb: { label: t("typeVerb", lang), class: "bg-amber-100 text-amber-700" },
+    sentence: { label: t("typeSentence", lang), class: "bg-teal-100 text-teal-700" },
   };
   const m = map[type] ?? map.vocab;
   return (
@@ -353,22 +376,22 @@ function SessionHeader({
   filter: FilterType;
   changeFilter: (f: FilterType) => void;
 }) {
+  const { lang } = useLang();
   return (
     <div>
       <h2 className="font-serif text-2xl font-bold flex items-center gap-2 mb-1">
-        <Layers className="h-6 w-6 text-red-700" /> Flashcards inteligentes
+        <Layers className="h-6 w-6 text-red-700" /> {t("flashcardsTitle", lang)}
       </h2>
       <p className="text-sm text-stone-600 mb-3">
-        Repetición espaciada (SRS): la app decide cuándo volver a preguntarte
-        según tu memoria.
+        {t("flashcardsDesc", lang)}
       </p>
       <div className="flex flex-wrap gap-1.5">
-        <FilterChip active={filter === "due"} onClick={() => changeFilter("due")} icon={Clock} label="Pendientes" />
-        <FilterChip active={filter === "all"} onClick={() => changeFilter("all")} icon={Layers} label="Todas" />
-        <FilterChip active={filter === "vocab"} onClick={() => changeFilter("vocab")} icon={Layers} label="Vocabulario" />
-        <FilterChip active={filter === "case-form"} onClick={() => changeFilter("case-form")} icon={BookText} label="Formas declinadas" />
-        <FilterChip active={filter === "verb"} onClick={() => changeFilter("verb")} icon={Sparkles} label="Verbos" />
-        <FilterChip active={filter === "sentence"} onClick={() => changeFilter("sentence")} icon={Brain} label="Frases" />
+        <FilterChip active={filter === "due"} onClick={() => changeFilter("due")} icon={Clock} label={t("filterDue", lang)} />
+        <FilterChip active={filter === "all"} onClick={() => changeFilter("all")} icon={Layers} label={t("filterAll", lang)} />
+        <FilterChip active={filter === "vocab"} onClick={() => changeFilter("vocab")} icon={Layers} label={t("filterVocab", lang)} />
+        <FilterChip active={filter === "case-form"} onClick={() => changeFilter("case-form")} icon={BookText} label={t("filterForms", lang)} />
+        <FilterChip active={filter === "verb"} onClick={() => changeFilter("verb")} icon={Sparkles} label={t("filterVerbs", lang)} />
+        <FilterChip active={filter === "sentence"} onClick={() => changeFilter("sentence")} icon={Brain} label={t("filterSentences", lang)} />
       </div>
     </div>
   );
@@ -386,10 +409,11 @@ function nextInterval(state: ReturnType<typeof useSrs.getState>["cards"][string]
   return Math.round((state.interval || 1) * ease);
 }
 
-function formatDue(ts: number): string {
+function formatDue(ts: number, lang: string): string {
   const diff = ts - Date.now();
   const day = 24 * 60 * 60 * 1000;
-  if (diff < day) return "hoy";
-  if (diff < 2 * day) return "mañana";
-  return `en ${Math.round(diff / day)} días`;
+  if (diff < day) return lang === "es" ? "hoy" : "today";
+  if (diff < 2 * day) return lang === "es" ? "mañana" : "tomorrow";
+  const days = Math.round(diff / day);
+  return `${lang === "es" ? "en" : "in"} ${days} ${lang === "es" ? "días" : "days"}`;
 }

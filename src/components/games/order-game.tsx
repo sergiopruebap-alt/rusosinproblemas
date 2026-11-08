@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { ORDERING_SENTENCES, CASES, OrderingSentence } from "@/lib/russian-data";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
+import { useLang, t } from "@/lib/i18n";
+import { pickOrdering, caseName } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
 
 const TOTAL = ORDERING_SENTENCES.length;
@@ -26,6 +28,7 @@ function makeInitialState(): GameState {
 
 export function OrderGame() {
   const { recordGame } = useSrs();
+  const { lang } = useLang();
   const [state, setState] = useState<GameState>(makeInitialState);
   const { queue, pool } = state;
 
@@ -90,8 +93,8 @@ export function OrderGame() {
     return (
       <GameShell
         gameId="order"
-        title="Ordenar oraciones"
-        description="Coloca las palabras en el orden correcto para formar la oración."
+        title={t("orderTitle", lang)}
+        description={t("orderDesc", lang)}
         icon={BookOpen}
         totalQuestions={queue.length}
         currentQuestion={queue.length}
@@ -102,7 +105,7 @@ export function OrderGame() {
           score={score}
           total={queue.length}
           onRestart={restart}
-          feedback="Consejo: en ruso el orden SVO (Sujeto-Verbo-Objeto) es el más neutro, pero es flexible: el énfasis cambia según el orden."
+          feedback={t("orderFeedback", lang)}
         />
       </GameShell>
     );
@@ -116,11 +119,13 @@ export function OrderGame() {
 
   const status = submitted ? (isCorrect ? "correct" : "incorrect") : null;
 
+  const pickedOrdering = pickOrdering(current, lang);
+
   return (
     <GameShell
       gameId="order"
-      title="Ordenar oraciones"
-      description="Coloca las palabras en el orden correcto para formar la oración."
+      title={t("orderTitle", lang)}
+      description={t("orderDesc", lang)}
       icon={BookOpen}
       totalQuestions={queue.length}
       currentQuestion={idx}
@@ -131,11 +136,11 @@ export function OrderGame() {
         {/* Pista */}
         <div className="rounded-md bg-stone-50 border border-stone-200 p-3 flex items-center justify-between flex-wrap gap-2">
           <div className="text-sm">
-            <span className="text-stone-500">Traducción:</span>{" "}
-            <span className="text-stone-800 italic">{current.es}</span>
+            <span className="text-stone-500">{t("translation", lang)}</span>{" "}
+            <span className="text-stone-800 italic">{pickedOrdering.es}</span>
           </div>
           <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">
-            Caso: {caso.nameEs}
+            {t("caseLabel", lang)} {caseName(caso, lang)}
           </Badge>
         </div>
 
@@ -143,7 +148,7 @@ export function OrderGame() {
         <div className="rounded-lg border-2 border-dashed border-stone-300 p-4 min-h-[80px] bg-white">
           {placed.length === 0 ? (
             <div className="text-center text-stone-400 text-sm py-3">
-              Toca las palabras de abajo para colocarlas aquí en orden…
+              {t("placeHere", lang)}
             </div>
           ) : (
             <div className="flex flex-wrap gap-2 justify-center">
@@ -186,14 +191,14 @@ export function OrderGame() {
         {!submitted && placed.length === current.words.length && (
           <div className="flex justify-center">
             <Button onClick={submit}>
-              Comprobar
+              {t("check", lang)}
             </Button>
           </div>
         )}
         {!submitted && placed.length !== current.words.length && placed.length > 0 && (
           <div className="flex justify-center">
             <Button variant="ghost" size="sm" onClick={() => resetQuestion(current)}>
-              <RotateCcw className="h-3.5 w-3.5 mr-1" /> Vaciar
+              <RotateCcw className="h-3.5 w-3.5 mr-1" /> {t("empty", lang)}
             </Button>
           </div>
         )}
@@ -203,7 +208,7 @@ export function OrderGame() {
           <AnswerFeedback
             status={status}
             correctAnswer={current.words.join(" ")}
-            explanation={current.explanation}
+            explanation={pickedOrdering.explanation}
             onNext={next}
           />
         )}

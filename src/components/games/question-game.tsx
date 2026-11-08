@@ -2,16 +2,18 @@
 
 import { useState } from "react";
 import { Trophy } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { SENTENCES, CASES, PracticeSentence } from "@/lib/russian-data";
 import { HighlightText } from "@/components/shared/highlight";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
+import { useLang, t, Lang } from "@/lib/i18n";
+import { pickSentence, caseName } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
 
 interface QuestionOption {
   ru: string;
   es: string;
+  en: string;
 }
 interface Question {
   sentence: PracticeSentence;
@@ -21,21 +23,25 @@ interface Question {
 
 const TOTAL = 10;
 
-const ALL_QUESTIONS: { ru: string; es: string }[] = [
-  { ru: "Кто?", es: "¿Quién?" },
-  { ru: "Что?", es: "¿Qué?" },
-  { ru: "Кого?", es: "¿A quién? / ¿De quién?" },
-  { ru: "Чего?", es: "¿De qué?" },
-  { ru: "Кому?", es: "¿A quién / para quién?" },
-  { ru: "Чему?", es: "¿A qué / para qué?" },
-  { ru: "Кем?", es: "¿Con quién?" },
-  { ru: "Чем?", es: "¿Con qué?" },
-  { ru: "О ком?", es: "¿Sobre quién?" },
-  { ru: "О чём?", es: "¿Sobre qué?" },
-  { ru: "Где?", es: "¿Dónde?" },
-  { ru: "Куда?", es: "¿A dónde?" },
-  { ru: "Откуда?", es: "¿De dónde?" },
+const ALL_QUESTIONS: QuestionOption[] = [
+  { ru: "Кто?", es: "¿Quién?", en: "Who?" },
+  { ru: "Что?", es: "¿Qué?", en: "What?" },
+  { ru: "Кого?", es: "¿A quién? / ¿De quién?", en: "Whom? / Whose?" },
+  { ru: "Чего?", es: "¿De qué?", en: "Of what?" },
+  { ru: "Кому?", es: "¿A quién / para quién?", en: "To whom / for whom?" },
+  { ru: "Чему?", es: "¿A qué / para qué?", en: "To what / for what?" },
+  { ru: "Кем?", es: "¿Con quién?", en: "With whom?" },
+  { ru: "Чем?", es: "¿Con qué?", en: "With what?" },
+  { ru: "О ком?", es: "¿Sobre quién?", en: "About whom?" },
+  { ru: "О чём?", es: "¿Sobre qué?", en: "About what?" },
+  { ru: "Где?", es: "¿Dónde?", en: "Where?" },
+  { ru: "Куда?", es: "¿A dónde?", en: "To where?" },
+  { ru: "Откуда?", es: "¿De dónde?", en: "From where?" },
 ];
+
+function optionGloss(opt: QuestionOption, lang: Lang): string {
+  return lang === "es" ? opt.es : opt.en;
+}
 
 // Mapeamos cada sentencia a su "pregunta" ya guardada; pero permitimos
 // distractores del pool global para variedad.
@@ -49,7 +55,7 @@ function makeQuestions(): Question[] {
     const correctRu = s.question.split(" ")[0]; // "Что?" → "Что?"
     const correct = ALL_QUESTIONS.find(
       (q) => q.ru.replace(/[?.!]/g, "") === correctRu.replace(/[?.!]/g, "")
-    ) ?? { ru: s.question, es: "" };
+    ) ?? { ru: s.question, es: "", en: "" };
 
     const distractores = shuffle(
       ALL_QUESTIONS.filter((q) => q.ru !== correct.ru)
@@ -62,6 +68,7 @@ function makeQuestions(): Question[] {
 
 export function QuestionGame() {
   const { recordGame } = useSrs();
+  const { lang } = useLang();
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
@@ -93,15 +100,15 @@ export function QuestionGame() {
   };
 
   if (questions.length === 0) {
-    return <div className="text-center py-12 text-stone-500">Cargando…</div>;
+    return <div className="text-center py-12 text-stone-500">{t("loading", lang)}</div>;
   }
 
   if (finished) {
     return (
       <GameShell
         gameId="question"
-        title="¿A qué pregunta responde?"
-        description="Cada caso responde a una pregunta: ¿Кто? ¿Что? ¿Кому? ¿С кем? Decide cuál."
+        title={t("questionGameTitle", lang)}
+        description={t("questionGameDesc", lang)}
         icon={Trophy}
         totalQuestions={questions.length}
         currentQuestion={questions.length}
@@ -112,7 +119,7 @@ export function QuestionGame() {
           score={score}
           total={questions.length}
           onRestart={restart}
-          feedback="Consejo: memoriza las preguntas de cada caso (¿Кто? ¿Что? = nominativo / acusativo animado, ¿Кому? = dativo, ¿С кем? = instrumental…)."
+          feedback={t("questionFeedback", lang)}
         />
       </GameShell>
     );
@@ -127,8 +134,8 @@ export function QuestionGame() {
   return (
     <GameShell
       gameId="question"
-      title="¿A qué pregunta responde?"
-      description="Cada caso responde a una pregunta: ¿Кто? ¿Что? ¿Кому? ¿С кем? Decide cuál."
+      title={t("questionGameTitle", lang)}
+      description={t("questionGameDesc", lang)}
       icon={Trophy}
       totalQuestions={questions.length}
       currentQuestion={idx}
@@ -137,7 +144,9 @@ export function QuestionGame() {
     >
       <div className="space-y-4">
         <div className="rounded-lg border border-stone-200 p-5 bg-white">
-          <div className="text-xs text-stone-500 mb-2 text-center">Oración:</div>
+          <div className="text-xs text-stone-500 mb-2 text-center">
+            {lang === "es" ? "Oración:" : "Sentence:"}
+          </div>
           <div className="font-serif text-2xl text-stone-900 text-center leading-relaxed">
             <HighlightText
               text={q.sentence.ru}
@@ -146,12 +155,12 @@ export function QuestionGame() {
             />
           </div>
           <div className="text-sm text-stone-600 italic mt-3 pt-3 border-t border-stone-100 text-center">
-            {q.sentence.es}
+            {pickSentence(q.sentence, lang)}
           </div>
         </div>
 
         <div className="text-center text-sm text-stone-700">
-          ¿A qué <span className="font-medium text-red-700">pregunta</span> responde la palabra resaltada?
+          {t("whichQuestion", lang)}
         </div>
 
         <div className="grid grid-cols-2 gap-2">
@@ -174,7 +183,7 @@ export function QuestionGame() {
                 <div className="font-serif text-lg font-bold text-stone-900">
                   {opt.ru}
                 </div>
-                <div className="text-xs text-stone-500 mt-0.5">{opt.es}</div>
+                <div className="text-xs text-stone-500 mt-0.5">{optionGloss(opt, lang)}</div>
               </button>
             );
           })}
@@ -182,8 +191,8 @@ export function QuestionGame() {
 
         <AnswerFeedback
           status={status}
-          correctAnswer={`${correctOpt.ru} (${correctOpt.es})`}
-          explanation={`La palabra resaltada «${q.sentence.highlight.join(", ")}» responde a ${correctOpt.ru} ${correctOpt.es}. Por eso está en ${caso.nameEs}.`}
+          correctAnswer={`${correctOpt.ru} (${optionGloss(correctOpt, lang)})`}
+          explanation={`${lang === "es" ? "La palabra resaltada" : "The highlighted word"} «${q.sentence.highlight.join(", ")}» ${lang === "es" ? "responde a" : "answers"} ${correctOpt.ru} ${optionGloss(correctOpt, lang)}. ${lang === "es" ? "Por eso está en" : "That is why it is in"} ${caseName(caso, lang)}.`}
           onNext={next}
         />
       </div>

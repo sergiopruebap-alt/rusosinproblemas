@@ -25,6 +25,8 @@ import { Progress } from "@/components/ui/progress";
 import { CASES, FLASHCARDS, SENTENCES } from "@/lib/russian-data";
 import { useSrs } from "@/lib/store";
 import { useHydratedStore } from "@/hooks/use-hydrated-store";
+import { useLang, t } from "@/lib/i18n";
+import { caseName, caseShort, pickSentence } from "@/lib/i18n-data";
 
 type ViewId =
   | "home"
@@ -48,6 +50,7 @@ interface Props {
 export function HomeView({ onNavigate }: Props) {
   const hydrated = useHydratedStore();
   const { stats, getDueCards } = useSrs();
+  const { lang } = useLang();
   const dueCount = hydrated ? getDueCards(FLASHCARDS).length : FLASHCARDS.length;
   const knownCount = FLASHCARDS.length - dueCount;
   const progress = Math.round((knownCount / FLASHCARDS.length) * 100);
@@ -68,15 +71,13 @@ export function HomeView({ onNavigate }: Props) {
         </div>
         <div className="relative z-10 max-w-2xl">
           <Badge className="mb-3 bg-white/20 text-white border-0 hover:bg-white/30">
-            Aprende ruso jugando
+            {t("heroBadge", lang)}
           </Badge>
           <h1 className="font-serif text-3xl md:text-4xl font-bold mb-3 leading-tight">
-            Русский без проблем
+            {t("appTitle", lang)}
           </h1>
           <p className="text-red-50/90 text-base md:text-lg leading-relaxed mb-6">
-            Domina los <strong>6 casos rusos</strong> y los aspectos verbales{" "}
-            <strong>НСВ / СВ</strong> con flashcards inteligentes de repetición
-            espaciada, minijuegos y textos con traducción al español.
+            {t("heroDesc", lang)}
           </p>
           <div className="flex flex-wrap gap-3">
             <Button
@@ -85,7 +86,7 @@ export function HomeView({ onNavigate }: Props) {
               onClick={() => onNavigate("flashcards")}
             >
               <Layers className="h-4 w-4 mr-2" />
-              Empezar flashcards {dueCount > 0 && `(${dueCount} pendientes)`}
+              {t("startFlashcards", lang)} {dueCount > 0 && `(${dueCount} ${t("pending", lang)})`}
             </Button>
             <Button
               size="lg"
@@ -94,7 +95,7 @@ export function HomeView({ onNavigate }: Props) {
               onClick={() => onNavigate("theory")}
             >
               <BookOpen className="h-4 w-4 mr-2" />
-              Estudiar teoría
+              {t("studyTheory", lang)}
             </Button>
           </div>
         </div>
@@ -102,29 +103,29 @@ export function HomeView({ onNavigate }: Props) {
 
       {/* Stats */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-4" suppressHydrationWarning>
-        <StatCard icon={Flame} label="Racha actual" value={`${hydrated ? stats.streak : 0}`} color="orange" />
-        <StatCard icon={Trophy} label="Mejor racha" value={`${hydrated ? stats.bestStreak : 0}`} color="amber" />
-        <StatCard icon={Brain} label="Tarjetas repasadas" value={`${hydrated ? stats.totalReviewed : 0}`} color="emerald" />
-        <StatCard icon={TrendingUp} label="Precisión" value={`${hydrated ? accuracy : 0}%`} color="violet" />
+        <StatCard icon={Flame} label={t("statStreak", lang)} value={`${hydrated ? stats.streak : 0}`} color="orange" />
+        <StatCard icon={Trophy} label={t("statBestStreak", lang)} value={`${hydrated ? stats.bestStreak : 0}`} color="amber" />
+        <StatCard icon={Brain} label={t("statReviewed", lang)} value={`${hydrated ? stats.totalReviewed : 0}`} color="emerald" />
+        <StatCard icon={TrendingUp} label={t("statAccuracy", lang)} value={`${hydrated ? accuracy : 0}%`} color="violet" />
       </section>
 
       {/* Progreso SRS */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Layers className="h-5 w-5" /> Tu progreso de memorización
+            <Layers className="h-5 w-5" /> {t("progressTitle", lang)}
           </CardTitle>
           <CardDescription>
-            {knownCount} de {FLASHCARDS.length} tarjetas aprendidas ·{" "}
-            {dueCount} pendientes de repasar hoy
+            {knownCount} {t("of", lang)} {FLASHCARDS.length} {t("progressDesc", lang)} ·{" "}
+            {dueCount} {t("todayDue", lang)}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Progress value={progress} className="h-3" />
           <div className="flex justify-between mt-2 text-xs text-stone-500">
-            <span>Inicio</span>
+            <span>{t("start", lang)}</span>
             <span className="font-medium text-stone-700">{progress}%</span>
-            <span>Maestría</span>
+            <span>{t("mastery", lang)}</span>
           </div>
         </CardContent>
       </Card>
@@ -133,39 +134,43 @@ export function HomeView({ onNavigate }: Props) {
       <section className="grid md:grid-cols-2 gap-4">
         <SectionCard
           icon={BookOpen}
-          title="Teoría de los 6 casos"
-          description="Explicación clara de cada caso ruso con sus preguntas, terminaciones, verbos detonantes y ejemplos resaltados en rojo."
+          title={t("secTheoryTitle", lang)}
+          description={t("secTheoryDesc", lang)}
           color="red"
           onClick={() => onNavigate("theory")}
-          items={CASES.map((c) => c.nameEs)}
+          items={CASES.map((c) => caseName(c, lang))}
         />
         <SectionCard
           icon={Sparkles}
-          title="Aspectos verbales НСВ / СВ"
-          description="Aprende la diferencia entre el aspecto imperfectivo y perfectivo, cómo se forman y cuándo se usan."
+          title={t("secAspectsTitle", lang)}
+          description={t("secAspectsDesc", lang)}
           color="amber"
           onClick={() => onNavigate("aspects")}
-          items={["НСВ — Imperfectivo", "СВ — Perfectivo", "Formación de pares"]}
+          items={["НСВ — " + t("aspectsNSV", lang), "СВ — " + t("aspectsSV", lang)]}
         />
         <SectionCard
           icon={Layers}
-          title="Flashcards inteligentes (SRS)"
-          description="Sistema de repetición espaciada tipo Anki: la app decide cuándo volver a preguntarte cada tarjeta según tu memoria."
+          title={t("secFlashcardsTitle", lang)}
+          description={t("secFlashcardsDesc", lang)}
           color="emerald"
           onClick={() => onNavigate("flashcards")}
           items={[
-            `${FLASHCARDS.length} tarjetas en total`,
-            "Vocabulario por caso",
-            "Conjugaciones y frases",
+            `${FLASHCARDS.length} ${lang === "es" ? "tarjetas en total" : "cards total"}`,
+            lang === "es" ? "Vocabulario por caso" : "Vocabulary by case",
+            lang === "es" ? "Conjugaciones y frases" : "Conjugations and sentences",
           ]}
         />
         <SectionCard
           icon={BookText}
-          title="Lectura con vocabulario"
-          description="Textos cortos en ruso con traducción al español frase por frase y listas de vocabulario temático."
+          title={t("secReadingTitle", lang)}
+          description={t("secReadingDesc", lang)}
           color="teal"
           onClick={() => onNavigate("reading")}
-          items={["3 textos graduados", "Vocabulario temático", "Frases traducidas"]}
+          items={[
+            lang === "es" ? "6 textos graduados" : "6 graded texts",
+            lang === "es" ? "Vocabulario temático" : "Thematic vocabulary",
+            lang === "es" ? "Frases traducidas" : "Translated sentences",
+          ]}
         />
       </section>
 
@@ -173,21 +178,18 @@ export function HomeView({ onNavigate }: Props) {
       <section>
         <h2 className="font-serif text-2xl font-bold mb-1 flex items-center gap-2">
           <Gamepad2 className="h-6 w-6 text-red-700" />
-          Minijuegos
+          {t("gamesTitle", lang)}
         </h2>
-        <p className="text-stone-600 mb-4">
-          Practica lo aprendido con 8 minijuegos diferentes. Tu mejor
-          puntuación se guarda automáticamente.
-        </p>
+        <p className="text-stone-600 mb-4">{t("gamesDesc", lang)}</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <GameTile id="game-aspect" label="Pares НСВ/СВ" desc="Identifica la pareja aspectual del verbo" icon={Sparkles} onNavigate={onNavigate} />
-          <GameTile id="game-vocab" label="Vocabulario por caso" desc="Identifica la forma correcta del sustantivo" icon={Layers} onNavigate={onNavigate} />
-          <GameTile id="game-conjug" label="Conjugaciones" desc="Completa la conjugación de los verbos" icon={Sparkles} onNavigate={onNavigate} />
-          <GameTile id="game-fill" label="Completar oraciones" desc="Elige la forma declinada correcta" icon={BookText} onNavigate={onNavigate} />
-          <GameTile id="game-order" label="Ordenar oraciones" desc="Arrastra las palabras en orden" icon={BookOpen} onNavigate={onNavigate} />
-          <GameTile id="game-case" label="¿Qué caso es?" desc="Identifica el caso gramatical" icon={Brain} onNavigate={onNavigate} />
-          <GameTile id="game-question" label="¿A qué pregunta?" desc="¿Кто? ¿Что? ¿Кому? …" icon={Trophy} onNavigate={onNavigate} />
-          <GameTile id="game-match" label="Relacionar palabras" desc="Empareja ruso y español" icon={Layers} onNavigate={onNavigate} />
+          <GameTile id="game-aspect" label={t("gameAspect", lang)} desc={lang === "es" ? "Identifica la pareja aspectual del verbo" : "Identify the verb's aspectual partner"} icon={Sparkles} onNavigate={onNavigate} />
+          <GameTile id="game-vocab" label={t("gameVocab", lang)} desc={lang === "es" ? "Identifica la forma correcta del sustantivo" : "Pick the correct noun form"} icon={Layers} onNavigate={onNavigate} />
+          <GameTile id="game-conjug" label={t("gameConjug", lang)} desc={lang === "es" ? "Completa la conjugación de los verbos" : "Complete the verb conjugation"} icon={Sparkles} onNavigate={onNavigate} />
+          <GameTile id="game-fill" label={t("gameFill", lang)} desc={lang === "es" ? "Elige la forma declinada correcta" : "Pick the correct declined form"} icon={BookText} onNavigate={onNavigate} />
+          <GameTile id="game-order" label={t("gameOrder", lang)} desc={lang === "es" ? "Arrastra las palabras en orden" : "Drag words into order"} icon={BookOpen} onNavigate={onNavigate} />
+          <GameTile id="game-case" label={t("gameCase", lang)} desc={lang === "es" ? "Identifica el caso gramatical" : "Identify the grammatical case"} icon={Brain} onNavigate={onNavigate} />
+          <GameTile id="game-question" label={t("gameQuestion", lang)} desc={lang === "es" ? "¿Кто? ¿Что? ¿Кому? …" : "Кто? Что? Кому? …"} icon={Trophy} onNavigate={onNavigate} />
+          <GameTile id="game-match" label={t("gameMatch", lang)} desc={lang === "es" ? "Empareja ruso y español" : "Match Russian and English"} icon={Layers} onNavigate={onNavigate} />
         </div>
       </section>
 
@@ -195,7 +197,7 @@ export function HomeView({ onNavigate }: Props) {
       <section>
         <h2 className="font-serif text-2xl font-bold mb-4 flex items-center gap-2">
           <BookOpen className="h-6 w-6 text-red-700" />
-          Frases para empezar
+          {t("phrasesTitle", lang)}
         </h2>
         <div className="grid sm:grid-cols-2 gap-3">
           {SENTENCES.slice(0, 4).map((s) => {
@@ -206,12 +208,12 @@ export function HomeView({ onNavigate }: Props) {
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div className="font-serif text-lg leading-snug">{s.ru}</div>
                     <Badge variant="outline" className="shrink-0 text-red-700 border-red-200 bg-red-50">
-                      {caso.nameEs}
+                      {caseName(caso, lang)}
                     </Badge>
                   </div>
-                  <p className="text-sm text-stone-600 italic">{s.es}</p>
+                  <p className="text-sm text-stone-600 italic">{pickSentence(s, lang)}</p>
                   <p className="text-xs text-stone-400 mt-2">
-                    Responde a: <span className="font-medium">{s.question}</span>
+                    {lang === "es" ? "Responde a:" : "Answers:"} <span className="font-medium">{s.question}</span>
                   </p>
                 </CardContent>
               </Card>
@@ -220,7 +222,7 @@ export function HomeView({ onNavigate }: Props) {
         </div>
         <div className="mt-4 text-center">
           <Button variant="ghost" onClick={() => onNavigate("theory")}>
-            Ver teoría completa <ArrowRight className="h-4 w-4 ml-1" />
+            {t("viewTheory", lang)} <ArrowRight className="h-4 w-4 ml-1" />
           </Button>
         </div>
       </section>
@@ -322,6 +324,7 @@ function GameTile({
 }) {
   const { gameRecords } = useSrs();
   const hydrated = useHydratedStore();
+  const { lang } = useLang();
   const rec = hydrated ? gameRecords[id.replace("game-", "")] : undefined;
   return (
     <Card
@@ -338,7 +341,7 @@ function GameTile({
             <div className="text-xs text-stone-500 mt-0.5">{desc}</div>
             {rec && rec.best > 0 && (
               <div className="text-xs text-amber-600 mt-1.5 font-medium">
-                ★ Mejor: {rec.best} · {rec.plays} jugadas
+                ★ {t("best", lang)}: {rec.best} · {rec.plays} {t("plays", lang)}
               </div>
             )}
           </div>

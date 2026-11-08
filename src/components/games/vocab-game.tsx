@@ -7,6 +7,8 @@ import { VOCAB, CASES, CaseId } from "@/lib/russian-data";
 import { HighlightEnding } from "@/components/shared/highlight";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
+import { useLang, t } from "@/lib/i18n";
+import { pickVocab, pickCase, caseName, caseShort, genderLabel, categoryLabel } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
 
 interface Question {
@@ -66,6 +68,7 @@ function makeQuestions(): Question[] {
 
 export function VocabGame() {
   const { recordGame } = useSrs();
+  const { lang } = useLang();
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
@@ -100,15 +103,15 @@ export function VocabGame() {
   };
 
   if (questions.length === 0) {
-    return <div className="text-center py-12 text-stone-500">Cargando…</div>;
+    return <div className="text-center py-12 text-stone-500">{t("loading", lang)}</div>;
   }
 
   if (finished) {
     return (
       <GameShell
         gameId="vocab"
-        title="Vocabulario por caso"
-        description="Elige la forma correcta del sustantivo en el caso indicado."
+        title={t("vocabTitle", lang)}
+        description={t("vocabDesc", lang)}
         icon={Layers}
         totalQuestions={questions.length}
         currentQuestion={questions.length}
@@ -119,7 +122,7 @@ export function VocabGame() {
           score={score}
           total={questions.length}
           onRestart={restart}
-          feedback="Consejo: repasa la pestaña «Terminaciones» de cada caso en la sección de Teoría."
+          feedback={t("vocabFeedbackTip", lang)}
         />
       </GameShell>
     );
@@ -127,6 +130,7 @@ export function VocabGame() {
 
   const q = questions[idx];
   const caso = CASES.find((c) => c.id === q.caseId)!;
+  const pickedCase = pickCase(caso, lang);
   const status =
     selected === null
       ? null
@@ -137,8 +141,8 @@ export function VocabGame() {
   return (
     <GameShell
       gameId="vocab"
-      title="Vocabulario por caso"
-      description="Elige la forma correcta del sustantivo en el caso indicado."
+      title={t("vocabTitle", lang)}
+      description={t("vocabDesc", lang)}
       icon={Layers}
       totalQuestions={questions.length}
       currentQuestion={idx}
@@ -149,25 +153,25 @@ export function VocabGame() {
         <div className="rounded-lg border border-stone-200 p-4 bg-white">
           <div className="flex items-center justify-between mb-3">
             <Badge variant="outline" className="bg-stone-100">
-              {q.word.gender === "m" ? "Masculino" : q.word.gender === "f" ? "Femenino" : q.word.gender === "n" ? "Neutro" : "Plural"} · {q.word.category}
+              {genderLabel(q.word.gender, lang)} · {categoryLabel(q.word.category, lang)}
             </Badge>
             <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">
-              {caso.nameEs}
+              {caseName(caso, lang)}
             </Badge>
           </div>
           <div className="text-center py-2">
             <div className="text-xs text-stone-500 mb-1">
-              Forma del diccionario (nominativo):
+              {t("dictForm", lang)}
             </div>
             <div className="font-serif text-3xl font-bold mb-2">
               {q.word.nominative}
             </div>
             <div className="text-sm text-stone-600 italic">
-              «{q.word.translation}»
+              «{pickVocab(q.word, lang)}»
             </div>
             <div className="mt-3 text-sm text-stone-700">
-              ¿Cómo se dice en{" "}
-              <span className="font-medium text-red-700">{caso.nameEs}</span>?
+              {t("howSayIn", lang)}{" "}
+              <span className="font-medium text-red-700">{caseName(caso, lang)}</span>?
             </div>
           </div>
         </div>
@@ -198,7 +202,7 @@ export function VocabGame() {
         <AnswerFeedback
           status={status}
           correctAnswer={q.correct}
-          explanation={`«${q.word.nominative}» en ${caso.nameEs}: ${q.correct}. ${caso.questions[0].ru} = ${caso.questions[0].es}.`}
+          explanation={`«${q.word.nominative}» ${lang === "es" ? "en" : "in"} ${caseName(caso, lang)}: ${q.correct}. ${pickedCase.questions[0]?.ru ?? ""} = ${pickedCase.questions[0]?.lang ?? ""}.`}
           onNext={next}
         />
       </div>

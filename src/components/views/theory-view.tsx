@@ -31,6 +31,8 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CASES, CaseId } from "@/lib/russian-data";
 import { HighlightText, HighlightEnding } from "@/components/shared/highlight";
+import { useLang, t } from "@/lib/i18n";
+import { pickCase } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -39,12 +41,16 @@ interface Props {
 }
 
 export function TheoryView({ caseId, onSelectCase }: Props) {
+  const { lang } = useLang();
   const idx = Math.max(
     0,
     CASES.findIndex((c) => c.id === caseId)
   );
   const caso = CASES[idx];
   const [tab, setTab] = useState("usos");
+
+  // Get localized version of the case
+  const loc = pickCase(caso, lang);
 
   const prev = idx > 0 ? CASES[idx - 1] : null;
   const next = idx < CASES.length - 1 ? CASES[idx + 1] : null;
@@ -65,7 +71,7 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
             )}
           >
             <span className="font-serif text-base">{i + 1}</span>
-            <span>{c.nameEs.replace("Caso ", "")}</span>
+            <span>{pickCase(c, lang).name.replace(lang === "es" ? "Caso " : " Case", "")}</span>
           </button>
         ))}
       </div>
@@ -77,27 +83,27 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
               <Badge variant="outline" className={cn("mb-2", colorBadge(caso.id))}>
-                Caso {idx + 1} de 6
+                {t("caseOf", lang)} {idx + 1} {t("of6", lang)}
               </Badge>
               <CardTitle className="font-serif text-2xl md:text-3xl">
                 {caso.nameRu}
               </CardTitle>
               <CardDescription className="text-base mt-1">
-                <span className="font-medium text-stone-700">{caso.nameEs}</span>{" "}
-                · {caso.shortEs}
+                <span className="font-medium text-stone-700">{loc.name}</span>{" "}
+                · {loc.short}
               </CardDescription>
             </div>
             <div className="rounded-lg bg-stone-50 border border-stone-200 p-3 min-w-[180px]">
               <div className="text-xs text-stone-500 mb-1 flex items-center gap-1">
-                <HelpCircle className="h-3 w-3" /> Responde a
+                <HelpCircle className="h-3 w-3" /> {t("answersTo", lang)}
               </div>
               <div className="space-y-1">
-                {caso.questions.map((q) => (
+                {loc.questions.map((q) => (
                   <div key={q.ru} className="text-sm">
                     <span className="font-serif text-base text-stone-900">
                       {q.ru}
                     </span>
-                    <span className="text-stone-500 ml-2">{q.es}</span>
+                    <span className="text-stone-500 ml-2">{q.lang}</span>
                   </div>
                 ))}
               </div>
@@ -109,22 +115,22 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
           <Tabs value={tab} onValueChange={setTab}>
             <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
               <TabsTrigger value="usos" className="text-xs md:text-sm">
-                <BookOpen className="h-3.5 w-3.5 mr-1" /> Usos
+                <BookOpen className="h-3.5 w-3.5 mr-1" /> {t("tabUsos", lang)}
               </TabsTrigger>
               <TabsTrigger value="terminaciones" className="text-xs md:text-sm">
-                <TableIcon className="h-3.5 w-3.5 mr-1" /> Terminaciones
+                <TableIcon className="h-3.5 w-3.5 mr-1" /> {t("tabEndings", lang)}
               </TabsTrigger>
               <TabsTrigger value="verbos" className="text-xs md:text-sm">
-                <ListTree className="h-3.5 w-3.5 mr-1" /> Verbos
+                <ListTree className="h-3.5 w-3.5 mr-1" /> {t("tabVerbs", lang)}
               </TabsTrigger>
               <TabsTrigger value="ejemplos" className="text-xs md:text-sm">
-                <Quote className="h-3.5 w-3.5 mr-1" /> Ejemplos
+                <Quote className="h-3.5 w-3.5 mr-1" /> {t("tabExamples", lang)}
               </TabsTrigger>
             </TabsList>
 
             {/* Usos */}
             <TabsContent value="usos" className="space-y-4 mt-4">
-              {caso.uses.map((u, i) => (
+              {loc.uses.map((u, i) => (
                 <div
                   key={i}
                   className="rounded-lg border border-stone-200 p-4 bg-white"
@@ -135,17 +141,17 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
                     </div>
                     <div className="flex-1 min-w-0">
                       <h4 className="font-medium text-stone-900 mb-1">
-                        {u.titleEs}
+                        {u.title}
                       </h4>
                       <p className="text-sm text-stone-600 leading-relaxed mb-3">
-                        {u.explanationEs}
+                        {u.explanation}
                       </p>
                       <div className="rounded-md bg-stone-50 p-3 border-l-4 border-red-300">
                         <div className="font-serif text-lg">
                           <HighlightText text={u.example.ru} highlight={u.example.highlight} />
                         </div>
                         <div className="text-sm text-stone-600 italic mt-1">
-                          {u.example.es}
+                          {u.example.lang}
                         </div>
                       </div>
                     </div>
@@ -160,10 +166,10 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-stone-50">
-                      <TableHead className="font-medium">Tipo</TableHead>
-                      <TableHead className="font-medium">Singular</TableHead>
-                      <TableHead className="font-medium">Plural</TableHead>
-                      <TableHead className="font-medium">Ejemplo</TableHead>
+                      <TableHead className="font-medium">{t("typeCol", lang)}</TableHead>
+                      <TableHead className="font-medium">{t("singularCol", lang)}</TableHead>
+                      <TableHead className="font-medium">{t("pluralCol", lang)}</TableHead>
+                      <TableHead className="font-medium">{t("exampleCol", lang)}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -203,11 +209,7 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
                 </Table>
               </div>
               <p className="text-xs text-stone-500 mt-3">
-                <strong className="text-stone-700">Nota:</strong> Las
-                terminaciones en <span className="text-red-700 font-bold">rojo</span>{" "}
-                indican el cambio respecto al nominativo. Algunas terminaciones
-                pueden variar por reglas ortográficas (€ → и после г, к, х, ж, ш,
-                щ, ч, ц).
+                {t("noteEnding", lang)}
               </p>
             </TabsContent>
 
@@ -215,7 +217,7 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
             <TabsContent value="verbos" className="mt-4 space-y-4">
               <div>
                 <h4 className="font-medium text-stone-900 mb-2">
-                  Verbos que rigen este caso
+                  {t("triggerVerbsTitle", lang)}
                 </h4>
                 <div className="grid sm:grid-cols-2 gap-2">
                   {caso.triggerVerbs.map((v) => (
@@ -236,7 +238,7 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
               {caso.triggerPrepositions && caso.triggerPrepositions.length > 0 && (
                 <div>
                   <h4 className="font-medium text-stone-900 mb-2">
-                    Preposiciones que rigen este caso
+                    {t("triggerPrepsTitle", lang)}
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {caso.triggerPrepositions.map((p) => (
@@ -255,7 +257,7 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
 
             {/* Ejemplos */}
             <TabsContent value="ejemplos" className="mt-4 space-y-2">
-              {caso.exampleSentences.map((s, i) => (
+              {loc.exampleSentences.map((s, i) => (
                 <div
                   key={i}
                   className="rounded-md border border-stone-200 p-3 bg-white"
@@ -264,7 +266,7 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
                     <HighlightText text={s.ru} highlight={s.highlight} />
                   </div>
                   <div className="text-sm text-stone-600 italic mt-1">
-                    {s.es}
+                    {s.lang}
                   </div>
                 </div>
               ))}
@@ -280,14 +282,14 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
           disabled={!prev}
           onClick={() => prev && onSelectCase(prev.id)}
         >
-          <ChevronLeft className="h-4 w-4 mr-1" /> {prev ? prev.nameEs : "Anterior"}
+          <ChevronLeft className="h-4 w-4 mr-1" /> {prev ? pickCase(prev, lang).name : t("prevBtn", lang)}
         </Button>
         <Button
           variant="outline"
           disabled={!next}
           onClick={() => next && onSelectCase(next.id)}
         >
-          {next ? next.nameEs : "Siguiente"} <ChevronRight className="h-4 w-4 ml-1" />
+          {next ? pickCase(next, lang).name : t("nextBtn", lang)} <ChevronRight className="h-4 w-4 ml-1" />
         </Button>
       </div>
     </div>

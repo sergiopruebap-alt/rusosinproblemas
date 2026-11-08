@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { ASPECT_PAIRS, AspectPair } from "@/lib/russian-data";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
+import { useLang, t } from "@/lib/i18n";
+import { pickAspect } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
 
 interface Question {
@@ -48,6 +50,7 @@ function makeQuestions(): Question[] {
 
 export function AspectGame() {
   const { recordGame } = useSrs();
+  const { lang } = useLang();
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
@@ -82,8 +85,8 @@ export function AspectGame() {
     return (
       <GameShell
         gameId="aspect"
-        title="Pares aspectuales НСВ / СВ"
-        description="Dado un verbo, elige su pareja aspectual (la otra forma del mismo verbo)."
+        title={t("aspectGameTitle", lang)}
+        description={t("aspectGameDesc", lang)}
         icon={Sparkles}
         totalQuestions={questions.length}
         currentQuestion={questions.length}
@@ -94,7 +97,7 @@ export function AspectGame() {
           score={score}
           total={questions.length}
           onRestart={restart}
-          feedback="Consejo: los pares aspectuales se forman con prefijos (на-, вы-, по-…), sufijos (-ну-, -и-) o son supletivos (разные корни: говорить/сказать, брать/взять)."
+          feedback={t("aspectFeedback", lang)}
         />
       </GameShell>
     );
@@ -104,14 +107,15 @@ export function AspectGame() {
   const shown = q.askSv ? q.pair.nsv : q.pair.sv;
   const askedAspect = q.askSv ? "СВ" : "НСВ";
   const shownAspect = q.askSv ? "НСВ" : "СВ";
+  const pickedAspect = pickAspect(q.pair, lang);
   const status =
     selected === null ? null : selected === q.correct ? "correct" : "incorrect";
 
   return (
     <GameShell
       gameId="aspect"
-      title="Pares aspectuales НСВ / СВ"
-      description="Dado un verbo, elige su pareja aspectual (la otra forma del mismo verbo)."
+      title={t("aspectGameTitle", lang)}
+      description={t("aspectGameDesc", lang)}
       icon={Sparkles}
       totalQuestions={questions.length}
       currentQuestion={idx}
@@ -128,19 +132,19 @@ export function AspectGame() {
                   : "bg-rose-100 text-rose-800 border-0 hover:bg-rose-100"
               }
             >
-              {shownAspect} · {shownAspect === "НСВ" ? "Imperfectivo" : "Perfectivo"}
+              {shownAspect} · {lang === "es" ? (shownAspect === "НСВ" ? "Imperfectivo" : "Perfectivo") : (shownAspect === "НСВ" ? "Imperfective" : "Perfective")}
             </Badge>
           </div>
 
-          <div className="text-xs text-stone-500 mb-1">Verbo dado:</div>
+          <div className="text-xs text-stone-500 mb-1">{t("verbGiven", lang)}</div>
           <div className="font-serif text-3xl font-bold mb-2">{shown}</div>
           <div className="text-sm text-stone-600 italic mb-4">
-            «{q.pair.translation}»
+            «{pickedAspect.translation}»
           </div>
 
           <div className="border-t border-stone-200 pt-4">
             <div className="text-sm text-stone-700 mb-2">
-              ¿Cuál es su pareja en{" "}
+              {t("whichPartner", lang)}{" "}
               <span className={cn("font-medium", askedAspect === "НСВ" ? "text-amber-700" : "text-rose-700")}>
                 {askedAspect}
               </span>
@@ -180,7 +184,7 @@ export function AspectGame() {
         <AnswerFeedback
           status={status}
           correctAnswer={q.correct}
-          explanation={`«${q.pair.nsv}» (НСВ) ↔ «${q.pair.sv}» (СВ) — ${q.pair.translation}. НСВ = proceso/hábito · СВ = resultado/una vez.`}
+          explanation={`«${q.pair.nsv}» (НСВ) ↔ «${q.pair.sv}» (СВ) — ${pickedAspect.translation}. ${lang === "es" ? "НСВ = proceso/hábito · СВ = resultado/una vez." : "НСВ = process/habit · СВ = result/once."}`}
           onNext={next}
         />
       </div>

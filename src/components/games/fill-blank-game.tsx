@@ -7,6 +7,8 @@ import { FILL_BLANKS, CASES, FillBlank } from "@/lib/russian-data";
 import { HighlightEnding } from "@/components/shared/highlight";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
+import { useLang, t } from "@/lib/i18n";
+import { pickFill, pickCase, caseName, caseShort } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
 
 type Question = FillBlank;
@@ -19,6 +21,7 @@ function makeQuestions(): Question[] {
 
 export function FillBlankGame() {
   const { recordGame } = useSrs();
+  const { lang } = useLang();
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
@@ -50,15 +53,15 @@ export function FillBlankGame() {
   };
 
   if (questions.length === 0) {
-    return <div className="text-center py-12 text-stone-500">Cargando…</div>;
+    return <div className="text-center py-12 text-stone-500">{t("loading", lang)}</div>;
   }
 
   if (finished) {
     return (
       <GameShell
         gameId="fill"
-        title="Completar oraciones"
-        description="Elige la forma declinada correcta para completar la oración."
+        title={t("fillTitle", lang)}
+        description={t("fillDesc", lang)}
         icon={BookText}
         totalQuestions={questions.length}
         currentQuestion={questions.length}
@@ -69,7 +72,7 @@ export function FillBlankGame() {
           score={score}
           total={questions.length}
           onRestart={restart}
-          feedback="Consejo: identifica primero qué palabra rige el caso (verbo, preposición, construcción) y luego aplica la terminación."
+          feedback={t("fillFeedback", lang)}
         />
       </GameShell>
     );
@@ -77,6 +80,7 @@ export function FillBlankGame() {
 
   const q = questions[idx];
   const caso = CASES.find((c) => c.id === q.caseUsed)!;
+  const pickedCase = pickCase(caso, lang);
   const status =
     selected === null
       ? null
@@ -90,8 +94,8 @@ export function FillBlankGame() {
   return (
     <GameShell
       gameId="fill"
-      title="Completar oraciones"
-      description="Elige la forma declinada correcta para completar la oración."
+      title={t("fillTitle", lang)}
+      description={t("fillDesc", lang)}
       icon={BookText}
       totalQuestions={questions.length}
       currentQuestion={idx}
@@ -102,10 +106,10 @@ export function FillBlankGame() {
         <div className="rounded-lg border border-stone-200 p-4 bg-white">
           <div className="flex items-center justify-between mb-3">
             <Badge variant="outline" className="text-xs">
-              Nominativo: <span className="font-serif ml-1">{q.nominativeForm}</span>
+              {t("nominativeHint", lang)} <span className="font-serif ml-1">{q.nominativeForm}</span>
             </Badge>
             <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">
-              Respuesta: {caso.questions[0]?.ru}
+              {t("answerQ", lang)} {pickedCase.questions[0]?.ru ?? ""}
             </Badge>
           </div>
 
@@ -125,7 +129,7 @@ export function FillBlankGame() {
           </div>
 
           <div className="text-sm text-stone-600 italic mt-3 pt-3 border-t border-stone-100">
-            {q.es}
+            {pickFill(q, lang)}
           </div>
         </div>
 
@@ -155,7 +159,7 @@ export function FillBlankGame() {
         <AnswerFeedback
           status={status}
           correctAnswer={q.answer}
-          explanation={`${caso.nameEs}: «${q.nominativeForm}» → «${q.answer}». Caso exigido por el contexto (${caso.shortEs}).`}
+          explanation={`${caseName(caso, lang)}: «${q.nominativeForm}» → «${q.answer}». ${lang === "es" ? "Caso exigido por el contexto" : "Case required by context"} (${caseShort(caso, lang)}).`}
           onNext={next}
         />
       </div>

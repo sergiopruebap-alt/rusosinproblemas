@@ -10,14 +10,12 @@ import {
   XCircle,
   ArrowRight,
 } from "lucide-react";
-import {
-  Card,
-  CardContent,
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { useSrs } from "@/lib/store";
+import { useLang, t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 interface GameShellProps {
@@ -44,6 +42,7 @@ export function GameShell({
   onRestart,
 }: GameShellProps) {
   const { gameRecords } = useSrs();
+  const { lang } = useLang();
   const rec = gameRecords[gameId];
 
   const progressVal = totalQuestions > 0 ? (currentQuestion / totalQuestions) * 100 : 0;
@@ -60,11 +59,11 @@ export function GameShell({
         <div className="flex items-center gap-2">
           {rec && rec.best > 0 && (
             <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200">
-              <Trophy className="h-3 w-3 mr-1" /> Récord: {rec.best}
+              <Trophy className="h-3 w-3 mr-1" /> {t("record", lang)}: {rec.best}
             </Badge>
           )}
           <Button variant="outline" size="sm" onClick={onRestart}>
-            <RotateCcw className="h-3.5 w-3.5 mr-1" /> Reiniciar
+            <RotateCcw className="h-3.5 w-3.5 mr-1" /> {t("restart", lang)}
           </Button>
         </div>
       </div>
@@ -72,11 +71,11 @@ export function GameShell({
       {/* Progreso */}
       <div className="flex items-center justify-between text-xs text-stone-500">
         <span>
-          Pregunta {currentQuestion + 1} de {totalQuestions}
+          {t("questionOf", lang)} {currentQuestion + 1} {t("of2", lang)} {totalQuestions}
         </span>
         <span className="flex items-center gap-1.5">
           <Flame className="h-3 w-3 text-orange-500" />
-          Aciertos: <span className="font-medium text-stone-700">{score}</span>
+          {t("hits", lang)}: <span className="font-medium text-stone-700">{score}</span>
         </span>
       </div>
       <Progress value={progressVal} className="h-1.5" />
@@ -97,18 +96,19 @@ export function GameResults({
   onRestart: () => void;
   feedback?: string;
 }) {
+  const { lang } = useLang();
   const pct = total > 0 ? Math.round((score / total) * 100) : 0;
 
   const message =
-    pct >= 80 ? "¡Excelente!" : pct >= 60 ? "¡Bien hecho!" : pct >= 40 ? "Sigue practicando" : "¡A repasar!";
-  const messageEs =
+    pct >= 80 ? t("excellent", lang) : pct >= 60 ? t("wellDone", lang) : pct >= 40 ? t("keepPracticing", lang) : t("review", lang);
+  const messageDesc =
     pct >= 80
-      ? "Dominas el tema. Prueba con otro juego o sube el nivel."
+      ? t("excellentDesc", lang)
       : pct >= 60
-      ? "Vas por buen camino, repasa las que fallaste."
+      ? t("wellDoneDesc", lang)
       : pct >= 40
-      ? "Vas mejorando, repasa la teoría y vuelve a intentarlo."
-      : "Te conviene repasar la teoría antes de seguir.";
+      ? t("keepPracticingDesc", lang)
+      : t("reviewDesc", lang);
 
   return (
     <Card className="text-center py-10">
@@ -123,12 +123,12 @@ export function GameResults({
         </div>
         <div>
           <h3 className="font-serif text-2xl font-bold mb-1">{message}</h3>
-          <p className="text-stone-600">{messageEs}</p>
+          <p className="text-stone-600">{messageDesc}</p>
         </div>
         <div className="text-3xl font-bold text-red-700">
           {score} / {total}
         </div>
-        <div className="text-sm text-stone-500">({pct}% de aciertos)</div>
+        <div className="text-sm text-stone-500">({pct}% {lang === "es" ? "de aciertos" : "correct"})</div>
         {feedback && (
           <div className="rounded-md bg-stone-50 p-3 text-sm text-stone-700 border border-stone-200 max-w-md mx-auto">
             {feedback}
@@ -136,7 +136,7 @@ export function GameResults({
         )}
         <div className="pt-2">
           <Button onClick={onRestart}>
-            <RotateCcw className="h-4 w-4 mr-1" /> Jugar otra vez
+            <RotateCcw className="h-4 w-4 mr-1" /> {t("playAgain", lang)}
           </Button>
         </div>
       </CardContent>
@@ -157,6 +157,7 @@ export function AnswerFeedback({
   explanation,
   onNext,
 }: AnswerFeedbackProps) {
+  const { lang } = useLang();
   if (!status) return null;
   const correct = status === "correct";
   return (
@@ -177,7 +178,7 @@ export function AnswerFeedback({
         <div className="flex-1 text-sm">
           {!correct && correctAnswer && (
             <div className="font-medium text-stone-900 mb-1">
-              Correcto:{" "}
+              {t("correct2", lang)}:{" "}
               <span className="font-serif text-base text-rose-700">
                 {correctAnswer}
               </span>
@@ -190,7 +191,7 @@ export function AnswerFeedback({
       </div>
       <div className="mt-3 flex justify-end">
         <Button size="sm" onClick={onNext}>
-          Continuar <ArrowRight className="h-3.5 w-3.5 ml-1" />
+          {t("continue", lang)} <ArrowRight className="h-3.5 w-3.5 ml-1" />
         </Button>
       </div>
     </div>

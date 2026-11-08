@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { CONJUGATIONS, ConjugationQuiz } from "@/lib/russian-data";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
+import { useLang, t } from "@/lib/i18n";
+import { pickConjug } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
 
 interface Question {
@@ -16,6 +18,23 @@ interface Question {
 }
 
 const TOTAL = 10;
+
+// Map Russian pronouns to English glosses (the data only stores Spanish)
+const PRONOUN_EN: Record<string, string> = {
+  "я": "I",
+  "ты": "you",
+  "он/она": "he/she",
+  "мы": "we",
+  "они": "they",
+  "он": "he",
+  "она": "she",
+  "оно": "it",
+};
+
+function pronounGloss(pronounEs: string, pronounRu: string, lang: "es" | "en"): string {
+  if (lang === "es") return pronounEs;
+  return PRONOUN_EN[pronounRu] ?? pronounEs;
+}
 
 function makeQuestions(): Question[] {
   const qs: Question[] = [];
@@ -48,6 +67,7 @@ function makeQuestions(): Question[] {
 
 export function ConjugGame() {
   const { recordGame } = useSrs();
+  const { lang } = useLang();
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
@@ -79,15 +99,15 @@ export function ConjugGame() {
   };
 
   if (questions.length === 0) {
-    return <div className="text-center py-12 text-stone-500">Cargando…</div>;
+    return <div className="text-center py-12 text-stone-500">{t("loading", lang)}</div>;
   }
 
   if (finished) {
     return (
       <GameShell
         gameId="conjug"
-        title="Conjugaciones"
-        description="Completa la conjugación del verbo en presente (НСВ) o futuro simple (СВ)."
+        title={t("conjugTitle", lang)}
+        description={t("conjugDesc", lang)}
         icon={Sparkles}
         totalQuestions={questions.length}
         currentQuestion={questions.length}
@@ -98,7 +118,7 @@ export function ConjugGame() {
           score={score}
           total={questions.length}
           onRestart={restart}
-          feedback="Consejo: aprende los verbos НСВ / СВ en pares. La mayoría de verbos en -ать son regulares (1ª conjugación)."
+          feedback={t("conjugFeedback", lang)}
         />
       </GameShell>
     );
@@ -116,8 +136,8 @@ export function ConjugGame() {
   return (
     <GameShell
       gameId="conjug"
-      title="Conjugaciones"
-      description="Completa la conjugación del verbo en presente (НСВ) o futuro simple (СВ)."
+      title={t("conjugTitle", lang)}
+      description={t("conjugDesc", lang)}
       icon={Sparkles}
       totalQuestions={questions.length}
       currentQuestion={idx}
@@ -135,25 +155,25 @@ export function ConjugGame() {
             </Badge>
           </div>
           <div className="text-xs text-stone-500 mb-1">
-            Verbo:
+            {t("verbLabel", lang)}
           </div>
           <div className="font-serif text-3xl font-bold mb-1">
             {q.quiz.infinitive}
           </div>
           <div className="text-sm text-stone-600 italic mb-4">
-            «{q.quiz.translation}»
+            «{pickConjug(q.quiz, lang)}»
           </div>
 
           <div className="border-t border-stone-200 pt-4">
             <div className="text-sm text-stone-700 mb-2">
-              Conjugado con el pronombre:
+              {t("conjugatedWith", lang)}
             </div>
             <div className="font-serif text-2xl text-red-700 mb-3">
               {pron.pronounRu}
-              <span className="text-stone-400 text-base ml-2">({pron.pronounEs})</span>
+              <span className="text-stone-400 text-base ml-2">({pronounGloss(pron.pronounEs, pron.pronounRu, lang)})</span>
             </div>
             <div className="text-xs text-stone-500">
-              Elige la forma correcta del verbo:
+              {t("chooseForm", lang)}
             </div>
           </div>
         </div>
@@ -184,7 +204,7 @@ export function ConjugGame() {
         <AnswerFeedback
           status={status}
           correctAnswer={q.correct}
-          explanation={`${pron.pronounRu} (${pron.pronounEs}) + ${q.quiz.infinitive} → ${q.correct}`}
+          explanation={`${pron.pronounRu} (${pronounGloss(pron.pronounEs, pron.pronounRu, lang)}) + ${q.quiz.infinitive} → ${q.correct}`}
           onNext={next}
         />
       </div>

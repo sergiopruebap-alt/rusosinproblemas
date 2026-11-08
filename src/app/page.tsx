@@ -14,6 +14,7 @@ import {
   Sun,
   Flame,
   GraduationCap,
+  Languages,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +22,8 @@ import { useSrs } from "@/lib/store";
 import { CASES } from "@/lib/russian-data";
 import { useTheme } from "next-themes";
 import { useHydratedStore } from "@/hooks/use-hydrated-store";
+import { useLang, UI, t } from "@/lib/i18n";
+import { caseName } from "@/lib/i18n-data";
 import {
   Accordion,
   AccordionContent,
@@ -60,24 +63,19 @@ type ViewId =
 
 interface NavItem {
   id: ViewId;
-  label: string;
+  labelKey: keyof typeof UI;
   icon: React.ElementType;
 }
 
-const THEORY_ITEMS: { id: ViewId; caseId?: string; label: string }[] = [
-  { id: "aspects", label: "Aspectos НСВ / СВ" },
-  ...CASES.map((c) => ({ id: "theory" as ViewId, caseId: c.id, label: c.nameEs })),
-];
-
 const GAME_ITEMS: NavItem[] = [
-  { id: "game-aspect", label: "Pares НСВ/СВ", icon: Sparkles },
-  { id: "game-vocab", label: "Vocabulario por caso", icon: Layers },
-  { id: "game-conjug", label: "Conjugaciones", icon: Sparkles },
-  { id: "game-fill", label: "Completar oraciones", icon: BookText },
-  { id: "game-order", label: "Ordenar oraciones", icon: BookOpen },
-  { id: "game-case", label: "¿Qué caso es?", icon: GraduationCap },
-  { id: "game-question", label: "¿A qué pregunta?", icon: Trophy },
-  { id: "game-match", label: "Relacionar palabras", icon: Layers },
+  { id: "game-aspect", labelKey: "gameAspect", icon: Sparkles },
+  { id: "game-vocab", labelKey: "gameVocab", icon: Layers },
+  { id: "game-conjug", labelKey: "gameConjug", icon: Sparkles },
+  { id: "game-fill", labelKey: "gameFill", icon: BookText },
+  { id: "game-order", labelKey: "gameOrder", icon: BookOpen },
+  { id: "game-case", labelKey: "gameCase", icon: GraduationCap },
+  { id: "game-question", labelKey: "gameQuestion", icon: Trophy },
+  { id: "game-match", labelKey: "gameMatch", icon: Layers },
 ];
 
 export default function RusoApp() {
@@ -86,6 +84,7 @@ export default function RusoApp() {
   const hydrated = useHydratedStore();
   const { stats, gameRecords, resetAll } = useSrs();
   const { theme, setTheme } = useTheme();
+  const { lang, toggle } = useLang();
 
   const goTo = (v: ViewId, caseId?: string) => {
     if (caseId) setSelectedCaseId(caseId);
@@ -94,6 +93,12 @@ export default function RusoApp() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+
+  // Build theory items dynamically with current language
+  const theoryItems: { id: ViewId; caseId?: string; label: string }[] = [
+    { id: "aspects", label: t("navAspects", lang) },
+    ...CASES.map((c) => ({ id: "theory" as ViewId, caseId: c.id, label: caseName(c, lang) })),
+  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-stone-50 text-stone-900">
@@ -105,11 +110,11 @@ export default function RusoApp() {
               Ру
             </div>
             <div>
-              <h1 className="font-serif text-lg font-bold leading-tight">
-                Русский без проблем
+              <h1 className="font-serif text-lg font-bold leading-tight" suppressHydrationWarning>
+                {t("appTitle", lang)}
               </h1>
-              <p className="text-xs text-stone-500 -mt-0.5">
-                Gramática rusa interactiva · casos, verbos y minijuegos
+              <p className="text-xs text-stone-500 -mt-0.5" suppressHydrationWarning>
+                {t("appSubtitle", lang)}
               </p>
             </div>
           </div>
@@ -117,18 +122,30 @@ export default function RusoApp() {
             <div className="hidden md:flex items-center gap-3 mr-2" suppressHydrationWarning>
               <div className="flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1 text-sm font-medium text-orange-700">
                 <Flame className="h-4 w-4" />
-                {hydrated ? stats.streak : 0} racha
+                {hydrated ? stats.streak : 0} {t("streak", lang)}
               </div>
               <div className="flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-sm font-medium text-stone-700">
                 <Trophy className="h-4 w-4" />
-                {hydrated ? stats.totalReviewed : 0} repasadas
+                {hydrated ? stats.totalReviewed : 0} {t("reviewed", lang)}
               </div>
             </div>
+            {/* Language toggle */}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={toggle}
+              className="gap-1.5"
+              aria-label="Switch language"
+              suppressHydrationWarning
+            >
+              <Languages className="h-4 w-4" />
+              <span className="font-semibold text-xs">{lang === "es" ? "ES" : "EN"}</span>
+            </Button>
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              aria-label="Cambiar tema"
+              aria-label={t("switchTheme", lang)}
             >
               <Sun className="h-4 w-4 dark:hidden" />
               <Moon className="h-4 w-4 hidden dark:block" />
@@ -145,26 +162,26 @@ export default function RusoApp() {
               active={view === "home"}
               onClick={() => goTo("home")}
               icon={Home}
-              label="Inicio"
+              label={t("navHome", lang)}
             />
 
             <Accordion type="multiple" defaultValue={["theory-acc"]}>
               <AccordionItem value="theory-acc" className="border-0">
                 <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-stone-100 hover:no-underline data-[state=open]:bg-stone-100">
                   <span className="flex items-center gap-2">
-                    <BookOpen className="h-4 w-4" /> Teoría
+                    <BookOpen className="h-4 w-4" /> {t("navTheory", lang)}
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="pb-1">
                   <div className="space-y-0.5 pl-1">
-                    {THEORY_ITEMS.map((t) => {
+                    {theoryItems.map((tItem) => {
                       const active =
-                        view === t.id &&
-                        (t.id !== "theory" || t.caseId === selectedCaseId);
+                        view === tItem.id &&
+                        (tItem.id !== "theory" || tItem.caseId === selectedCaseId);
                       return (
                         <button
-                          key={t.label}
-                          onClick={() => goTo(t.id, t.caseId)}
+                          key={tItem.label}
+                          onClick={() => goTo(tItem.id, tItem.caseId)}
                           className={cn(
                             "w-full text-left rounded-md px-3 py-1.5 text-sm transition-colors",
                             active
@@ -172,7 +189,7 @@ export default function RusoApp() {
                               : "text-stone-600 hover:bg-stone-100"
                           )}
                         >
-                          {t.label}
+                          {tItem.label}
                         </button>
                       );
                     })}
@@ -185,15 +202,15 @@ export default function RusoApp() {
               active={view === "flashcards"}
               onClick={() => goTo("flashcards")}
               icon={Layers}
-              label="Flashcards SRS"
-              badge="Recomendado"
+              label={t("navFlashcards", lang)}
+              badge={t("recommended", lang)}
             />
 
             <Accordion type="multiple" defaultValue={["games-acc"]}>
               <AccordionItem value="games-acc" className="border-0">
                 <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-stone-100 hover:no-underline data-[state=open]:bg-stone-100">
                   <span className="flex items-center gap-2">
-                    <Gamepad2 className="h-4 w-4" /> Minijuegos
+                    <Gamepad2 className="h-4 w-4" /> {t("navGames", lang)}
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="pb-1">
@@ -212,7 +229,7 @@ export default function RusoApp() {
                           )}
                         >
                           <g.icon className="h-3.5 w-3.5" />
-                          <span className="flex-1">{g.label}</span>
+                          <span className="flex-1">{t(g.labelKey, lang)}</span>
                           {record && record.best > 0 && (
                             <span className="text-xs text-stone-400">
                               ★{record.best}
@@ -230,24 +247,20 @@ export default function RusoApp() {
               active={view === "reading"}
               onClick={() => goTo("reading")}
               icon={BookText}
-              label="Lectura"
+              label={t("navReading", lang)}
             />
 
             <div className="pt-3 mt-3 border-t border-stone-100">
               <button
                 onClick={() => {
-                  if (
-                    confirm(
-                      "¿Borrar todo tu progreso (flashcards, racha, récords)?"
-                    )
-                  ) {
+                  if (confirm(t("resetConfirm", lang))) {
                     resetAll();
                     goTo("home");
                   }
                 }}
                 className="w-full flex items-center gap-2 rounded-md px-3 py-2 text-xs text-stone-500 hover:bg-stone-100 hover:text-stone-700"
               >
-                <RotateCcw className="h-3.5 w-3.5" /> Reiniciar progreso
+                <RotateCcw className="h-3.5 w-3.5" /> {t("resetProgress", lang)}
               </button>
             </div>
           </nav>
@@ -275,9 +288,8 @@ export default function RusoApp() {
 
       {/* Footer */}
       <footer className="mt-auto border-t border-stone-200 bg-white">
-        <div className="px-4 lg:px-6 py-4 text-center text-xs text-stone-500">
-          Русский без problemas · gramática rusa interactiva · todos los ejemplos
-          con traducción al español
+        <div className="px-4 lg:px-6 py-4 text-center text-xs text-stone-500" suppressHydrationWarning>
+          {t("footer", lang)}
         </div>
       </footer>
     </div>

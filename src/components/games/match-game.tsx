@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { Layers, CheckCircle2, Link2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { VOCAB } from "@/lib/russian-data";
+import { VOCAB, VocabWord } from "@/lib/russian-data";
 import { GameShell, GameResults, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
+import { useLang, t } from "@/lib/i18n";
+import { pickVocab } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
 
 const PER_ROUND = 5;
@@ -15,12 +17,12 @@ const TOTAL = PER_ROUND * ROUNDS;
 interface Pair {
   ru: string;
   base: string; // nominativo para resaltar endings (igual que ru en este juego)
-  es: string;
+  word: VocabWord; // referencia para obtener la traducción localizada
 }
 
 interface Round {
-  pairs: Pair[]; // correctos
-  shuffledEs: string[]; // traducciones desordenadas
+  pairs: Pair[]; // correctos (en el orden mostrado a la izquierda)
+  shuffledWords: VocabWord[]; // traducciones desordenadas (lado derecho)
 }
 
 function makeRounds(): Round[] {
@@ -33,11 +35,11 @@ function makeRounds(): Round[] {
     const pairs: Pair[] = picked.map((v) => ({
       ru: v.nominative,
       base: v.nominative,
-      es: v.translation,
+      word: v,
     }));
     rounds.push({
       pairs: shuffle(pairs),
-      shuffledEs: shuffle(pairs.map((p) => p.es)),
+      shuffledWords: shuffle(pairs.map((p) => p.word)),
     });
   }
   return rounds;
@@ -45,11 +47,12 @@ function makeRounds(): Round[] {
 
 export function MatchGame() {
   const { recordGame } = useSrs();
+  const { lang } = useLang();
   const [rounds, setRounds] = useState<Round[]>(() => makeRounds());
   const [roundIdx, setRoundIdx] = useState(0);
   const [selectedRu, setSelectedRu] = useState<string | null>(null);
-  const [matched, setMatched] = useState<Record<string, string>>({}); // ru -> es
-  const [wrongPair, setWrongPair] = useState<{ ru: string; es: string } | null>(null);
+  const [matched, setMatched] = useState<Record<string, string>>({}); // ru -> wordId
+  const [wrongPair, setWrongPair] = useState<{ ru: string; wordId: string } | null>(null);
   const [score, setScore] = useState(0);
   const [attempts, setAttempts] = useState(0);
   const [finished, setFinished] = useState(false);
@@ -66,31 +69,33 @@ export function MatchGame() {
   };
 
   if (rounds.length === 0) {
-    return <div className="text-center py-12 text-stone-500">Cargando…</div>;
+    return <div className="text-center py-12 text-stone-500">{t("loading", lang)}</div>;
   }
 
   const round = rounds[roundIdx];
 
-  const handleEsClick = (es: string) => {
+  const handleEsClick = (wordId: string) => {
     if (!selectedRu) return;
     if (matched[selectedRu]) return;
 
     setAttempts((a) => a + 1);
 
     // ¿Es el match correcto?
-    const correctEs = round.pairs.find((p) => p.ru === selectedRu)?.es;
-    if (correctEs === es) {
-      setMatched((m) => ({ ...m, [selectedRu]: es }));
+    const correctPair = round.pairs.find((p) => p.ru === selectedRu);
+    if (correctPair && correctPair.word.id === wordId) {
+      setMatched((m) => ({ ...m, [selectedRu]: wordId }));
       setScore((s) => s + 1);
       setSelectedRu(null);
     } else {
-      setWrongPair({ ru: selectedRu, es });
+      setWrongPair({ ru: selectedRu, wordId });
       setTimeout(() => {
         setWrongPair(null);
         setSelectedRu(null);
       }, 600);
     }
   };
+
+  const matchedIds = new Set(Object.values(matched));
 
   const roundDone =
     Object.keys(matched).length === round.pairs.length && round.pairs.length > 0;
@@ -111,8 +116,8 @@ export function MatchGame() {
     return (
       <GameShell
         gameId="match"
-        title="Relacionar palabras"
-        description="Empareja cada palabra rusa con su traducción al español."
+        title={t("matchTitle", lang)}
+        description={t("matchDesc", lang)}
         icon={Layers}
         totalQuestions={TOTAL}
         currentQuestion={TOTAL}
@@ -123,7 +128,7 @@ export function MatchGame() {
           score={score}
           total={TOTAL}
           onRestart={restart}
-          feedback={`Hiciste ${attempts} intentos en total. Cuantos menos intentos, mejor. Pregunta todas las tarjetas del nominativo hasta que las domines.`}
+          feedback={`${t("matchFeedback", lang)} ${attempts} ${t("attempts", lang)} ${t("attemptsTotal", lang)}`}
         />
       </GameShell>
     );
@@ -134,8 +139,8 @@ export function MatchGame() {
   return (
     <GameShell
       gameId="match"
-      title="Relacionar palabras"
-      description="Empareja cada palabra rusa con su traducción al español."
+      title={t("matchTitle", lang)}
+      description={t("matchDesc", lang)}
       icon={Layers}
       totalQuestions={TOTAL}
       currentQuestion={roundIdx * PER_ROUND + matchedCount}
@@ -145,24 +150,24 @@ export function MatchGame() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <Badge variant="outline">
-            Ronda {roundIdx + 1} de {rounds.length}
+            {t("round", lang)} {roundIdx + 1} {t("of4", lang)} {rounds.length}
           </Badge>
           <span className="text-xs text-stone-500">
-            {matchedCount}/{PER_ROUND} emparejados
+            {matchedCount}/{PER_ROUND} {t("matched", lang)}
           </span>
         </div>
 
         <div className="text-center text-sm text-stone-600">
           {selectedRu ? (
             <span>
-              Has seleccionado{" "}
+              {t("selected", lang)}{" "}
               <span className="font-serif font-bold text-red-700">
                 {selectedRu}
               </span>
-              . Ahora toca su traducción.
+              . {t("tapTranslation", lang)}
             </span>
           ) : (
-            <span>Toca una palabra rusa para empezar a emparejar.</span>
+            <span>{t("selectStart", lang)}</span>
           )}
         </div>
 
@@ -198,18 +203,19 @@ export function MatchGame() {
             })}
           </div>
 
-          {/* Español */}
+          {/* Traducción */}
           <div className="space-y-2">
             <div className="text-xs font-medium text-stone-500 uppercase tracking-wide text-center mb-2">
-              Español
+              {lang === "es" ? "Español" : "English"}
             </div>
-            {round.shuffledEs.map((es) => {
-              const isUsed = Object.values(matched).includes(es);
-              const isWrong = wrongPair?.es === es;
+            {round.shuffledWords.map((w) => {
+              const translation = pickVocab(w, lang);
+              const isUsed = matchedIds.has(w.id);
+              const isWrong = wrongPair?.wordId === w.id;
               return (
                 <button
-                  key={es}
-                  onClick={() => handleEsClick(es)}
+                  key={w.id}
+                  onClick={() => handleEsClick(w.id)}
                   disabled={isUsed || !selectedRu}
                   className={cn(
                     "w-full rounded-md border-2 p-3 text-base transition-all flex items-center justify-between gap-2",
@@ -219,7 +225,7 @@ export function MatchGame() {
                     !isUsed && !isWrong && !selectedRu && "border-stone-200 bg-white opacity-60 cursor-not-allowed"
                   )}
                 >
-                  <span className="italic">{es}</span>
+                  <span className="italic">{translation}</span>
                   {!isUsed && selectedRu && (
                     <Link2 className="h-4 w-4 text-stone-400 shrink-0" />
                   )}
@@ -235,14 +241,13 @@ export function MatchGame() {
         {roundDone && (
           <div className="rounded-md bg-emerald-50 border border-emerald-200 p-4 text-center">
             <div className="text-sm text-emerald-800 mb-2">
-              ¡Ronda {roundIdx + 1} completada! Has acertado{" "}
-              {PER_ROUND} palabras.
+              {t("roundComplete", lang)} {PER_ROUND} {t("words", lang)}.
             </div>
             <button
               onClick={nextRound}
               className="rounded-md bg-emerald-600 px-4 py-2 text-sm text-white hover:bg-emerald-700 transition-colors"
             >
-              {roundIdx + 1 < rounds.length ? "Siguiente ronda" : "Ver resultados"}
+              {roundIdx + 1 < rounds.length ? t("nextRound", lang) : t("seeResults", lang)}
             </button>
           </div>
         )}

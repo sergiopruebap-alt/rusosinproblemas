@@ -7,6 +7,8 @@ import { SENTENCES, CASES, CaseId, PracticeSentence } from "@/lib/russian-data";
 import { HighlightText } from "@/components/shared/highlight";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
+import { useLang, t } from "@/lib/i18n";
+import { pickSentence, pickCase, caseName, caseShort } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
 
 interface Question {
@@ -39,6 +41,7 @@ function makeQuestions(): Question[] {
 
 export function CaseGame() {
   const { recordGame } = useSrs();
+  const { lang } = useLang();
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<CaseId | null>(null);
@@ -70,15 +73,20 @@ export function CaseGame() {
   };
 
   if (questions.length === 0) {
-    return <div className="text-center py-12 text-stone-500">Cargando…</div>;
+    return <div className="text-center py-12 text-stone-500">{t("loading", lang)}</div>;
   }
+
+  const caseFeedbackTip =
+    lang === "es"
+      ? "Consejo: fíjate en la terminación de la palabra resaltada y en qué verbo o preposición la precede."
+      : "Tip: pay attention to the ending of the highlighted word and which verb or preposition precedes it.";
 
   if (finished) {
     return (
       <GameShell
         gameId="case"
-        title="¿Qué caso es?"
-        description="Lee la oración y decide a qué caso gramatical pertenece la palabra resaltada."
+        title={t("caseGameTitle", lang)}
+        description={t("caseGameDesc", lang)}
         icon={Brain}
         totalQuestions={questions.length}
         currentQuestion={questions.length}
@@ -89,7 +97,7 @@ export function CaseGame() {
           score={score}
           total={questions.length}
           onRestart={restart}
-          feedback="Consejo: fíjate en la terminación de la palabra resaltada y en qué verbo o preposición la precede."
+          feedback={caseFeedbackTip}
         />
       </GameShell>
     );
@@ -97,14 +105,15 @@ export function CaseGame() {
 
   const q = questions[idx];
   const caso = CASES.find((c) => c.id === q.correct)!;
+  const pickedCase = pickCase(caso, lang);
   const status =
     selected === null ? null : selected === q.correct ? "correct" : "incorrect";
 
   return (
     <GameShell
       gameId="case"
-      title="¿Qué caso es?"
-      description="Lee la oración y decide a qué caso gramatical pertenece la palabra resaltada."
+      title={t("caseGameTitle", lang)}
+      description={t("caseGameDesc", lang)}
       icon={Brain}
       totalQuestions={questions.length}
       currentQuestion={idx}
@@ -113,7 +122,9 @@ export function CaseGame() {
     >
       <div className="space-y-4">
         <div className="rounded-lg border border-stone-200 p-5 bg-white text-center">
-          <div className="text-xs text-stone-500 mb-2">Oración:</div>
+          <div className="text-xs text-stone-500 mb-2">
+            {lang === "es" ? "Oración:" : "Sentence:"}
+          </div>
           <div className="font-serif text-2xl text-stone-900 leading-relaxed">
             <HighlightText
               text={q.sentence.ru}
@@ -122,17 +133,18 @@ export function CaseGame() {
             />
           </div>
           <div className="text-sm text-stone-600 italic mt-3 pt-3 border-t border-stone-100">
-            {q.sentence.es}
+            {pickSentence(q.sentence, lang)}
           </div>
         </div>
 
         <div className="text-center text-sm text-stone-700">
-          ¿A qué <span className="font-medium text-red-700">caso gramatical</span> pertenece la palabra resaltada?
+          {t("whichCase", lang)}
         </div>
 
         <div className="grid grid-cols-2 gap-2">
           {q.options.map((opt) => {
             const c = CASES.find((cc) => cc.id === opt)!;
+            const cPicked = pickCase(c, lang);
             const isCorrect = opt === q.correct;
             const isPicked = opt === selected;
             return (
@@ -149,10 +161,10 @@ export function CaseGame() {
                 )}
               >
                 <div className="font-medium text-sm text-stone-900">
-                  {c.nameEs}
+                  {caseName(c, lang)}
                 </div>
                 <div className="font-serif text-xs text-stone-500 mt-0.5">
-                  {c.questions[0]?.ru} · {c.shortEs}
+                  {cPicked.questions[0]?.ru ?? ""} · {caseShort(c, lang)}
                 </div>
               </button>
             );
@@ -161,8 +173,8 @@ export function CaseGame() {
 
         <AnswerFeedback
           status={status}
-          correctAnswer={`${caso.nameEs} (${caso.questions[0]?.ru} = ${caso.questions[0]?.es})`}
-          explanation={`La palabra resaltada «${q.sentence.highlight.join(", ")}» está en ${caso.nameEs}. ${caso.shortEs}.`}
+          correctAnswer={`${caseName(caso, lang)} (${pickedCase.questions[0]?.ru ?? ""} = ${pickedCase.questions[0]?.lang ?? ""})`}
+          explanation={`${lang === "es" ? "La palabra resaltada" : "The highlighted word"} «${q.sentence.highlight.join(", ")}» ${lang === "es" ? "está en" : "is in"} ${caseName(caso, lang)}. ${caseShort(caso, lang)}.`}
           onNext={next}
         />
       </div>
