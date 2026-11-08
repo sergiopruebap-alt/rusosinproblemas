@@ -85,8 +85,11 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
     name: "Genitive Case",
     short: "Possession, negation, quantity",
     questions: [
-      { ru: "Кого?", en: "Of whom?" },
+      { ru: "Кого?", en: "Of whom? / Whom?" },
       { ru: "Чего?", en: "Of what?" },
+      { ru: "Откуда?", en: "From where?" },
+      { ru: "Сколько?", en: "How much/many?" },
+      { ru: "Чей? Чья? Чьё? Чьи?", en: "Whose?" },
     ],
     uses: [
       {
@@ -129,6 +132,26 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
           highlight: ["из", "Москвы"],
         },
       },
+      {
+        title: "Spelling rule: и instead of ы",
+        explanation:
+          "After the consonants г, к, х, ж, ч, ш, щ we never write ы; we write и. That is why the genitive singular feminine of «книга», «ручка», «задача» ends in -и (not -ы).",
+        example: {
+          ru: "У меня нет ручки.",
+          en: "I have no pen. (not: ручкы)",
+          highlight: ["ручки"],
+        },
+      },
+      {
+        title: "Irregular plurals and special forms",
+        explanation:
+          "Some nouns have an irregular genitive plural: друг → друзей, брат → братьев, сын → сыновей, стул → стульев. Nouns in -мя (имя, время) take genitive in -ени: имя → имени, время → времени. мать → матери, дочь → дочери.",
+        example: {
+          ru: "У него много друзей.",
+          en: "He has many friends. (друг → друзей)",
+          highlight: ["друзей"],
+        },
+      },
     ],
     exampleSentences: [
       { ru: "У меня есть брат.", en: "I have a brother.", highlight: ["У", "меня"] },
@@ -144,6 +167,8 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
     questions: [
       { ru: "Кому?", en: "To whom / for whom?" },
       { ru: "Чему?", en: "To what / for what?" },
+      { ru: "Сколько лет?", en: "How old? (how many years)" },
+      { ru: "К кому?", en: "To whom? (toward someone)" },
     ],
     uses: [
       {
@@ -186,6 +211,26 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
           highlight: ["к", "врачу"],
         },
       },
+      {
+        title: "Irregular forms in the dative",
+        explanation:
+          "Neuter nouns in -мя take the dative in -ени: имя → имени, время → времени. Special forms: мать → матери, дочь → дочери. In the plural, дети → детям, люди → людям.",
+        example: {
+          ru: "Мать дала имя сыну.",
+          en: "The mother gave a name to the son.",
+          highlight: ["имя", "имя"],
+        },
+      },
+      {
+        title: "«по» for distribution and route",
+        explanation:
+          "With the preposition «по» + dative it indicates route (along where) or distribution (according to / to each). It is also used with media (по радио, по телефону).",
+        example: {
+          ru: "Дети гуляют по парку.",
+          en: "Children walk through the park.",
+          highlight: ["по", "парку"],
+        },
+      },
     ],
     exampleSentences: [
       { ru: "Мама звонит бабушке.", en: "Mom calls grandma.", highlight: ["бабушке"] },
@@ -201,6 +246,9 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
     questions: [
       { ru: "Кого?", en: "Whom?" },
       { ru: "Что?", en: "What?" },
+      { ru: "Куда?", en: "Where to?" },
+      { ru: "Когда?", en: "When? (days of week)" },
+      { ru: "Во что?", en: "What? (games/sports)" },
     ],
     uses: [
       {
@@ -243,6 +291,26 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
           highlight: ["на", "неделю"],
         },
       },
+      {
+        title: "Animate accusative = genitive",
+        explanation:
+          "For animate masculine nouns (people and animals), the accusative is the same as the genitive: студент → студента, друг → друга. For inanimates, the accusative equals the nominative: стол → стол, фильм → фильм.",
+        example: {
+          ru: "Я вижу друга.",
+          en: "I see a friend. (друг → друга, like the genitive)",
+          highlight: ["друга"],
+        },
+      },
+      {
+        title: "«в» vs «на» for direction",
+        explanation:
+          "With «в» we indicate entry into an enclosed space (в школу, в магазин, в театр). With «на» we use activities, events, open places or conceptually «open» places: на урок, на концерт, на выставку, на почту, на вокзал, на факультет.",
+        example: {
+          ru: "Студенты идут на выставку.",
+          en: "The students are going to the exhibition.",
+          highlight: ["на", "выставку"],
+        },
+      },
     ],
     exampleSentences: [
       { ru: "Она читает газету.", en: "She reads the newspaper.", highlight: ["газету"] },
@@ -256,8 +324,11 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
     name: "Instrumental Case",
     short: "Means, instrument, company",
     questions: [
-      { ru: "Кем?", en: "With whom?" },
+      { ru: "Кем?", en: "With whom? / As what?" },
       { ru: "Чем?", en: "With what?" },
+      { ru: "С кем?", en: "With whom? (with «с»)" },
+      { ru: "С чем?", en: "With what? (with «с»)" },
+      { ru: "Когда?", en: "When? (seasons, times of day)" },
     ],
     uses: [
       {
@@ -300,6 +371,26 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
           highlight: ["врачом"],
         },
       },
+      {
+        title: "Spelling rule: -ем/-ей after hushers",
+        explanation:
+          "After ж, ч, ш, щ, ц the endings -ом/-ой become -ем/-ей when unstressed: товарищ → товарищем, задача → задачей, площадь → площадью. When the ending is stressed, -ом/-ой is kept: врач → врачом, свеча → свечой.",
+        example: {
+          ru: "Преподаватель доволен товарищем.",
+          en: "The teacher is happy with the classmate.",
+          highlight: ["товарищем"],
+        },
+      },
+      {
+        title: "Irregular plurals in the instrumental",
+        explanation:
+          "Some nouns have an irregular instrumental plural: дети → детьми, люди → людьми, дочь → дочерьми, мать → матерями, имя → именами, время → временами.",
+        example: {
+          ru: "Мать гуляет с детьми.",
+          en: "The mother walks with the children. (дети → детьми)",
+          highlight: ["детьми"],
+        },
+      },
     ],
     exampleSentences: [
       { ru: "Я ем суп ложкой.", en: "I eat soup with a spoon.", highlight: ["ложкой"] },
@@ -316,6 +407,8 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
       { ru: "О ком?", en: "About whom?" },
       { ru: "О чём?", en: "About what?" },
       { ru: "Где?", en: "Where?" },
+      { ru: "На чём?", en: "On/by what? (transport/instruments)" },
+      { ru: "Когда?", en: "When? (months, time expressions)" },
     ],
     uses: [
       {
@@ -356,6 +449,26 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
           ru: "Она играет на пианино.",
           en: "She plays the piano.",
           highlight: ["на", "пианино"],
+        },
+      },
+      {
+        title: "«в» vs «на» for location",
+        explanation:
+          "«в» is used for enclosed spaces (в школе, в магазине, в театре, в библиотеке). «на» is used for open places or surfaces (на улице, на площади, на столе), for activities (на уроке, на экзамене, на концерте, на работе) and for certain places: на почте, на вокзале, на факультете, на заводе.",
+        example: {
+          ru: "Студенты на уроке.",
+          en: "The students are in class.",
+          highlight: ["на", "уроке"],
+        },
+      },
+      {
+        title: "Neuter nouns in -мя",
+        explanation:
+          "Neuter nouns ending in -мя (имя, время, имя) take the prepositional in -ени: имя → имени, время → времени. Irregular plurals too: друзья → друзьях, братья → братьях.",
+        example: {
+          ru: "Я думаю о времени.",
+          en: "I think about time. (время → времени)",
+          highlight: ["о", "времени"],
         },
       },
     ],
@@ -521,6 +634,27 @@ export const SENTENCES_EN: Record<string, string> = {
   s68: "There are many big cities in Russia.",
   s69: "After the exam we go to the cinema.",
   s70: "My students are from Italy.",
+  // === Red Kalinka · varied questions ===
+  s71: "This is my new friend.",
+  s72: "How many students are there in the class?",
+  s73: "The teacher explains the rule to the student.",
+  s74: "Where are you going after class?",
+  s75: "Who are you going to the cinema with?",
+  s76: "What are you going to Moscow by?",
+  s77: "Where do you know this city from?",
+  s78: "How old is your sister?",
+  s79: "What are you buying in the shop?",
+  s80: "What does the teacher write on the board with?",
+  s81: "Where do your parents live?",
+  s82: "Whose dictionary is this?",
+  s83: "Who do you call every day?",
+  s84: "Who are you waiting for at the station?",
+  s85: "What does your uncle work as?",
+  s86: "What are you talking about in class?",
+  s87: "Who is your best friend?",
+  s88: "How many books are there in the library?",
+  s89: "Who needs this book?",
+  s90: "The students are going to the exhibition.",
 };
 
 // --- Oraciones para ordenar ---
@@ -561,6 +695,17 @@ export const ORDERING_EN: Record<string, { es: string; explanation: string }> = 
   o33: { es: "I buy a present for my younger sister.", explanation: "«для моей младшей сестры» = genitive with adjective and preposition (for whom?)." },
   o34: { es: "After a tasty dinner we always drink tea.", explanation: "«после вкусного ужина» = genitive with adjective and preposition (after what?)." },
   o35: { es: "The father is very proud of his elder son.", explanation: "«своим старшим сыном» = instrumental with adjective (of whom is he proud?)." },
+  // === Additional ordering (5-8 words) ===
+  o36: { es: "I have no time to rest.", explanation: "«времени» = genitive after «нет» (there is no)." },
+  o37: { es: "Grandma told an interesting tale to the granddaughter.", explanation: "«внучке» = dative of «внучка» (indirect object: to whom?)." },
+  o38: { es: "In the evening we watched a new Russian film.", explanation: "«новый русский фильм» = accusative with adjectives (direct object: what?)." },
+  o39: { es: "Children walk in the park with grandma.", explanation: "«бабушкой» = instrumental with «с» (with whom?)." },
+  o40: { es: "The book is on the shelf in the library.", explanation: "«полке» and «библиотеке» = prepositional with «на» and «в» (where?)." },
+  o41: { es: "After dinner we always drink tasty tea.", explanation: "«ужина» = genitive with «после» (after what?)." },
+  o42: { es: "The teacher asks the students many difficult questions.", explanation: "«студентам» = dative plural (to whom are the questions asked?)." },
+  o43: { es: "The tourists want to buy tickets to the museum.", explanation: "«билеты» = accusative (direct object); «в музей» = accusative with «в» (to where?)." },
+  o44: { es: "Mom cuts the bread with a sharp kitchen knife.", explanation: "«острым кухонным ножом» = instrumental with adjectives (with what?)." },
+  o45: { es: "My friend speaks Russian well about Moscow.", explanation: "«о Москве» = prepositional with «о» (about what?)." },
 };
 
 // --- Huecos para completar ---
@@ -605,6 +750,17 @@ export const FILL_BLANKS_EN: Record<string, string> = {
   f37: "I don't have a translator.",
   f38: "I buy a kilo of cheese.",
   f39: "My students are from Italy.",
+  // === Additional fill blanks (varied cases) ===
+  f40: "The Kremlin is in the center of the city.",
+  f41: "The tourists bought tickets to the museum.",
+  f42: "There are many books on the table.",
+  f43: "The teacher asks the student a question.",
+  f44: "Children walk in the park with grandma.",
+  f45: "The students are sitting in the classroom.",
+  f46: "In the evening we watched a new film.",
+  f47: "This is my sister's flat.",
+  f48: "My brother is twenty years old.",
+  f49: "Mom cuts the bread with a knife.",
 };
 
 // --- Pares aspectuales: traducción ---
@@ -833,6 +989,32 @@ export const ASPECT_PAIRS_EN: Record<string, {
     exampleNsv: "We meet new students.",
     exampleSv: "We met at the evening.",
   },
+  // === Additional aspect pairs (book «Дорога в Россию») ===
+  "спать": {
+    translation: "sleep",
+    exampleNsv: "I sleep eight hours every day.",
+    exampleSv: "I slept for an hour and went to work.",
+  },
+  "лежать": {
+    translation: "lie (be lying down)",
+    exampleNsv: "The book lies on the table.",
+    exampleSv: "I lay on the sofa for an hour.",
+  },
+  "стоять": {
+    translation: "stand",
+    exampleNsv: "The bus is standing at the stop.",
+    exampleSv: "I stood for a minute and left.",
+  },
+  "сидеть": {
+    translation: "sit",
+    exampleNsv: "Students sit in the classroom.",
+    exampleSv: "We sat in the cafe for a while and talked.",
+  },
+  "бежать": {
+    translation: "run",
+    exampleNsv: "Children run home.",
+    exampleSv: "The boy ran after the ball.",
+  },
 };
 
 // --- Conjugaciones: traducción ---
@@ -842,6 +1024,10 @@ export const CONJUGATIONS_EN: Record<string, string> = {
   c11: "walk", c12: "play", c13: "think", c14: "understand",
   c15: "live", c16: "study (be a student)", c17: "love / like",
   c18: "prepare / cook", c19: "help", c20: "dance",
+  // === Additional conjugations (book «Дорога в Россию») ===
+  c21: "call (by phone)", c22: "smoke", c23: "sleep",
+  c24: "lie (be lying down)", c25: "stand", c26: "sit",
+  c27: "run", c28: "be able to", c29: "want", c30: "eat",
 };
 
 // --- Textos de lectura ---
@@ -930,6 +1116,85 @@ export const READING_TEXTS_EN: Record<string, { textEn: string; vocab: { ru: str
       { ru: "сувенир", en: "souvenir" },
       { ru: "матрёшка", en: "matryoshka" },
       { ru: "турист", en: "tourist" },
+    ],
+  },
+  t7: {
+    textEn:
+      "Here is the Moscow Kremlin. It is the heart of Moscow and Russia. || The Kremlin is in the center of the city, on the bank of the Moscow River. || Here there are high old walls and beautiful towers. || On the towers of the Kremlin we see ruby stars. || On the territory of the Kremlin stand ancient cathedrals and palaces. || Tourists like to walk along the square in front of the Kremlin. || Every day thousands of people come here to look at the Kremlin. || It is a very beautiful and historical place.",
+    vocab: [
+      { ru: "Кремль", en: "Kremlin" },
+      { ru: "сердце", en: "heart" },
+      { ru: "центр", en: "center" },
+      { ru: "берег", en: "bank / shore" },
+      { ru: "река", en: "river" },
+      { ru: "стена", en: "wall" },
+      { ru: "башня", en: "tower" },
+      { ru: "звезда", en: "star" },
+      { ru: "собор", en: "cathedral" },
+      { ru: "дворец", en: "palace" },
+      { ru: "площадь", en: "square" },
+      { ru: "тысяча", en: "thousand" },
+    ],
+  },
+  t8: {
+    textEn:
+      "Yesterday we went on an excursion to Suzdal. || It is a small old Russian town. || Suzdal is not far from Moscow. || In the morning we arrived in the town by bus. || First we walked for a long time along the streets of Suzdal. || Then we saw the ancient Kremlin and beautiful churches. || In the museum they told us about the history of the town. || The guide explained to us how people lived here a hundred years ago. || After the excursion we had lunch in a small cafe. || We ate traditional Russian bliny and drank tea. || In the evening we bought souvenirs and went home. || We really liked this trip. || Suzdal is a real open-air museum.",
+    vocab: [
+      { ru: "экскурсия", en: "excursion" },
+      { ru: "город", en: "town / city" },
+      { ru: "недалеко", en: "not far / nearby" },
+      { ru: "автобус", en: "bus" },
+      { ru: "улица", en: "street" },
+      { ru: "церковь", en: "church" },
+      { ru: "музей", en: "museum" },
+      { ru: "история", en: "history" },
+      { ru: "гид", en: "guide" },
+      { ru: "кафе", en: "cafe" },
+      { ru: "блин", en: "blin (Russian pancake)" },
+      { ru: "сувенир", en: "souvenir" },
+      { ru: "поездка", en: "trip" },
+    ],
+  },
+  t9: {
+    textEn:
+      "Alexander Sergeyevich Pushkin is a great Russian poet. || He was born in Moscow in one thousand seven hundred and ninety-nine. || Little Sasha grew up in a Moscow family. || The house where the poet was born was in the center of the city. || From childhood Pushkin loved the Russian language and literature. || His grandmother and nanny told him Russian folk tales. || These tales later became the basis of his works. || In Moscow Pushkin spent his childhood and youth. || Here he began to write his first poems. || Now there is a Pushkin apartment-museum in Moscow. || Tourists and students often come there. || There you can see the poet's books, letters and personal things. || Muscovites love their poet very much and are proud of him. || Pushkin's name is carried by streets, squares and metro stations.",
+    vocab: [
+      { ru: "поэт", en: "poet" },
+      { ru: "родиться", en: "to be born" },
+      { ru: "семья", en: "family" },
+      { ru: "детство", en: "childhood" },
+      { ru: "язык", en: "language" },
+      { ru: "литература", en: "literature" },
+      { ru: "бабушка", en: "grandma" },
+      { ru: "няня", en: "nanny" },
+      { ru: "сказка", en: "tale / fairy tale" },
+      { ru: "произведение", en: "work / creation" },
+      { ru: "стихи", en: "poems / verses" },
+      { ru: "музей", en: "museum" },
+      { ru: "письмо", en: "letter" },
+      { ru: "станция метро", en: "metro station" },
+    ],
+  },
+  t10: {
+    textEn:
+      "Today our guest is the famous musician Ilya Lagutenko. || He is the soloist of the popular Russian group «Mumi Troll». || Ilya, please tell us about your childhood. || I was born in Moscow, but I grew up in the Far East, in a small town. || From childhood I loved music and dreamed of becoming a musician. || My mom always helped and supported me. || When did you start playing in the group? || We created the group «Mumi Troll» back in school, in the eighties. || First we played for friends in the school gym. || Then we recorded the first songs and started performing. || Where do you get the ideas for your songs? || Ideas come from life, from travels, from books. || I love to travel and always take a notebook with me. || What would you advise young musicians? || I would advise them to believe in themselves and work hard. || Thank you, Ilya, for the interesting interview!",
+    vocab: [
+      { ru: "интервью", en: "interview" },
+      { ru: "музыкант", en: "musician" },
+      { ru: "солист", en: "soloist / lead singer" },
+      { ru: "группа", en: "group / band" },
+      { ru: "детство", en: "childhood" },
+      { ru: "вырасти", en: "to grow up" },
+      { ru: "Дальний Восток", en: "Far East" },
+      { ru: "мечтать", en: "to dream" },
+      { ru: "поддерживать", en: "to support" },
+      { ru: "школа", en: "school" },
+      { ru: "записать", en: "to record" },
+      { ru: "выступать", en: "to perform" },
+      { ru: "идея", en: "idea" },
+      { ru: "путешествие", en: "travel / journey" },
+      { ru: "блокнот", en: "notebook" },
+      { ru: "советовать", en: "to advise" },
     ],
   },
 };

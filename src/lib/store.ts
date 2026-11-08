@@ -52,6 +52,8 @@ interface SrsState {
   gameRecords: Record<string, { best: number; plays: number }>;
   // toggle de traducciones (default OFF = false = subtítulos apagados)
   showTranslations: boolean;
+  // modo de entrada: "options" (selección múltiple) o "typing" (escribir)
+  inputMode: "options" | "typing";
   // errores registrados
   mistakes: Mistake[];
 
@@ -65,6 +67,9 @@ interface SrsState {
   // traducciones
   toggleTranslations: () => void;
   setShowTranslations: (v: boolean) => void;
+  // modo de entrada
+  toggleInputMode: () => void;
+  setInputMode: (v: "options" | "typing") => void;
   // errores
   recordMistake: (m: Omit<Mistake, "id" | "timestamp" | "reviewed" | "reviewCount">) => void;
   markMistakeReviewed: (id: string, correct: boolean) => void;
@@ -107,6 +112,7 @@ export const useSrs = create<SrsState>()(
       },
       gameRecords: {},
       showTranslations: false,
+      inputMode: "options",
       mistakes: [],
 
       reviewCard: (id, answer) => {
@@ -200,6 +206,9 @@ export const useSrs = create<SrsState>()(
       // traducciones (default OFF)
       toggleTranslations: () => set((s) => ({ showTranslations: !s.showTranslations })),
       setShowTranslations: (v) => set({ showTranslations: v }),
+      // modo de entrada
+      toggleInputMode: () => set((s) => ({ inputMode: s.inputMode === "options" ? "typing" : "options" })),
+      setInputMode: (v) => set({ inputMode: v }),
 
       // errores / mistakes
       recordMistake: (m) => {

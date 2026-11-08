@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { BookText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { FILL_BLANKS, CASES, FillBlank } from "@/lib/russian-data";
 import { HighlightEnding } from "@/components/shared/highlight";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
@@ -20,11 +21,12 @@ function makeQuestions(): Question[] {
 }
 
 export function FillBlankGame() {
-  const { recordGame } = useSrs();
+  const { recordGame, inputMode, recordMistake } = useSrs();
   const { lang } = useLang();
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
+  const [typedAnswer, setTypedAnswer] = useState("");
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
@@ -32,6 +34,7 @@ export function FillBlankGame() {
     setQuestions(makeQuestions());
     setIdx(0);
     setSelected(null);
+    setTypedAnswer("");
     setScore(0);
     setFinished(false);
   };
@@ -39,7 +42,41 @@ export function FillBlankGame() {
   const submit = (opt: string) => {
     if (selected) return;
     setSelected(opt);
-    if (opt === questions[idx].answer) setScore((s) => s + 1);
+    const q = questions[idx];
+    if (opt === q.answer) {
+      setScore((s) => s + 1);
+    } else {
+      recordMistake({
+        gameId: "fill",
+        questionRu: q.ruTemplate.replace("___", `(${q.nominativeForm})`),
+        questionLang: pickFill(q, lang),
+        userAnswer: opt,
+        correctAnswer: q.answer,
+        explanation: lang === "es" ? `${caseName(CASES.find((c) => c.id === q.caseUsed)!, lang)}: «${q.nominativeForm}» → «${q.answer}»` : `${caseName(CASES.find((c) => c.id === q.caseUsed)!, lang)}: «${q.nominativeForm}» → «${q.answer}»`,
+        caseId: q.caseUsed,
+      });
+    }
+  };
+
+  const submitTyped = () => {
+    if (selected || !typedAnswer.trim()) return;
+    const ans = typedAnswer.trim();
+    setSelected(ans);
+    const q = questions[idx];
+    const isCorrect = ans.toLowerCase() === q.answer.toLowerCase();
+    if (isCorrect) {
+      setScore((s) => s + 1);
+    } else {
+      recordMistake({
+        gameId: "fill",
+        questionRu: q.ruTemplate.replace("___", `(${q.nominativeForm})`),
+        questionLang: pickFill(q, lang),
+        userAnswer: ans,
+        correctAnswer: q.answer,
+        explanation: lang === "es" ? `${caseName(CASES.find((c) => c.id === q.caseUsed)!, lang)}: «${q.nominativeForm}» → «${q.answer}»` : `${caseName(CASES.find((c) => c.id === q.caseUsed)!, lang)}: «${q.nominativeForm}» → «${q.answer}»`,
+        caseId: q.caseUsed,
+      });
+    }
   };
 
   const next = () => {
@@ -49,6 +86,7 @@ export function FillBlankGame() {
     } else {
       setIdx((i) => i + 1);
       setSelected(null);
+      setTypedAnswer("");
     }
   };
 
@@ -84,7 +122,7 @@ export function FillBlankGame() {
   const status =
     selected === null
       ? null
-      : selected === q.answer
+      : selected.toLowerCase() === q.answer.toLowerCase()
       ? "correct"
       : "incorrect";
 
@@ -133,6 +171,24 @@ export function FillBlankGame() {
           </div>
         </div>
 
+        {inputMode === "typing" && !selected && (
+          <div className="flex gap-2">
+            <input
+              type="text"
+              value={typedAnswer}
+              onChange={(e) => setTypedAnswer(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter") submitTyped(); }}
+              placeholder={t("typeAnswer", lang)}
+              className="flex-1 rounded-md border-2 border-stone-200 focus:border-red-400 focus:outline-none px-4 py-3 font-serif text-lg"
+              autoFocus
+            />
+            <Button onClick={submitTyped} disabled={!typedAnswer.trim()}>
+              {t("check2", lang)}
+            </Button>
+          </div>
+        )}
+
+        {inputMode === "options" && (
         <div className="grid grid-cols-2 gap-2">
           {q.options.map((opt) => {
             const isCorrect = opt === q.answer;
@@ -155,6 +211,7 @@ export function FillBlankGame() {
             );
           })}
         </div>
+        )}
 
         <AnswerFeedback
           status={status}

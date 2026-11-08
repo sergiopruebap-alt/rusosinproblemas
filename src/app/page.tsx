@@ -53,6 +53,7 @@ import { AspectGame } from "@/components/games/aspect-game";
 import { SpellingGame } from "@/components/games/spelling-game";
 import { MistakesView } from "@/components/views/mistakes-view";
 import { ExercisesView } from "@/components/views/exercises-view";
+import { ProgressCircle } from "@/components/shared/progress-circle";
 
 type ViewId =
   | "home"
@@ -94,7 +95,7 @@ export default function RusoApp() {
   const [view, setView] = useState<ViewId>("home");
   const [selectedCaseId, setSelectedCaseId] = useState<string>(CASES[0].id);
   const hydrated = useHydratedStore();
-  const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes } = useSrs();
+  const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, inputMode, toggleInputMode } = useSrs();
   const { theme, setTheme } = useTheme();
   const { lang, toggle } = useLang();
 
@@ -155,6 +156,20 @@ export default function RusoApp() {
               {showTranslations ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
               <span className="font-semibold text-xs hidden sm:inline">
                 {showTranslations ? t("translationsOn", lang) : t("translationsOff", lang)}
+              </span>
+            </Button>
+            {/* Input mode toggle (Options / Typing) */}
+            <Button
+              variant={inputMode === "typing" ? "default" : "outline"}
+              size="sm"
+              onClick={toggleInputMode}
+              className="gap-1.5"
+              aria-label={t("toggleInputMode", lang)}
+              suppressHydrationWarning
+            >
+              <PencilLine className="h-4 w-4" />
+              <span className="font-semibold text-xs hidden sm:inline">
+                {inputMode === "typing" ? t("inputModeTyping", lang) : t("inputModeOptions", lang)}
               </span>
             </Button>
             {/* Language toggle */}
@@ -245,6 +260,7 @@ export default function RusoApp() {
                   <div className="space-y-0.5 pl-1">
                     {GAME_ITEMS.map((g) => {
                       const record = hydrated ? gameRecords[g.id.replace("game-", "")] : undefined;
+                      const pct = record && record.best > 0 ? (record.best / 10) * 100 : 0;
                       return (
                         <button
                           key={g.id}
@@ -263,6 +279,7 @@ export default function RusoApp() {
                               ★{record.best}
                             </span>
                           )}
+                          {pct > 0 && <ProgressCircle percentage={pct} size={20} />}
                         </button>
                       );
                     })}

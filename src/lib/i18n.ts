@@ -521,6 +521,12 @@ export const UI = {
   translationsOn: { es: "Subtítulos ON", en: "Subtitles ON" },
   translationsOff: { es: "Subtítulos OFF", en: "Subtitles OFF" },
 
+  // Input mode toggle
+  toggleInputMode: { es: "Modo", en: "Mode" },
+  inputModeOptions: { es: "Opciones", en: "Options" },
+  inputModeTyping: { es: "Escritura", en: "Typing" },
+  typeAnswer: { es: "Escribe tu respuesta…", en: "Type your answer…" },
+
   // Mistakes section
   navMistakes: { es: "Mis errores", en: "My mistakes" },
   mistakesTitle: { es: "Mis errores", en: "My mistakes" },

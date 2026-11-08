@@ -13,22 +13,38 @@ import { cn } from "@/lib/utils";
 
 interface Question {
   word: (typeof VOCAB)[number];
+  options: string[]; // 4 options (used in options mode): correct + 3 distractors
 }
 
-const TOTAL = 10;
+const TOTAL = 20;
 
 function makeQuestions(): Question[] {
-  return shuffle(VOCAB.filter((w) => w.nominative.length >= 3 && w.nominative.length <= 12))
-    .slice(0, Math.min(TOTAL, VOCAB.length))
-    .map((w) => ({ word: w }));
+  const pool = shuffle(VOCAB.filter((w) => w.nominative.length >= 3 && w.nominative.length <= 12));
+  const chosen = pool.slice(0, Math.min(TOTAL, VOCAB.length));
+  return chosen.map((w) => {
+    // For options mode: pick 3 distractors from OTHER vocab words (different nominative)
+    const distractors = shuffle(
+      VOCAB.filter(
+        (other) =>
+          other.nominative !== w.nominative &&
+          other.nominative.length >= 3 &&
+          other.nominative.length <= 12
+      )
+    )
+      .slice(0, 3)
+      .map((d) => d.nominative);
+    const options = shuffle([w.nominative, ...distractors]);
+    return { word: w, options };
+  });
 }
 
 export function SpellingGame() {
   const { lang } = useLang();
-  const { recordGame, showTranslations, recordMistake } = useSrs();
+  const { recordGame, showTranslations, recordMistake, inputMode } = useSrs();
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
   const [idx, setIdx] = useState(0);
   const [input, setInput] = useState("");
+  const [selected, setSelected] = useState<string | null>(null); // selected option (options mode)
   const [submitted, setSubmitted] = useState(false);
   const [revealed, setRevealed] = useState<number[]>([]); // indices of revealed letters
   const [score, setScore] = useState(0);
@@ -38,6 +54,7 @@ export function SpellingGame() {
     setQuestions(makeQuestions());
     setIdx(0);
     setInput("");
+    setSelected(null);
     setSubmitted(false);
     setRevealed([]);
     setScore(0);
@@ -67,6 +84,26 @@ export function SpellingGame() {
     }
   };
 
+  // Options-mode submission: pick one of 4 buttons
+  const submitOption = (opt: string) => {
+    if (submitted) return;
+    setSelected(opt);
+    setSubmitted(true);
+    const isCorrect = opt.trim().toLowerCase() === target.trim().toLowerCase();
+    if (isCorrect) {
+      setScore((s) => s + 1);
+    } else {
+      recordMistake({
+        gameId: "spelling",
+        questionRu: target,
+        questionLang: pickVocab(q.word, lang),
+        userAnswer: opt,
+        correctAnswer: target,
+        explanation: `${pickVocab(q.word, lang)} — ${genderLabel(q.word.gender, lang)} · ${categoryLabel(q.word.category, lang)}`,
+      });
+    }
+  };
+
   const next = () => {
     if (idx + 1 >= questions.length) {
       recordGame("spelling", score);
@@ -74,6 +111,7 @@ export function SpellingGame() {
     } else {
       setIdx((i) => i + 1);
       setInput("");
+      setSelected(null);
       setSubmitted(false);
       setRevealed([]);
     }
@@ -88,11 +126,18 @@ export function SpellingGame() {
     }
   };
 
-  // Show the word with revealed letters as hints
+  // Show the word with revealed letters as hints (only used in typing mode)
   const displayWord = target.split("").map((ch, i) => {
     if (revealed.includes(i) || submitted) return ch;
     return "_";
   }).join(" ");
+
+  // In options mode, the answer is correct if the picked option matches the target (case-insensitive)
+  const isCorrect = submitted && (
+    inputMode === "typing"
+      ? input.trim().toLowerCase() === target.toLowerCase()
+      : (selected ?? "").trim().toLowerCase() === target.toLowerCase()
+  );
 
   if (!q) {
     return <div className="text-center py-12 text-stone-500">{t("loading", lang)}</div>;
@@ -120,7 +165,7 @@ export function SpellingGame() {
     );
   }
 
-  const isCorrect = submitted && input.trim().toLowerCase() === target.toLowerCase();
+  const isCorrectTyping = submitted && input.trim().toLowerCase() === target.toLowerCase();
 
   return (
     <GameShell
@@ -150,41 +195,75 @@ export function SpellingGame() {
                 {lang === "es" ? "Traducción oculta — activa los subtítulos para verla" : "Translation hidden — enable subtitles to see it"}
               </div>
             )}
-            <div className="text-xs text-stone-500 mb-3">{t("typeWord", lang)}</div>
-
-            {/* Letter hint display */}
-            <div className="font-serif text-3xl font-bold tracking-wider mb-4 min-h-[3rem] flex items-center justify-center">
-              {displayWord}
+            <div className="text-xs text-stone-500 mb-3">
+              {inputMode === "typing" ? t("typeWord", lang) : (lang === "es" ? "Elige la palabra correcta" : "Choose the correct word")}
             </div>
 
-            {/* Input */}
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter" && !submitted) submit(); }}
-              disabled={submitted}
-              placeholder={t("typeHere", lang)}
-              className={cn(
-                "w-full max-w-xs mx-auto block rounded-md border-2 px-4 py-3 font-serif text-xl text-center transition-all",
-                !submitted && "border-stone-200 focus:border-red-400 focus:outline-none",
-                submitted && isCorrect && "border-emerald-400 bg-emerald-50 text-emerald-800",
-                submitted && !isCorrect && "border-rose-400 bg-rose-50 text-rose-800",
-              )}
-              autoFocus
-            />
+            {/* Letter hint display (typing mode only) */}
+            {inputMode === "typing" && (
+              <div className="font-serif text-3xl font-bold tracking-wider mb-4 min-h-[3rem] flex items-center justify-center">
+                {displayWord}
+              </div>
+            )}
+
+            {/* Input (typing mode) */}
+            {inputMode === "typing" ? (
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter" && !submitted) submit(); }}
+                disabled={submitted}
+                placeholder={t("typeHere", lang)}
+                className={cn(
+                  "w-full max-w-xs mx-auto block rounded-md border-2 px-4 py-3 font-serif text-xl text-center transition-all",
+                  !submitted && "border-stone-200 focus:border-red-400 focus:outline-none",
+                  submitted && isCorrectTyping && "border-emerald-400 bg-emerald-50 text-emerald-800",
+                  submitted && !isCorrectTyping && "border-rose-400 bg-rose-50 text-rose-800",
+                )}
+                autoFocus
+              />
+            ) : (
+              /* Options mode: 4 buttons (correct + 3 distractors) */
+              <div className="grid grid-cols-2 gap-2 mt-2">
+                {q.options.map((opt) => {
+                  const optIsCorrect = opt.trim().toLowerCase() === target.toLowerCase();
+                  const optIsPicked = opt === selected;
+                  return (
+                    <button
+                      key={opt}
+                      onClick={() => submitOption(opt)}
+                      disabled={submitted}
+                      className={cn(
+                        "rounded-md border-2 px-4 py-3 font-serif text-lg transition-all",
+                        !submitted && "border-stone-200 hover:border-red-300 hover:bg-red-50",
+                        submitted && optIsCorrect && "border-emerald-400 bg-emerald-50 text-emerald-800",
+                        submitted && optIsPicked && !optIsCorrect && "border-rose-400 bg-rose-50 text-rose-800",
+                        submitted && !optIsCorrect && !optIsPicked && "border-stone-200 opacity-50"
+                      )}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
 
         {/* Actions */}
         {!submitted ? (
           <div className="flex justify-center gap-2">
-            <Button variant="outline" size="sm" onClick={revealLetter} disabled={revealed.length >= target.length}>
-              <Lightbulb className="h-3.5 w-3.5 mr-1" /> {t("revealLetter", lang)} ({revealed.length}/{target.length})
-            </Button>
-            <Button onClick={submit} disabled={!input.trim()}>
-              {t("check2", lang)}
-            </Button>
+            {inputMode === "typing" && (
+              <>
+                <Button variant="outline" size="sm" onClick={revealLetter} disabled={revealed.length >= target.length}>
+                  <Lightbulb className="h-3.5 w-3.5 mr-1" /> {t("revealLetter", lang)} ({revealed.length}/{target.length})
+                </Button>
+                <Button onClick={submit} disabled={!input.trim()}>
+                  {t("check2", lang)}
+                </Button>
+              </>
+            )}
           </div>
         ) : (
           <AnswerFeedback

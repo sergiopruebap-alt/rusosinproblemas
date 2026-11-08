@@ -19,12 +19,13 @@ import { cn } from "@/lib/utils";
 
 export function ExercisesView() {
   const { lang } = useLang();
-  const { showTranslations, recordMistake } = useSrs();
+  const { showTranslations, recordMistake, inputMode } = useSrs();
   const [selectedCase, setSelectedCase] = useState<CaseId | null>(null);
   const [selectedLevel, setSelectedLevel] = useState<"A1-A2" | "B1-B2" | null>(null);
   const [exercises, setExercises] = useState<RedKalinkaExercise[]>([]);
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
+  const [typedAnswer, setTypedAnswer] = useState<string>("");
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
@@ -35,6 +36,7 @@ export function ExercisesView() {
     setSelectedLevel(level);
     setIdx(0);
     setSelected(null);
+    setTypedAnswer("");
     setScore(0);
     setFinished(false);
   };
@@ -44,6 +46,7 @@ export function ExercisesView() {
     setSelectedLevel(null);
     setExercises([]);
     setFinished(false);
+    setTypedAnswer("");
   };
 
   const submit = (opt: string) => {
@@ -65,12 +68,35 @@ export function ExercisesView() {
     }
   };
 
+  // Typing-mode submission: compare case-insensitively (trimmed)
+  const submitTyped = () => {
+    if (selected) return;
+    const q = exercises[idx];
+    const userAns = typedAnswer.trim().toLowerCase();
+    const correctAns = q.answer.trim().toLowerCase();
+    setSelected(typedAnswer.trim());
+    if (userAns === correctAns) {
+      setScore((s) => s + 1);
+    } else {
+      recordMistake({
+        gameId: "exercises",
+        questionRu: q.sentence.replace("___", `(${q.nominative})`),
+        questionLang: lang === "es" ? q.hintEs : q.hintEn,
+        userAnswer: typedAnswer.trim(),
+        correctAnswer: q.answer,
+        explanation: lang === "es" ? q.hintEs : q.hintEn,
+        caseId: q.caseId,
+      });
+    }
+  };
+
   const next = () => {
     if (idx + 1 >= exercises.length) {
       setFinished(true);
     } else {
       setIdx((i) => i + 1);
       setSelected(null);
+      setTypedAnswer("");
     }
   };
 
@@ -163,7 +189,7 @@ export function ExercisesView() {
   }
 
   const q = exercises[idx];
-  const status = selected === null ? null : selected === q.answer ? "correct" : "incorrect";
+  const status = selected === null ? null : selected.trim().toLowerCase() === q.answer.trim().toLowerCase() ? "correct" : "incorrect";
   const progressVal = ((idx) / exercises.length) * 100;
 
   return (
@@ -219,29 +245,62 @@ export function ExercisesView() {
         </div>
       </div>
 
-      {/* Options */}
-      <div className="grid grid-cols-2 gap-2">
-        {q.options.map((opt) => {
-          const isCorrect = opt === q.answer;
-          const isPicked = opt === selected;
-          return (
-            <button
-              key={opt}
-              onClick={() => submit(opt)}
-              disabled={!!selected}
-              className={cn(
-                "rounded-md border-2 px-4 py-3 font-serif text-lg transition-all",
-                !selected && "border-stone-200 hover:border-red-300 hover:bg-red-50",
-                selected && isCorrect && "border-emerald-400 bg-emerald-50 text-emerald-800",
-                selected && isPicked && !isCorrect && "border-rose-400 bg-rose-50 text-rose-800",
-                selected && !isCorrect && !isPicked && "border-stone-200 opacity-50"
-              )}
-            >
-              {opt}
-            </button>
-          );
-        })}
-      </div>
+      {/* Options or typing input */}
+      {inputMode === "typing" ? (
+        <div className="space-y-3">
+          <input
+            type="text"
+            value={typedAnswer}
+            onChange={(e) => setTypedAnswer(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && !selected && typedAnswer.trim()) submitTyped(); }}
+            disabled={!!selected}
+            placeholder={t("typeAnswer", lang)}
+            className={cn(
+              "w-full max-w-md mx-auto block rounded-md border-2 px-4 py-3 font-serif text-xl text-center transition-all",
+              !selected && "border-stone-200 focus:border-red-400 focus:outline-none",
+              selected && status === "correct" && "border-emerald-400 bg-emerald-50 text-emerald-800",
+              selected && status === "incorrect" && "border-rose-400 bg-rose-50 text-rose-800",
+            )}
+            autoFocus
+          />
+          {!selected && (
+            <div className="flex justify-center">
+              <Button onClick={submitTyped} disabled={!typedAnswer.trim()}>
+                {t("check2", lang)}
+              </Button>
+            </div>
+          )}
+          {selected && (
+            <div className="text-center font-serif text-base">
+              <span className="text-stone-500">{lang === "es" ? "Tu respuesta" : "Your answer"}: </span>
+              <span className={cn("font-medium", status === "correct" ? "text-emerald-700" : "text-rose-700")}>{selected}</span>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-2">
+          {q.options.map((opt) => {
+            const isCorrect = opt === q.answer;
+            const isPicked = opt === selected;
+            return (
+              <button
+                key={opt}
+                onClick={() => submit(opt)}
+                disabled={!!selected}
+                className={cn(
+                  "rounded-md border-2 px-4 py-3 font-serif text-lg transition-all",
+                  !selected && "border-stone-200 hover:border-red-300 hover:bg-red-50",
+                  selected && isCorrect && "border-emerald-400 bg-emerald-50 text-emerald-800",
+                  selected && isPicked && !isCorrect && "border-rose-400 bg-rose-50 text-rose-800",
+                  selected && !isCorrect && !isPicked && "border-stone-200 opacity-50"
+                )}
+              >
+                {opt}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Feedback */}
       {selected && (
