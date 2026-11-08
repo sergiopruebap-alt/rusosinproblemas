@@ -75,6 +75,9 @@ export function AspectsView() {
                 ))}
               </div>
               <div className="mt-3 rounded-md bg-white/70 p-2 text-sm font-serif border-l-4 border-stone-300">
+                <div className="text-[11px] font-semibold text-amber-700 mb-0.5 uppercase tracking-wide">
+                  {lang === "es" ? "Ejemplo НСВ:" : "Example НСВ:"}
+                </div>
                 {ASPECT_THEORY.cards[0].example}
               </div>
             </div>
@@ -103,6 +106,9 @@ export function AspectsView() {
                 ))}
               </div>
               <div className="mt-3 rounded-md bg-white/70 p-2 text-sm font-serif border-l-4 border-stone-300">
+                <div className="text-[11px] font-semibold text-rose-700 mb-0.5 uppercase tracking-wide">
+                  {lang === "es" ? "Ejemplo СВ:" : "Example СВ:"}
+                </div>
                 {ASPECT_THEORY.cards[1].example}
               </div>
             </div>
@@ -181,6 +187,9 @@ export function AspectsView() {
                       </span>
                     </div>
                     <div className="rounded-md bg-amber-50/50 p-2 mb-3 border-l-4 border-amber-300">
+                      <div className="text-[11px] font-semibold text-amber-700 mb-0.5 uppercase tracking-wide">
+                        {lang === "es" ? "Ejemplo НСВ:" : "Example НСВ:"}
+                      </div>
                       <div className="font-serif text-sm">
                         {p.exampleNsv.ru}
                       </div>
@@ -221,6 +230,9 @@ export function AspectsView() {
                       </span>
                     </div>
                     <div className="rounded-md bg-rose-50/50 p-2 mb-3 border-l-4 border-rose-300">
+                      <div className="text-[11px] font-semibold text-rose-700 mb-0.5 uppercase tracking-wide">
+                        {lang === "es" ? "Ejemplo СВ:" : "Example СВ:"}
+                      </div>
                       <div className="font-serif text-sm">
                         {p.exampleSv.ru}
                       </div>

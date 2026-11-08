@@ -22,6 +22,23 @@ export interface CardState {
 
 export type ReviewAnswer = "again" | "hard" | "good" | "easy";
 
+// ============================================================
+//  ERRORES / MISTAKES — para active recall
+// ============================================================
+export interface Mistake {
+  id: string;          // unique mistake id
+  gameId: string;      // which game
+  questionRu: string;  // the Russian question/prompt
+  questionLang: string;// translation (es/en)
+  userAnswer: string;  // what the user picked (wrong)
+  correctAnswer: string;
+  explanation: string;
+  caseId?: string;     // related case if applicable
+  timestamp: number;
+  reviewed: boolean;   // has the user re-practiced this mistake
+  reviewCount: number; // how many times attempted in mistakes mode
+}
+
 interface SrsState {
   cards: Record<string, CardState>;
   stats: {
@@ -33,6 +50,10 @@ interface SrsState {
   };
   // por juego: registro de mejores resultados
   gameRecords: Record<string, { best: number; plays: number }>;
+  // toggle de traducciones (default OFF = false = subtítulos apagados)
+  showTranslations: boolean;
+  // errores registrados
+  mistakes: Mistake[];
 
   // acciones
   reviewCard: (id: string, answer: ReviewAnswer) => CardState;
@@ -41,6 +62,14 @@ interface SrsState {
   getDueCards: (all: Flashcard[]) => Flashcard[];
   recordGame: (gameId: string, score: number) => void;
   resetAll: () => void;
+  // traducciones
+  toggleTranslations: () => void;
+  setShowTranslations: (v: boolean) => void;
+  // errores
+  recordMistake: (m: Omit<Mistake, "id" | "timestamp" | "reviewed" | "reviewCount">) => void;
+  markMistakeReviewed: (id: string, correct: boolean) => void;
+  clearMistakes: () => void;
+  clearReviewedMistakes: () => void;
 }
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -77,6 +106,8 @@ export const useSrs = create<SrsState>()(
         lastDay: null,
       },
       gameRecords: {},
+      showTranslations: false,
+      mistakes: [],
 
       reviewCard: (id, answer) => {
         const state = get();
@@ -166,6 +197,49 @@ export const useSrs = create<SrsState>()(
         });
       },
 
+      // traducciones (default OFF)
+      toggleTranslations: () => set((s) => ({ showTranslations: !s.showTranslations })),
+      setShowTranslations: (v) => set({ showTranslations: v }),
+
+      // errores / mistakes
+      recordMistake: (m) => {
+        const state = get();
+        const existing = state.mistakes.find(
+          (mk) => mk.gameId === m.gameId &&
+                  mk.questionRu === m.questionRu &&
+                  mk.correctAnswer === m.correctAnswer &&
+                  !mk.reviewed
+        );
+        if (existing) return;
+        const mistake: Mistake = {
+          ...m,
+          id: `mk-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          timestamp: Date.now(),
+          reviewed: false,
+          reviewCount: 0,
+        };
+        const updated = [mistake, ...state.mistakes].slice(0, 200);
+        set({ mistakes: updated });
+      },
+
+      markMistakeReviewed: (id, correct) => {
+        const state = get();
+        set({
+          mistakes: state.mistakes.map((mk) =>
+            mk.id === id
+              ? { ...mk, reviewed: correct, reviewCount: mk.reviewCount + 1 }
+              : mk
+          ),
+        });
+      },
+
+      clearMistakes: () => set({ mistakes: [] }),
+
+      clearReviewedMistakes: () => {
+        const state = get();
+        set({ mistakes: state.mistakes.filter((mk) => !mk.reviewed) });
+      },
+
       resetAll: () => {
         set({
           cards: {},
@@ -177,6 +251,7 @@ export const useSrs = create<SrsState>()(
             lastDay: null,
           },
           gameRecords: {},
+          mistakes: [],
         });
       },
     }),

@@ -158,6 +158,7 @@ export function AnswerFeedback({
   onNext,
 }: AnswerFeedbackProps) {
   const { lang } = useLang();
+  const { showTranslations } = useSrs();
   if (!status) return null;
   const correct = status === "correct";
   return (
@@ -184,8 +185,14 @@ export function AnswerFeedback({
               </span>
             </div>
           )}
-          {explanation && (
+          {/* Solo mostrar explicación si los subtítulos están activados */}
+          {explanation && showTranslations && (
             <div className="text-stone-700">{explanation}</div>
+          )}
+          {explanation && !showTranslations && (
+            <div className="text-stone-400 italic text-xs">
+              {lang === "es" ? "Activa los subtítulos para ver la explicación" : "Enable subtitles to see the explanation"}
+            </div>
           )}
         </div>
       </div>

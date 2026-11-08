@@ -515,6 +515,65 @@ export const UI = {
   catFamilia: { es: "Familia", en: "Family" },
   catTransporte: { es: "Transporte", en: "Transport" },
   catAnimales: { es: "Animales", en: "Animals" },
+
+  // Translation toggle
+  toggleTranslations: { es: "Subtítulos", en: "Subtitles" },
+  translationsOn: { es: "Subtítulos ON", en: "Subtitles ON" },
+  translationsOff: { es: "Subtítulos OFF", en: "Subtitles OFF" },
+
+  // Mistakes section
+  navMistakes: { es: "Mis errores", en: "My mistakes" },
+  mistakesTitle: { es: "Mis errores", en: "My mistakes" },
+  mistakesDesc: {
+    es: "Aquí se guardan todas las preguntas que has fallado. Practícalas de nuevo para no volver a equivocarte (active recall).",
+    en: "All the questions you got wrong are saved here. Practice them again to avoid making the same mistakes (active recall).",
+  },
+  noMistakes: { es: "¡Sin errores! Sigue practicando.", en: "No mistakes! Keep practicing." },
+  noMistakesDesc: {
+    es: "Cuando falles en algún minijuego, los errores aparecerán aquí para que los repases.",
+    en: "When you get something wrong in a mini-game, mistakes will appear here for review.",
+  },
+  practiceMistakes: { es: "Practicar errores", en: "Practice mistakes" },
+  clearMistakes: { es: "Borrar errores", en: "Clear mistakes" },
+  clearReviewed: { es: "Borrar repasados", en: "Clear reviewed" },
+  mistakeCount: { es: "errores", en: "mistakes" },
+  yourAnswer: { es: "Tu respuesta", en: "Your answer" },
+  correctAnswer2: { es: "Respuesta correcta", en: "Correct answer" },
+  reviewed: { es: "repasado", en: "reviewed" },
+  pending2: { es: "pendiente", en: "pending" },
+
+  // Spelling game
+  navSpelling: { es: "Ortografía", en: "Spelling" },
+  spellingTitle: { es: "Ortografía y escritura", en: "Spelling & writing" },
+  spellingDesc: {
+    es: "Escribe la palabra rusa correctamente. Aprende a deletrear en cirílico.",
+    en: "Type the Russian word correctly. Learn to spell in Cyrillic.",
+  },
+  typeWord: { es: "Escribe la palabra:", en: "Type the word:" },
+  typeHere: { es: "Escribe aquí…", en: "Type here…" },
+  check2: { es: "Comprobar", en: "Check" },
+  hint2: { es: "Pista", en: "Hint" },
+  showAnswer: { es: "Mostrar respuesta", en: "Show answer" },
+  correct3: { es: "¡Correcto!", en: "Correct!" },
+  incorrect2: { es: "Incorrecto", en: "Incorrect" },
+  spellingFeedback: {
+    es: "Consejo: aprende el alfabeto cirílico y practica escribir cada letra a mano.",
+    en: "Tip: learn the Cyrillic alphabet and practice writing each letter by hand.",
+  },
+  lettersHint: { es: "letras", en: "letters" },
+  revealLetter: { es: "Revelar letra", en: "Reveal letter" },
+
+  // Red Kalinka exercises
+  navExercises: { es: "Ejercicios Red Kalinka", en: "Red Kalinka exercises" },
+  exercisesTitle: { es: "Ejercicios de casos · Red Kalinka", en: "Case exercises · Red Kalinka" },
+  exercisesDesc: {
+    es: "Cientos de ejercicios extraídos de los libros de Red Kalinka (A1-A2 y B1-B2). Practica cada caso con ejercicios graduados.",
+    en: "Hundreds of exercises from Red Kalinka books (A1-A2 and B1-B2). Practice each case with graded exercises.",
+  },
+  levelA1A2: { es: "A1-A2 · Principiante", en: "A1-A2 · Beginner" },
+  levelB1B2: { es: "B1-B2 · Intermedio", en: "B1-B2 · Intermediate" },
+  exerciseOf: { es: "Ejercicio", en: "Exercise" },
+  fillBlank2: { es: "Completa el hueco:", en: "Fill the blank:" },
 } as const;
 
 export type UIKey = keyof typeof UI;

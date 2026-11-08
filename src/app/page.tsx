@@ -15,6 +15,11 @@ import {
   Flame,
   GraduationCap,
   Languages,
+  EyeOff,
+  Eye,
+  AlertCircle,
+  PencilLine,
+  FileText,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -45,6 +50,9 @@ import { CaseGame } from "@/components/games/case-game";
 import { QuestionGame } from "@/components/games/question-game";
 import { MatchGame } from "@/components/games/match-game";
 import { AspectGame } from "@/components/games/aspect-game";
+import { SpellingGame } from "@/components/games/spelling-game";
+import { MistakesView } from "@/components/views/mistakes-view";
+import { ExercisesView } from "@/components/views/exercises-view";
 
 type ViewId =
   | "home"
@@ -52,6 +60,8 @@ type ViewId =
   | "aspects"
   | "flashcards"
   | "reading"
+  | "mistakes"
+  | "exercises"
   | "game-vocab"
   | "game-conjug"
   | "game-fill"
@@ -59,7 +69,8 @@ type ViewId =
   | "game-case"
   | "game-question"
   | "game-match"
-  | "game-aspect";
+  | "game-aspect"
+  | "game-spelling";
 
 interface NavItem {
   id: ViewId;
@@ -68,6 +79,7 @@ interface NavItem {
 }
 
 const GAME_ITEMS: NavItem[] = [
+  { id: "game-spelling", labelKey: "navSpelling", icon: PencilLine },
   { id: "game-aspect", labelKey: "gameAspect", icon: Sparkles },
   { id: "game-vocab", labelKey: "gameVocab", icon: Layers },
   { id: "game-conjug", labelKey: "gameConjug", icon: Sparkles },
@@ -82,7 +94,7 @@ export default function RusoApp() {
   const [view, setView] = useState<ViewId>("home");
   const [selectedCaseId, setSelectedCaseId] = useState<string>(CASES[0].id);
   const hydrated = useHydratedStore();
-  const { stats, gameRecords, resetAll } = useSrs();
+  const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes } = useSrs();
   const { theme, setTheme } = useTheme();
   const { lang, toggle } = useLang();
 
@@ -99,6 +111,8 @@ export default function RusoApp() {
     { id: "aspects", label: t("navAspects", lang) },
     ...CASES.map((c) => ({ id: "theory" as ViewId, caseId: c.id, label: caseName(c, lang) })),
   ];
+
+  const pendingMistakes = hydrated ? mistakes.filter((m) => !m.reviewed).length : 0;
 
   return (
     <div className="min-h-screen flex flex-col bg-stone-50 text-stone-900">
@@ -129,6 +143,20 @@ export default function RusoApp() {
                 {hydrated ? stats.totalReviewed : 0} {t("reviewed", lang)}
               </div>
             </div>
+            {/* Subtitles/translations toggle */}
+            <Button
+              variant={showTranslations ? "default" : "outline"}
+              size="sm"
+              onClick={toggleTranslations}
+              className="gap-1.5"
+              aria-label={t("toggleTranslations", lang)}
+              suppressHydrationWarning
+            >
+              {showTranslations ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+              <span className="font-semibold text-xs hidden sm:inline">
+                {showTranslations ? t("translationsOn", lang) : t("translationsOff", lang)}
+              </span>
+            </Button>
             {/* Language toggle */}
             <Button
               variant="outline"
@@ -250,6 +278,21 @@ export default function RusoApp() {
               label={t("navReading", lang)}
             />
 
+            <NavButton
+              active={view === "exercises"}
+              onClick={() => goTo("exercises")}
+              icon={FileText}
+              label={t("navExercises", lang)}
+            />
+
+            <NavButton
+              active={view === "mistakes"}
+              onClick={() => goTo("mistakes")}
+              icon={AlertCircle}
+              label={t("navMistakes", lang)}
+              badge={pendingMistakes > 0 ? `${pendingMistakes}` : undefined}
+            />
+
             <div className="pt-3 mt-3 border-t border-stone-100">
               <button
                 onClick={() => {
@@ -283,6 +326,9 @@ export default function RusoApp() {
           {view === "game-question" && <QuestionGame />}
           {view === "game-match" && <MatchGame />}
           {view === "game-aspect" && <AspectGame />}
+          {view === "game-spelling" && <SpellingGame />}
+          {view === "mistakes" && <MistakesView />}
+          {view === "exercises" && <ExercisesView />}
         </main>
       </div>
 
