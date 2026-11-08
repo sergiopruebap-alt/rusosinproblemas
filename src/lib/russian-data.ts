@@ -4508,7 +4508,48 @@ export interface Flashcard {
   hint?: string;            // pista (caso / contexto)
   type: "case-form" | "vocab" | "verb" | "sentence";
   caseId?: CaseId;
-  example?: string;         // ejemplo en contexto
+  example?: string;         // ejemplo en contexto (НСV or main)
+  exampleSv?: string;       // ejemplo СВ (solo para verbos)
+}
+
+// Genera una oracion de ejemplo contextual para cada palabra+caso
+function generateWordExample(w: VocabWord, caseId: CaseId): string {
+  const form = w.cases[caseId];
+  const cat = w.category;
+  const isPerson = cat === "Personas" || cat === "Familia" || cat === "Profesiones";
+  const isPlace = cat === "Lugares";
+  const isFood = cat === "Comida";
+  const isStudy = cat === "Estudio";
+  const isAnimal = cat === "Animales";
+  const isTransport = cat === "Transporte";
+
+  switch (caseId) {
+    case "nominative":
+      return `Это ${w.nominative}.`;
+    case "genitive":
+      if (isPlace) return `Я из ${form}.`;
+      return `У меня нет ${form}.`;
+    case "dative":
+      if (isPerson) return `Я звоню ${form}.`;
+      if (isPlace) return `Мы идём к ${form}.`;
+      return `Мне нравится ${form}.`;
+    case "accusative":
+      if (isPlace) return `Я еду в ${form}.`;
+      if (isFood) return `Я ем ${form}.`;
+      if (isStudy) return `Я читаю ${form}.`;
+      if (isPerson || isAnimal) return `Я знаю ${form}.`;
+      if (isTransport) return `Я вижу ${form}.`;
+      return `Я вижу ${form}.`;
+    case "instrumental":
+      if (isPerson || isAnimal) return `Я с ${form}.`;
+      if (isStudy) return `Я пишу ${form}.`;
+      return `Я горжусь ${form}.`;
+    case "prepositional":
+      if (isPlace) return `Я живу в ${form}.`;
+      if (isTransport) return `Я еду на ${form}.`;
+      if (isStudy) return `Я думаю о ${form}.`;
+      return `Я думаю о ${form}.`;
+  }
 }
 
 // Generamos flashcards a partir del vocabulario (todas las formas declinadas)
@@ -4524,7 +4565,7 @@ export const FLASHCARDS: Flashcard[] = (() => {
           hint: `Nominativo · ${w.gender === "m" ? "Masculino" : w.gender === "f" ? "Femenino" : w.gender === "n" ? "Neutro" : "Plural"}`,
           type: "vocab",
           caseId: "nominative",
-          example: `Это ${w.nominative}.`,
+          example: generateWordExample(w, "nominative"),
         });
       } else {
         cards.push({
@@ -4534,12 +4575,12 @@ export const FLASHCARDS: Flashcard[] = (() => {
           hint: `${c.nameEs} · forma de «${w.nominative}»`,
           type: "case-form",
           caseId: c.id,
-          example: c.exampleSentences[0]?.ru,
+          example: generateWordExample(w, c.id),
         });
       }
     }
   }
-  // Añadimos verbos НСВ/СВ
+  // Añadimos verbos НСВ/СВ — con AMBOS ejemplos
   for (const v of ASPECT_PAIRS) {
     cards.push({
       id: `fc-v-${v.nsv}`,
@@ -4548,6 +4589,7 @@ export const FLASHCARDS: Flashcard[] = (() => {
       hint: "НСВ / СВ · par aspectual",
       type: "verb",
       example: v.exampleNsv.ru,
+      exampleSv: v.exampleSv.ru,
     });
   }
   // Añadimos frases ejemplo

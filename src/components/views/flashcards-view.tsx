@@ -251,8 +251,22 @@ export function FlashcardsView() {
                   {getCardBack(current)}
                 </div>
                 {current.example && (
-                  <div className="rounded-md bg-stone-50 p-3 text-sm font-serif">
-                    {current.example}
+                  <div className="rounded-md bg-stone-50 p-3 text-sm font-serif space-y-2">
+                    {current.type === "verb" && (
+                      <div className="flex items-start gap-2">
+                        <Badge className="bg-amber-100 text-amber-800 border-0 text-[10px] shrink-0">НСВ</Badge>
+                        <span>{current.example}</span>
+                      </div>
+                    )}
+                    {current.type === "verb" && current.exampleSv && (
+                      <div className="flex items-start gap-2">
+                        <Badge className="bg-rose-100 text-rose-800 border-0 text-[10px] shrink-0">СВ</Badge>
+                        <span>{current.exampleSv}</span>
+                      </div>
+                    )}
+                    {current.type !== "verb" && (
+                      <span>{current.example}</span>
+                    )}
                   </div>
                 )}
                 <div className="text-xs text-stone-400 italic">

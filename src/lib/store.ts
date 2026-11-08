@@ -75,6 +75,9 @@ interface SrsState {
   markMistakeReviewed: (id: string, correct: boolean) => void;
   clearMistakes: () => void;
   clearReviewedMistakes: () => void;
+  // exportar/importar progreso (backup)
+  exportProgress: () => string;
+  importProgress: (json: string) => boolean;
 }
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -247,6 +250,43 @@ export const useSrs = create<SrsState>()(
       clearReviewedMistakes: () => {
         const state = get();
         set({ mistakes: state.mistakes.filter((mk) => !mk.reviewed) });
+      },
+
+      // Exportar progreso como JSON
+      exportProgress: () => {
+        const state = get();
+        const data = {
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          cards: state.cards,
+          stats: state.stats,
+          gameRecords: state.gameRecords,
+          mistakes: state.mistakes,
+          showTranslations: state.showTranslations,
+          inputMode: state.inputMode,
+        };
+        return JSON.stringify(data, null, 2);
+      },
+
+      // Importar progreso desde JSON
+      importProgress: (json) => {
+        try {
+          const data = JSON.parse(json);
+          if (!data || typeof data !== "object") return false;
+          set({
+            cards: data.cards ?? {},
+            stats: data.stats ?? {
+              totalReviewed: 0, correctCount: 0, streak: 0, bestStreak: 0, lastDay: null,
+            },
+            gameRecords: data.gameRecords ?? {},
+            mistakes: data.mistakes ?? [],
+            showTranslations: data.showTranslations ?? false,
+            inputMode: data.inputMode ?? "options",
+          });
+          return true;
+        } catch {
+          return false;
+        }
       },
 
       resetAll: () => {

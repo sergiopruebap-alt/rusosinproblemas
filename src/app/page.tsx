@@ -20,6 +20,8 @@ import {
   AlertCircle,
   PencilLine,
   FileText,
+  Download,
+  Upload,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -95,7 +97,7 @@ export default function RusoApp() {
   const [view, setView] = useState<ViewId>("home");
   const [selectedCaseId, setSelectedCaseId] = useState<string>(CASES[0].id);
   const hydrated = useHydratedStore();
-  const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, inputMode, toggleInputMode } = useSrs();
+  const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, inputMode, toggleInputMode, exportProgress, importProgress } = useSrs();
   const { theme, setTheme } = useTheme();
   const { lang, toggle } = useLang();
 
@@ -114,6 +116,34 @@ export default function RusoApp() {
   ];
 
   const pendingMistakes = hydrated ? mistakes.filter((m) => !m.reviewed).length : 0;
+
+  const handleExport = () => {
+    const json = exportProgress();
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ruso-progreso-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const json = ev.target?.result as string;
+      const ok = importProgress(json);
+      if (ok) {
+        alert(lang === "es" ? "Progreso importado correctamente." : "Progress imported successfully.");
+      } else {
+        alert(lang === "es" ? "Error al importar el archivo." : "Error importing file.");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-stone-50 text-stone-900">
@@ -311,6 +341,16 @@ export default function RusoApp() {
             />
 
             <div className="pt-3 mt-3 border-t border-stone-100">
+              <button
+                onClick={handleExport}
+                className="w-full flex items-center gap-2 rounded-md px-3 py-2 text-xs text-stone-500 hover:bg-stone-100 hover:text-stone-700"
+              >
+                <Download className="h-3.5 w-3.5" /> {lang === "es" ? "Guardar progreso" : "Export progress"}
+              </button>
+              <label className="w-full flex items-center gap-2 rounded-md px-3 py-2 text-xs text-stone-500 hover:bg-stone-100 hover:text-stone-700 cursor-pointer">
+                <Upload className="h-3.5 w-3.5" /> {lang === "es" ? "Cargar progreso" : "Import progress"}
+                <input type="file" accept=".json" onChange={handleImport} className="hidden" />
+              </label>
               <button
                 onClick={() => {
                   if (confirm(t("resetConfirm", lang))) {
