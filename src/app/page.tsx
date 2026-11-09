@@ -276,7 +276,7 @@ export default function RusoApp() {
                   <div className="space-y-0.5 pl-1">
                     {GAME_ITEMS.map((g) => {
                       const record = hydrated ? gameRecords[g.id.replace("game-", "")] : undefined;
-                      const pct = record && record.best > 0 ? (record.best / 10) * 100 : 0;
+                      const pct = record && record.best > 0 ? Math.min(100, (record.best / 10) * 100) : 0;
                       return (
                         <button
                           key={g.id}
