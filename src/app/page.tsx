@@ -146,32 +146,35 @@ export default function RusoApp() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-stone-50 text-stone-900">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-stone-200 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-40 glass-strong border-b border-white/[0.06]">
         <div className="flex h-16 items-center justify-between px-4 lg:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-red-700 to-red-900 text-white font-serif text-xl shadow-sm">
-              Ру
+            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl btn-amber font-serif text-xl font-bold">
+              <span className="relative z-10">Ру</span>
+              <div className="absolute inset-0 rounded-xl opacity-30 pointer-events-none" />
             </div>
             <div>
-              <h1 className="font-serif text-lg font-bold leading-tight" suppressHydrationWarning>
+              <h1 className="font-serif text-lg font-bold leading-tight text-gradient-light" suppressHydrationWarning>
                 {t("appTitle", lang)}
               </h1>
-              <p className="text-xs text-stone-500 -mt-0.5" suppressHydrationWarning>
+              <p className="text-[11px] tracking-label text-zinc-500 -mt-0.5" suppressHydrationWarning>
                 {t("appSubtitle", lang)}
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <div className="hidden md:flex items-center gap-3 mr-2" suppressHydrationWarning>
-              <div className="flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1 text-sm font-medium text-orange-700">
-                <Flame className="h-4 w-4" />
-                {hydrated ? stats.streak : 0} {t("streak", lang)}
+            <div className="hidden md:flex items-center gap-2 mr-2" suppressHydrationWarning>
+              <div className="chip glow-amber border-amber-500/20 bg-amber-500/[0.08] text-amber-300">
+                <Flame className="h-3.5 w-3.5" />
+                <span className="font-semibold">{hydrated ? stats.streak : 0}</span>
+                <span className="opacity-70">{t("streak", lang)}</span>
               </div>
-              <div className="flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-sm font-medium text-stone-700">
-                <Trophy className="h-4 w-4" />
-                {hydrated ? stats.totalReviewed : 0} {t("reviewed", lang)}
+              <div className="chip">
+                <Trophy className="h-3.5 w-3.5 text-amber-400" />
+                <span className="font-semibold text-zinc-100">{hydrated ? stats.totalReviewed : 0}</span>
+                <span className="opacity-70">{t("reviewed", lang)}</span>
               </div>
             </div>
             {/* Subtitles/translations toggle */}
@@ -179,7 +182,7 @@ export default function RusoApp() {
               variant={showTranslations ? "default" : "outline"}
               size="sm"
               onClick={toggleTranslations}
-              className="gap-1.5"
+              className={cn("gap-1.5", showTranslations && "btn-amber border-transparent hover:btn-amber")}
               aria-label={t("toggleTranslations", lang)}
               suppressHydrationWarning
             >
@@ -193,7 +196,7 @@ export default function RusoApp() {
               variant="outline"
               size="sm"
               onClick={toggle}
-              className="gap-1.5"
+              className="gap-1.5 bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:text-amber-300 hover:border-amber-500/30"
               aria-label="Switch language"
               suppressHydrationWarning
             >
@@ -205,9 +208,10 @@ export default function RusoApp() {
               size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               aria-label={t("switchTheme", lang)}
+              className="text-zinc-400 hover:text-amber-300 hover:bg-white/[0.06]"
             >
-              <Sun className="h-4 w-4 dark:hidden" />
-              <Moon className="h-4 w-4 hidden dark:block" />
+              <Sun className="h-4 w-4" />
+              <Moon className="h-4 w-4 hidden" />
             </Button>
           </div>
         </div>
@@ -215,7 +219,7 @@ export default function RusoApp() {
 
       <div className="flex flex-1 flex-col lg:flex-row">
         {/* Sidebar */}
-        <aside className="lg:w-72 lg:shrink-0 border-b lg:border-b-0 lg:border-r border-stone-200 bg-white">
+        <aside className="lg:w-72 lg:shrink-0 border-b lg:border-b-0 lg:border-r border-white/[0.06] glass">
           <nav className="lg:sticky lg:top-16 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto p-3 space-y-1">
             <NavButton
               active={view === "home"}
@@ -226,7 +230,7 @@ export default function RusoApp() {
 
             <Accordion type="multiple" defaultValue={["theory-acc"]}>
               <AccordionItem value="theory-acc" className="border-0">
-                <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-stone-100 hover:no-underline data-[state=open]:bg-stone-100">
+                <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-white/[0.05] hover:no-underline data-[state=open]:bg-white/[0.05] text-zinc-300 hover:text-amber-300">
                   <span className="flex items-center gap-2">
                     <BookOpen className="h-4 w-4" /> {t("navTheory", lang)}
                   </span>
@@ -242,10 +246,10 @@ export default function RusoApp() {
                           key={tItem.label}
                           onClick={() => goTo(tItem.id, tItem.caseId)}
                           className={cn(
-                            "w-full text-left rounded-md px-3 py-1.5 text-sm transition-colors",
+                            "w-full text-left rounded-md px-3 py-1.5 text-sm transition-all",
                             active
-                              ? "bg-red-50 text-red-900 font-medium"
-                              : "text-stone-600 hover:bg-stone-100"
+                              ? "bg-amber-500/[0.1] text-amber-300 font-medium border border-amber-500/20"
+                              : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200 border border-transparent"
                           )}
                         >
                           {tItem.label}
@@ -267,7 +271,7 @@ export default function RusoApp() {
 
             <Accordion type="multiple" defaultValue={["games-acc"]}>
               <AccordionItem value="games-acc" className="border-0">
-                <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-stone-100 hover:no-underline data-[state=open]:bg-stone-100">
+                <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-white/[0.05] hover:no-underline data-[state=open]:bg-white/[0.05] text-zinc-300 hover:text-amber-300">
                   <span className="flex items-center gap-2">
                     <Gamepad2 className="h-4 w-4" /> {t("navGames", lang)}
                   </span>
@@ -283,16 +287,16 @@ export default function RusoApp() {
                           key={g.id}
                           onClick={() => goTo(g.id)}
                           className={cn(
-                            "w-full flex items-center gap-2 text-left rounded-md px-3 py-1.5 text-sm transition-colors",
+                            "w-full flex items-center gap-2 text-left rounded-md px-3 py-1.5 text-sm transition-all border",
                             view === g.id
-                              ? "bg-red-50 text-red-900 font-medium"
-                              : "text-stone-600 hover:bg-stone-100"
+                              ? "bg-amber-500/[0.1] text-amber-300 font-medium border-amber-500/20"
+                              : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200 border-transparent"
                           )}
                         >
                           <g.icon className="h-3.5 w-3.5" />
                           <span className="flex-1">{t(g.labelKey, lang)}</span>
                           {record && record.best > 0 && (
-                            <span className="text-xs text-stone-400">
+                            <span className="text-xs text-amber-400/80">
                               ★{record.best}
                             </span>
                           )}
@@ -327,14 +331,14 @@ export default function RusoApp() {
               badge={pendingMistakes > 0 ? `${pendingMistakes}` : undefined}
             />
 
-            <div className="pt-3 mt-3 border-t border-stone-100">
+            <div className="pt-3 mt-3 border-t border-white/[0.06]">
               <button
                 onClick={handleExport}
-                className="w-full flex items-center gap-2 rounded-md px-3 py-2 text-xs text-stone-500 hover:bg-stone-100 hover:text-stone-700"
+                className="w-full flex items-center gap-2 rounded-md px-3 py-2 text-xs text-zinc-500 hover:bg-white/[0.05] hover:text-amber-300 transition-colors"
               >
                 <Download className="h-3.5 w-3.5" /> {lang === "es" ? "Guardar progreso" : "Export progress"}
               </button>
-              <label className="w-full flex items-center gap-2 rounded-md px-3 py-2 text-xs text-stone-500 hover:bg-stone-100 hover:text-stone-700 cursor-pointer">
+              <label className="w-full flex items-center gap-2 rounded-md px-3 py-2 text-xs text-zinc-500 hover:bg-white/[0.05] hover:text-amber-300 cursor-pointer transition-colors">
                 <Upload className="h-3.5 w-3.5" /> {lang === "es" ? "Cargar progreso" : "Import progress"}
                 <input type="file" accept=".json" onChange={handleImport} className="hidden" />
               </label>
@@ -345,7 +349,7 @@ export default function RusoApp() {
                     goTo("home");
                   }
                 }}
-                className="w-full flex items-center gap-2 rounded-md px-3 py-2 text-xs text-stone-500 hover:bg-stone-100 hover:text-stone-700"
+                className="w-full flex items-center gap-2 rounded-md px-3 py-2 text-xs text-zinc-500 hover:bg-rose-500/10 hover:text-rose-400 transition-colors"
               >
                 <RotateCcw className="h-3.5 w-3.5" /> {t("resetProgress", lang)}
               </button>
@@ -354,7 +358,7 @@ export default function RusoApp() {
         </aside>
 
         {/* Main */}
-        <main className="flex-1 min-w-0 px-4 py-6 lg:px-8 lg:py-8 max-w-5xl mx-auto w-full">
+        <main className="flex-1 min-w-0 px-4 py-6 lg:px-8 lg:py-8 max-w-5xl mx-auto w-full animate-fade-in">
           {view === "home" && <HomeView onNavigate={goTo} />}
           {view === "theory" && (
             <TheoryView caseId={selectedCaseId} onSelectCase={(c) => goTo("theory", c)} />
@@ -377,8 +381,8 @@ export default function RusoApp() {
       </div>
 
       {/* Footer */}
-      <footer className="mt-auto border-t border-stone-200 bg-white">
-        <div className="px-4 lg:px-6 py-4 text-center text-xs text-stone-500" suppressHydrationWarning>
+      <footer className="mt-auto border-t border-white/[0.06] glass">
+        <div className="px-4 lg:px-6 py-4 text-center text-xs text-zinc-500" suppressHydrationWarning>
           {t("footer", lang)}
         </div>
       </footer>
@@ -403,16 +407,17 @@ function NavButton({
     <button
       onClick={onClick}
       className={cn(
-        "w-full flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+        "relative w-full flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-all",
         active
-          ? "bg-red-50 text-red-900"
-          : "text-stone-700 hover:bg-stone-100"
+          ? "bg-amber-500/[0.1] text-amber-300 glow-amber"
+          : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100"
       )}
     >
-      <Icon className="h-4 w-4" />
+      {active && <span className="nav-active-bar" />}
+      <Icon className={cn("h-4 w-4 transition-colors", active && "text-amber-400")} />
       <span className="flex-1 text-left">{label}</span>
       {badge && (
-        <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
+        <Badge variant="secondary" className={cn("text-[10px] px-1.5 py-0 border", active ? "bg-amber-500/20 text-amber-300 border-amber-500/30" : "bg-white/[0.06] text-zinc-400 border-white/10")}>
           {badge}
         </Badge>
       )}

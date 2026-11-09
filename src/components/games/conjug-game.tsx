@@ -99,7 +99,7 @@ export function ConjugGame() {
   };
 
   if (questions.length === 0) {
-    return <div className="text-center py-12 text-stone-500">{t("loading", lang)}</div>;
+    return <div className="text-center py-12 text-zinc-500">{t("loading", lang)}</div>;
   }
 
   if (finished) {
@@ -145,34 +145,34 @@ export function ConjugGame() {
       onRestart={restart}
     >
       <div className="space-y-4">
-        <div className="rounded-lg border border-stone-200 p-4 bg-white text-center">
+        <div className="rounded-lg border border-white/[0.08] p-4 glass glow-soft text-center">
           <div className="flex items-center justify-center gap-2 mb-3">
-            <Badge className={q.quiz.aspect === "НСВ" ? "bg-amber-100 text-amber-800 border-0 hover:bg-amber-100" : "bg-rose-100 text-rose-800 border-0 hover:bg-rose-100"}>
+            <Badge className={q.quiz.aspect === "НСВ" ? "bg-amber-500/20 text-amber-300 border-0 hover:bg-amber-500/20" : "bg-rose-500/20 text-rose-300 border-0 hover:bg-rose-500/20"}>
               {q.quiz.aspect}
             </Badge>
-            <Badge variant="outline" className="text-xs capitalize">
+            <Badge variant="outline" className="text-xs capitalize text-zinc-300 border-white/[0.08]">
               {q.quiz.tense}
             </Badge>
           </div>
-          <div className="text-xs text-stone-500 mb-1">
+          <div className="text-xs text-zinc-500 mb-1">
             {t("verbLabel", lang)}
           </div>
-          <div className="font-serif text-3xl font-bold mb-1">
+          <div className="font-serif text-3xl font-bold mb-1 text-zinc-100">
             {q.quiz.infinitive}
           </div>
-          <div className="text-sm text-stone-600 italic mb-4">
+          <div className="text-sm text-zinc-400 italic mb-4">
             «{pickConjug(q.quiz, lang)}»
           </div>
 
-          <div className="border-t border-stone-200 pt-4">
-            <div className="text-sm text-stone-700 mb-2">
+          <div className="border-t border-white/[0.08] pt-4">
+            <div className="text-sm text-zinc-300 mb-2">
               {t("conjugatedWith", lang)}
             </div>
-            <div className="font-serif text-2xl text-red-700 mb-3">
+            <div className="font-serif text-2xl text-amber-400 mb-3">
               {pron.pronounRu}
-              <span className="text-stone-400 text-base ml-2">({pronounGloss(pron.pronounEs, pron.pronounRu, lang)})</span>
+              <span className="text-zinc-500 text-base ml-2">({pronounGloss(pron.pronounEs, pron.pronounRu, lang)})</span>
             </div>
-            <div className="text-xs text-stone-500">
+            <div className="text-xs text-zinc-500">
               {t("chooseForm", lang)}
             </div>
           </div>
@@ -189,10 +189,10 @@ export function ConjugGame() {
                 disabled={!!selected}
                 className={cn(
                   "rounded-md border-2 px-4 py-3 font-serif text-xl transition-all",
-                  !selected && "border-stone-200 hover:border-red-300 hover:bg-red-50",
-                  selected && isCorrect && "border-emerald-400 bg-emerald-50 text-emerald-800",
-                  selected && isPicked && !isCorrect && "border-rose-400 bg-rose-50 text-rose-800",
-                  selected && !isCorrect && !isPicked && "border-stone-200 opacity-50"
+                  !selected && "border-white/[0.08] hover:border-amber-500/40 hover:bg-amber-500/[0.08] text-zinc-100",
+                  selected && isCorrect && "border-emerald-500/50 bg-emerald-500/10 text-emerald-300",
+                  selected && isPicked && !isCorrect && "border-rose-500/50 bg-rose-500/10 text-rose-300",
+                  selected && !isCorrect && !isPicked && "border-white/[0.08] opacity-50"
                 )}
               >
                 {opt}

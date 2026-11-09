@@ -73,7 +73,7 @@ export function CaseGame() {
   };
 
   if (questions.length === 0) {
-    return <div className="text-center py-12 text-stone-500">{t("loading", lang)}</div>;
+    return <div className="text-center py-12 text-zinc-500">{t("loading", lang)}</div>;
   }
 
   const caseFeedbackTip =
@@ -121,23 +121,23 @@ export function CaseGame() {
       onRestart={restart}
     >
       <div className="space-y-4">
-        <div className="rounded-lg border border-stone-200 p-5 bg-white text-center">
-          <div className="text-xs text-stone-500 mb-2">
+        <div className="rounded-lg border border-white/[0.08] p-5 glass glow-soft text-center">
+          <div className="text-xs text-zinc-500 mb-2">
             {lang === "es" ? "Oración:" : "Sentence:"}
           </div>
-          <div className="font-serif text-2xl text-stone-900 leading-relaxed">
+          <div className="font-serif text-2xl text-zinc-100 leading-relaxed">
             <HighlightText
               text={q.sentence.ru}
               highlight={q.sentence.highlight}
-              highlightClassName="text-red-700 font-bold underline decoration-red-300 underline-offset-4"
+              highlightClassName="text-amber-400 font-bold underline decoration-amber-500/50 underline-offset-4"
             />
           </div>
-          <div className="text-sm text-stone-600 italic mt-3 pt-3 border-t border-stone-100">
+          <div className="text-sm text-zinc-400 italic mt-3 pt-3 border-t border-white/[0.06]">
             {pickSentence(q.sentence, lang)}
           </div>
         </div>
 
-        <div className="text-center text-sm text-stone-700">
+        <div className="text-center text-sm text-zinc-300">
           {t("whichCase", lang)}
         </div>
 
@@ -154,16 +154,16 @@ export function CaseGame() {
                 disabled={!!selected}
                 className={cn(
                   "rounded-md border-2 p-3 text-left transition-all",
-                  !selected && "border-stone-200 hover:border-red-300 hover:bg-red-50",
-                  selected && isCorrect && "border-emerald-400 bg-emerald-50",
-                  selected && isPicked && !isCorrect && "border-rose-400 bg-rose-50",
-                  selected && !isCorrect && !isPicked && "border-stone-200 opacity-50"
+                  !selected && "border-white/[0.08] hover:border-amber-500/40 hover:bg-amber-500/[0.08]",
+                  selected && isCorrect && "border-emerald-500/50 bg-emerald-500/10",
+                  selected && isPicked && !isCorrect && "border-rose-500/50 bg-rose-500/10",
+                  selected && !isCorrect && !isPicked && "border-white/[0.08] opacity-50"
                 )}
               >
-                <div className="font-medium text-sm text-stone-900">
+                <div className="font-medium text-sm text-zinc-100">
                   {caseName(c, lang)}
                 </div>
-                <div className="font-serif text-xs text-stone-500 mt-0.5">
+                <div className="font-serif text-xs text-zinc-500 mt-0.5">
                   {cPicked.questions[0]?.ru ?? ""} · {caseShort(c, lang)}
                 </div>
               </button>

@@ -56,7 +56,7 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
   const next = idx < CASES.length - 1 ? CASES[idx + 1] : null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in">
       {/* Selector de caso */}
       <div className="flex flex-wrap gap-2">
         {CASES.map((c, i) => (
@@ -64,10 +64,10 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
             key={c.id}
             onClick={() => onSelectCase(c.id)}
             className={cn(
-              "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors",
+              "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all",
               c.id === caso.id
-                ? "bg-red-700 text-white border-red-700"
-                : "bg-white text-stone-700 border-stone-200 hover:border-red-300"
+                ? "chip-active"
+                : "bg-white/[0.04] text-zinc-400 border-white/[0.08] hover:border-amber-500/30 hover:text-zinc-100"
             )}
           >
             <span className="font-serif text-base">{i + 1}</span>
@@ -77,33 +77,33 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
       </div>
 
       {/* Header del caso */}
-      <Card className="overflow-hidden border-red-200">
+      <Card className="overflow-hidden glass-elevated border-white/[0.08] glow-soft">
         <div className={cn("h-1.5", colorBar(caso.id))} />
         <CardHeader>
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
-              <Badge variant="outline" className={cn("mb-2", colorBadge(caso.id))}>
+              <Badge variant="outline" className={cn("mb-2 border", colorBadge(caso.id))}>
                 {t("caseOf", lang)} {idx + 1} {t("of6", lang)}
               </Badge>
-              <CardTitle className="font-serif text-2xl md:text-3xl">
+              <CardTitle className="font-serif text-2xl md:text-4xl text-gradient-light">
                 {caso.nameRu}
               </CardTitle>
-              <CardDescription className="text-base mt-1">
-                <span className="font-medium text-stone-700">{loc.name}</span>{" "}
-                · {loc.short}
+              <CardDescription className="text-base mt-1.5 text-zinc-400">
+                <span className="font-medium text-amber-300">{loc.name}</span>{" "}
+                · <span className="text-zinc-400">{loc.short}</span>
               </CardDescription>
             </div>
-            <div className="rounded-lg bg-stone-50 border border-stone-200 p-3 min-w-[180px]">
-              <div className="text-xs text-stone-500 mb-1 flex items-center gap-1">
+            <div className="rounded-xl glass border-white/[0.08] p-3 min-w-[180px]">
+              <div className="text-[10px] tracking-label text-zinc-500 mb-1.5 flex items-center gap-1">
                 <HelpCircle className="h-3 w-3" /> {t("answersTo", lang)}
               </div>
               <div className="space-y-1">
                 {loc.questions.map((q) => (
-                  <div key={q.ru} className="text-sm">
-                    <span className="font-serif text-base text-stone-900">
+                  <div key={q.ru} className="text-sm flex items-baseline gap-2">
+                    <span className="font-serif text-base text-zinc-100">
                       {q.ru}
                     </span>
-                    <span className="text-stone-500 ml-2">{q.lang}</span>
+                    <span className="text-zinc-500 text-xs italic">{q.lang}</span>
                   </div>
                 ))}
               </div>
@@ -113,44 +113,44 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
 
         <CardContent>
           <Tabs value={tab} onValueChange={setTab}>
-            <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
-              <TabsTrigger value="usos" className="text-xs md:text-sm">
+            <TabsList className="glass border-white/[0.08] p-1 grid w-full grid-cols-2 md:grid-cols-4">
+              <TabsTrigger value="usos" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
                 <BookOpen className="h-3.5 w-3.5 mr-1" /> {t("tabUsos", lang)}
               </TabsTrigger>
-              <TabsTrigger value="terminaciones" className="text-xs md:text-sm">
+              <TabsTrigger value="terminaciones" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
                 <TableIcon className="h-3.5 w-3.5 mr-1" /> {t("tabEndings", lang)}
               </TabsTrigger>
-              <TabsTrigger value="verbos" className="text-xs md:text-sm">
+              <TabsTrigger value="verbos" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
                 <ListTree className="h-3.5 w-3.5 mr-1" /> {t("tabVerbs", lang)}
               </TabsTrigger>
-              <TabsTrigger value="ejemplos" className="text-xs md:text-sm">
+              <TabsTrigger value="ejemplos" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
                 <Quote className="h-3.5 w-3.5 mr-1" /> {t("tabExamples", lang)}
               </TabsTrigger>
             </TabsList>
 
             {/* Usos */}
-            <TabsContent value="usos" className="space-y-4 mt-4">
+            <TabsContent value="usos" className="space-y-3 mt-4">
               {loc.uses.map((u, i) => (
                 <div
                   key={i}
-                  className="rounded-lg border border-stone-200 p-4 bg-white"
+                  className="rounded-xl glass border-white/[0.08] p-4 lift-on-hover"
                 >
                   <div className="flex items-start gap-3">
-                    <div className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold", colorNum(caso.id))}>
+                    <div className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold border", colorNum(caso.id))}>
                       {i + 1}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-medium text-stone-900 mb-1">
+                      <h4 className="font-medium text-zinc-100 mb-1">
                         {u.title}
                       </h4>
-                      <p className="text-sm text-stone-600 leading-relaxed mb-3">
+                      <p className="text-sm text-zinc-400 leading-relaxed mb-3">
                         {u.explanation}
                       </p>
-                      <div className="rounded-md bg-stone-50 p-3 border-l-4 border-red-300">
-                        <div className="font-serif text-lg">
+                      <div className="rounded-lg glass-strong border-l-2 border-amber-500/50 p-3">
+                        <div className="font-serif text-lg text-zinc-50">
                           <HighlightText text={u.example.ru} highlight={u.example.highlight} />
                         </div>
-                        <div className="text-sm text-stone-600 italic mt-1">
+                        <div className="text-sm text-zinc-400 italic mt-1">
                           {u.example.lang}
                         </div>
                       </div>
@@ -162,40 +162,40 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
 
             {/* Terminaciones */}
             <TabsContent value="terminaciones" className="mt-4">
-              <div className="rounded-lg border border-stone-200 overflow-hidden">
+              <div className="rounded-xl glass border-white/[0.08] overflow-hidden">
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-stone-50">
-                      <TableHead className="font-medium">{t("typeCol", lang)}</TableHead>
-                      <TableHead className="font-medium">{t("singularCol", lang)}</TableHead>
-                      <TableHead className="font-medium">{t("pluralCol", lang)}</TableHead>
-                      <TableHead className="font-medium">{t("exampleCol", lang)}</TableHead>
+                    <TableRow className="border-white/[0.08] hover:bg-transparent">
+                      <TableHead className="font-medium text-zinc-400 bg-white/[0.02]">{t("typeCol", lang)}</TableHead>
+                      <TableHead className="font-medium text-zinc-400 bg-white/[0.02]">{t("singularCol", lang)}</TableHead>
+                      <TableHead className="font-medium text-zinc-400 bg-white/[0.02]">{t("pluralCol", lang)}</TableHead>
+                      <TableHead className="font-medium text-zinc-400 bg-white/[0.02]">{t("exampleCol", lang)}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {caso.endings.map((e, i) => (
-                      <TableRow key={i}>
-                        <TableCell className="text-xs text-stone-700">
+                      <TableRow key={i} className="border-white/[0.06] hover:bg-amber-500/[0.04]">
+                        <TableCell className="text-xs text-zinc-400">
                           {e.gender}
                         </TableCell>
-                        <TableCell className="font-mono text-stone-900">
+                        <TableCell className="font-mono text-amber-300">
                           {e.singular}
                         </TableCell>
-                        <TableCell className="font-mono text-stone-900">
+                        <TableCell className="font-mono text-amber-300">
                           {e.plural}
                         </TableCell>
                         <TableCell>
                           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
-                            <span className="text-stone-400">{e.exampleWord}</span>
-                            <ArrowRight className="h-3 w-3 text-stone-400" />
-                            <span className="font-serif">
+                            <span className="text-zinc-500">{e.exampleWord}</span>
+                            <ArrowRight className="h-3 w-3 text-zinc-600" />
+                            <span className="font-serif text-zinc-100">
                               <HighlightEnding
                                 word={e.exampleSingular}
                                 base={e.exampleWord}
                               />
                             </span>
-                            <span className="text-stone-400">·</span>
-                            <span className="font-serif">
+                            <span className="text-zinc-700">·</span>
+                            <span className="font-serif text-zinc-100">
                               <HighlightEnding
                                 word={e.examplePlural}
                                 base={e.exampleWord}
@@ -208,7 +208,7 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
                   </TableBody>
                 </Table>
               </div>
-              <p className="text-xs text-stone-500 mt-3">
+              <p className="text-xs text-zinc-500 mt-3">
                 {t("noteEnding", lang)}
               </p>
             </TabsContent>
@@ -216,19 +216,20 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
             {/* Verbos y preposiciones */}
             <TabsContent value="verbos" className="mt-4 space-y-4">
               <div>
-                <h4 className="font-medium text-stone-900 mb-2">
+                <h4 className="font-medium text-zinc-100 mb-2 flex items-center gap-2">
+                  <ListTree className="h-4 w-4 text-amber-400" />
                   {t("triggerVerbsTitle", lang)}
                 </h4>
                 <div className="grid sm:grid-cols-2 gap-2">
                   {caso.triggerVerbs.map((v) => (
                     <div
                       key={v.infinitive}
-                      className="flex items-center justify-between rounded-md border border-stone-200 bg-white px-3 py-2"
+                      className="flex items-center justify-between rounded-lg glass border-white/[0.08] px-3 py-2 lift-on-hover"
                     >
-                      <span className="font-serif text-base text-stone-900">
+                      <span className="font-serif text-base text-zinc-100">
                         {v.infinitive}
                       </span>
-                      <span className="text-xs text-stone-500">
+                      <span className="text-xs text-zinc-500 italic">
                         {v.translation}
                       </span>
                     </div>
@@ -237,7 +238,8 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
               </div>
               {caso.triggerPrepositions && caso.triggerPrepositions.length > 0 && (
                 <div>
-                  <h4 className="font-medium text-stone-900 mb-2">
+                  <h4 className="font-medium text-zinc-100 mb-2 flex items-center gap-2">
+                    <ListTree className="h-4 w-4 text-amber-400" />
                     {t("triggerPrepsTitle", lang)}
                   </h4>
                   <div className="flex flex-wrap gap-2">
@@ -245,7 +247,7 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
                       <Badge
                         key={p}
                         variant="secondary"
-                        className="bg-stone-100 text-stone-800"
+                        className="bg-amber-500/10 text-amber-300 border border-amber-500/20 hover:bg-amber-500/15"
                       >
                         {p}
                       </Badge>
@@ -260,12 +262,12 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
               {loc.exampleSentences.map((s, i) => (
                 <div
                   key={i}
-                  className="rounded-md border border-stone-200 p-3 bg-white"
+                  className="rounded-lg glass border-white/[0.08] p-3 lift-on-hover"
                 >
-                  <div className="font-serif text-lg">
+                  <div className="font-serif text-lg text-zinc-100">
                     <HighlightText text={s.ru} highlight={s.highlight} />
                   </div>
-                  <div className="text-sm text-stone-600 italic mt-1">
+                  <div className="text-sm text-zinc-400 italic mt-1">
                     {s.lang}
                   </div>
                 </div>
@@ -281,6 +283,7 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
           variant="outline"
           disabled={!prev}
           onClick={() => prev && onSelectCase(prev.id)}
+          className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:text-amber-300 hover:border-amber-500/30 disabled:opacity-30"
         >
           <ChevronLeft className="h-4 w-4 mr-1" /> {prev ? pickCase(prev, lang).name : t("prevBtn", lang)}
         </Button>
@@ -288,6 +291,7 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
           variant="outline"
           disabled={!next}
           onClick={() => next && onSelectCase(next.id)}
+          className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:text-amber-300 hover:border-amber-500/30 disabled:opacity-30"
         >
           {next ? pickCase(next, lang).name : t("nextBtn", lang)} <ChevronRight className="h-4 w-4 ml-1" />
         </Button>
@@ -298,34 +302,34 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
 
 function colorBar(id: CaseId): string {
   const m: Record<CaseId, string> = {
-    nominative: "bg-amber-400",
-    genitive: "bg-rose-400",
-    dative: "bg-emerald-400",
-    accusative: "bg-violet-400",
-    instrumental: "bg-sky-400",
-    prepositional: "bg-teal-400",
+    nominative: "bg-gradient-to-r from-amber-400 to-amber-500",
+    genitive: "bg-gradient-to-r from-rose-400 to-rose-500",
+    dative: "bg-gradient-to-r from-emerald-400 to-emerald-500",
+    accusative: "bg-gradient-to-r from-violet-400 to-violet-500",
+    instrumental: "bg-gradient-to-r from-sky-400 to-sky-500",
+    prepositional: "bg-gradient-to-r from-teal-400 to-teal-500",
   };
   return m[id];
 }
 function colorBadge(id: CaseId): string {
   const m: Record<CaseId, string> = {
-    nominative: "border-amber-200 bg-amber-50 text-amber-800",
-    genitive: "border-rose-200 bg-rose-50 text-rose-800",
-    dative: "border-emerald-200 bg-emerald-50 text-emerald-800",
-    accusative: "border-violet-200 bg-violet-50 text-violet-800",
-    instrumental: "border-sky-200 bg-sky-50 text-sky-800",
-    prepositional: "border-teal-200 bg-teal-50 text-teal-800",
+    nominative: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+    genitive: "border-rose-500/30 bg-rose-500/10 text-rose-300",
+    dative: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+    accusative: "border-violet-500/30 bg-violet-500/10 text-violet-300",
+    instrumental: "border-sky-500/30 bg-sky-500/10 text-sky-300",
+    prepositional: "border-teal-500/30 bg-teal-500/10 text-teal-300",
   };
   return m[id];
 }
 function colorNum(id: CaseId): string {
   const m: Record<CaseId, string> = {
-    nominative: "bg-amber-100 text-amber-800",
-    genitive: "bg-rose-100 text-rose-800",
-    dative: "bg-emerald-100 text-emerald-800",
-    accusative: "bg-violet-100 text-violet-800",
-    instrumental: "bg-sky-100 text-sky-800",
-    prepositional: "bg-teal-100 text-teal-800",
+    nominative: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    genitive: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+    dative: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+    accusative: "bg-violet-500/15 text-violet-300 border-violet-500/30",
+    instrumental: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+    prepositional: "bg-teal-500/15 text-teal-300 border-teal-500/30",
   };
   return m[id];
 }

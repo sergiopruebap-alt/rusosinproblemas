@@ -63,80 +63,82 @@ export function HomeView({ onNavigate }: Props) {
   return (
     <div className="space-y-8">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-red-800 via-red-900 to-stone-900 p-6 md:p-10 text-white shadow-lg">
-        <div className="absolute inset-0 opacity-10 pointer-events-none">
-          <div className="absolute top-0 right-0 text-[120px] font-serif leading-none transform translate-x-6 -translate-y-6">
-            Ру
-          </div>
+      <section className="relative overflow-hidden rounded-2xl glass-elevated glow-soft-lg p-6 md:p-10 animate-slide-up">
+        <div className="absolute inset-0 mesh-amber opacity-80 pointer-events-none" />
+        <div className="absolute inset-0 grid-overlay opacity-30 pointer-events-none" />
+        <div className="absolute -top-8 -right-6 text-[140px] font-serif leading-none text-amber-500/[0.06] pointer-events-none select-none animate-float">
+          Ру
         </div>
         <div className="relative z-10 max-w-2xl">
-          <Badge className="mb-3 bg-white/20 text-white border-0 hover:bg-white/30">
-            {t("heroBadge", lang)}
+          <Badge className="mb-4 btn-amber border-transparent hover:btn-amber tracking-label text-[10px] uppercase">
+            <Sparkles className="h-3 w-3" /> {t("heroBadge", lang)}
           </Badge>
-          <h1 className="font-serif text-3xl md:text-4xl font-bold mb-3 leading-tight">
+          <h1 className="font-serif text-3xl md:text-5xl font-bold mb-3 leading-[1.1] text-gradient-light">
             {t("appTitle", lang)}
           </h1>
-          <p className="text-red-50/90 text-base md:text-lg leading-relaxed mb-6">
+          <p className="text-zinc-300 text-base md:text-lg leading-relaxed mb-6 max-w-xl">
             {t("heroDesc", lang)}
           </p>
           <div className="flex flex-wrap gap-3">
             <Button
               size="lg"
-              className="bg-white text-red-900 hover:bg-white/90"
+              className="btn-amber border-transparent hover:btn-amber gap-2"
               onClick={() => onNavigate("flashcards")}
             >
-              <Layers className="h-4 w-4 mr-2" />
-              {t("startFlashcards", lang)} {dueCount > 0 && `(${dueCount} ${t("pending", lang)})`}
+              <Layers className="h-4 w-4" />
+              {t("startFlashcards", lang)} {dueCount > 0 && (
+                <span className="ml-1 px-2 py-0.5 rounded-full bg-black/20 text-[11px] font-semibold">{dueCount} {t("pending", lang)}</span>
+              )}
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="border-white/30 text-white hover:bg-white/10 hover:text-white"
+              className="glass border-white/15 text-zinc-100 hover:bg-white/[0.08] hover:text-amber-300 hover:border-amber-500/30 gap-2"
               onClick={() => onNavigate("theory")}
             >
-              <BookOpen className="h-4 w-4 mr-2" />
+              <BookOpen className="h-4 w-4" />
               {t("studyTheory", lang)}
             </Button>
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-4" suppressHydrationWarning>
-        <StatCard icon={Flame} label={t("statStreak", lang)} value={`${hydrated ? stats.streak : 0}`} color="orange" />
-        <StatCard icon={Trophy} label={t("statBestStreak", lang)} value={`${hydrated ? stats.bestStreak : 0}`} color="amber" />
-        <StatCard icon={Brain} label={t("statReviewed", lang)} value={`${hydrated ? stats.totalReviewed : 0}`} color="emerald" />
-        <StatCard icon={TrendingUp} label={t("statAccuracy", lang)} value={`${hydrated ? accuracy : 0}%`} color="violet" />
+      {/* Stats - bento grid */}
+      <section className="grid grid-cols-2 md:grid-cols-4 gap-3" suppressHydrationWarning>
+        <StatCard icon={Flame} label={t("statStreak", lang)} value={`${hydrated ? stats.streak : 0}`} color="amber" delay="delay-50" />
+        <StatCard icon={Trophy} label={t("statBestStreak", lang)} value={`${hydrated ? stats.bestStreak : 0}`} color="gold" delay="delay-100" />
+        <StatCard icon={Brain} label={t("statReviewed", lang)} value={`${hydrated ? stats.totalReviewed : 0}`} color="emerald" delay="delay-150" />
+        <StatCard icon={TrendingUp} label={t("statAccuracy", lang)} value={`${hydrated ? accuracy : 0}%`} color="blue" delay="delay-200" />
       </section>
 
       {/* Progreso SRS */}
-      <Card>
+      <Card className="glass-elevated border-white/[0.08] glow-soft animate-slide-up delay-100">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Layers className="h-5 w-5" /> {t("progressTitle", lang)}
+          <CardTitle className="flex items-center gap-2 text-zinc-100">
+            <Layers className="h-5 w-5 text-amber-400" /> {t("progressTitle", lang)}
           </CardTitle>
-          <CardDescription>
-            {knownCount} {t("of", lang)} {FLASHCARDS.length} {t("progressDesc", lang)} ·{" "}
-            {dueCount} {t("todayDue", lang)}
+          <CardDescription className="text-zinc-400">
+            <span className="font-semibold text-amber-300">{knownCount}</span> {t("of", lang)} {FLASHCARDS.length} {t("progressDesc", lang)} · {" "}
+            <span className="font-semibold text-amber-300">{dueCount}</span> {t("todayDue", lang)}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Progress value={progress} className="h-3" />
-          <div className="flex justify-between mt-2 text-xs text-stone-500">
+          <Progress value={progress} className="h-2.5 progress-premium bg-white/[0.06]" />
+          <div className="flex justify-between mt-2 text-xs text-zinc-500">
             <span>{t("start", lang)}</span>
-            <span className="font-medium text-stone-700">{progress}%</span>
+            <span className="font-semibold text-amber-300">{progress}%</span>
             <span>{t("mastery", lang)}</span>
           </div>
         </CardContent>
       </Card>
 
-      {/* Secciones */}
-      <section className="grid md:grid-cols-2 gap-4">
+      {/* Secciones - bento */}
+      <section className="grid md:grid-cols-2 gap-3">
         <SectionCard
           icon={BookOpen}
           title={t("secTheoryTitle", lang)}
           description={t("secTheoryDesc", lang)}
-          color="red"
+          color="amber"
           onClick={() => onNavigate("theory")}
           items={CASES.map((c) => caseName(c, lang))}
         />
@@ -144,7 +146,7 @@ export function HomeView({ onNavigate }: Props) {
           icon={Sparkles}
           title={t("secAspectsTitle", lang)}
           description={t("secAspectsDesc", lang)}
-          color="amber"
+          color="gold"
           onClick={() => onNavigate("aspects")}
           items={["НСВ — " + t("aspectsNSV", lang), "СВ — " + t("aspectsSV", lang)]}
         />
@@ -164,7 +166,7 @@ export function HomeView({ onNavigate }: Props) {
           icon={BookText}
           title={t("secReadingTitle", lang)}
           description={t("secReadingDesc", lang)}
-          color="teal"
+          color="blue"
           onClick={() => onNavigate("reading")}
           items={[
             lang === "es" ? "6 textos graduados" : "6 graded texts",
@@ -174,13 +176,17 @@ export function HomeView({ onNavigate }: Props) {
         />
       </section>
 
-      {/* Minijuegos */}
+      {/* Minijuegos - bento */}
       <section>
-        <h2 className="font-serif text-2xl font-bold mb-1 flex items-center gap-2">
-          <Gamepad2 className="h-6 w-6 text-red-700" />
-          {t("gamesTitle", lang)}
-        </h2>
-        <p className="text-stone-600 mb-4">{t("gamesDesc", lang)}</p>
+        <div className="flex items-end justify-between mb-4">
+          <div>
+            <h2 className="font-serif text-2xl md:text-3xl font-bold flex items-center gap-2 text-gradient-light">
+              <Gamepad2 className="h-6 w-6 text-amber-400" />
+              {t("gamesTitle", lang)}
+            </h2>
+            <p className="text-sm text-zinc-400 mt-1">{t("gamesDesc", lang)}</p>
+          </div>
+        </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <GameTile id="game-aspect" label={t("gameAspect", lang)} desc={lang === "es" ? "Identifica la pareja aspectual del verbo" : "Identify the verb's aspectual partner"} icon={Sparkles} onNavigate={onNavigate} />
           <GameTile id="game-vocab" label={t("gameVocab", lang)} desc={lang === "es" ? "Identifica la forma correcta del sustantivo" : "Pick the correct noun form"} icon={Layers} onNavigate={onNavigate} />
@@ -195,25 +201,26 @@ export function HomeView({ onNavigate }: Props) {
 
       {/* Frases destacadas */}
       <section>
-        <h2 className="font-serif text-2xl font-bold mb-4 flex items-center gap-2">
-          <BookOpen className="h-6 w-6 text-red-700" />
+        <h2 className="font-serif text-2xl md:text-3xl font-bold mb-4 flex items-center gap-2 text-gradient-light">
+          <BookOpen className="h-6 w-6 text-amber-400" />
           {t("phrasesTitle", lang)}
         </h2>
         <div className="grid sm:grid-cols-2 gap-3">
           {SENTENCES.slice(0, 4).map((s) => {
             const caso = CASES.find((c) => c.id === s.caseUsed)!;
             return (
-              <Card key={s.id} className="overflow-hidden">
-                <CardContent className="p-4">
+              <Card key={s.id} className="glass border-white/[0.08] lift-on-hover overflow-hidden">
+                <CardContent className="p-4 relative">
+                  <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-amber-500/40 to-amber-500/0" />
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <div className="font-serif text-lg leading-snug">{s.ru}</div>
-                    <Badge variant="outline" className="shrink-0 text-red-700 border-red-200 bg-red-50">
+                    <div className="font-serif text-lg leading-snug text-zinc-50">{s.ru}</div>
+                    <Badge variant="outline" className="shrink-0 border-amber-500/30 bg-amber-500/10 text-amber-300">
                       {caseName(caso, lang)}
                     </Badge>
                   </div>
-                  <p className="text-sm text-stone-600 italic">{pickSentence(s, lang)}</p>
-                  <p className="text-xs text-stone-400 mt-2">
-                    {lang === "es" ? "Responde a:" : "Answers:"} <span className="font-medium">{s.question}</span>
+                  <p className="text-sm text-zinc-400 italic">{pickSentence(s, lang)}</p>
+                  <p className="text-xs text-zinc-500 mt-2">
+                    {lang === "es" ? "Responde a:" : "Answers:"} <span className="font-medium text-amber-300/90">{s.question}</span>
                   </p>
                 </CardContent>
               </Card>
@@ -221,7 +228,7 @@ export function HomeView({ onNavigate }: Props) {
           })}
         </div>
         <div className="mt-4 text-center">
-          <Button variant="ghost" onClick={() => onNavigate("theory")}>
+          <Button variant="ghost" onClick={() => onNavigate("theory")} className="text-zinc-300 hover:text-amber-300 hover:bg-white/[0.05]">
             {t("viewTheory", lang)} <ArrowRight className="h-4 w-4 ml-1" />
           </Button>
         </div>
@@ -235,26 +242,28 @@ function StatCard({
   label,
   value,
   color,
+  delay,
 }: {
   icon: React.ElementType;
   label: string;
   value: string;
   color: string;
+  delay?: string;
 }) {
   const colorMap: Record<string, string> = {
-    orange: "bg-orange-50 text-orange-700",
-    amber: "bg-amber-50 text-amber-700",
-    emerald: "bg-emerald-50 text-emerald-700",
-    violet: "bg-violet-50 text-violet-700",
+    amber: "from-amber-500/20 to-amber-500/5 text-amber-300 border-amber-500/20",
+    gold: "from-yellow-500/20 to-yellow-500/5 text-yellow-300 border-yellow-500/20",
+    emerald: "from-emerald-500/20 to-emerald-500/5 text-emerald-300 border-emerald-500/20",
+    blue: "from-blue-500/20 to-blue-500/5 text-blue-300 border-blue-500/20",
   };
   return (
-    <Card>
-      <CardContent className="p-4">
-        <div className={`inline-flex h-8 w-8 items-center justify-center rounded-md mb-2 ${colorMap[color]}`}>
+    <Card className={`glass-elevated border-white/[0.08] lift-on-hover animate-slide-up ${delay ?? ""}`}>
+      <CardContent className="p-4 relative overflow-hidden">
+        <div className={`inline-flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br ${colorMap[color]} border backdrop-blur-sm mb-3`}>
           <Icon className="h-4 w-4" />
         </div>
-        <div className="text-2xl font-bold">{value}</div>
-        <div className="text-xs text-stone-500">{label}</div>
+        <div className="text-3xl font-bold text-gradient-light leading-none">{value}</div>
+        <div className="text-[11px] tracking-label text-zinc-500 mt-1.5">{label}</div>
       </CardContent>
     </Card>
   );
@@ -276,30 +285,30 @@ function SectionCard({
   items: string[];
 }) {
   const colorMap: Record<string, string> = {
-    red: "bg-red-50 text-red-700",
-    amber: "bg-amber-50 text-amber-700",
-    emerald: "bg-emerald-50 text-emerald-700",
-    teal: "bg-teal-50 text-teal-700",
+    amber: "from-amber-500/25 to-amber-500/5 text-amber-300 border-amber-500/25",
+    gold: "from-yellow-500/25 to-yellow-500/5 text-yellow-300 border-yellow-500/25",
+    emerald: "from-emerald-500/25 to-emerald-500/5 text-emerald-300 border-emerald-500/25",
+    blue: "from-blue-500/25 to-blue-500/5 text-blue-300 border-blue-500/25",
   };
   return (
-    <Card className="hover:shadow-md transition-shadow cursor-pointer group" onClick={onClick}>
+    <Card className="glass-elevated border-white/[0.08] lift-on-hover cursor-pointer group" onClick={onClick}>
       <CardHeader>
         <div className="flex items-start gap-3">
-          <div className={`inline-flex h-10 w-10 items-center justify-center rounded-lg ${colorMap[color]}`}>
+          <div className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${colorMap[color]} border backdrop-blur-sm`}>
             <Icon className="h-5 w-5" />
           </div>
           <div className="flex-1">
-            <CardTitle className="text-base group-hover:text-red-700 transition-colors">
+            <CardTitle className="text-base text-zinc-100 group-hover:text-amber-300 transition-colors">
               {title}
             </CardTitle>
-            <CardDescription className="mt-1">{description}</CardDescription>
+            <CardDescription className="mt-1 text-zinc-400">{description}</CardDescription>
           </div>
         </div>
       </CardHeader>
       <CardContent>
         <div className="flex flex-wrap gap-1.5">
           {items.map((it) => (
-            <Badge key={it} variant="secondary" className="text-xs font-normal">
+            <Badge key={it} variant="secondary" className="text-xs font-normal bg-white/[0.04] text-zinc-400 border border-white/[0.06] hover:text-zinc-200">
               {it}
             </Badge>
           ))}
@@ -328,20 +337,21 @@ function GameTile({
   const rec = hydrated ? gameRecords[id.replace("game-", "")] : undefined;
   return (
     <Card
-      className="hover:shadow-md hover:border-red-200 transition-all cursor-pointer group"
+      className="glass border-white/[0.06] lift-on-hover cursor-pointer group overflow-hidden"
       onClick={() => onNavigate(id)}
     >
-      <CardContent className="p-4">
-        <div className="flex items-start gap-3">
-          <div className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-stone-100 text-stone-700 group-hover:bg-red-50 group-hover:text-red-700 transition-colors">
+      <CardContent className="p-4 relative">
+        <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-amber-500/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+        <div className="flex items-start gap-3 relative">
+          <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/[0.04] border border-white/[0.06] text-zinc-300 group-hover:bg-amber-500/15 group-hover:text-amber-300 group-hover:border-amber-500/25 transition-all">
             <Icon className="h-4 w-4" />
           </div>
           <div className="flex-1 min-w-0">
-            <div className="font-medium text-sm">{label}</div>
-            <div className="text-xs text-stone-500 mt-0.5">{desc}</div>
+            <div className="font-medium text-sm text-zinc-100 group-hover:text-amber-300 transition-colors">{label}</div>
+            <div className="text-xs text-zinc-500 mt-0.5">{desc}</div>
             {rec && rec.best > 0 && (
-              <div className="text-xs text-amber-600 mt-1.5 font-medium">
-                ★ {t("best", lang)}: {rec.best} · {rec.plays} {t("plays", lang)}
+              <div className="text-xs text-amber-400/90 mt-1.5 font-medium flex items-center gap-1">
+                <Trophy className="h-3 w-3" /> {t("best", lang)}: {rec.best} · {rec.plays} {t("plays", lang)}
               </div>
             )}
           </div>

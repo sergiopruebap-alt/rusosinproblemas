@@ -134,20 +134,20 @@ export function OrderGame() {
     >
       <div className="space-y-4">
         {/* Pista */}
-        <div className="rounded-md bg-stone-50 border border-stone-200 p-3 flex items-center justify-between flex-wrap gap-2">
+        <div className="rounded-md bg-white/[0.02] border border-white/[0.08] p-3 flex items-center justify-between flex-wrap gap-2">
           <div className="text-sm">
-            <span className="text-stone-500">{t("translation", lang)}</span>{" "}
-            <span className="text-stone-800 italic">{pickedOrdering.es}</span>
+            <span className="text-zinc-500">{t("translation", lang)}</span>{" "}
+            <span className="text-zinc-200 italic">{pickedOrdering.es}</span>
           </div>
-          <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">
+          <Badge variant="outline" className="bg-amber-500/15 text-amber-300 border-amber-500/30">
             {t("caseLabel", lang)} {caseName(caso, lang)}
           </Badge>
         </div>
 
         {/* Zona de construcción */}
-        <div className="rounded-lg border-2 border-dashed border-stone-300 p-4 min-h-[80px] bg-white">
+        <div className="rounded-lg border-2 border-dashed border-white/[0.12] p-4 min-h-[80px] bg-white/[0.02]">
           {placed.length === 0 ? (
-            <div className="text-center text-stone-400 text-sm py-3">
+            <div className="text-center text-zinc-500 text-sm py-3">
               {t("placeHere", lang)}
             </div>
           ) : (
@@ -159,9 +159,9 @@ export function OrderGame() {
                   disabled={submitted}
                   className={cn(
                     "rounded-md px-3 py-1.5 font-serif text-lg border-2 transition-all",
-                    !submitted && "border-red-200 bg-red-50 text-red-900 hover:bg-red-100",
-                    submitted && correctAt(i, placed, current.words) && "border-emerald-300 bg-emerald-50 text-emerald-800",
-                    submitted && !correctAt(i, placed, current.words) && "border-rose-300 bg-rose-50 text-rose-800 line-through"
+                    !submitted && "border-amber-500/30 bg-amber-500/[0.12] text-amber-200 hover:bg-amber-500/20",
+                    submitted && correctAt(i, placed, current.words) && "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
+                    submitted && !correctAt(i, placed, current.words) && "border-rose-500/40 bg-rose-500/10 text-rose-300 line-through"
                   )}
                 >
                   {w}
@@ -179,7 +179,7 @@ export function OrderGame() {
                 key={`${w}-${i}`}
                 onClick={() => placeWord(w, i)}
                 disabled={submitted}
-                className="rounded-md px-3 py-1.5 font-serif text-lg border border-stone-200 bg-white text-stone-900 hover:border-red-300 hover:bg-red-50 transition-colors"
+                className="rounded-md px-3 py-1.5 font-serif text-lg border border-white/[0.08] bg-white/[0.03] text-zinc-100 hover:border-amber-500/40 hover:bg-amber-500/[0.08] transition-all"
               >
                 {w}
               </button>
@@ -190,14 +190,14 @@ export function OrderGame() {
         {/* Botón enviar */}
         {!submitted && placed.length === current.words.length && (
           <div className="flex justify-center">
-            <Button onClick={submit}>
+            <Button onClick={submit} className="btn-amber border-transparent">
               {t("check", lang)}
             </Button>
           </div>
         )}
         {!submitted && placed.length !== current.words.length && placed.length > 0 && (
           <div className="flex justify-center">
-            <Button variant="ghost" size="sm" onClick={() => resetQuestion(current)}>
+            <Button variant="ghost" size="sm" onClick={() => resetQuestion(current)} className="text-zinc-400 hover:text-amber-300 hover:bg-white/[0.05]">
               <RotateCcw className="h-3.5 w-3.5 mr-1" /> {t("empty", lang)}
             </Button>
           </div>

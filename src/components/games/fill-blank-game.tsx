@@ -92,7 +92,7 @@ export function FillBlankGame() {
   };
 
   if (questions.length === 0) {
-    return <div className="text-center py-12 text-stone-500">{t("loading", lang)}</div>;
+    return <div className="text-center py-12 text-zinc-500">{t("loading", lang)}</div>;
   }
 
   if (finished) {
@@ -148,10 +148,10 @@ export function FillBlankGame() {
             <button
               onClick={() => setInputMode("options")}
               className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-colors border",
+                "rounded-full px-3 py-1 text-xs font-medium transition-all border",
                 inputMode === "options"
-                  ? "bg-red-700 text-white border-red-700"
-                  : "bg-white text-stone-600 border-stone-200 hover:border-red-300"
+                  ? "bg-amber-500 text-zinc-900 border-amber-500"
+                  : "bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:border-amber-500/40 hover:text-zinc-100"
               )}
             >
               {t("inputModeOptions", lang)}
@@ -159,34 +159,34 @@ export function FillBlankGame() {
             <button
               onClick={() => setInputMode("typing")}
               className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-colors border",
+                "rounded-full px-3 py-1 text-xs font-medium transition-all border",
                 inputMode === "typing"
-                  ? "bg-red-700 text-white border-red-700"
-                  : "bg-white text-stone-600 border-stone-200 hover:border-red-300"
+                  ? "bg-amber-500 text-zinc-900 border-amber-500"
+                  : "bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:border-amber-500/40 hover:text-zinc-100"
               )}
             >
               {t("inputModeTyping", lang)}
             </button>
           </div>
         )}
-        <div className="rounded-lg border border-stone-200 p-4 bg-white">
+        <div className="rounded-lg border border-white/[0.08] p-4 glass glow-soft">
           <div className="flex items-center justify-between mb-3">
-            <Badge variant="outline" className="text-xs">
+            <Badge variant="outline" className="text-xs text-zinc-300 border-white/[0.08]">
               {t("nominativeHint", lang)} <span className="font-serif ml-1">{q.nominativeForm}</span>
             </Badge>
-            <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">
+            <Badge variant="outline" className="bg-amber-500/15 text-amber-300 border-amber-500/30">
               {t("answerQ", lang)} {pickedCase.questions[0]?.ru ?? ""}
             </Badge>
           </div>
 
-          <div className="font-serif text-xl text-stone-900 py-3 leading-relaxed">
+          <div className="font-serif text-xl text-zinc-100 py-3 leading-relaxed">
             {parts[0]}
             <span
               className={cn(
                 "inline-block min-w-[120px] px-3 py-1 mx-1 rounded text-center align-middle border-2 border-dashed",
                 selected
-                  ? "border-red-400 bg-red-50 text-red-700"
-                  : "border-stone-300 bg-stone-50 text-stone-400"
+                  ? "border-amber-500/50 bg-amber-500/[0.15] text-amber-300"
+                  : "border-white/[0.12] bg-white/[0.02] text-zinc-500"
               )}
             >
               {selected ?? "?"}
@@ -194,7 +194,7 @@ export function FillBlankGame() {
             {parts[1]}
           </div>
 
-          <div className="text-sm text-stone-600 italic mt-3 pt-3 border-t border-stone-100">
+          <div className="text-sm text-zinc-400 italic mt-3 pt-3 border-t border-white/[0.06]">
             {pickFill(q, lang)}
           </div>
         </div>
@@ -208,10 +208,10 @@ export function FillBlankGame() {
                 onChange={(e) => setTypedAnswer(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter") submitTyped(); }}
                 placeholder={t("typeAnswer", lang)}
-                className="flex-1 rounded-md border-2 border-stone-200 focus:border-red-400 focus:outline-none px-4 py-3 font-serif text-lg"
+                className="flex-1 rounded-md border-2 border-white/[0.08] bg-white/[0.03] text-zinc-100 focus:border-amber-500/40 focus:outline-none px-4 py-3 font-serif text-lg"
                 autoFocus
               />
-              <Button onClick={submitTyped} disabled={!typedAnswer.trim()}>
+              <Button onClick={submitTyped} disabled={!typedAnswer.trim()} className="btn-amber border-transparent">
                 {t("check2", lang)}
               </Button>
             </div>
@@ -235,10 +235,10 @@ export function FillBlankGame() {
                 disabled={!!selected}
                 className={cn(
                   "rounded-md border-2 px-4 py-3 font-serif text-lg transition-all",
-                  !selected && "border-stone-200 hover:border-red-300 hover:bg-red-50",
-                  selected && isCorrect && "border-emerald-400 bg-emerald-50 text-emerald-800",
-                  selected && isPicked && !isCorrect && "border-rose-400 bg-rose-50 text-rose-800",
-                  selected && !isCorrect && !isPicked && "border-stone-200 opacity-50"
+                  !selected && "border-white/[0.08] hover:border-amber-500/40 hover:bg-amber-500/[0.08] text-zinc-100",
+                  selected && isCorrect && "border-emerald-500/50 bg-emerald-500/10 text-emerald-300",
+                  selected && isPicked && !isCorrect && "border-rose-500/50 bg-rose-500/10 text-rose-300",
+                  selected && !isCorrect && !isPicked && "border-white/[0.08] opacity-50"
                 )}
               >
                 <HighlightEnding word={opt} base={q.nominativeForm} />

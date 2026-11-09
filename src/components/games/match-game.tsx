@@ -69,7 +69,7 @@ export function MatchGame() {
   };
 
   if (rounds.length === 0) {
-    return <div className="text-center py-12 text-stone-500">{t("loading", lang)}</div>;
+    return <div className="text-center py-12 text-zinc-500">{t("loading", lang)}</div>;
   }
 
   const round = rounds[roundIdx];
@@ -149,19 +149,19 @@ export function MatchGame() {
     >
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <Badge variant="outline">
+          <Badge variant="outline" className="text-zinc-300 border-white/[0.08]">
             {t("round", lang)} {roundIdx + 1} {t("of4", lang)} {rounds.length}
           </Badge>
-          <span className="text-xs text-stone-500">
+          <span className="text-xs text-zinc-500">
             {matchedCount}/{PER_ROUND} {t("matched", lang)}
           </span>
         </div>
 
-        <div className="text-center text-sm text-stone-600">
+        <div className="text-center text-sm text-zinc-400">
           {selectedRu ? (
             <span>
               {t("selected", lang)}{" "}
-              <span className="font-serif font-bold text-red-700">
+              <span className="font-serif font-bold text-amber-400">
                 {selectedRu}
               </span>
               . {t("tapTranslation", lang)}
@@ -174,7 +174,7 @@ export function MatchGame() {
         <div className="grid grid-cols-2 gap-4">
           {/* Ruso */}
           <div className="space-y-2">
-            <div className="text-xs font-medium text-stone-500 uppercase tracking-wide text-center mb-2">
+            <div className="text-xs font-medium text-zinc-500 uppercase tracking-wide text-center mb-2">
               Русский
             </div>
             {round.pairs.map((p) => {
@@ -188,15 +188,15 @@ export function MatchGame() {
                   disabled={isMatched}
                   className={cn(
                     "w-full rounded-md border-2 p-3 font-serif text-lg transition-all flex items-center justify-between gap-2",
-                    isMatched && "border-emerald-300 bg-emerald-50 text-emerald-700 opacity-75",
-                    !isMatched && isSelected && "border-red-400 bg-red-50 text-red-900 ring-2 ring-red-200",
-                    !isMatched && !isSelected && isWrong && "border-rose-400 bg-rose-50",
-                    !isMatched && !isSelected && !isWrong && "border-stone-200 bg-white hover:border-red-300 hover:bg-red-50"
+                    isMatched && "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 opacity-75",
+                    !isMatched && isSelected && "border-amber-500/50 bg-amber-500/[0.15] text-amber-200 ring-2 ring-amber-500/30",
+                    !isMatched && !isSelected && isWrong && "border-rose-500/50 bg-rose-500/10",
+                    !isMatched && !isSelected && !isWrong && "border-white/[0.08] bg-white/[0.03] text-zinc-100 hover:border-amber-500/40 hover:bg-amber-500/[0.08]"
                   )}
                 >
                   <span>{p.ru}</span>
                   {isMatched && (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
                   )}
                 </button>
               );
@@ -205,7 +205,7 @@ export function MatchGame() {
 
           {/* Traducción */}
           <div className="space-y-2">
-            <div className="text-xs font-medium text-stone-500 uppercase tracking-wide text-center mb-2">
+            <div className="text-xs font-medium text-zinc-500 uppercase tracking-wide text-center mb-2">
               {lang === "es" ? "Español" : "English"}
             </div>
             {round.shuffledWords.map((w) => {
@@ -219,18 +219,18 @@ export function MatchGame() {
                   disabled={isUsed || !selectedRu}
                   className={cn(
                     "w-full rounded-md border-2 p-3 text-base transition-all flex items-center justify-between gap-2",
-                    isUsed && "border-emerald-300 bg-emerald-50 text-emerald-700 opacity-75",
-                    !isUsed && isWrong && "border-rose-400 bg-rose-50",
-                    !isUsed && !isWrong && selectedRu && "border-stone-200 bg-white hover:border-red-300 hover:bg-red-50",
-                    !isUsed && !isWrong && !selectedRu && "border-stone-200 bg-white opacity-60 cursor-not-allowed"
+                    isUsed && "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 opacity-75",
+                    !isUsed && isWrong && "border-rose-500/50 bg-rose-500/10",
+                    !isUsed && !isWrong && selectedRu && "border-white/[0.08] bg-white/[0.03] text-zinc-100 hover:border-amber-500/40 hover:bg-amber-500/[0.08]",
+                    !isUsed && !isWrong && !selectedRu && "border-white/[0.08] bg-white/[0.03] opacity-60 cursor-not-allowed"
                   )}
                 >
                   <span className="italic">{translation}</span>
                   {!isUsed && selectedRu && (
-                    <Link2 className="h-4 w-4 text-stone-400 shrink-0" />
+                    <Link2 className="h-4 w-4 text-zinc-500 shrink-0" />
                   )}
                   {isUsed && (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
                   )}
                 </button>
               );
@@ -239,13 +239,13 @@ export function MatchGame() {
         </div>
 
         {roundDone && (
-          <div className="rounded-md bg-emerald-50 border border-emerald-200 p-4 text-center">
-            <div className="text-sm text-emerald-800 mb-2">
+          <div className="rounded-md bg-emerald-500/10 border border-emerald-500/30 p-4 text-center">
+            <div className="text-sm text-emerald-300 mb-2">
               {t("roundComplete", lang)} {PER_ROUND} {t("words", lang)}.
             </div>
             <button
               onClick={nextRound}
-              className="rounded-md bg-emerald-600 px-4 py-2 text-sm text-white hover:bg-emerald-700 transition-colors"
+              className="rounded-md bg-emerald-500 px-4 py-2 text-sm text-zinc-900 hover:bg-emerald-400 transition-colors"
             >
               {roundIdx + 1 < rounds.length ? t("nextRound", lang) : t("seeResults", lang)}
             </button>

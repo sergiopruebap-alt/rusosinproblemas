@@ -93,23 +93,23 @@ export function MistakesView() {
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="font-serif text-2xl font-bold flex items-center gap-2">
-            <AlertCircle className="h-6 w-6 text-red-700" /> {t("mistakesTitle", lang)}
+          <h2 className="font-serif text-2xl font-bold flex items-center gap-2 text-zinc-100">
+            <AlertCircle className="h-6 w-6 text-amber-400" /> {t("mistakesTitle", lang)}
           </h2>
-          <Button variant="outline" size="sm" onClick={exitPractice}>
+          <Button variant="outline" size="sm" onClick={exitPractice} className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:border-amber-500/30 hover:text-amber-300">
             {t("prevBtn", lang)}
           </Button>
         </div>
-        <div className="text-xs text-stone-500">
+        <div className="text-xs text-zinc-500">
           {t("exerciseOf", lang)} {practiceIdx + 1} {t("of", lang)} {practiceMistakes.length}
         </div>
 
-        <div className="rounded-lg border border-stone-200 p-5 bg-white text-center">
-          <div className="font-serif text-2xl text-stone-900 leading-relaxed mb-3">
+        <div className="rounded-lg border border-white/[0.08] p-5 glass glow-soft text-center">
+          <div className="font-serif text-2xl text-zinc-100 leading-relaxed mb-3">
             {current.questionRu}
           </div>
           {current.questionLang && (
-            <div className="text-sm text-stone-600 italic mb-4">
+            <div className="text-sm text-zinc-400 italic mb-4">
               {current.questionLang}
             </div>
           )}
@@ -126,10 +126,10 @@ export function MistakesView() {
                 disabled={!!selectedAnswer}
                 className={cn(
                   "rounded-md border-2 px-4 py-3 font-serif text-lg transition-all",
-                  !selectedAnswer && "border-stone-200 hover:border-red-300 hover:bg-red-50",
-                  selectedAnswer && isCorrect && "border-emerald-400 bg-emerald-50 text-emerald-800",
-                  selectedAnswer && isPicked && !isCorrect && "border-rose-400 bg-rose-50 text-rose-800",
-                  selectedAnswer && !isCorrect && !isPicked && "border-stone-200 opacity-50"
+                  !selectedAnswer && "border-white/[0.08] hover:border-amber-500/40 hover:bg-amber-500/[0.08] text-zinc-100",
+                  selectedAnswer && isCorrect && "border-emerald-500/50 bg-emerald-500/10 text-emerald-300",
+                  selectedAnswer && isPicked && !isCorrect && "border-rose-500/50 bg-rose-500/10 text-rose-300",
+                  selectedAnswer && !isCorrect && !isPicked && "border-white/[0.08] opacity-50"
                 )}
               >
                 {opt}
@@ -141,25 +141,25 @@ export function MistakesView() {
         {selectedAnswer && (
           <div className={cn(
             "rounded-md p-3 border-2",
-            status === "correct" ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"
+            status === "correct" ? "bg-emerald-500/10 border-emerald-500/30" : "bg-rose-500/10 border-rose-500/30"
           )}>
             <div className="flex items-start gap-2">
               {status === "correct" ? (
-                <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
               ) : (
-                <XCircle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+                <XCircle className="h-5 w-5 text-rose-400 shrink-0 mt-0.5" />
               )}
               <div className="flex-1 text-sm">
                 {status !== "correct" && (
-                  <div className="font-medium text-stone-900 mb-1">
-                    {t("correctAnswer2", lang)}: <span className="font-serif text-base text-rose-700">{current.correctAnswer}</span>
+                  <div className="font-medium text-zinc-100 mb-1">
+                    {t("correctAnswer2", lang)}: <span className="font-serif text-base text-amber-300">{current.correctAnswer}</span>
                   </div>
                 )}
-                <div className="text-stone-700">{current.explanation}</div>
+                <div className="text-zinc-300">{current.explanation}</div>
               </div>
             </div>
             <div className="mt-3 flex justify-end">
-              <Button size="sm" onClick={nextMistake}>
+              <Button size="sm" onClick={nextMistake} className="btn-amber border-transparent">
                 {t("continue", lang)} <ArrowRight className="h-3.5 w-3.5 ml-1" />
               </Button>
             </div>
@@ -172,17 +172,17 @@ export function MistakesView() {
   if (mistakes.length === 0) {
     return (
       <div className="space-y-4">
-        <h2 className="font-serif text-2xl font-bold flex items-center gap-2">
-          <AlertCircle className="h-6 w-6 text-red-700" /> {t("mistakesTitle", lang)}
+        <h2 className="font-serif text-2xl font-bold flex items-center gap-2 text-zinc-100">
+          <AlertCircle className="h-6 w-6 text-amber-400" /> {t("mistakesTitle", lang)}
         </h2>
-        <Card className="text-center py-12">
+        <Card className="text-center py-12 glass-elevated border-white/[0.08] glow-soft-lg">
           <CardContent className="pt-6 space-y-4">
-            <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 mx-auto">
+            <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400 mx-auto border border-emerald-500/30">
               <CheckCircle2 className="h-8 w-8" />
             </div>
             <div>
-              <h3 className="font-serif text-2xl font-bold mb-1">{t("noMistakes", lang)}</h3>
-              <p className="text-stone-600">{t("noMistakesDesc", lang)}</p>
+              <h3 className="font-serif text-2xl font-bold mb-1 text-zinc-100">{t("noMistakes", lang)}</h3>
+              <p className="text-zinc-400">{t("noMistakesDesc", lang)}</p>
             </div>
           </CardContent>
         </Card>
@@ -194,23 +194,23 @@ export function MistakesView() {
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <h2 className="font-serif text-2xl font-bold flex items-center gap-2">
-            <AlertCircle className="h-6 w-6 text-red-700" /> {t("mistakesTitle", lang)}
+          <h2 className="font-serif text-2xl font-bold flex items-center gap-2 text-zinc-100">
+            <AlertCircle className="h-6 w-6 text-amber-400" /> {t("mistakesTitle", lang)}
           </h2>
-          <p className="text-sm text-stone-600 mt-0.5 max-w-2xl">{t("mistakesDesc", lang)}</p>
+          <p className="text-sm text-zinc-400 mt-0.5 max-w-2xl">{t("mistakesDesc", lang)}</p>
         </div>
         <div className="flex items-center gap-2">
           {pendingCount > 0 && (
-            <Button onClick={startPractice} size="sm">
+            <Button onClick={startPractice} size="sm" className="btn-amber border-transparent">
               <RotateCcw className="h-3.5 w-3.5 mr-1" /> {t("practiceMistakes", lang)} ({pendingCount})
             </Button>
           )}
           {reviewedCount > 0 && (
-            <Button variant="outline" size="sm" onClick={clearReviewedMistakes}>
+            <Button variant="outline" size="sm" onClick={clearReviewedMistakes} className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:border-amber-500/30 hover:text-amber-300">
               <Trash2 className="h-3.5 w-3.5 mr-1" /> {t("clearReviewed", lang)}
             </Button>
           )}
-          <Button variant="ghost" size="sm" onClick={() => { if (confirm(lang === "es" ? "¿Borrar todos los errores?" : "Clear all mistakes?")) clearMistakes(); }}>
+          <Button variant="ghost" size="sm" onClick={() => { if (confirm(lang === "es" ? "¿Borrar todos los errores?" : "Clear all mistakes?")) clearMistakes(); }} className="text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10">
             <Trash2 className="h-3.5 w-3.5 mr-1" /> {t("clearMistakes", lang)}
           </Button>
         </div>
@@ -226,26 +226,26 @@ export function MistakesView() {
       {/* Mistakes list */}
       <div className="space-y-2 max-h-[60vh] overflow-y-auto">
         {filtered.length === 0 ? (
-          <Card className="text-center py-8">
-            <CardContent className="pt-6 text-stone-500 text-sm">
+          <Card className="text-center py-8 glass border-white/[0.08]">
+            <CardContent className="pt-6 text-zinc-500 text-sm">
               {lang === "es" ? "No hay errores en esta categoría." : "No mistakes in this category."}
             </CardContent>
           </Card>
         ) : (
           filtered.map((m) => (
-            <Card key={m.id} className={cn("overflow-hidden", m.reviewed && "opacity-60")}>
+            <Card key={m.id} className={cn("overflow-hidden glass border-white/[0.08]", m.reviewed && "opacity-60")}>
               <CardContent className="p-4">
                 <div className="flex items-start justify-between gap-3 mb-2">
-                  <div className="font-serif text-lg text-stone-900 flex-1">
+                  <div className="font-serif text-lg text-zinc-100 flex-1">
                     {m.questionRu}
                   </div>
                   <Badge
                     variant="outline"
                     className={cn(
-                      "shrink-0",
+                      "shrink-0 border",
                       m.reviewed
-                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                        : "bg-rose-50 text-rose-700 border-rose-200"
+                        ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
+                        : "bg-rose-500/10 text-rose-400 border-rose-500/30"
                     )}
                   >
                     {m.reviewed ? t("reviewed", lang) : t("pending2", lang)}
@@ -253,20 +253,20 @@ export function MistakesView() {
                 </div>
                 <div className="grid grid-cols-2 gap-3 text-sm">
                   <div>
-                    <div className="text-xs text-stone-400 mb-0.5">{t("yourAnswer", lang)}:</div>
-                    <div className="font-serif text-rose-700 line-through">{m.userAnswer}</div>
+                    <div className="text-xs text-zinc-500 mb-0.5">{t("yourAnswer", lang)}:</div>
+                    <div className="font-serif text-rose-400 line-through">{m.userAnswer}</div>
                   </div>
                   <div>
-                    <div className="text-xs text-stone-400 mb-0.5">{t("correctAnswer2", lang)}:</div>
-                    <div className="font-serif text-emerald-700">{m.correctAnswer}</div>
+                    <div className="text-xs text-zinc-500 mb-0.5">{t("correctAnswer2", lang)}:</div>
+                    <div className="font-serif text-emerald-400">{m.correctAnswer}</div>
                   </div>
                 </div>
                 {m.explanation && (
-                  <div className="mt-2 pt-2 border-t border-stone-100 text-xs text-stone-600">
+                  <div className="mt-2 pt-2 border-t border-white/[0.06] text-xs text-zinc-400">
                     {m.explanation}
                   </div>
                 )}
-                <div className="mt-2 text-xs text-stone-400">
+                <div className="mt-2 text-xs text-zinc-500">
                   {new Date(m.timestamp).toLocaleDateString(lang === "es" ? "es-ES" : "en-US")}
                 </div>
               </CardContent>
@@ -283,10 +283,10 @@ function FilterChip({ active, onClick, label }: { active: boolean; onClick: () =
     <button
       onClick={onClick}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors border",
+        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all border",
         active
-          ? "bg-red-700 text-white border-red-700"
-          : "bg-white text-stone-700 border-stone-200 hover:border-red-300"
+          ? "bg-amber-500 text-zinc-900 border-amber-500"
+          : "bg-white/[0.03] text-zinc-300 border-white/[0.08] hover:border-amber-500/40 hover:text-zinc-100"
       )}
     >
       <Filter className="h-3 w-3" />

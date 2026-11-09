@@ -103,7 +103,7 @@ export function VocabGame() {
   };
 
   if (questions.length === 0) {
-    return <div className="text-center py-12 text-stone-500">{t("loading", lang)}</div>;
+    return <div className="text-center py-12 text-zinc-500">{t("loading", lang)}</div>;
   }
 
   if (finished) {
@@ -150,28 +150,28 @@ export function VocabGame() {
       onRestart={restart}
     >
       <div className="space-y-4">
-        <div className="rounded-lg border border-stone-200 p-4 bg-white">
+        <div className="rounded-lg border border-white/[0.08] p-4 glass glow-soft">
           <div className="flex items-center justify-between mb-3">
-            <Badge variant="outline" className="bg-stone-100">
+            <Badge variant="outline" className="bg-white/[0.05] text-zinc-300 border-white/[0.08]">
               {genderLabel(q.word.gender, lang)} · {categoryLabel(q.word.category, lang)}
             </Badge>
-            <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">
+            <Badge variant="outline" className="bg-amber-500/15 text-amber-300 border-amber-500/30">
               {caseName(caso, lang)}
             </Badge>
           </div>
           <div className="text-center py-2">
-            <div className="text-xs text-stone-500 mb-1">
+            <div className="text-xs text-zinc-500 mb-1">
               {t("dictForm", lang)}
             </div>
-            <div className="font-serif text-3xl font-bold mb-2">
+            <div className="font-serif text-3xl font-bold mb-2 text-zinc-100">
               {q.word.nominative}
             </div>
-            <div className="text-sm text-stone-600 italic">
+            <div className="text-sm text-zinc-400 italic">
               «{pickVocab(q.word, lang)}»
             </div>
-            <div className="mt-3 text-sm text-stone-700">
+            <div className="mt-3 text-sm text-zinc-300">
               {t("howSayIn", lang)}{" "}
-              <span className="font-medium text-red-700">{caseName(caso, lang)}</span>?
+              <span className="font-medium text-amber-400">{caseName(caso, lang)}</span>?
             </div>
           </div>
         </div>
@@ -187,10 +187,10 @@ export function VocabGame() {
                 disabled={!!selected}
                 className={cn(
                   "rounded-md border-2 px-4 py-3 font-serif text-lg transition-all",
-                  !selected && "border-stone-200 hover:border-red-300 hover:bg-red-50",
-                  selected && isCorrect && "border-emerald-400 bg-emerald-50 text-emerald-800",
-                  selected && isPicked && !isCorrect && "border-rose-400 bg-rose-50 text-rose-800",
-                  selected && !isCorrect && !isPicked && "border-stone-200 opacity-50"
+                  !selected && "border-white/[0.08] hover:border-amber-500/40 hover:bg-amber-500/[0.08] text-zinc-100",
+                  selected && isCorrect && "border-emerald-500/50 bg-emerald-500/10 text-emerald-300",
+                  selected && isPicked && !isCorrect && "border-rose-500/50 bg-rose-500/10 text-rose-300",
+                  selected && !isCorrect && !isPicked && "border-white/[0.08] opacity-50"
                 )}
               >
                 <HighlightEnding word={opt} base={q.word.nominative} />

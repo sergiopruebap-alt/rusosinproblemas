@@ -154,7 +154,7 @@ export function SpellingGame() {
   }).join(" ");
 
   if (!q) {
-    return <div className="text-center py-12 text-stone-500">{t("loading", lang)}</div>;
+    return <div className="text-center py-12 text-zinc-500">{t("loading", lang)}</div>;
   }
 
   if (finished) {
@@ -203,10 +203,10 @@ export function SpellingGame() {
             <button
               onClick={() => setInputMode("options")}
               className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-colors border",
+                "rounded-full px-3 py-1 text-xs font-medium transition-all border",
                 inputMode === "options"
-                  ? "bg-red-700 text-white border-red-700"
-                  : "bg-white text-stone-600 border-stone-200 hover:border-red-300"
+                  ? "bg-amber-500 text-zinc-900 border-amber-500"
+                  : "bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:border-amber-500/40 hover:text-zinc-100"
               )}
             >
               {t("inputModeOptions", lang)}
@@ -214,10 +214,10 @@ export function SpellingGame() {
             <button
               onClick={() => setInputMode("typing")}
               className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-colors border",
+                "rounded-full px-3 py-1 text-xs font-medium transition-all border",
                 inputMode === "typing"
-                  ? "bg-red-700 text-white border-red-700"
-                  : "bg-white text-stone-600 border-stone-200 hover:border-red-300"
+                  ? "bg-amber-500 text-zinc-900 border-amber-500"
+                  : "bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:border-amber-500/40 hover:text-zinc-100"
               )}
             >
               {t("inputModeTyping", lang)}
@@ -228,30 +228,30 @@ export function SpellingGame() {
         {/* Progressive difficulty badge */}
         {q.forceTyping && !submitted && (
           <div className="flex justify-end">
-            <Badge className="bg-violet-100 text-violet-800 border-0 text-xs">
+            <Badge className="bg-violet-500/15 text-violet-300 border-0 text-xs">
               <PencilLine className="h-3 w-3 mr-1" /> {t("typingChallenge", lang)}
             </Badge>
           </div>
         )}
 
-        <div className="rounded-lg border border-stone-200 p-5 bg-white">
+        <div className="rounded-lg border border-white/[0.08] p-5 glass glow-soft">
           <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-            <Badge variant="outline" className="bg-stone-100">
+            <Badge variant="outline" className="bg-white/[0.05] text-zinc-300 border-white/[0.08]">
               {genderLabel(q.word.gender, lang)} · {categoryLabel(q.word.category, lang)}
             </Badge>
-            <div className="text-xs text-stone-400">{target.length} {t("lettersHint", lang)}</div>
+            <div className="text-xs text-zinc-500">{target.length} {t("lettersHint", lang)}</div>
           </div>
 
           <div className="text-center py-2">
             {/* La traducción (prompt) SIEMPRE visible */}
-            <div className="text-lg text-stone-700 italic mb-2">«{pickVocab(q.word, lang)}»</div>
-            <div className="text-xs text-stone-500 mb-3">
+            <div className="text-lg text-zinc-300 italic mb-2">«{pickVocab(q.word, lang)}»</div>
+            <div className="text-xs text-zinc-500 mb-3">
               {effectiveMode === "typing" ? t("typeWord", lang) : (lang === "es" ? "Elige la palabra correcta" : "Choose the correct word")}
             </div>
 
             {/* Letter hint display (typing mode only) */}
             {effectiveMode === "typing" && (
-              <div className="font-serif text-3xl font-bold tracking-wider mb-4 min-h-[3rem] flex items-center justify-center">
+              <div className="font-serif text-3xl font-bold tracking-wider mb-4 min-h-[3rem] flex items-center justify-center text-zinc-100">
                 {displayWord}
               </div>
             )}
@@ -268,9 +268,9 @@ export function SpellingGame() {
                   placeholder={t("typeHere", lang)}
                   className={cn(
                     "w-full max-w-xs mx-auto block rounded-md border-2 px-4 py-3 font-serif text-xl text-center transition-all",
-                    !submitted && "border-stone-200 focus:border-red-400 focus:outline-none",
-                    submitted && isCorrect && "border-emerald-400 bg-emerald-50 text-emerald-800",
-                    submitted && !isCorrect && "border-rose-400 bg-rose-50 text-rose-800",
+                    !submitted && "border-white/[0.08] bg-white/[0.03] text-zinc-100 focus:border-amber-500/40 focus:outline-none",
+                    submitted && isCorrect && "border-emerald-500/50 bg-emerald-500/10 text-emerald-300",
+                    submitted && !isCorrect && "border-rose-500/50 bg-rose-500/10 text-rose-300",
                   )}
                   autoFocus
                 />
@@ -296,10 +296,10 @@ export function SpellingGame() {
                       disabled={submitted}
                       className={cn(
                         "rounded-md border-2 px-4 py-3 font-serif text-lg transition-all",
-                        !submitted && "border-stone-200 hover:border-red-300 hover:bg-red-50",
-                        submitted && isCorrectOpt && "border-emerald-400 bg-emerald-50 text-emerald-800",
-                        submitted && isPicked && !isCorrectOpt && "border-rose-400 bg-rose-50 text-rose-800",
-                        submitted && !isCorrectOpt && !isPicked && "border-stone-200 opacity-50"
+                        !submitted && "border-white/[0.08] hover:border-amber-500/40 hover:bg-amber-500/[0.08] text-zinc-100",
+                        submitted && isCorrectOpt && "border-emerald-500/50 bg-emerald-500/10 text-emerald-300",
+                        submitted && isPicked && !isCorrectOpt && "border-rose-500/50 bg-rose-500/10 text-rose-300",
+                        submitted && !isCorrectOpt && !isPicked && "border-white/[0.08] opacity-50"
                       )}
                     >
                       {opt}
@@ -312,8 +312,8 @@ export function SpellingGame() {
             {/* Submitted result display */}
             {submitted && effectiveMode === "typing" && (
               <div className="font-serif text-xl mt-2">
-                <span className="text-stone-400">{lang === "es" ? "Tu respuesta: " : "Your answer: "}</span>
-                <span className={isCorrect ? "text-emerald-700" : "text-rose-700 line-through"}>{input.trim()}</span>
+                <span className="text-zinc-500">{lang === "es" ? "Tu respuesta: " : "Your answer: "}</span>
+                <span className={isCorrect ? "text-emerald-400" : "text-rose-400 line-through"}>{input.trim()}</span>
               </div>
             )}
           </div>
@@ -324,10 +324,10 @@ export function SpellingGame() {
           <div className="flex justify-center gap-2">
             {effectiveMode === "typing" && (
               <>
-                <Button variant="outline" size="sm" onClick={revealLetter} disabled={revealed.length >= target.length}>
+                <Button variant="outline" size="sm" onClick={revealLetter} disabled={revealed.length >= target.length} className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:border-amber-500/30 hover:text-amber-300">
                   <Lightbulb className="h-3.5 w-3.5 mr-1" /> {t("revealLetter", lang)} ({revealed.length}/{target.length})
                 </Button>
-                <Button onClick={submitTyped} disabled={!input.trim()}>
+                <Button onClick={submitTyped} disabled={!input.trim()} className="btn-amber border-transparent">
                   {t("check2", lang)}
                 </Button>
               </>

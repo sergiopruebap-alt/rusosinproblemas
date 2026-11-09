@@ -42,7 +42,7 @@ export function HighlightText({
             {isHighlight ? (
               <span
                 className={cn(
-                  "bg-red-100 text-red-800 rounded px-0.5 py-0 font-medium",
+                  "bg-amber-500/20 text-amber-300 rounded px-0.5 py-0 font-medium",
                   highlightClassName
                 )}
               >
@@ -86,7 +86,7 @@ export function HighlightEnding({
   return (
     <span className={className}>
       {stem}
-      <span className="text-red-700 font-bold border-b-2 border-red-300">
+      <span className="text-amber-400 font-bold border-b-2 border-amber-500/50">
         {ending}
       </span>
     </span>

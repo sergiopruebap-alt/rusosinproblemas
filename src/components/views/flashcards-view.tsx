@@ -177,43 +177,43 @@ export function FlashcardsView() {
     return (
       <div className="space-y-6">
         <SessionHeader filter={filter} changeFilter={changeFilter} />
-        <Card className="text-center py-12">
+        <Card className="glass-elevated border-white/[0.08] glow-soft text-center py-12 animate-scale-in">
           <CardContent className="pt-6 space-y-4">
             {completed ? (
               <>
-                <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 mx-auto">
+                <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 glow-success mx-auto animate-pulse-glow">
                   <Check className="h-8 w-8" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-2xl font-bold mb-1">
+                  <h3 className="font-serif text-3xl font-bold mb-1 text-gradient-light">
                     {t("sessionComplete", lang)}
                   </h3>
-                  <p className="text-stone-600">
-                    {t("sessionCompleteDesc", lang)} {sessionStats.reviewed} {lang === "es" ? "tarjetas con" : "cards with"}{" "}
-                    {sessionStats.correct} {t("withHits", lang)}.
+                  <p className="text-zinc-400">
+                    {t("sessionCompleteDesc", lang)} <span className="font-semibold text-amber-300">{sessionStats.reviewed}</span> {lang === "es" ? "tarjetas con" : "cards with"}{" "}
+                    <span className="font-semibold text-emerald-400">{sessionStats.correct}</span> {t("withHits", lang)}.
                   </p>
                 </div>
                 <div className="flex justify-center gap-3">
-                  <Button onClick={restart} variant="default">
+                  <Button onClick={restart} className="btn-amber border-transparent hover:btn-amber">
                     <RotateCcw className="h-4 w-4 mr-1" /> {t("repeatSession", lang)}
                   </Button>
                 </div>
               </>
             ) : (
               <>
-                <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-stone-100 text-stone-400 mx-auto">
+                <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-white/[0.04] text-zinc-500 border border-white/[0.08] mx-auto">
                   <Layers className="h-8 w-8" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-2xl font-bold mb-1">
+                  <h3 className="font-serif text-3xl font-bold mb-1 text-gradient-light">
                     {t("noCardsTitle", lang)}
                   </h3>
-                  <p className="text-stone-600">
+                  <p className="text-zinc-400">
                     {t("noCardsDesc", lang)}
                   </p>
                 </div>
                 <div className="flex justify-center gap-2 flex-wrap">
-                  <Button onClick={() => changeFilter("all")} variant="default">
+                  <Button onClick={() => changeFilter("all")} className="btn-amber border-transparent hover:btn-amber">
                     {t("reviewAll", lang)}
                   </Button>
                 </div>
@@ -239,21 +239,21 @@ export function FlashcardsView() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div>
+      <div className="animate-slide-up">
         <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
           <div>
-            <h2 className="font-serif text-2xl font-bold flex items-center gap-2">
-              <Layers className="h-6 w-6 text-red-700" /> {t("flashcardsTitle", lang)}
+            <h2 className="font-serif text-2xl md:text-3xl font-bold flex items-center gap-2 text-gradient-light">
+              <Layers className="h-6 w-6 text-amber-400" /> {t("flashcardsTitle", lang)}
             </h2>
-            <p className="text-sm text-stone-600">
+            <p className="text-sm text-zinc-400">
               {t("flashcardsDesc", lang)}
             </p>
           </div>
           <div className="flex items-center gap-2 text-sm">
-            <Badge variant="outline" className="bg-orange-50 text-orange-700 border-orange-200">
+            <Badge variant="outline" className="bg-amber-500/10 text-amber-300 border-amber-500/30">
               <Flame className="h-3 w-3 mr-1" /> {stats.streak}
             </Badge>
-            <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200">
+            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-300 border-emerald-500/30">
               <Trophy className="h-3 w-3 mr-1" /> {stats.bestStreak}
             </Badge>
           </div>
@@ -270,40 +270,40 @@ export function FlashcardsView() {
         </div>
 
         {/* Progreso */}
-        <div className="mb-2 flex justify-between text-xs text-stone-500">
-          <span>{t("cardOf", lang)} {index + 1} {t("of", lang)} {cards.length}</span>
-          <span>{t("sessionScore", lang)}: {sessionStats.correct}/{sessionStats.reviewed} ✓</span>
+        <div className="mb-2 flex justify-between text-xs text-zinc-500">
+          <span>{t("cardOf", lang)} <span className="font-semibold text-zinc-300">{index + 1}</span> {t("of", lang)} {cards.length}</span>
+          <span>{t("sessionScore", lang)}: <span className="font-semibold text-amber-300">{sessionStats.correct}/{sessionStats.reviewed}</span> ✓</span>
         </div>
-        <Progress value={progressVal} className="h-1.5" />
+        <Progress value={progressVal} className="h-1.5 progress-premium bg-white/[0.06]" />
       </div>
 
       {/* TYPING CHALLENGE (when reps >= 2) */}
       {shouldTypeChallenge && (
-        <div className="space-y-4">
-          <Card className="min-h-[280px] md:min-h-[340px] flex flex-col justify-center">
+        <div className="space-y-4 animate-slide-up">
+          <Card className="min-h-[280px] md:min-h-[340px] flex flex-col justify-center glass-elevated border-white/[0.08] gradient-border glow-soft">
             <CardContent className="p-6 md:p-10 text-center space-y-4">
               <div className="flex justify-center">
-                <Badge className="bg-violet-100 text-violet-800 border-0">
+                <Badge className="bg-violet-500/15 text-violet-300 border border-violet-500/30 hover:bg-violet-500/15">
                   <PencilLine className="h-3 w-3 mr-1" /> {t("typingChallenge", lang)}
                 </Badge>
               </div>
-              <div className="text-xs text-stone-400 italic">
+              <div className="text-xs text-zinc-500 italic">
                 {t("typeTheWordHint", lang)}
               </div>
-              <div className="border-t border-stone-200 my-2 mx-auto w-12" />
+              <div className="divider-gradient my-2 mx-auto w-12" />
               {/* Show the back (translation) as prompt */}
-              <div className="text-2xl md:text-3xl font-medium text-red-700">
+              <div className="text-2xl md:text-3xl font-medium text-gradient-amber">
                 {getCardBack(current)}
               </div>
               {current.hint && (
-                <div className="text-sm text-stone-500 italic">
+                <div className="text-sm text-zinc-500 italic">
                   {current.hint}
                 </div>
               )}
 
               {!typedSubmitted ? (
                 <>
-                  <div className="text-sm text-stone-600 mt-4">
+                  <div className="text-sm text-zinc-400 mt-4">
                     {t("typeTheWord", lang)}
                   </div>
                   <input
@@ -312,7 +312,7 @@ export function FlashcardsView() {
                     onChange={(e) => setTypedAnswer(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter" && typedAnswer.trim()) submitTyped(); }}
                     placeholder={t("typeAnswer", lang)}
-                    className="w-full max-w-xs mx-auto block rounded-md border-2 border-stone-200 focus:border-red-400 focus:outline-none px-4 py-3 font-serif text-xl text-center"
+                    className="w-full max-w-xs mx-auto block rounded-lg glass border-white/10 focus:border-amber-500/40 focus:outline-none focus-glow px-4 py-3 font-serif text-xl text-center text-zinc-50 placeholder:text-zinc-600"
                     autoFocus
                   />
                   <CyrillicKeyboard
@@ -323,33 +323,33 @@ export function FlashcardsView() {
                   />
                 </>
               ) : (
-                <div className="space-y-3 mt-4">
+                <div className="space-y-3 mt-4 animate-scale-in">
                   <div className={cn(
-                    "rounded-md p-3 border-2",
-                    typedIsCorrect ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"
+                    "rounded-lg p-3 border backdrop-blur-sm",
+                    typedIsCorrect ? "bg-emerald-500/10 border-emerald-500/30 glow-success" : "bg-rose-500/10 border-rose-500/30 glow-error"
                   )}>
                     <div className="flex items-center justify-center gap-2 mb-2">
                       {typedIsCorrect ? (
-                        <Check className="h-5 w-5 text-emerald-600" />
+                        <Check className="h-5 w-5 text-emerald-400" />
                       ) : (
-                        <X className="h-5 w-5 text-rose-600" />
+                        <X className="h-5 w-5 text-rose-400" />
                       )}
-                      <span className={cn("font-medium", typedIsCorrect ? "text-emerald-700" : "text-rose-700")}>
+                      <span className={cn("font-medium", typedIsCorrect ? "text-emerald-300" : "text-rose-300")}>
                         {typedIsCorrect ? t("correct3", lang) : t("incorrect2", lang)}
                       </span>
                     </div>
                     {!typedIsCorrect && (
-                      <div className="text-sm text-stone-700">
-                        {t("correctAnswer2", lang)}: <span className="font-serif text-base text-rose-700">{current.front}</span>
+                      <div className="text-sm text-zinc-300">
+                        {t("correctAnswer2", lang)}: <span className="font-serif text-base text-amber-300">{current.front}</span>
                       </div>
                     )}
                     {current.example && (
-                      <div className="text-xs text-stone-500 mt-2 font-serif">
+                      <div className="text-xs text-zinc-500 mt-2 font-serif">
                         {current.example}
                       </div>
                     )}
                   </div>
-                  <Button onClick={nextAfterTyped}>
+                  <Button onClick={nextAfterTyped} className="btn-amber border-transparent hover:btn-amber">
                     {t("continue", lang)} <ChevronRight className="h-4 w-4 ml-1" />
                   </Button>
                 </div>
@@ -361,11 +361,11 @@ export function FlashcardsView() {
 
       {/* NORMAL FLIP CARD (when not in typing challenge) */}
       {!shouldTypeChallenge && (
-      <div className="relative">
+      <div className="relative animate-scale-in">
         <Card
           className={cn(
-            "cursor-pointer select-none transition-all duration-300 min-h-[280px] md:min-h-[340px] flex flex-col justify-center",
-            flipped ? "shadow-lg" : "hover:shadow-md"
+            "cursor-pointer select-none transition-all duration-300 min-h-[280px] md:min-h-[340px] flex flex-col justify-center glass-elevated border-white/[0.08] gradient-border",
+            flipped ? "glow-amber-strong" : "glow-soft hover:glow-amber"
           )}
           onClick={() => setFlipped((f) => !f)}
         >
@@ -375,43 +375,43 @@ export function FlashcardsView() {
                 <div className="flex justify-center">
                   <TypeBadge type={current.type} />
                 </div>
-                <div className="font-serif text-4xl md:text-5xl font-bold text-stone-900 break-words">
+                <div className="font-serif text-4xl md:text-6xl font-bold text-gradient-light break-words">
                   {current.front}
                 </div>
                 {current.hint && (
-                  <div className="text-sm text-stone-500 italic">
+                  <div className="text-sm text-zinc-500 italic">
                     {current.hint}
                   </div>
                 )}
-                <div className="pt-4 text-xs text-stone-400 flex items-center justify-center gap-1">
+                <div className="pt-4 text-xs text-zinc-500 flex items-center justify-center gap-1">
                   <RotateCcw className="h-3 w-3" /> {t("tapToFlip", lang)}
                 </div>
                 {cardState && cardState.reps > 0 && (
-                  <div className="flex justify-center gap-1.5 text-xs text-stone-400">
-                    <span>{t("reps", lang)}: {cardState.reps}</span>
-                    <span>·</span>
-                    <span>{t("nextReview", lang)}: {formatDue(cardState.due, lang)}</span>
+                  <div className="flex justify-center gap-1.5 text-xs text-zinc-500">
+                    <span>{t("reps", lang)}: <span className="text-amber-300 font-semibold">{cardState.reps}</span></span>
+                    <span className="text-zinc-700">·</span>
+                    <span>{t("nextReview", lang)}: <span className="text-zinc-300">{formatDue(cardState.due, lang)}</span></span>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="space-y-4">
-                <div className="font-serif text-xl md:text-2xl text-stone-500">
+              <div className="space-y-4 animate-fade-in">
+                <div className="font-serif text-xl md:text-2xl text-zinc-500">
                   {current.front}
                 </div>
-                <div className="border-t border-stone-200 my-2 mx-auto w-12" />
-                <div className="text-2xl md:text-3xl font-medium text-red-700">
+                <div className="divider-gradient my-2 mx-auto w-12" />
+                <div className="text-2xl md:text-3xl font-medium text-gradient-amber">
                   {getCardBack(current)}
                 </div>
                 {current.example && (
-                  <div className="rounded-md bg-stone-50 p-3 text-sm font-serif space-y-2">
+                  <div className="rounded-lg glass border-white/[0.06] p-3 text-sm font-serif space-y-2">
                     {current.type === "verb" && (
                       <div className="flex items-start gap-2">
-                        <Badge className="bg-amber-100 text-amber-800 border-0 text-[10px] shrink-0">НСВ</Badge>
-                        <div className="flex-1">
+                        <Badge className="bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/15 text-[10px] shrink-0">НСВ</Badge>
+                        <div className="flex-1 text-zinc-200">
                           <span>{current.example}</span>
                           {showTranslations && (
-                            <div className="text-xs text-stone-500 italic mt-0.5">
+                            <div className="text-xs text-zinc-500 italic mt-0.5">
                               {getVerbExampleEs(current, "nsv")}
                             </div>
                           )}
@@ -420,11 +420,11 @@ export function FlashcardsView() {
                     )}
                     {current.type === "verb" && current.exampleSv && (
                       <div className="flex items-start gap-2">
-                        <Badge className="bg-rose-100 text-rose-800 border-0 text-[10px] shrink-0">СВ</Badge>
-                        <div className="flex-1">
+                        <Badge className="bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/15 text-[10px] shrink-0">СВ</Badge>
+                        <div className="flex-1 text-zinc-200">
                           <span>{current.exampleSv}</span>
                           {showTranslations && (
-                            <div className="text-xs text-stone-500 italic mt-0.5">
+                            <div className="text-xs text-zinc-500 italic mt-0.5">
                               {getVerbExampleEs(current, "sv")}
                             </div>
                           )}
@@ -432,11 +432,11 @@ export function FlashcardsView() {
                       </div>
                     )}
                     {current.type !== "verb" && (
-                      <span>{current.example}</span>
+                      <span className="text-zinc-200">{current.example}</span>
                     )}
                   </div>
                 )}
-                <div className="text-xs text-stone-400 italic">
+                <div className="text-xs text-zinc-500 italic">
                   {t("tapToFlipBack", lang)}
                 </div>
               </div>
@@ -448,7 +448,7 @@ export function FlashcardsView() {
 
       {/* Botones de respuesta (solo cuando está volteada y no en typing challenge) */}
       {!shouldTypeChallenge && flipped && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 animate-slide-up">
           <AnswerButton answer="again" label={t("again", lang)} hint="< 1 min" color="red" onClick={handleAnswer} />
           <AnswerButton answer="hard" label={t("hard", lang)} hint="1d" color="orange" onClick={handleAnswer} />
           <AnswerButton answer="good" label={t("good", lang)} hint={`${nextInterval(cardState, "good")}d`} color="amber" onClick={handleAnswer} />
@@ -466,6 +466,7 @@ export function FlashcardsView() {
               if (index + 1 >= cards.length) setCompleted(true);
               else setIndex((i) => i + 1);
             }}
+            className="text-zinc-400 hover:text-amber-300 hover:bg-white/[0.05]"
           >
             {t("skip", lang)} <ChevronRight className="h-4 w-4 ml-1" />
           </Button>
@@ -490,10 +491,10 @@ function FilterChip({
     <button
       onClick={onClick}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors border",
+        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all border",
         active
-          ? "bg-red-700 text-white border-red-700"
-          : "bg-white text-stone-700 border-stone-200 hover:border-red-300"
+          ? "chip-active"
+          : "bg-white/[0.04] text-zinc-400 border-white/[0.08] hover:border-amber-500/30 hover:text-zinc-100"
       )}
     >
       <Icon className="h-3 w-3" />
@@ -505,14 +506,14 @@ function FilterChip({
 function TypeBadge({ type }: { type: Flashcard["type"] }) {
   const { lang } = useLang();
   const map: Record<string, { label: string; class: string }> = {
-    vocab: { label: t("typeVocab", lang), class: "bg-stone-100 text-stone-700" },
-    "case-form": { label: t("typeForm", lang), class: "bg-violet-100 text-violet-700" },
-    verb: { label: t("typeVerb", lang), class: "bg-amber-100 text-amber-700" },
-    sentence: { label: t("typeSentence", lang), class: "bg-teal-100 text-teal-700" },
+    vocab: { label: t("typeVocab", lang), class: "bg-white/[0.06] text-zinc-300 border-white/[0.08]" },
+    "case-form": { label: t("typeForm", lang), class: "bg-violet-500/15 text-violet-300 border-violet-500/30" },
+    verb: { label: t("typeVerb", lang), class: "bg-amber-500/15 text-amber-300 border-amber-500/30" },
+    sentence: { label: t("typeSentence", lang), class: "bg-blue-500/15 text-blue-300 border-blue-500/30" },
   };
   const m = map[type] ?? map.vocab;
   return (
-    <Badge variant="secondary" className={cn("text-xs", m.class)}>
+    <Badge variant="secondary" className={cn("text-xs border", m.class)}>
       {m.label}
     </Badge>
   );
@@ -532,21 +533,21 @@ function AnswerButton({
   onClick: (a: ReviewAnswer) => void;
 }) {
   const colorMap: Record<string, string> = {
-    red: "bg-red-50 text-red-700 border-red-200 hover:bg-red-100",
-    orange: "bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100",
-    amber: "bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100",
-    emerald: "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100",
+    red: "bg-rose-500/10 text-rose-300 border-rose-500/25 hover:bg-rose-500/15 hover:border-rose-500/40 glow-error",
+    orange: "bg-orange-500/10 text-orange-300 border-orange-500/25 hover:bg-orange-500/15 hover:border-orange-500/40",
+    amber: "bg-amber-500/10 text-amber-300 border-amber-500/25 hover:bg-amber-500/15 hover:border-amber-500/40 glow-amber",
+    emerald: "bg-emerald-500/10 text-emerald-300 border-emerald-500/25 hover:bg-emerald-500/15 hover:border-emerald-500/40 glow-success",
   };
   return (
     <button
       onClick={() => onClick(answer)}
       className={cn(
-        "flex flex-col items-center gap-0.5 rounded-md border py-2 px-2 text-sm font-medium transition-colors",
+        "flex flex-col items-center gap-0.5 rounded-lg border py-2.5 px-2 text-sm font-medium transition-all hover:scale-[1.02] active:scale-[0.98] backdrop-blur-sm",
         colorMap[color]
       )}
     >
       <span>{label}</span>
-      <span className="text-[10px] opacity-70">{hint}</span>
+      <span className="text-[10px] opacity-70 font-mono">{hint}</span>
     </button>
   );
 }
@@ -561,10 +562,10 @@ function SessionHeader({
   const { lang } = useLang();
   return (
     <div>
-      <h2 className="font-serif text-2xl font-bold flex items-center gap-2 mb-1">
-        <Layers className="h-6 w-6 text-red-700" /> {t("flashcardsTitle", lang)}
+      <h2 className="font-serif text-2xl md:text-3xl font-bold flex items-center gap-2 mb-1 text-gradient-light">
+        <Layers className="h-6 w-6 text-amber-400" /> {t("flashcardsTitle", lang)}
       </h2>
-      <p className="text-sm text-stone-600 mb-3">
+      <p className="text-sm text-zinc-400 mb-3">
         {t("flashcardsDesc", lang)}
       </p>
       <div className="flex flex-wrap gap-1.5">
