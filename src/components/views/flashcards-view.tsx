@@ -22,7 +22,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { FLASHCARDS, CASES, Flashcard, SENTENCES, VOCAB } from "@/lib/russian-data";
+import { FLASHCARDS, CASES, Flashcard, SENTENCES, VOCAB, ASPECT_PAIRS } from "@/lib/russian-data";
 import { useSrs, ReviewAnswer } from "@/lib/store";
 import { HighlightText } from "@/components/shared/highlight";
 import { useLang, t } from "@/lib/i18n";
@@ -33,8 +33,8 @@ type FilterType = "due" | "all" | "vocab" | "verb" | "sentence" | "case-form";
 
 export function FlashcardsView() {
   const { lang } = useLang();
-  const { getDueCards, reviewCard, getCard, stats } = useSrs();
-  const [filter, setFilter] = useState<FilterType>("due");
+  const { getDueCards, reviewCard, getCard, stats, showTranslations } = useSrs();
+  const [filter, setFilter] = useState<FilterType>("vocab");
   const [flipped, setFlipped] = useState(false);
   const [sessionStats, setSessionStats] = useState({
     reviewed: 0,
@@ -159,6 +159,17 @@ export function FlashcardsView() {
       }
     }
     return card.back;
+  };
+
+  // Get Spanish/English translation of verb example sentences
+  const getVerbExampleEs = (card: Flashcard, which: "nsv" | "sv"): string => {
+    if (card.type !== "verb") return "";
+    const pair = ASPECT_PAIRS.find((v) => `fc-v-${v.nsv}` === card.id);
+    if (!pair) return "";
+    if (which === "nsv") {
+      return lang === "es" ? pair.exampleNsv.es : pair.exampleNsv.es;
+    }
+    return lang === "es" ? pair.exampleSv.es : pair.exampleSv.es;
   };
 
   if (cards.length === 0 || completed) {
@@ -393,13 +404,27 @@ export function FlashcardsView() {
                     {current.type === "verb" && (
                       <div className="flex items-start gap-2">
                         <Badge className="bg-amber-100 text-amber-800 border-0 text-[10px] shrink-0">НСВ</Badge>
-                        <span>{current.example}</span>
+                        <div className="flex-1">
+                          <span>{current.example}</span>
+                          {showTranslations && (
+                            <div className="text-xs text-stone-500 italic mt-0.5">
+                              {getVerbExampleEs(current, "nsv")}
+                            </div>
+                          )}
+                        </div>
                       </div>
                     )}
                     {current.type === "verb" && current.exampleSv && (
                       <div className="flex items-start gap-2">
                         <Badge className="bg-rose-100 text-rose-800 border-0 text-[10px] shrink-0">СВ</Badge>
-                        <span>{current.exampleSv}</span>
+                        <div className="flex-1">
+                          <span>{current.exampleSv}</span>
+                          {showTranslations && (
+                            <div className="text-xs text-stone-500 italic mt-0.5">
+                              {getVerbExampleEs(current, "sv")}
+                            </div>
+                          )}
+                        </div>
                       </div>
                     )}
                     {current.type !== "verb" && (

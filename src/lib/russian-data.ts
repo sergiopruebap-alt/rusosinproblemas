@@ -4562,7 +4562,7 @@ export const FLASHCARDS: Flashcard[] = (() => {
           id: `fc-${w.id}-nom`,
           front: w.nominative,
           back: w.translation,
-          hint: `Nominativo · ${w.gender === "m" ? "Masculino ♂" : w.gender === "f" ? "Femenino ♀" : w.gender === "n" ? "Neutro ⚲" : "Plural ⚥"}`,
+          hint: `Nominativo · ${w.gender === "m" ? "🔵 Masculino" : w.gender === "f" ? "🔴 Femenino" : w.gender === "n" ? "🟢 Neutro" : "🟣 Plural"}`,
           type: "vocab",
           caseId: "nominative",
           example: generateWordExample(w, "nominative"),

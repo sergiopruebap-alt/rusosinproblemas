@@ -1287,13 +1287,13 @@ export function pickReading(r: ReadingText, lang: Lang): { text: string; vocab: 
   };
 }
 
-// Gender label with symbol
+// Gender label with colored circle emoji
 export function genderLabel(gender: "m" | "f" | "n" | "pl", lang: Lang): string {
   const m: Record<string, string> = {
-    m: lang === "es" ? "Masculino ♂" : "Masculine ♂",
-    f: lang === "es" ? "Femenino ♀" : "Feminine ♀",
-    n: lang === "es" ? "Neutro ⚲" : "Neuter ⚲",
-    pl: lang === "es" ? "Plural ⚥" : "Plural ⚥",
+    m: lang === "es" ? "🔵 Masculino" : "🔵 Masculine",
+    f: lang === "es" ? "🔴 Femenino" : "🔴 Feminine",
+    n: lang === "es" ? "🟢 Neutro" : "🟢 Neuter",
+    pl: lang === "es" ? "🟣 Plural" : "🟣 Plural",
   };
   return m[gender];
 }
