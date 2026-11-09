@@ -40,7 +40,7 @@ function makeQuestions(): Question[] {
 
 export function SpellingGame() {
   const { lang } = useLang();
-  const { recordGame, showTranslations, recordMistake, inputMode } = useSrs();
+  const { recordGame, recordMistake, inputMode } = useSrs();
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
   const [idx, setIdx] = useState(0);
   const [input, setInput] = useState("");
@@ -188,13 +188,8 @@ export function SpellingGame() {
           </div>
 
           <div className="text-center py-2">
-            {showTranslations ? (
-              <div className="text-lg text-stone-700 italic mb-2">«{pickVocab(q.word, lang)}»</div>
-            ) : (
-              <div className="text-sm text-stone-400 mb-2">
-                {lang === "es" ? "Traducción oculta — activa los subtítulos para verla" : "Translation hidden — enable subtitles to see it"}
-              </div>
-            )}
+            {/* La traducción (prompt) SIEMPRE visible — es la pregunta, no una pista */}
+            <div className="text-lg text-stone-700 italic mb-2">«{pickVocab(q.word, lang)}»</div>
             <div className="text-xs text-stone-500 mb-3">
               {inputMode === "typing" ? t("typeWord", lang) : (lang === "es" ? "Elige la palabra correcta" : "Choose the correct word")}
             </div>

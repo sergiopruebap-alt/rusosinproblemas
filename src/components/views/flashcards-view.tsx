@@ -13,6 +13,7 @@ import {
   Flame,
   Trophy,
   Clock,
+  PencilLine,
 } from "lucide-react";
 import {
   Card,
@@ -40,6 +41,10 @@ export function FlashcardsView() {
     correct: 0,
   });
   const [completed, setCompleted] = useState(false);
+  // Typing challenge state (activates when reps >= 2)
+  const [typingMode, setTypingMode] = useState(false);
+  const [typedAnswer, setTypedAnswer] = useState("");
+  const [typedSubmitted, setTypedSubmitted] = useState(false);
 
   const cards = useMemo(() => {
     if (filter === "due") return getDueCards(FLASHCARDS);
@@ -62,19 +67,61 @@ export function FlashcardsView() {
       if (index + 1 >= cards.length) {
         setCompleted(true);
         setFlipped(false);
+        setTypingMode(false);
+        setTypedAnswer("");
+        setTypedSubmitted(false);
       } else {
         setIndex((i) => i + 1);
         setFlipped(false);
+        setTypingMode(false);
+        setTypedAnswer("");
+        setTypedSubmitted(false);
       }
     },
     [current, reviewCard, index, cards.length]
   );
+
+  // Submit typed answer for typing challenge
+  const submitTyped = useCallback(() => {
+    if (!current || typedSubmitted) return;
+    setTypedSubmitted(true);
+    const userAns = typedAnswer.trim().toLowerCase();
+    const correctAns = current.front.toLowerCase();
+    // For verb cards, front is "nsv / sv" — check if user typed either
+    const isCorrect = current.type === "verb"
+      ? current.front.split(" / ").some((w) => w.trim().toLowerCase() === userAns)
+      : userAns === correctAns;
+
+    if (isCorrect) {
+      reviewCard(current.id, "good");
+      setSessionStats((s) => ({ reviewed: s.reviewed + 1, correct: s.correct + 1 }));
+    } else {
+      reviewCard(current.id, "again");
+      setSessionStats((s) => ({ reviewed: s.reviewed + 1, correct: s.correct }));
+    }
+  }, [current, typedAnswer, typedSubmitted, reviewCard]);
+
+  // Continue to next card after typing challenge
+  const nextAfterTyped = useCallback(() => {
+    if (index + 1 >= cards.length) {
+      setCompleted(true);
+    } else {
+      setIndex((i) => i + 1);
+    }
+    setFlipped(false);
+    setTypingMode(false);
+    setTypedAnswer("");
+    setTypedSubmitted(false);
+  }, [index, cards.length]);
 
   const restart = () => {
     setIndex(0);
     setFlipped(false);
     setCompleted(false);
     setSessionStats({ reviewed: 0, correct: 0 });
+    setTypingMode(false);
+    setTypedAnswer("");
+    setTypedSubmitted(false);
   };
 
   const changeFilter = (f: FilterType) => {
@@ -83,6 +130,9 @@ export function FlashcardsView() {
     setFlipped(false);
     setCompleted(false);
     setSessionStats({ reviewed: 0, correct: 0 });
+    setTypingMode(false);
+    setTypedAnswer("");
+    setTypedSubmitted(false);
   };
 
   // Localize card back text
@@ -164,7 +214,15 @@ export function FlashcardsView() {
   }
 
   const cardState = current ? getCard(current.id) : undefined;
-  const progressVal = ((index + (flipped ? 1 : 0)) / cards.length) * 100;
+  const shouldTypeChallenge = cardState && cardState.reps >= 2 && current.type !== "sentence";
+  const progressVal = ((index + (flipped || typedSubmitted ? 1 : 0)) / cards.length) * 100;
+
+  // Determine if typed answer is correct
+  const typedIsCorrect = typedSubmitted && current
+    ? (current.type === "verb"
+      ? current.front.split(" / ").some((w) => w.trim().toLowerCase() === typedAnswer.trim().toLowerCase())
+      : typedAnswer.trim().toLowerCase() === current.front.toLowerCase())
+    : false;
 
   return (
     <div className="space-y-6">
@@ -207,7 +265,87 @@ export function FlashcardsView() {
         <Progress value={progressVal} className="h-1.5" />
       </div>
 
-      {/* Card */}
+      {/* TYPING CHALLENGE (when reps >= 2) */}
+      {shouldTypeChallenge && (
+        <div className="space-y-4">
+          <Card className="min-h-[280px] md:min-h-[340px] flex flex-col justify-center">
+            <CardContent className="p-6 md:p-10 text-center space-y-4">
+              <div className="flex justify-center">
+                <Badge className="bg-violet-100 text-violet-800 border-0">
+                  <PencilLine className="h-3 w-3 mr-1" /> {t("typingChallenge", lang)}
+                </Badge>
+              </div>
+              <div className="text-xs text-stone-400 italic">
+                {t("typeTheWordHint", lang)}
+              </div>
+              <div className="border-t border-stone-200 my-2 mx-auto w-12" />
+              {/* Show the back (translation) as prompt */}
+              <div className="text-2xl md:text-3xl font-medium text-red-700">
+                {getCardBack(current)}
+              </div>
+              {current.hint && (
+                <div className="text-sm text-stone-500 italic">
+                  {current.hint}
+                </div>
+              )}
+
+              {!typedSubmitted ? (
+                <>
+                  <div className="text-sm text-stone-600 mt-4">
+                    {t("typeTheWord", lang)}
+                  </div>
+                  <input
+                    type="text"
+                    value={typedAnswer}
+                    onChange={(e) => setTypedAnswer(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === "Enter" && typedAnswer.trim()) submitTyped(); }}
+                    placeholder={t("typeAnswer", lang)}
+                    className="w-full max-w-xs mx-auto block rounded-md border-2 border-stone-200 focus:border-red-400 focus:outline-none px-4 py-3 font-serif text-xl text-center"
+                    autoFocus
+                  />
+                  <Button onClick={submitTyped} disabled={!typedAnswer.trim()} className="mt-2">
+                    {t("check2", lang)}
+                  </Button>
+                </>
+              ) : (
+                <div className="space-y-3 mt-4">
+                  <div className={cn(
+                    "rounded-md p-3 border-2",
+                    typedIsCorrect ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"
+                  )}>
+                    <div className="flex items-center justify-center gap-2 mb-2">
+                      {typedIsCorrect ? (
+                        <Check className="h-5 w-5 text-emerald-600" />
+                      ) : (
+                        <X className="h-5 w-5 text-rose-600" />
+                      )}
+                      <span className={cn("font-medium", typedIsCorrect ? "text-emerald-700" : "text-rose-700")}>
+                        {typedIsCorrect ? t("correct3", lang) : t("incorrect2", lang)}
+                      </span>
+                    </div>
+                    {!typedIsCorrect && (
+                      <div className="text-sm text-stone-700">
+                        {t("correctAnswer2", lang)}: <span className="font-serif text-base text-rose-700">{current.front}</span>
+                      </div>
+                    )}
+                    {current.example && (
+                      <div className="text-xs text-stone-500 mt-2 font-serif">
+                        {current.example}
+                      </div>
+                    )}
+                  </div>
+                  <Button onClick={nextAfterTyped}>
+                    {t("continue", lang)} <ChevronRight className="h-4 w-4 ml-1" />
+                  </Button>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* NORMAL FLIP CARD (when not in typing challenge) */}
+      {!shouldTypeChallenge && (
       <div className="relative">
         <Card
           className={cn(
@@ -277,9 +415,10 @@ export function FlashcardsView() {
           </CardContent>
         </Card>
       </div>
+      )}
 
-      {/* Botones de respuesta (solo cuando está volteada) */}
-      {flipped && (
+      {/* Botones de respuesta (solo cuando está volteada y no en typing challenge) */}
+      {!shouldTypeChallenge && flipped && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           <AnswerButton answer="again" label={t("again", lang)} hint="< 1 min" color="red" onClick={handleAnswer} />
           <AnswerButton answer="hard" label={t("hard", lang)} hint="1d" color="orange" onClick={handleAnswer} />
@@ -289,7 +428,7 @@ export function FlashcardsView() {
       )}
 
       {/* Saltar */}
-      {!flipped && (
+      {!shouldTypeChallenge && !flipped && (
         <div className="flex justify-center">
           <Button
             variant="ghost"

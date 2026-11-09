@@ -21,7 +21,7 @@ function makeQuestions(): Question[] {
 }
 
 export function FillBlankGame() {
-  const { recordGame, inputMode, recordMistake } = useSrs();
+  const { recordGame, inputMode, setInputMode, recordMistake } = useSrs();
   const { lang } = useLang();
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
   const [idx, setIdx] = useState(0);
@@ -141,6 +141,33 @@ export function FillBlankGame() {
       onRestart={restart}
     >
       <div className="space-y-4">
+        {/* Mode toggle inside the game */}
+        {!selected && (
+          <div className="flex justify-end gap-1">
+            <button
+              onClick={() => setInputMode("options")}
+              className={cn(
+                "rounded-full px-3 py-1 text-xs font-medium transition-colors border",
+                inputMode === "options"
+                  ? "bg-red-700 text-white border-red-700"
+                  : "bg-white text-stone-600 border-stone-200 hover:border-red-300"
+              )}
+            >
+              {t("inputModeOptions", lang)}
+            </button>
+            <button
+              onClick={() => setInputMode("typing")}
+              className={cn(
+                "rounded-full px-3 py-1 text-xs font-medium transition-colors border",
+                inputMode === "typing"
+                  ? "bg-red-700 text-white border-red-700"
+                  : "bg-white text-stone-600 border-stone-200 hover:border-red-300"
+              )}
+            >
+              {t("inputModeTyping", lang)}
+            </button>
+          </div>
+        )}
         <div className="rounded-lg border border-stone-200 p-4 bg-white">
           <div className="flex items-center justify-between mb-3">
             <Badge variant="outline" className="text-xs">

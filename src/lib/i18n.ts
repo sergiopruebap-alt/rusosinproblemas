@@ -526,6 +526,9 @@ export const UI = {
   inputModeOptions: { es: "Opciones", en: "Options" },
   inputModeTyping: { es: "Escritura", en: "Typing" },
   typeAnswer: { es: "Escribe tu respuesta…", en: "Type your answer…" },
+  typingChallenge: { es: "Desafío de escritura", en: "Typing challenge" },
+  typeTheWord: { es: "Escribe la palabra en ruso:", en: "Type the word in Russian:" },
+  typeTheWordHint: { es: "Ya la acertaste antes — demuestra que la recuerdas", en: "You got it right before — prove you remember it" },
 
   // Mistakes section
   navMistakes: { es: "Mis errores", en: "My mistakes" },
