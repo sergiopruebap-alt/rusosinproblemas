@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FILL_BLANKS, CASES, FillBlank } from "@/lib/russian-data";
 import { HighlightEnding } from "@/components/shared/highlight";
+import { CyrillicKeyboard } from "@/components/shared/cyrillic-keyboard";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
 import { useLang, t } from "@/lib/i18n";
@@ -199,19 +200,26 @@ export function FillBlankGame() {
         </div>
 
         {inputMode === "typing" && !selected && (
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={typedAnswer}
-              onChange={(e) => setTypedAnswer(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter") submitTyped(); }}
-              placeholder={t("typeAnswer", lang)}
-              className="flex-1 rounded-md border-2 border-stone-200 focus:border-red-400 focus:outline-none px-4 py-3 font-serif text-lg"
-              autoFocus
+          <div className="space-y-2">
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={typedAnswer}
+                onChange={(e) => setTypedAnswer(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") submitTyped(); }}
+                placeholder={t("typeAnswer", lang)}
+                className="flex-1 rounded-md border-2 border-stone-200 focus:border-red-400 focus:outline-none px-4 py-3 font-serif text-lg"
+                autoFocus
+              />
+              <Button onClick={submitTyped} disabled={!typedAnswer.trim()}>
+                {t("check2", lang)}
+              </Button>
+            </div>
+            <CyrillicKeyboard
+              onInput={(ch) => setTypedAnswer((v) => v + ch)}
+              onBackspace={() => setTypedAnswer((v) => v.slice(0, -1))}
+              onEnter={() => { if (typedAnswer.trim()) submitTyped(); }}
             />
-            <Button onClick={submitTyped} disabled={!typedAnswer.trim()}>
-              {t("check2", lang)}
-            </Button>
           </div>
         )}
 

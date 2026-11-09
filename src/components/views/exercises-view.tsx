@@ -16,6 +16,7 @@ import { useLang, t } from "@/lib/i18n";
 import { caseName } from "@/lib/i18n-data";
 import { shuffle } from "@/components/games/_shared";
 import { cn } from "@/lib/utils";
+import { CyrillicKeyboard } from "@/components/shared/cyrillic-keyboard";
 
 export function ExercisesView() {
   const { lang } = useLang();
@@ -264,11 +265,19 @@ export function ExercisesView() {
             autoFocus
           />
           {!selected && (
-            <div className="flex justify-center">
-              <Button onClick={submitTyped} disabled={!typedAnswer.trim()}>
-                {t("check2", lang)}
-              </Button>
-            </div>
+            <>
+              <CyrillicKeyboard
+                onInput={(ch) => setTypedAnswer((v) => v + ch)}
+                onBackspace={() => setTypedAnswer((v) => v.slice(0, -1))}
+                onEnter={() => { if (typedAnswer.trim()) submitTyped(); }}
+                className="max-w-md mx-auto"
+              />
+              <div className="flex justify-center">
+                <Button onClick={submitTyped} disabled={!typedAnswer.trim()}>
+                  {t("check2", lang)}
+                </Button>
+              </div>
+            </>
           )}
           {selected && (
             <div className="text-center font-serif text-base">

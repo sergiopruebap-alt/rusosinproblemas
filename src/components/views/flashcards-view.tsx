@@ -25,6 +25,7 @@ import { Progress } from "@/components/ui/progress";
 import { FLASHCARDS, CASES, Flashcard, SENTENCES, VOCAB, ASPECT_PAIRS } from "@/lib/russian-data";
 import { useSrs, ReviewAnswer } from "@/lib/store";
 import { HighlightText } from "@/components/shared/highlight";
+import { CyrillicKeyboard } from "@/components/shared/cyrillic-keyboard";
 import { useLang, t } from "@/lib/i18n";
 import { pickSentence, pickVocab, pickAspect, CASES_EN } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
@@ -314,9 +315,12 @@ export function FlashcardsView() {
                     className="w-full max-w-xs mx-auto block rounded-md border-2 border-stone-200 focus:border-red-400 focus:outline-none px-4 py-3 font-serif text-xl text-center"
                     autoFocus
                   />
-                  <Button onClick={submitTyped} disabled={!typedAnswer.trim()} className="mt-2">
-                    {t("check2", lang)}
-                  </Button>
+                  <CyrillicKeyboard
+                    onInput={(ch) => setTypedAnswer((v) => v + ch)}
+                    onBackspace={() => setTypedAnswer((v) => v.slice(0, -1))}
+                    onEnter={() => { if (typedAnswer.trim()) submitTyped(); }}
+                    className="max-w-md mx-auto mt-2"
+                  />
                 </>
               ) : (
                 <div className="space-y-3 mt-4">

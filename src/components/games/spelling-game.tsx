@@ -9,6 +9,7 @@ import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
 import { useLang, t } from "@/lib/i18n";
 import { pickVocab, categoryLabel, genderLabel } from "@/lib/i18n-data";
+import { CyrillicKeyboard } from "@/components/shared/cyrillic-keyboard";
 import { cn } from "@/lib/utils";
 
 interface Question {
@@ -257,21 +258,29 @@ export function SpellingGame() {
 
             {/* Input (typing mode) */}
             {effectiveMode === "typing" && !submitted && (
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter" && input.trim()) submitTyped(); }}
-                disabled={submitted}
-                placeholder={t("typeHere", lang)}
-                className={cn(
-                  "w-full max-w-xs mx-auto block rounded-md border-2 px-4 py-3 font-serif text-xl text-center transition-all",
-                  !submitted && "border-stone-200 focus:border-red-400 focus:outline-none",
-                  submitted && isCorrect && "border-emerald-400 bg-emerald-50 text-emerald-800",
-                  submitted && !isCorrect && "border-rose-400 bg-rose-50 text-rose-800",
-                )}
-                autoFocus
-              />
+              <>
+                <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === "Enter" && input.trim()) submitTyped(); }}
+                  disabled={submitted}
+                  placeholder={t("typeHere", lang)}
+                  className={cn(
+                    "w-full max-w-xs mx-auto block rounded-md border-2 px-4 py-3 font-serif text-xl text-center transition-all",
+                    !submitted && "border-stone-200 focus:border-red-400 focus:outline-none",
+                    submitted && isCorrect && "border-emerald-400 bg-emerald-50 text-emerald-800",
+                    submitted && !isCorrect && "border-rose-400 bg-rose-50 text-rose-800",
+                  )}
+                  autoFocus
+                />
+                <CyrillicKeyboard
+                  onInput={(ch) => setInput((v) => v + ch)}
+                  onBackspace={() => setInput((v) => v.slice(0, -1))}
+                  onEnter={() => { if (input.trim()) submitTyped(); }}
+                  className="max-w-md mx-auto mt-3"
+                />
+              </>
             )}
 
             {/* Options (options mode) */}
