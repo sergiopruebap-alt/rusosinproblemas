@@ -16,24 +16,26 @@ interface Question {
   word: VocabWord;
   options: string[];     // for options mode
   forceTyping: boolean;  // progressive difficulty: force typing after 2+ correct
+  hideLetterHints: boolean; // level 3+: no letter hints
 }
 
 const TOTAL = 20;
 
 function makeQuestions(cards: Record<string, any>): Question[] {
   // Priorizar palabras que se han repasado en flashcards (tienen card state)
-  // Ordenar: primero las repasadas (por reps descendente), luego las nuevas
+  // Ordenar: PRIMERO las palabras que se están aprendiendo en flashcards (reps 1-3)
+  // luego las dominadas (reps >= 4, para reforzar), luego las nuevas (reps 0)
   const sorted = [...VOCAB].sort((a, b) => {
     const aCard = cards[`fc-${a.id}-nom`];
     const bCard = cards[`fc-${b.id}-nom`];
     const aReps = aCard?.reps ?? 0;
     const bReps = bCard?.reps ?? 0;
-    // Palabras con reps entre 1 y 3 = prioritarias (en proceso de aprendizaje)
-    // Palabras con reps 0 = nuevas (también importantes)
-    // Palabras con reps > 3 = ya dominadas (menos prioritarias)
-    const aPriority = aReps >= 1 && aReps <= 3 ? 2 : aReps === 0 ? 1 : 0;
-    const bPriority = bReps >= 1 && bReps <= 3 ? 2 : bReps === 0 ? 1 : 0;
-    return bPriority - aPriority;
+    // Priority: words being learned (1-3) > mastered (4+, reinforce) > new (0)
+    const aPriority = aReps >= 1 && aReps <= 3 ? 3 : aReps >= 4 ? 2 : 1;
+    const bPriority = bReps >= 1 && bReps <= 3 ? 3 : bReps >= 4 ? 2 : 1;
+    if (bPriority !== aPriority) return bPriority - aPriority;
+    // Within same priority, prefer higher reps first (more familiar = more ready for writing)
+    return bReps - aReps;
   });
 
   return shuffle(sorted)
@@ -41,8 +43,12 @@ function makeQuestions(cards: Record<string, any>): Question[] {
     .map((w) => {
       const card = cards[`fc-${w.id}-nom`];
       const reps = card?.reps ?? 0;
-      // Progressive difficulty: if reps >= 2, force typing mode
+      // Progressive difficulty matching flashcard recall levels:
+      // reps 0-1: options mode (recognition)
+      // reps 2-3: force typing with letter hints
+      // reps >= 4: force typing WITHOUT letter hints (full mastery)
       const forceTyping = reps >= 2;
+      const hideLetterHints = reps >= 4;
 
       // Generate options (correct + 3 distractors)
       const distractors = shuffle(
@@ -54,6 +60,7 @@ function makeQuestions(cards: Record<string, any>): Question[] {
         word: w,
         options: shuffle([w.nominative, ...distractors]),
         forceTyping,
+        hideLetterHints,
       };
     });
 }
@@ -249,10 +256,16 @@ export function SpellingGame() {
               {effectiveMode === "typing" ? t("typeWord", lang) : (lang === "es" ? "Elige la palabra correcta" : "Choose the correct word")}
             </div>
 
-            {/* Letter hint display (typing mode only) */}
-            {effectiveMode === "typing" && (
+            {/* Letter hint display (typing mode only, NOT in mastered mode) */}
+            {effectiveMode === "typing" && !q.hideLetterHints && (
               <div className="font-serif text-3xl font-bold tracking-wider mb-4 min-h-[3rem] flex items-center justify-center text-zinc-100">
                 {displayWord}
+              </div>
+            )}
+            {/* Mastered mode: show letter count but NOT the hints */}
+            {effectiveMode === "typing" && q.hideLetterHints && !submitted && (
+              <div className="text-sm text-zinc-500 mb-4">
+                {target.length} {t("lettersHint", lang)}
               </div>
             )}
 
@@ -324,9 +337,12 @@ export function SpellingGame() {
           <div className="flex justify-center gap-2">
             {effectiveMode === "typing" && (
               <>
-                <Button variant="outline" size="sm" onClick={revealLetter} disabled={revealed.length >= target.length} className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:border-amber-500/30 hover:text-amber-300">
-                  <Lightbulb className="h-3.5 w-3.5 mr-1" /> {t("revealLetter", lang)} ({revealed.length}/{target.length})
-                </Button>
+                {/* Only show reveal letter button if NOT in mastered mode */}
+                {!q.hideLetterHints && (
+                  <Button variant="outline" size="sm" onClick={revealLetter} disabled={revealed.length >= target.length} className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:border-amber-500/30 hover:text-amber-300">
+                    <Lightbulb className="h-3.5 w-3.5 mr-1" /> {t("revealLetter", lang)} ({revealed.length}/{target.length})
+                  </Button>
+                )}
                 <Button onClick={submitTyped} disabled={!input.trim()} className="btn-amber border-transparent">
                   {t("check2", lang)}
                 </Button>

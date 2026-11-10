@@ -226,7 +226,16 @@ export function FlashcardsView() {
   }
 
   const cardState = current ? getCard(current.id) : undefined;
-  const shouldTypeChallenge = cardState && cardState.reps >= 2 && current.type !== "sentence";
+  // PROGRESSIVE ACTIVE RECALL SYSTEM
+  // Level 0 (reps=0, new): Show front (RU) → flip → see translation → rate
+  // Level 1 (reps=1, seen): Show front (RU) → flip → see translation + multiple choice quiz → rate
+  // Level 2 (reps=2, familiar): Show translation → TYPE the Russian word (full recall)
+  // Level 3 (reps>=3, mastered): Show translation → TYPE the Russian word + example sentence (no hints)
+  const reps = cardState?.reps ?? 0;
+  const recallLevel = reps === 0 ? 0 : reps === 1 ? 1 : reps >= 3 ? 3 : 2;
+  const shouldTypeChallenge = recallLevel >= 2 && current.type !== "sentence";
+  const shouldMultipleChoice = recallLevel === 1 && current.type !== "sentence" && !flipped;
+  const isMasteredMode = recallLevel >= 3;
   const progressVal = ((index + (flipped || typedSubmitted ? 1 : 0)) / cards.length) * 100;
 
   // Determine if typed answer is correct
@@ -277,27 +286,53 @@ export function FlashcardsView() {
         <Progress value={progressVal} className="h-1.5 progress-premium bg-white/[0.06]" />
       </div>
 
-      {/* TYPING CHALLENGE (when reps >= 2) */}
+      {/* TYPING CHALLENGE (Level 2+: active recall by typing) */}
       {shouldTypeChallenge && (
         <div className="space-y-4 animate-slide-up">
+          {/* Recall level indicator */}
+          <div className="flex justify-center gap-1.5">
+            {[0, 1, 2, 3].map((lvl) => (
+              <div
+                key={lvl}
+                className={cn(
+                  "h-1.5 rounded-full transition-all",
+                  lvl <= recallLevel ? "w-8 bg-amber-400" : "w-4 bg-white/10"
+                )}
+              />
+            ))}
+          </div>
           <Card className="min-h-[280px] md:min-h-[340px] flex flex-col justify-center glass-elevated border-white/[0.08] gradient-border glow-soft">
             <CardContent className="p-6 md:p-10 text-center space-y-4">
-              <div className="flex justify-center">
+              <div className="flex justify-center gap-2">
                 <Badge className="bg-violet-500/15 text-violet-300 border border-violet-500/30 hover:bg-violet-500/15">
                   <PencilLine className="h-3 w-3 mr-1" /> {t("typingChallenge", lang)}
                 </Badge>
+                {isMasteredMode && (
+                  <Badge className="bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/15">
+                    ★ {lang === "es" ? "Dominada" : "Mastered"}
+                  </Badge>
+                )}
               </div>
               <div className="text-xs text-zinc-500 italic">
-                {t("typeTheWordHint", lang)}
+                {isMasteredMode
+                  ? (lang === "es" ? "Escribe la palabra SIN pistas — ya la dominas" : "Type the word WITHOUT hints — you've mastered it")
+                  : t("typeTheWordHint", lang)}
               </div>
               <div className="divider-gradient my-2 mx-auto w-12" />
               {/* Show the back (translation) as prompt */}
               <div className="text-2xl md:text-3xl font-medium text-gradient-amber">
                 {getCardBack(current)}
               </div>
-              {current.hint && (
+              {/* Show hint only at level 2, NOT at level 3 (mastered) */}
+              {!isMasteredMode && current.hint && (
                 <div className="text-sm text-zinc-500 italic">
                   {current.hint}
+                </div>
+              )}
+              {/* Show letter hints only at level 2, NOT at level 3 */}
+              {!isMasteredMode && (
+                <div className="font-serif text-lg text-zinc-600 tracking-widest">
+                  {current.front.split("").map((_, i) => "_ ").join("")} ({current.front.length} {t("lettersHint", lang)})
                 </div>
               )}
 
@@ -359,9 +394,21 @@ export function FlashcardsView() {
         </div>
       )}
 
-      {/* NORMAL FLIP CARD (when not in typing challenge) */}
+      {/* NORMAL FLIP CARD (Level 0-1: recognition) */}
       {!shouldTypeChallenge && (
       <div className="relative animate-scale-in">
+        {/* Recall level indicator */}
+        <div className="flex justify-center gap-1.5 mb-2">
+          {[0, 1, 2, 3].map((lvl) => (
+            <div
+              key={lvl}
+              className={cn(
+                "h-1.5 rounded-full transition-all",
+                lvl <= recallLevel ? "w-8 bg-amber-400" : "w-4 bg-white/10"
+              )}
+            />
+          ))}
+        </div>
         <Card
           className={cn(
             "cursor-pointer select-none transition-all duration-300 min-h-[280px] md:min-h-[340px] flex flex-col justify-center glass-elevated border-white/[0.08] gradient-border",
@@ -391,6 +438,13 @@ export function FlashcardsView() {
                     <span>{t("reps", lang)}: <span className="text-amber-300 font-semibold">{cardState.reps}</span></span>
                     <span className="text-zinc-700">·</span>
                     <span>{t("nextReview", lang)}: <span className="text-zinc-300">{formatDue(cardState.due, lang)}</span></span>
+                    <span className="text-zinc-700">·</span>
+                    <span className="text-amber-300/70">
+                      {recallLevel === 0 ? (lang === "es" ? "Nivel: Nuevo" : "Level: New")
+                        : recallLevel === 1 ? (lang === "es" ? "Nivel: Visto" : "Level: Seen")
+                        : recallLevel === 2 ? (lang === "es" ? "Nivel: Familiar" : "Level: Familiar")
+                        : (lang === "es" ? "Nivel: Dominado" : "Level: Mastered")}
+                    </span>
                   </div>
                 )}
               </div>
