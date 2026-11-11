@@ -586,7 +586,7 @@ export const UI = {
   mistakeCount: { es: "errores", en: "mistakes" },
   yourAnswer: { es: "Tu respuesta", en: "Your answer" },
   correctAnswer2: { es: "Respuesta correcta", en: "Correct answer" },
-  reviewed: { es: "repasado", en: "reviewed" },
+  reviewedMistake: { es: "repasado", en: "reviewed" },
   pending2: { es: "pendiente", en: "pending" },
 
   // Spelling game

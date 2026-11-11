@@ -1478,28 +1478,16 @@ export const ASPECT_PAIRS_EN: Record<string, {
     exampleSv: "The boy ran after the ball.",
   },
   // === New aspect pairs from Дорога в Россию ===
-  "звонить": { translation: "call (by phone)", exampleNsv: "I call home every day.", exampleSv: "Yesterday I called mom." },
-  "спрашивать": { translation: "ask", exampleNsv: "The student asks the teacher.", exampleSv: "I asked a passerby for directions." },
-  "отвечать": { translation: "answer", exampleNsv: "The student answers the question.", exampleSv: "He answered correctly." },
-  "помогать": { translation: "help", exampleNsv: "Mom helps the children.", exampleSv: "A friend helped me with the task." },
-  "рассказывать": { translation: "tell / narrate", exampleNsv: "Grandma tells a fairy tale.", exampleSv: "He told us the news." },
-  "показывать": { translation: "show", exampleNsv: "The teacher shows the map.", exampleSv: "Please show your tickets." },
+  // (Note: звонить, спрашивать, отвечать, помогать, рассказывать, показывать,
+  //  думать, понимать, забывать, встречать, приглашать, дарить, фотографировать,
+  //  опаздывать, вставать, заниматься, интересоваться, гордиться, советовать,
+  //  поздравлять, выступать, танцевать are already defined above with richer examples.)
   "думать": { translation: "think", exampleNsv: "I think about you.", exampleSv: "I thought and decided." },
-  "понимать": { translation: "understand", exampleNsv: "I understand Russian.", exampleSv: "Finally I understood the rule." },
-  "забывать": { translation: "forget", exampleNsv: "I often forget words.", exampleSv: "I forgot the book at home." },
-  "встречать": { translation: "meet / encounter", exampleNsv: "I meet a friend at the cafe.", exampleSv: "We met in the park." },
-  "приглашать": { translation: "invite", exampleNsv: "I invite friends over.", exampleSv: "Anton invited us to the circus." },
-  "дарить": { translation: "give as a gift", exampleNsv: "I give mom flowers.", exampleSv: "He gave her a dog." },
-  "фотографировать": { translation: "photograph", exampleNsv: "The tourist photographs the city.", exampleSv: "I photographed the monument." },
-  "опаздывать": { translation: "be late", exampleNsv: "The student is late for class.", exampleSv: "John was late for class." },
   "вставать": { translation: "get up / stand up", exampleNsv: "I get up early in the morning.", exampleSv: "I got up at 7 o'clock." },
   "заниматься": { translation: "study / exercise", exampleNsv: "I exercise.", exampleSv: "He took up music." },
   "интересоваться": { translation: "be interested in", exampleNsv: "I am interested in music.", exampleSv: "He became interested in history." },
   "гордиться": { translation: "be proud of", exampleNsv: "I am proud of my son.", exampleSv: "Mom was proud of the children." },
-  "советовать": { translation: "advise", exampleNsv: "The teacher advises reading books.", exampleSv: "What do you advise?" },
   "поздравлять": { translation: "congratulate", exampleNsv: "I congratulate you on your birthday!", exampleSv: "Klara congratulated Anna." },
-  "выступать": { translation: "perform / speak", exampleNsv: "The poet performs at the evening.", exampleSv: "The singer performed at the concert." },
-  "танцевать": { translation: "dance", exampleNsv: "Young people dance at the disco.", exampleSv: "We danced a bit and rested." },
   // === New verbs from the «Глаголы» (1000 verbs) book ===
   "продавать": { translation: "sell", exampleNsv: "The shop sells bread.", exampleSv: "I sold the car." },
   "возвращать": { translation: "return / give back", exampleNsv: "I return the book to the library.", exampleSv: "I returned the book to my friend." },
@@ -2334,7 +2322,7 @@ export const GRAMMAR_SECTIONS_EN: Record<string, {
   content: {
     subtitle: string;
     explanation: string;
-    examples: { en: string }[];
+    examples?: { en: string }[]; // optional when block has only a table
     table?: {
       headers: string[];
       rows: string[][];
@@ -2602,7 +2590,7 @@ export function pickGrammar(g: GrammarSection, lang: Lang): {
       content: g.content.map((c) => ({
         subtitle: c.subtitle,
         explanation: c.explanation,
-        examples: c.examples.map((e) => ({ ru: e.ru, lang: e.es })),
+        examples: (c.examples ?? []).map((e) => ({ ru: e.ru, lang: e.es })),
         table: c.table,
       })),
     };
@@ -2614,7 +2602,7 @@ export function pickGrammar(g: GrammarSection, lang: Lang): {
       content: g.content.map((c) => ({
         subtitle: c.subtitle,
         explanation: c.explanation,
-        examples: c.examples.map((e) => ({ ru: e.ru, lang: e.es })),
+        examples: (c.examples ?? []).map((e) => ({ ru: e.ru, lang: e.es })),
         table: c.table,
       })),
     };
@@ -2624,8 +2612,8 @@ export function pickGrammar(g: GrammarSection, lang: Lang): {
     content: en.content.map((c, i) => ({
       subtitle: c.subtitle,
       explanation: c.explanation,
-      examples: c.examples.map((e, j) => ({
-        ru: g.content[i]?.examples[j]?.ru ?? "",
+      examples: (c.examples ?? []).map((e, j) => ({
+        ru: g.content[i]?.examples?.[j]?.ru ?? "",
         lang: e.en,
       })),
       table: c.table,

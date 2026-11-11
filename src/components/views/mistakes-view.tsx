@@ -219,7 +219,7 @@ export function MistakesView() {
       {/* Filters */}
       <div className="flex gap-2">
         <FilterChip active={filter === "pending"} onClick={() => setFilter("pending")} label={`${t("pending2", lang)} (${pendingCount})`} />
-        <FilterChip active={filter === "reviewed"} onClick={() => setFilter("reviewed")} label={`${t("reviewed", lang)} (${reviewedCount})`} />
+        <FilterChip active={filter === "reviewed"} onClick={() => setFilter("reviewed")} label={`${t("reviewedMistake", lang)} (${reviewedCount})`} />
         <FilterChip active={filter === "all"} onClick={() => setFilter("all")} label={`${lang === "es" ? "Todos" : "All"} (${mistakes.length})`} />
       </div>
 
@@ -248,7 +248,7 @@ export function MistakesView() {
                         : "bg-rose-500/10 text-rose-400 border-rose-500/30"
                     )}
                   >
-                    {m.reviewed ? t("reviewed", lang) : t("pending2", lang)}
+                    {m.reviewed ? t("reviewedMistake", lang) : t("pending2", lang)}
                   </Badge>
                 </div>
                 <div className="grid grid-cols-2 gap-3 text-sm">

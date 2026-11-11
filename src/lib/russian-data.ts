@@ -6824,7 +6824,7 @@ export interface GrammarSection {
   content: {
     subtitle: string;
     explanation: string;
-    examples: { ru: string; es: string }[];
+    examples?: { ru: string; es: string }[]; // optional when block has only a table
     table?: {
       headers: string[];
       rows: string[][];

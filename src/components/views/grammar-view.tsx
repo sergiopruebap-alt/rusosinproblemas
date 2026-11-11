@@ -124,7 +124,7 @@ export function GrammarView() {
                 const blocks = section.content.length;
                 const tables = section.content.filter((c) => c.table).length;
                 const examples = section.content.reduce(
-                  (acc, c) => acc + c.examples.length,
+                  (acc, c) => acc + (c.examples?.length ?? 0),
                   0
                 );
                 return (
