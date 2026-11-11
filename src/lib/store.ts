@@ -57,6 +57,16 @@ interface SrsState {
   // errores registrados
   mistakes: Mistake[];
 
+  // ====== CURRICULUM / LECCIONES ======
+  // Progreso por lección: actividades completadas + nota del mini-examen
+  lessonProgress: Record<string, {
+    completedActivities: string[]; // ["theory", "vocab", "game", "reading", "exercises", "exam"]
+    examScore?: number;            // 0..100 (porcentaje del mini-examen)
+    passed: boolean;               // true si examScore >= 80
+    startedAt?: number;
+    completedAt?: number;
+  }>;
+
   // acciones
   reviewCard: (id: string, answer: ReviewAnswer) => CardState;
   resetCard: (id: string) => void;
@@ -75,6 +85,11 @@ interface SrsState {
   markMistakeReviewed: (id: string, correct: boolean) => void;
   clearMistakes: () => void;
   clearReviewedMistakes: () => void;
+  // lecciones
+  completeLessonActivity: (lessonId: string, activity: string) => void;
+  setLessonExamScore: (lessonId: string, scorePct: number, passThreshold: number) => void;
+  isLessonUnlocked: (lessonId: string, allLessonIds: string[]) => boolean;
+  resetCurriculum: () => void;
   // exportar/importar progreso (backup)
   exportProgress: () => string;
   importProgress: (json: string) => boolean;
@@ -117,6 +132,7 @@ export const useSrs = create<SrsState>()(
       showTranslations: false,
       inputMode: "options",
       mistakes: [],
+      lessonProgress: {},
 
       reviewCard: (id, answer) => {
         const state = get();
@@ -252,6 +268,65 @@ export const useSrs = create<SrsState>()(
         set({ mistakes: state.mistakes.filter((mk) => !mk.reviewed) });
       },
 
+      // ====== CURRICULUM / LECCIONES ======
+      completeLessonActivity: (lessonId, activity) => {
+        const state = get();
+        const prev = state.lessonProgress[lessonId] ?? {
+          completedActivities: [],
+          passed: false,
+          startedAt: NOW(),
+        };
+        if (prev.completedActivities.includes(activity)) return;
+        set({
+          lessonProgress: {
+            ...state.lessonProgress,
+            [lessonId]: {
+              ...prev,
+              completedActivities: [...prev.completedActivities, activity],
+              startedAt: prev.startedAt ?? NOW(),
+            },
+          },
+        });
+      },
+
+      setLessonExamScore: (lessonId, scorePct, passThreshold) => {
+        const state = get();
+        const prev = state.lessonProgress[lessonId] ?? {
+          completedActivities: [],
+          passed: false,
+          startedAt: NOW(),
+        };
+        const passed = scorePct >= passThreshold;
+        const allActivities = Array.from(new Set([...prev.completedActivities, "exam"]));
+        set({
+          lessonProgress: {
+            ...state.lessonProgress,
+            [lessonId]: {
+              ...prev,
+              completedActivities: allActivities,
+              examScore: scorePct,
+              passed,
+              completedAt: passed ? NOW() : prev.completedAt,
+            },
+          },
+        });
+      },
+
+      isLessonUnlocked: (lessonId, allLessonIds) => {
+        const state = get();
+        const idx = allLessonIds.indexOf(lessonId);
+        if (idx <= 0) return true; // primera lección siempre desbloqueada
+        const prevId = allLessonIds[idx - 1];
+        const prev = state.lessonProgress[prevId];
+        return !!prev && prev.passed;
+      },
+
+      resetCurriculum: () => {
+        const state = get();
+        set({ lessonProgress: {} });
+        void state;
+      },
+
       // Exportar progreso como JSON
       exportProgress: () => {
         const state = get();
@@ -262,6 +337,7 @@ export const useSrs = create<SrsState>()(
           stats: state.stats,
           gameRecords: state.gameRecords,
           mistakes: state.mistakes,
+          lessonProgress: state.lessonProgress,
           showTranslations: state.showTranslations,
           inputMode: state.inputMode,
         };
@@ -280,6 +356,7 @@ export const useSrs = create<SrsState>()(
             },
             gameRecords: data.gameRecords ?? {},
             mistakes: data.mistakes ?? [],
+            lessonProgress: data.lessonProgress ?? {},
             showTranslations: data.showTranslations ?? false,
             inputMode: data.inputMode ?? "options",
           });
@@ -301,6 +378,7 @@ export const useSrs = create<SrsState>()(
           },
           gameRecords: {},
           mistakes: [],
+          lessonProgress: {},
         });
       },
     }),

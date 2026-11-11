@@ -58,12 +58,16 @@ import { SpellingGame } from "@/components/games/spelling-game";
 import { GrammarGame } from "@/components/games/grammar-game";
 import { MemoryGame } from "@/components/games/memory-game";
 import { LearningPathView } from "@/components/views/learning-path-view";
+import { CurriculumView } from "@/components/views/curriculum-view";
+import { LessonView } from "@/components/views/lesson-view";
 import { MistakesView } from "@/components/views/mistakes-view";
 import { ExercisesView } from "@/components/views/exercises-view";
 import { ProgressCircle } from "@/components/shared/progress-circle";
 
 type ViewId =
   | "home"
+  | "curriculum"
+  | "lesson"
   | "theory"
   | "aspects"
   | "grammar"
@@ -105,9 +109,10 @@ const GAME_ITEMS: NavItem[] = [
 ];
 
 export default function RusoApp() {
-  const [view, setView] = useState<ViewId>("home");
+  const [view, setView] = useState<ViewId>("curriculum");
   const [selectedCaseId, setSelectedCaseId] = useState<string>(CASES[0].id);
   const [selectedStageId, setSelectedStageId] = useState<number>(1);
+  const [selectedLessonId, setSelectedLessonId] = useState<string>("a1-l1");
   const hydrated = useHydratedStore();
   const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, exportProgress, importProgress } = useSrs();
   const { theme, setTheme } = useTheme();
@@ -124,6 +129,25 @@ export default function RusoApp() {
   const goToStage = (stageId: number) => {
     setSelectedStageId(stageId);
     setView("memory-game");
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const goToLesson = (lessonId: string) => {
+    setSelectedLessonId(lessonId);
+    setView("lesson");
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  // Navigate from lesson view to an activity view, then back to lesson
+  const navigateFromLesson = (targetView: string, payload?: any) => {
+    if (payload?.caseId) setSelectedCaseId(payload.caseId);
+    if (payload?.stageId) setSelectedStageId(payload.stageId);
+    // For lesson-driven navigation, we cast to ViewId
+    setView(targetView as ViewId);
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -242,10 +266,10 @@ export default function RusoApp() {
         <aside className="lg:w-72 lg:shrink-0 border-b lg:border-b-0 lg:border-r border-white/[0.06] glass">
           <nav className="lg:sticky lg:top-16 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto p-3 space-y-1">
             <NavButton
-              active={view === "home"}
-              onClick={() => goTo("home")}
+              active={view === "curriculum"}
+              onClick={() => goTo("curriculum")}
               icon={Home}
-              label={t("navHome", lang)}
+              label={lang === "es" ? "Ruta TRKI" : "TRKI Path"}
             />
 
             <Accordion type="multiple" defaultValue={["theory-acc"]}>
@@ -410,6 +434,15 @@ export default function RusoApp() {
         {/* Main */}
         <main className="flex-1 min-w-0 px-4 py-6 lg:px-8 lg:py-8 max-w-5xl mx-auto w-full animate-fade-in">
           {view === "home" && <HomeView onNavigate={goTo} />}
+          {view === "curriculum" && <CurriculumView onLaunchLesson={goToLesson} />}
+          {view === "lesson" && (
+            <LessonView
+              lessonId={selectedLessonId}
+              onExit={() => goTo("curriculum")}
+              onNavigate={navigateFromLesson}
+              onNextLesson={goToLesson}
+            />
+          )}
           {view === "theory" && (
             <TheoryView caseId={selectedCaseId} onSelectCase={(c) => goTo("theory", c)} />
           )}
