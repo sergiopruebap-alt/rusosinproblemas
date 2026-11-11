@@ -36,6 +36,38 @@ export interface CaseTheory {
   triggerVerbs: { infinitive: string; translation: string }[];
   triggerPrepositions?: string[];
   exampleSentences: { ru: string; es: string; highlight: string[] }[];
+
+  // Tabla de terminaciones de adjetivos en este caso
+  adjectiveEndings?: {
+    type: string; // "hard masc", "soft masc", "hard fem", ...
+    singular: string; // patrón de terminación
+    exampleAdj: string; // adjetivo de ejemplo (p. ej. "новый")
+    exampleNoun: string; // sustantivo de ejemplo (p. ej. "дом")
+    combined: string; // forma combinada (p. ej. "новому дому")
+  }[];
+
+  // Tabla de pronombres (personales + posesivos)
+  pronounTable?: {
+    type: string; // "Personal" o "Possessive"
+    pronoun: string; // "я", "ты", "он", etc.
+    form: string; // forma declinada en este caso
+    translation: string; // traducción al español
+  }[];
+
+  // Reglas especiales, excepciones y particularidades
+  specialRules?: {
+    titleEs: string; // título de la regla en español
+    explanationEs: string; // explicación detallada
+    examples: string[]; // palabras o frases de ejemplo
+  }[];
+
+  // Pronombre demostrativo este en este caso
+  demonstrative?: {
+    masculine: string;
+    feminine: string;
+    neuter: string;
+    plural: string;
+  };
 }
 
 export const CASES: CaseTheory[] = [
@@ -100,6 +132,67 @@ export const CASES: CaseTheory[] = [
       { ru: "Мой брат работает в банке.", es: "Mi hermano trabaja en un banco.", highlight: ["брат"] },
       { ru: "Это новая книга.", es: "Este es un libro nuevo.", highlight: ["Это", "книга"] },
       { ru: "Преподаватель объясняет правило.", es: "El profesor explica la regla.", highlight: ["Преподаватель"] },
+    ],
+    adjectiveEndings: [
+      { type: "Masc duro (ый/ой)", singular: "-ый / -ой", exampleAdj: "новый", exampleNoun: "дом", combined: "новый дом" },
+      { type: "Masc blando (ий)", singular: "-ий", exampleAdj: "синий", exampleNoun: "карандаш", combined: "синий карандаш" },
+      { type: "Fem duro (ая)", singular: "-ая", exampleAdj: "новая", exampleNoun: "книга", combined: "новая книга" },
+      { type: "Fem blanda (яя)", singular: "-яя", exampleAdj: "синяя", exampleNoun: "дверь", combined: "синяя дверь" },
+      { type: "Neutro duro (ое)", singular: "-ое", exampleAdj: "новое", exampleNoun: "окно", combined: "новое окно" },
+      { type: "Neutro blando (ее)", singular: "-ее", exampleAdj: "синее", exampleNoun: "море", combined: "синее море" },
+      { type: "Plural duro (ые)", singular: "-ые", exampleAdj: "новые", exampleNoun: "книги", combined: "новые книги" },
+      { type: "Plural blando (ие)", singular: "-ие", exampleAdj: "большие", exampleNoun: "моря", combined: "большие моря" },
+    ],
+    pronounTable: [
+      { type: "Personal", pronoun: "я", form: "я", translation: "yo" },
+      { type: "Personal", pronoun: "ты", form: "ты", translation: "tú" },
+      { type: "Personal", pronoun: "он", form: "он", translation: "él" },
+      { type: "Personal", pronoun: "она", form: "она", translation: "ella" },
+      { type: "Personal", pronoun: "оно", form: "оно", translation: "ello" },
+      { type: "Personal", pronoun: "мы", form: "мы", translation: "nosotros" },
+      { type: "Personal", pronoun: "вы", form: "вы", translation: "ustedes / vosotros" },
+      { type: "Personal", pronoun: "они", form: "они", translation: "ellos" },
+      { type: "Posesivo", pronoun: "мой / моя", form: "мой / моя", translation: "mi" },
+      { type: "Posesivo", pronoun: "твой / твоя", form: "твой / твоя", translation: "tu" },
+      { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de él)" },
+      { type: "Posesivo", pronoun: "её", form: "её", translation: "su (de ella)" },
+      { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de ello)" },
+      { type: "Posesivo", pronoun: "наш / наша", form: "наш / наша", translation: "nuestro / nuestra" },
+      { type: "Posesivo", pronoun: "ваш / ваша", form: "ваш / ваша", translation: "vuestro / su (formal)" },
+      { type: "Posesivo", pronoun: "их", form: "их", translation: "su (de ellos)" },
+    ],
+    demonstrative: { masculine: "этот", feminine: "эта", neuter: "это", plural: "эти" },
+    specialRules: [
+      {
+        titleEs: "La única terminación común a varios géneros es ь",
+        explanationEs:
+          "El signo suave ь aparece en sustantivos masculinos y femeninos. Para saber el género, hay que consultar el diccionario: словарь es masculino, тетрадь es femenino.",
+        examples: ["словарь (m)", "тетрадь (f)", "дверь (f)", "рубль (m)"],
+      },
+      {
+        titleEs: "Excepciones de género con terminación femenina",
+        explanationEs:
+          "Algunos sustantivos masculinos terminan en -а/-я (forma típicamente femenina): дедушка y дядя son masculinos aunque acaben en -а.",
+        examples: ["дедушка (m)", "дядя (m)", "мужчина (m)", "юноша (m)"],
+      },
+      {
+        titleEs: "Regla ortográfica: и en vez de ы",
+        explanationEs:
+          "Tras las consonantes г, к, х, ж, ч, ш, щ nunca se escribe ы; se escribe и. Por eso el plural de врач es врачи, no врачы.",
+        examples: ["врач → врачи", "карандаш → карандаши", "нож → ножи"],
+      },
+      {
+        titleEs: "Concordancia del adjetivo y del posesivo",
+        explanationEs:
+          "Los adjetivos, pronombres posesivos y demostrativos concuerdan con el sustantivo en género, número y caso: новый дом (m), новая книга (f), новое окно (n), новые книги (pl).",
+        examples: ["новый дом", "новая книга", "новое окно", "новые книги"],
+      },
+      {
+        titleEs: "Plurales irregulares muy frecuentes",
+        explanationEs:
+          "Algunos sustantivos forman el plural de manera irregular (no añaden -ы/-и): друг → друзья, брат → братья, сын → сыновья, дерево → деревья, ребёнок → дети, человек → люди.",
+        examples: ["друг → друзья", "брат → братья", "сын → сыновья", "ребёнок → дети", "человек → люди"],
+      },
     ],
   },
 
@@ -203,6 +296,85 @@ export const CASES: CaseTheory[] = [
       { ru: "Цвет книги — красный.", es: "El color del libro es rojo.", highlight: ["книги"] },
       { ru: "Чашка кофе, пожалуйста.", es: "Una taza de café, por favor.", highlight: ["кофе"] },
       { ru: "Я из Испании.", es: "Soy de España.", highlight: ["из", "Испании"] },
+    ],
+    adjectiveEndings: [
+      { type: "Masc duro (ый/ой)", singular: "-ого", exampleAdj: "новый", exampleNoun: "друг", combined: "нового друга" },
+      { type: "Masc blando (ий)", singular: "-его", exampleAdj: "синий", exampleNoun: "карандаш", combined: "синего карандаша" },
+      { type: "Fem duro (ая)", singular: "-ой", exampleAdj: "новая", exampleNoun: "книга", combined: "новой книги" },
+      { type: "Fem blanda (яя)", singular: "-ей", exampleAdj: "синяя", exampleNoun: "дверь", combined: "синей двери" },
+      { type: "Neutro duro (ое)", singular: "-ого", exampleAdj: "новое", exampleNoun: "окно", combined: "нового окна" },
+      { type: "Neutro blando (ее)", singular: "-его", exampleAdj: "синее", exampleNoun: "море", combined: "синего моря" },
+      { type: "Plural duro (ые)", singular: "-ых", exampleAdj: "новые", exampleNoun: "клиенты", combined: "новых клиентов" },
+      { type: "Plural blando (ие)", singular: "-их", exampleAdj: "большие", exampleNoun: "моря", combined: "больших морей" },
+    ],
+    pronounTable: [
+      { type: "Personal", pronoun: "я", form: "меня", translation: "de mí / a mí" },
+      { type: "Personal", pronoun: "ты", form: "тебя", translation: "de ti / a ti" },
+      { type: "Personal", pronoun: "он", form: "его", translation: "de él / a él" },
+      { type: "Personal", pronoun: "она", form: "её", translation: "de ella / a ella" },
+      { type: "Personal", pronoun: "оно", form: "его", translation: "de ello" },
+      { type: "Personal", pronoun: "мы", form: "нас", translation: "de nosotros" },
+      { type: "Personal", pronoun: "вы", form: "вас", translation: "de ustedes / vosotros" },
+      { type: "Personal", pronoun: "они", form: "их", translation: "de ellos" },
+      { type: "Posesivo", pronoun: "мой / моя", form: "моего / моей", translation: "mi" },
+      { type: "Posesivo", pronoun: "твой / твоя", form: "твоего / твоей", translation: "tu" },
+      { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de él)" },
+      { type: "Posesivo", pronoun: "её", form: "её", translation: "su (de ella)" },
+      { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de ello)" },
+      { type: "Posesivo", pronoun: "наш / наша", form: "нашего / нашей", translation: "nuestro / nuestra" },
+      { type: "Posesivo", pronoun: "ваш / ваша", form: "вашего / вашей", translation: "vuestro / su (formal)" },
+      { type: "Posesivo", pronoun: "их", form: "их", translation: "su (de ellos)" },
+    ],
+    demonstrative: { masculine: "этого", feminine: "этой", neuter: "этого", plural: "этих" },
+    specialRules: [
+      {
+        titleEs: "Posesión: el poseedor va en genitivo",
+        explanationEs:
+          "Indica posesión o pertenencia. El poseedor va en genitivo y se coloca después del objeto poseído: Это книга студента (Este es el libro del estudiante).",
+        examples: ["книга студента", "машина брата", "дом друга"],
+      },
+      {
+        titleEs: "Negación con нет",
+        explanationEs:
+          "Con нет (no hay / no está) el objeto ausente va en genitivo: У меня нет времени (No tengo tiempo, lit.: En mí no hay de tiempo).",
+        examples: ["У меня нет времени", "Здесь нет студентов", "У него нет машины"],
+      },
+      {
+        titleEs: "Tras numerales: 2-4 singular, 5-20 plural",
+        explanationEs:
+          "Tras 2, 3 y 4 el sustantivo va en genitivo singular (два студента). Tras 5-20 y numerales mayores va en genitivo plural (пять студентов).",
+        examples: ["два студента", "четыре книги", "пять студентов", "десять рублей"],
+      },
+      {
+        titleEs: "Palabras de cantidad: много, мало, несколько, сколько",
+        explanationEs:
+          "Las palabras de cantidad (mucho, poco, varios, cuántos) siempre rigen genitivo: много книг (muchos libros), несколько студентов (varios estudiantes).",
+        examples: ["много книг", "мало времени", "несколько студентов", "сколько денег?"],
+      },
+      {
+        titleEs: "Genitivos irregulares frecuentes",
+        explanationEs:
+          "Algunos sustantivos tienen un genitivo irregular: мать → матери, дочь → дочери, время → времени, деньги → денег, ребёнок → ребёнка, человек → человека.",
+        examples: ["мать → матери", "дочь → дочери", "время → времени", "деньги → денег"],
+      },
+      {
+        titleEs: "Preposiciones que rigen genitivo",
+        explanationEs:
+          "Las preposiciones без (sin), для (para), из (de/desde), до (hasta), после (después de), у (junto a / en casa de), около (cerca de), от (de / desde), недалеко от (no lejos de) exigen genitivo.",
+        examples: ["без сахара", "для друга", "из Москвы", "у брата", "около дома"],
+      },
+      {
+        titleEs: "у + genitivo expresa posesión (tener)",
+        explanationEs:
+          "La construcción у + genitivo equivale a tener: У брата есть машина (El hermano tiene un coche, lit.: En el hermano hay un coche).",
+        examples: ["У брата есть машина", "У меня есть время", "У них нет детей"],
+      },
+      {
+        titleEs: "Genitivo plural femenino: inserción de о / е",
+        explanationEs:
+          "Para el genitivo plural femenino se quita la -а final. Si queda un grupo de consonantes, se inserta о o е: девушка → девушек, книга → книг, ручка → ручек.",
+        examples: ["девушка → девушек", "книга → книг", "ручка → ручек", "задача → задач"],
+      },
     ],
   },
 
@@ -310,6 +482,79 @@ export const CASES: CaseTheory[] = [
       { ru: "Мы идём к друзьям.", es: "Vamos a casa de los amigos.", highlight: ["к", "друзьям"] },
       { ru: "Мне нужен словарь.", es: "Necesito un diccionario. (lit.: A mí es necesario…)", highlight: ["Мне"] },
     ],
+    adjectiveEndings: [
+      { type: "Masc duro (ый/ой)", singular: "-ому", exampleAdj: "новый", exampleNoun: "друг", combined: "новому другу" },
+      { type: "Masc blando (ий)", singular: "-ему", exampleAdj: "синий", exampleNoun: "карандаш", combined: "синему карандашу" },
+      { type: "Fem duro (ая)", singular: "-ой", exampleAdj: "новая", exampleNoun: "подруга", combined: "новой подруге" },
+      { type: "Fem blanda (яя)", singular: "-ей", exampleAdj: "синяя", exampleNoun: "дверь", combined: "синей двери" },
+      { type: "Neutro duro (ое)", singular: "-ому", exampleAdj: "новое", exampleNoun: "окно", combined: "новому окну" },
+      { type: "Neutro blando (ее)", singular: "-ему", exampleAdj: "синее", exampleNoun: "море", combined: "синему морю" },
+      { type: "Plural duro (ые)", singular: "-ым", exampleAdj: "новые", exampleNoun: "клиенты", combined: "новым клиентам" },
+      { type: "Plural blando (ие)", singular: "-им", exampleAdj: "большие", exampleNoun: "моря", combined: "большим морям" },
+    ],
+    pronounTable: [
+      { type: "Personal", pronoun: "я", form: "мне", translation: "a mí / para mí" },
+      { type: "Personal", pronoun: "ты", form: "тебе", translation: "a ti / para ti" },
+      { type: "Personal", pronoun: "он", form: "ему", translation: "a él" },
+      { type: "Personal", pronoun: "она", form: "ей", translation: "a ella" },
+      { type: "Personal", pronoun: "оно", form: "ему", translation: "a ello" },
+      { type: "Personal", pronoun: "мы", form: "нам", translation: "a nosotros" },
+      { type: "Personal", pronoun: "вы", form: "вам", translation: "a ustedes / vosotros" },
+      { type: "Personal", pronoun: "они", form: "им", translation: "a ellos" },
+      { type: "Posesivo", pronoun: "мой / моя", form: "моему / моей", translation: "mi" },
+      { type: "Posesivo", pronoun: "твой / твоя", form: "твоему / твоей", translation: "tu" },
+      { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de él)" },
+      { type: "Posesivo", pronoun: "её", form: "её", translation: "su (de ella)" },
+      { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de ello)" },
+      { type: "Posesivo", pronoun: "наш / наша", form: "нашему / нашей", translation: "nuestro / nuestra" },
+      { type: "Posesivo", pronoun: "ваш / ваша", form: "вашему / вашей", translation: "vuestro / su (formal)" },
+      { type: "Posesivo", pronoun: "их", form: "их", translation: "su (de ellos)" },
+    ],
+    demonstrative: { masculine: "этому", feminine: "этой", neuter: "этому", plural: "этим" },
+    specialRules: [
+      {
+        titleEs: "Regla ortográfica: и, у, а tras г, к, х, ж, ч, ш, щ",
+        explanationEs:
+          "Nunca se escriben ы, ю, я después de г, к, х, ж, ч, ш, щ; se escriben и, у, а. Por eso el dativo de книга es книге (no книгье) y el de врач es врачу.",
+        examples: ["книга → книге", "врач → врачу", "карандаш → карандашу"],
+      },
+      {
+        titleEs: "Dativos irregulares",
+        explanationEs:
+          "Algunos sustantivos tienen un dativo irregular: мать → матери, дочь → дочери, отец → отцу. Los neutros en -мя hacen el dativo en -ени: имя → имени, время → времени.",
+        examples: ["мать → матери", "дочь → дочери", "отец → отцу", "имя → имени"],
+      },
+      {
+        titleEs: "нравиться (gustar) exige dativo",
+        explanationEs:
+          "El verbo нравиться (gustar) rige dativo del experimentador. En ruso, el sujeto gramatical es la cosa que gusta: Мне нравится футбол (literalmente: A mí el fútbol gusta).",
+        examples: ["Мне нравится футбол", "Ей нравится музыка", "Нам нравятся книги"],
+      },
+      {
+        titleEs: "Edad con dativo",
+        explanationEs:
+          "Para expresar edad se usa dativo del sujeto + cuántos años: Моему брату 25 лет (Mi hermano tiene 25 años, lit.: A mi hermano 25 años).",
+        examples: ["Моему брату 25 лет", "Мне 20 лет", "Ей 30 лет"],
+      },
+      {
+        titleEs: "можно / нельзя / нужно / надо rigen dativo",
+        explanationEs:
+          "Las palabras impersonales можно (se puede), нельзя (no se puede), нужно (es necesario) y надо (hace falta) exigen dativo del experimentador: Пациенту нельзя есть сладкое.",
+        examples: ["Пациенту нельзя есть сладкое", "Мне нужно работать", "Детям можно играть"],
+      },
+      {
+        titleEs: "по: recorrido, distribución y profesiones",
+        explanationEs:
+          "La preposición по + dativo indica recorrido (por dónde) o distribución (a cada uno). También se usa para profesiones/nacionalidades: Кто вы по профессии? y con medios de comunicación: по радио, по телефону.",
+        examples: ["Мы гуляем по парку", "по одному", "Кто вы по профессии?", "по радио"],
+      },
+      {
+        titleEs: "к: movimiento hacia alguien",
+        explanationEs:
+          "La preposición к + dativo significa hacia / al lugar de alguien: Завтра я иду к врачу (Mañana voy al médico). Indica aproximación a una persona.",
+        examples: ["Я иду к врачу", "Мы идём к друзьям", "Он подошёл к окну"],
+      },
+    ],
   },
 
   // 4. ACUSATIVO
@@ -414,6 +659,79 @@ export const CASES: CaseTheory[] = [
       { ru: "Студенты слушают преподавателя.", es: "Los estudiantes escuchan al profesor.", highlight: ["преподавателя"] },
       { ru: "Летом мы едем на море.", es: "En verano vamos al mar.", highlight: ["на", "море"] },
       { ru: "Он знает русский язык.", es: "Él sabe ruso.", highlight: ["язык"] },
+    ],
+    adjectiveEndings: [
+      { type: "Masc duro animado (ый/ой)", singular: "-ого", exampleAdj: "новый", exampleNoun: "друг", combined: "нового друга" },
+      { type: "Masc blando animado (ий)", singular: "-его", exampleAdj: "синий", exampleNoun: "карандаш", combined: "синего карандаша" },
+      { type: "Masc inanimado (= nom.)", singular: "= nom.", exampleAdj: "новый", exampleNoun: "дом", combined: "новый дом" },
+      { type: "Fem duro (ая)", singular: "-ую", exampleAdj: "новая", exampleNoun: "книга", combined: "новую книгу" },
+      { type: "Fem blanda (яя)", singular: "-юю", exampleAdj: "синяя", exampleNoun: "дверь", combined: "синюю дверь" },
+      { type: "Neutro (= nom.)", singular: "= nom.", exampleAdj: "новое", exampleNoun: "окно", combined: "новое окно" },
+      { type: "Plural duro animado (ые)", singular: "-ых", exampleAdj: "новые", exampleNoun: "клиенты", combined: "новых клиентов" },
+      { type: "Plural blando animado (ие)", singular: "-их", exampleAdj: "большие", exampleNoun: "герои", combined: "больших героев" },
+    ],
+    pronounTable: [
+      { type: "Personal", pronoun: "я", form: "меня", translation: "a mí" },
+      { type: "Personal", pronoun: "ты", form: "тебя", translation: "a ti" },
+      { type: "Personal", pronoun: "он", form: "его", translation: "a él" },
+      { type: "Personal", pronoun: "она", form: "её", translation: "a ella" },
+      { type: "Personal", pronoun: "оно", form: "его", translation: "a ello" },
+      { type: "Personal", pronoun: "мы", form: "нас", translation: "a nosotros" },
+      { type: "Personal", pronoun: "вы", form: "вас", translation: "a ustedes / vosotros" },
+      { type: "Personal", pronoun: "они", form: "их", translation: "a ellos" },
+      { type: "Posesivo", pronoun: "мой / моя", form: "мой / мою (anim: моего)", translation: "mi" },
+      { type: "Posesivo", pronoun: "твой / твоя", form: "твой / твою (anim: твоего)", translation: "tu" },
+      { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de él)" },
+      { type: "Posesivo", pronoun: "её", form: "её", translation: "su (de ella)" },
+      { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de ello)" },
+      { type: "Posesivo", pronoun: "наш / наша", form: "наш / нашу (anim: нашего)", translation: "nuestro / nuestra" },
+      { type: "Posesivo", pronoun: "ваш / ваша", form: "ваш / вашу (anim: вашего)", translation: "vuestro / su (formal)" },
+      { type: "Posesivo", pronoun: "их", form: "их", translation: "su (de ellos)" },
+    ],
+    demonstrative: { masculine: "этот / этого", feminine: "эту", neuter: "это", plural: "эти / этих" },
+    specialRules: [
+      {
+        titleEs: "Animado vs inanimado en masculino",
+        explanationEs:
+          "Los sustantivos masculinos animados (personas y animales) y sus adjetivos toman la forma de genitivo en acusativo. Los masculinos inanimados se quedan en nominativo: Я вижу нового друга (amigo, animado) vs Я вижу новый дом (casa, inanimado).",
+        examples: ["нового друга (anim)", "новый дом (inanim)", "синего карандаша (anim)"],
+      },
+      {
+        titleEs: "Acusativo plural animado a partir del singular",
+        explanationEs:
+          "El acusativo plural de los sustantivos animados se forma a partir del nominativo SINGULAR del sustantivo, no del plural: студент → студентов (no estudiante→estudiantes→estudiantes).",
+        examples: ["студент → студентов", "друг → друзей", "герой → героев"],
+      },
+      {
+        titleEs: "Plural masculino en -ей tras sibilantes",
+        explanationEs:
+          "Cuando un sustantivo masculino termina en ж, ч, ш, щ, el acusativo plural toma -ей en vez de -ов: врач → врачей, нож → ножей, товарищ → товарищей.",
+        examples: ["врач → врачей", "нож → ножей", "товарищ → товарищей"],
+      },
+      {
+        titleEs: "Plural femenino animado: inserción de о / е",
+        explanationEs:
+          "Para el acusativo plural femenino animado se quita la -а final. Si aparece un grupo de consonantes, se inserta о o е: девушка → девушек, студентка → студенток.",
+        examples: ["девушка → девушек", "студентка → студенток", "учительница → учительниц"],
+      },
+      {
+        titleEs: "Pronombres de tercera persona con preposición",
+        explanationEs:
+          "Los pronombres de tercera persona его, её, их se vuelven него, неё, них después de una preposición: на него (hacia él), у неё (en ella), с ними (con ellos).",
+        examples: ["на него", "у неё", "с ними", "к ним"],
+      },
+      {
+        titleEs: "меня зовут (me llamo) usa acusativo",
+        explanationEs:
+          "La construcción меня зовут (me llamo) usa acusativo porque меня es el objeto directo del verbo звать (llamar): Меня зовут Анна = Literalmente: A mí llaman Anna.",
+        examples: ["Меня зовут Анна", "Как тебя зовут?", "Его зовут Иван"],
+      },
+      {
+        titleEs: "Días de la semana en acusativo",
+        explanationEs:
+          "Los días de la semana se usan en acusativo con la preposición в / во: в понедельник (el lunes), во вторник (el martes), в среду (el miércoles), в четверг (el jueves), в пятницу (el viernes), в субботу (el sábado), в воскресенье (el domingo).",
+        examples: ["в понедельник", "во вторник", "в среду", "в пятницу", "в воскресенье"],
+      },
     ],
   },
 
@@ -520,6 +838,79 @@ export const CASES: CaseTheory[] = [
       { ru: "Мой дедушка был инженером.", es: "Mi abuelo era ingeniero.", highlight: ["инженером"] },
       { ru: "Самолёт летит над городом.", es: "El avión vuela sobre la ciudad.", highlight: ["над", "городом"] },
     ],
+    adjectiveEndings: [
+      { type: "Masc duro (ый/ой)", singular: "-ым", exampleAdj: "новый", exampleNoun: "друг", combined: "новым другом" },
+      { type: "Masc blando (ий)", singular: "-им", exampleAdj: "синий", exampleNoun: "карандаш", combined: "синим карандашом" },
+      { type: "Fem duro (ая)", singular: "-ой", exampleAdj: "новая", exampleNoun: "подруга", combined: "новой подругой" },
+      { type: "Fem blanda (яя)", singular: "-ей", exampleAdj: "синяя", exampleNoun: "дверь", combined: "синей дверью" },
+      { type: "Neutro duro (ое)", singular: "-ым", exampleAdj: "новое", exampleNoun: "окно", combined: "новым окном" },
+      { type: "Neutro blando (ее)", singular: "-им", exampleAdj: "синее", exampleNoun: "море", combined: "синим морем" },
+      { type: "Plural duro (ые)", singular: "-ыми", exampleAdj: "новые", exampleNoun: "клиенты", combined: "новыми клиентами" },
+      { type: "Plural blando (ие)", singular: "-ими", exampleAdj: "большие", exampleNoun: "моря", combined: "большими морями" },
+    ],
+    pronounTable: [
+      { type: "Personal", pronoun: "я", form: "мной", translation: "conmigo / por mí" },
+      { type: "Personal", pronoun: "ты", form: "тобой", translation: "contigo / por ti" },
+      { type: "Personal", pronoun: "он", form: "им", translation: "con él" },
+      { type: "Personal", pronoun: "она", form: "ей", translation: "con ella" },
+      { type: "Personal", pronoun: "оно", form: "им", translation: "con ello" },
+      { type: "Personal", pronoun: "мы", form: "нами", translation: "con nosotros" },
+      { type: "Personal", pronoun: "вы", form: "вами", translation: "con ustedes / vosotros" },
+      { type: "Personal", pronoun: "они", form: "ими", translation: "con ellos" },
+      { type: "Posesivo", pronoun: "мой / моя", form: "моим / моей", translation: "mi" },
+      { type: "Posesivo", pronoun: "твой / твоя", form: "твоим / твоей", translation: "tu" },
+      { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de él)" },
+      { type: "Posesivo", pronoun: "её", form: "её", translation: "su (de ella)" },
+      { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de ello)" },
+      { type: "Posesivo", pronoun: "наш / наша", form: "нашим / нашей", translation: "nuestro / nuestra" },
+      { type: "Posesivo", pronoun: "ваш / ваша", form: "вашим / вашей", translation: "vuestro / su (formal)" },
+      { type: "Posesivo", pronoun: "их", form: "их", translation: "su (de ellos)" },
+    ],
+    demonstrative: { masculine: "этим", feminine: "этой", neuter: "этим", plural: "этими" },
+    specialRules: [
+      {
+        titleEs: "Regla ortográfica: и, у, а tras г, к, х, ж, ч, ш, щ",
+        explanationEs:
+          "Nunca se escriben ы, ю, я después de г, к, х, ж, ч, ш, щ; se escriben и, у, а. Por eso el instrumental de книга es книгой (no книгёй) y el de карандаш es карандашом.",
+        examples: ["книга → книгой", "карандаш → карандашом", "нож → ножом"],
+      },
+      {
+        titleEs: "Regla ortográfica: е átono tras sibilantes",
+        explanationEs:
+          "Nunca se escribe una о átona después de ж, ч, ш, щ, ц; se escribe е: с курицей (no с курицой), с тётей (no с тётой). Si la о lleva acento, se mantiene: врачом, свечой.",
+        examples: ["с курицей", "с тётей", "перед отцом", "врачом (acento)"],
+      },
+      {
+        titleEs: "Instrumentales irregulares",
+        explanationEs:
+          "Algunos sustantivos tienen un instrumental irregular: мать → матерью, дочь → дочерью, отец → отцом, ребёнок → ребёнком. Los plurales: дети → детьми, люди → людьми, дочери → дочерьми.",
+        examples: ["мать → матерью", "дочь → дочерью", "отец → отцом", "дети → детьми"],
+      },
+      {
+        titleEs: "Verbos que rigen instrumental",
+        explanationEs:
+          "Verbos como быть (ser, en pasado/futuro), стать (convertirse en), работать (trabajar como), заниматься (dedicarse a), интересоваться (interesarse por), гордиться (enorgullecerse de), пользоваться (usar) exigen el predicado en instrumental.",
+        examples: ["был студентом", "работает врачом", "интересуется музыкой", "гордится сыном"],
+      },
+      {
+        titleEs: "с (con) para compañía, sin preposición para instrumento",
+        explanationEs:
+          "La preposición с se usa para compañía (con quién), no para instrumentos: Я ем суп ложкой (instrumento, sin preposición) vs Я иду с другом (compañía, con preposición).",
+        examples: ["ложкой (instrumento)", "с другом (compañía)", "ручкой (instrumento)", "с мамой (compañía)"],
+      },
+      {
+        titleEs: "Estaciones del año en instrumental",
+        explanationEs:
+          "Las estaciones del año se usan en instrumental para indicar cuándo: зимой (en invierno), весной (en primavera), летом (en verano), осенью (en otoño).",
+        examples: ["зимой", "весной", "летом", "осенью"],
+      },
+      {
+        titleEs: "Preposiciones que rigen instrumental",
+        explanationEs:
+          "Las preposiciones под (debajo de), над (encima de), перед (delante de / antes de), за (detrás de), рядом с (al lado de), между (entre) exigen instrumental.",
+        examples: ["под столом", "над городом", "перед домом", "за углом", "рядом с мамой", "между ними"],
+      },
+    ],
   },
 
   // 6. PREPOSICIONAL
@@ -625,6 +1016,73 @@ export const CASES: CaseTheory[] = [
       { ru: "Она думает о лете.", es: "Ella piensa en el verano.", highlight: ["о", "лете"] },
       { ru: "Книга на полке.", es: "El libro está en la estantería.", highlight: ["на", "полке"] },
       { ru: "Мы едем на поезде.", es: "Viajamos en tren.", highlight: ["на", "поезде"] },
+    ],
+    adjectiveEndings: [
+      { type: "Masc duro (ый/ой)", singular: "-ом", exampleAdj: "новый", exampleNoun: "дом", combined: "в новом доме" },
+      { type: "Masc blando (ий)", singular: "-ем", exampleAdj: "синий", exampleNoun: "карандаш", combined: "о синем карандаше" },
+      { type: "Fem duro (ая)", singular: "-ой", exampleAdj: "новая", exampleNoun: "книга", combined: "о новой книге" },
+      { type: "Fem blanda (яя)", singular: "-ей", exampleAdj: "синяя", exampleNoun: "дверь", combined: "о синей двери" },
+      { type: "Neutro duro (ое)", singular: "-ом", exampleAdj: "новое", exampleNoun: "окно", combined: "в новом окне" },
+      { type: "Neutro blando (ее)", singular: "-ем", exampleAdj: "синее", exampleNoun: "море", combined: "в синем море" },
+      { type: "Plural duro (ые)", singular: "-ых", exampleAdj: "старый", exampleNoun: "книги", combined: "о старых книгах" },
+      { type: "Plural blando (ие)", singular: "-их", exampleAdj: "большой", exampleNoun: "моря", combined: "о больших морях" },
+    ],
+    pronounTable: [
+      { type: "Personal", pronoun: "я", form: "мне", translation: "sobre mí / en mí" },
+      { type: "Personal", pronoun: "ты", form: "тебе", translation: "sobre ti / en ti" },
+      { type: "Personal", pronoun: "он", form: "нём", translation: "sobre él / en él" },
+      { type: "Personal", pronoun: "она", form: "ней", translation: "sobre ella / en ella" },
+      { type: "Personal", pronoun: "оно", form: "нём", translation: "sobre ello" },
+      { type: "Personal", pronoun: "мы", form: "нас", translation: "sobre nosotros" },
+      { type: "Personal", pronoun: "вы", form: "вас", translation: "sobre ustedes / vosotros" },
+      { type: "Personal", pronoun: "они", form: "них", translation: "sobre ellos" },
+      { type: "Posesivo", pronoun: "мой / моя", form: "моём / моей", translation: "mi" },
+      { type: "Posesivo", pronoun: "твой / твоя", form: "твоём / твоей", translation: "tu" },
+      { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de él)" },
+      { type: "Posesivo", pronoun: "её", form: "её", translation: "su (de ella)" },
+      { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de ello)" },
+      { type: "Posesivo", pronoun: "наш / наша", form: "нашем / нашей", translation: "nuestro / nuestra" },
+      { type: "Posesivo", pronoun: "ваш / ваша", form: "вашем / вашей", translation: "vuestro / su (formal)" },
+      { type: "Posesivo", pronoun: "их", form: "их", translation: "su (de ellos)" },
+    ],
+    demonstrative: { masculine: "этом", feminine: "этой", neuter: "этом", plural: "этих" },
+    specialRules: [
+      {
+        titleEs: "Regla ortográfica: и, у, а tras г, к, х, ж, ч, ш, щ",
+        explanationEs:
+          "Nunca se escriben ы, ю, я después de г, к, х, ж, ч, ш, щ; se escriben и, у, а. Por eso el preposicional de книга es книге (no книгье) y el de карандаш es карандаше.",
+        examples: ["книга → книге", "карандаш → карандаше", "площадь → площади"],
+      },
+      {
+        titleEs: "Regla ortográfica: е átono tras sibilantes",
+        explanationEs:
+          "Nunca se escribe una о átona después de ж, ч, ш, щ, ц; se escribe е: о товарище (no о товарищо), на площади (no на площады).",
+        examples: ["о товарище", "на площади", "в роще"],
+      },
+      {
+        titleEs: "Plural preposicional a partir del nominativo SINGULAR",
+        explanationEs:
+          "El plural preposicional de los sustantivos se forma a partir del nominativo SINGULAR, no del plural: книга → о книгах (no de книг), стол → о столах, окно → об окнах.",
+        examples: ["книга → о книгах", "стол → о столах", "окно → об окнах"],
+      },
+      {
+        titleEs: "Doble preposicional masculino: -е (tema) / -у (lugar)",
+        explanationEs:
+          "Algunos sustantivos masculinos tienen dos formas preposicionales: la regular (-е) para el tema (о чём?) y la irregular (-у) para el lugar (где?): лес → в лесу (¿dónde?) pero о лесе (¿sobre qué?).",
+        examples: ["лес → в лесу / о лесе", "сад → в саду / о саде", "мост → на мосту / о мосте", "пол → на полу / о поле", "шкаф → в шкафу / о шкафе", "берег → на берегу / о береге", "порт → в порту / о порте", "год → в году / о годе", "снег → в снегу / о снеге", "угол → в углу / об угле"],
+      },
+      {
+        titleEs: "Plurales irregulares en preposicional",
+        explanationEs:
+          "Algunos plurales tienen una forma irregular en preposicional: друзья → друзьях, братья → братьях, сыновья → сыновьях, дети → детях, люди → людях, дочери → дочерях, матери → матерях.",
+        examples: ["друзья → друзьях", "братья → братьях", "дети → детях", "люди → людях"],
+      },
+      {
+        titleEs: "о cambia a об (vocal) y a обо (antes de мне)",
+        explanationEs:
+          "La preposición о cambia a об antes de una vocal: об экономике (sobre la economía), об отце (sobre el padre). Y cambia a обо antes del pronombre мне: обо мне (sobre mí).",
+        examples: ["об экономике", "об отце", "об артисте", "обо мне"],
+      },
     ],
   },
 ];
@@ -1285,6 +1743,493 @@ export const ASPECT_PAIRS: AspectPair[] = [
     exampleSv: { ru: "Мы потанцевали и отдохнули.", es: "Bailamos un rato y descansamos." },
     conjugationNsv: { yo: "танцую", tu: "танцуешь", el: "танцует", nosotros: "танцуем", ellos: "танцуют" },
     conjugationSv: { yo: "потанцую", tu: "потанцуешь", el: "потанцует", nosotros: "потанцуем", ellos: "потанцуют" },
+  },
+  // === NUEVOS VERBOS DEL LIBRO «ГЛАГОЛЫ» (1000 verbos) ===
+  {
+    nsv: "продавать",
+    sv: "продать",
+    translation: "vender",
+    exampleNsv: { ru: "Магазин продаёт хлеб.", es: "La tienda vende pan." },
+    exampleSv: { ru: "Я продал машину.", es: "Vendí el coche." },
+    conjugationNsv: { yo: "продаю", tu: "продаёшь", el: "продаёт", nosotros: "продаём", ellos: "продают" },
+    conjugationSv: { yo: "продам", tu: "продашь", el: "продаст", nosotros: "продадим", ellos: "продадут" },
+  },
+  {
+    nsv: "возвращать",
+    sv: "вернуть",
+    translation: "devolver",
+    exampleNsv: { ru: "Я возвращаю книгу в библиотеку.", es: "Devuelvo el libro a la biblioteca." },
+    exampleSv: { ru: "Я вернул книгу другу.", es: "Devolví el libro a mi amigo." },
+    conjugationNsv: { yo: "возвращаю", tu: "возвращаешь", el: "возвращает", nosotros: "возвращаем", ellos: "возвращают" },
+    conjugationSv: { yo: "верну", tu: "вернёшь", el: "вернёт", nosotros: "вернём", ellos: "вернут" },
+  },
+  {
+    nsv: "возвращаться",
+    sv: "вернуться",
+    translation: "volver / regresar",
+    exampleNsv: { ru: "Я возвращаюсь домой поздно.", es: "Vuelvo a casa tarde." },
+    exampleSv: { ru: "Я вернулся из Москвы вчера.", es: "Volví de Moscú ayer." },
+    conjugationNsv: { yo: "возвращаюсь", tu: "возвращаешься", el: "возвращается", nosotros: "возвращаемся", ellos: "возвращаются" },
+    conjugationSv: { yo: "вернусь", tu: "вернёшься", el: "вернётся", nosotros: "вернёмся", ellos: "вернутся" },
+  },
+  {
+    nsv: "оставлять",
+    sv: "оставить",
+    translation: "dejar / dejar atrás",
+    exampleNsv: { ru: "Я оставляю вещи дома.", es: "Dejo las cosas en casa." },
+    exampleSv: { ru: "Я оставил зонтик дома.", es: "Dejé el paraguas en casa." },
+    conjugationNsv: { yo: "оставляю", tu: "оставляешь", el: "оставляет", nosotros: "оставляем", ellos: "оставляют" },
+    conjugationSv: { yo: "оставлю", tu: "оставишь", el: "оставит", nosotros: "оставим", ellos: "оставят" },
+  },
+  {
+    nsv: "оставаться",
+    sv: "остаться",
+    translation: "quedarse",
+    exampleNsv: { ru: "Я остаюсь дома.", es: "Me quedo en casa." },
+    exampleSv: { ru: "Я остался дома весь день.", es: "Me quedé en casa todo el día." },
+    conjugationNsv: { yo: "остаюсь", tu: "остаёшься", el: "остаётся", nosotros: "остаёмся", ellos: "остаются" },
+    conjugationSv: { yo: "останусь", tu: "останешься", el: "останется", nosotros: "останемся", ellos: "останутся" },
+  },
+  {
+    nsv: "собирать",
+    sv: "собрать",
+    translation: "recoger / reunir",
+    exampleNsv: { ru: "Я собираю марки.", es: "Colecciono sellos." },
+    exampleSv: { ru: "Я собрал все вещи.", es: "Recogí todas las cosas." },
+    conjugationNsv: { yo: "собираю", tu: "собираешь", el: "собирает", nosotros: "собираем", ellos: "собирают" },
+    conjugationSv: { yo: "соберу", tu: "соберёшь", el: "соберёт", nosotros: "соберём", ellos: "соберут" },
+  },
+  {
+    nsv: "собираться",
+    sv: "собраться",
+    translation: "reunirse / prepararse",
+    exampleNsv: { ru: "Я собираюсь в театр.", es: "Me preparo para ir al teatro." },
+    exampleSv: { ru: "Мы собрались и пошли.", es: "Nos reunimos y nos fuimos." },
+    conjugationNsv: { yo: "собираюсь", tu: "собираешься", el: "собирается", nosotros: "собираемся", ellos: "собираются" },
+    conjugationSv: { yo: "соберусь", tu: "соберёшься", el: "соберётся", nosotros: "соберёмся", ellos: "соберутся" },
+  },
+  {
+    nsv: "находить",
+    sv: "найти",
+    translation: "encontrar",
+    exampleNsv: { ru: "Я нахожу интересную книгу.", es: "Encuentro un libro interesante." },
+    exampleSv: { ru: "Я нашёл ключи на столе.", es: "Encontré las llaves en la mesa." },
+    conjugationNsv: { yo: "нахожу", tu: "находишь", el: "находит", nosotros: "находим", ellos: "находят" },
+    conjugationSv: { yo: "найду", tu: "найдёшь", el: "найдёт", nosotros: "найдём", ellos: "найдут" },
+  },
+  {
+    nsv: "терять",
+    sv: "потерять",
+    translation: "perder",
+    exampleNsv: { ru: "Я часто теряю ключи.", es: "A menudo pierdo las llaves." },
+    exampleSv: { ru: "Я потерял кошелёк.", es: "Perdí la cartera." },
+    conjugationNsv: { yo: "теряю", tu: "теряешь", el: "теряет", nosotros: "теряем", ellos: "теряют" },
+    conjugationSv: { yo: "потеряю", tu: "потеряешь", el: "потеряет", nosotros: "потеряем", ellos: "потеряют" },
+  },
+  {
+    nsv: "прятать",
+    sv: "спрятать",
+    translation: "esconder",
+    exampleNsv: { ru: "Дети прячут игрушки.", es: "Los niños esconden los juguetes." },
+    exampleSv: { ru: "Я спрятал подарок.", es: "Escondí el regalo." },
+    conjugationNsv: { yo: "прячу", tu: "прячешь", el: "прячет", nosotros: "прячем", ellos: "прячут" },
+    conjugationSv: { yo: "спрячу", tu: "спрячешь", el: "спрячет", nosotros: "спрячем", ellos: "спрячут" },
+  },
+  {
+    nsv: "вспоминать",
+    sv: "вспомнить",
+    translation: "recordar",
+    exampleNsv: { ru: "Я вспоминаю детство.", es: "Recuerdo la infancia." },
+    exampleSv: { ru: "Я вспомнил его имя.", es: "Recordé su nombre." },
+    conjugationNsv: { yo: "вспоминаю", tu: "вспоминаешь", el: "вспоминает", nosotros: "вспоминаем", ellos: "вспоминают" },
+    conjugationSv: { yo: "вспомню", tu: "вспомнишь", el: "вспомнит", nosotros: "вспомним", ellos: "вспомнят" },
+  },
+  {
+    nsv: "обещать",
+    sv: "пообещать",
+    translation: "prometer",
+    exampleNsv: { ru: "Я обещаю прийти вовремя.", es: "Prometo llegar a tiempo." },
+    exampleSv: { ru: "Я пообещал маме помочь.", es: "Le prometí a mamá ayudar." },
+    conjugationNsv: { yo: "обещаю", tu: "обещаешь", el: "обещает", nosotros: "обещаем", ellos: "обещают" },
+    conjugationSv: { yo: "пообещаю", tu: "пообещаешь", el: "пообещает", nosotros: "пообещаем", ellos: "пообещают" },
+  },
+  {
+    nsv: "благодарить",
+    sv: "поблагодарить",
+    translation: "agradecer",
+    exampleNsv: { ru: "Я благодарю друга.", es: "Agradezco a mi amigo." },
+    exampleSv: { ru: "Я поблагодарил преподавателя.", es: "Le di las gracias al profesor." },
+    conjugationNsv: { yo: "благодарю", tu: "благодаришь", el: "благодарит", nosotros: "благодарим", ellos: "благодарят" },
+    conjugationSv: { yo: "поблагодарю", tu: "поблагодаришь", el: "поблагодарит", nosotros: "поблагодарим", ellos: "поблагодарят" },
+  },
+  {
+    nsv: "радовать",
+    sv: "порадовать",
+    translation: "alegrar",
+    exampleNsv: { ru: "Сын радует маму.", es: "El hijo alegra a mamá." },
+    exampleSv: { ru: "Он порадовал всех успехами.", es: "Alegró a todos con sus éxitos." },
+    conjugationNsv: { yo: "радую", tu: "радуешь", el: "радует", nosotros: "радуем", ellos: "радуют" },
+    conjugationSv: { yo: "порадую", tu: "порадуешь", el: "порадует", nosotros: "порадуем", ellos: "порадуют" },
+  },
+  {
+    nsv: "огорчать",
+    sv: "огорчить",
+    translation: "entristecer",
+    exampleNsv: { ru: "Новость огорчает меня.", es: "La noticia me entristece." },
+    exampleSv: { ru: "Он огорчил маму.", es: "Entristeció a mamá." },
+    conjugationNsv: { yo: "огорчаю", tu: "огорчаешь", el: "огорчает", nosotros: "огорчаем", ellos: "огорчают" },
+    conjugationSv: { yo: "огорчу", tu: "огорчишь", el: "огорчит", nosotros: "огорчим", ellos: "огорчат" },
+  },
+  {
+    nsv: "удивлять",
+    sv: "удивить",
+    translation: "sorprender",
+    exampleNsv: { ru: "Его ответ удивляет меня.", es: "Su respuesta me sorprende." },
+    exampleSv: { ru: "Он удивил всех.", es: "Sorprendió a todos." },
+    conjugationNsv: { yo: "удивляю", tu: "удивляешь", el: "удивляет", nosotros: "удивляем", ellos: "удивляют" },
+    conjugationSv: { yo: "удивлю", tu: "удивишь", el: "удивит", nosotros: "удивим", ellos: "удивят" },
+  },
+  {
+    nsv: "замечать",
+    sv: "заметить",
+    translation: "notar / observar",
+    exampleNsv: { ru: "Я замечаю ошибки.", es: "Noto los errores." },
+    exampleSv: { ru: "Я заметил друга в толпе.", es: "Noté a un amigo en la multitud." },
+    conjugationNsv: { yo: "замечаю", tu: "замечаешь", el: "замечает", nosotros: "замечаем", ellos: "замечают" },
+    conjugationSv: { yo: "замечу", tu: "заметишь", el: "заметит", nosotros: "заметим", ellos: "заметят" },
+  },
+  {
+    nsv: "лечить",
+    sv: "вылечить",
+    translation: "curar / tratar",
+    exampleNsv: { ru: "Врач лечит больного.", es: "El médico trata al enfermo." },
+    exampleSv: { ru: "Врач вылечил пациента.", es: "El médico curó al paciente." },
+    conjugationNsv: { yo: "лечу", tu: "лечишь", el: "лечит", nosotros: "лечим", ellos: "лечат" },
+    conjugationSv: { yo: "вылечу", tu: "вылечишь", el: "вылечит", nosotros: "вылечим", ellos: "вылечат" },
+  },
+  {
+    nsv: "спасать",
+    sv: "спасти",
+    translation: "salvar",
+    exampleNsv: { ru: "Герой спасает людей.", es: "El héroe salva a la gente." },
+    exampleSv: { ru: "Он спас ребёнка.", es: "Salvó a un niño." },
+    conjugationNsv: { yo: "спасаю", tu: "спасаешь", el: "спасает", nosotros: "спасаем", ellos: "спасают" },
+    conjugationSv: { yo: "спасу", tu: "спасёшь", el: "спасёт", nosotros: "спасём", ellos: "спасут" },
+  },
+  {
+    nsv: "защищать",
+    sv: "защитить",
+    translation: "proteger / defender",
+    exampleNsv: { ru: "Отец защищает семью.", es: "El padre protege a la familia." },
+    exampleSv: { ru: "Он защитил диссертацию.", es: "Defendió la tesis." },
+    conjugationNsv: { yo: "защищаю", tu: "защищаешь", el: "защищает", nosotros: "защищаем", ellos: "защищают" },
+    conjugationSv: { yo: "защищу", tu: "защитишь", el: "защитит", nosotros: "защитим", ellos: "защитят" },
+  },
+  {
+    nsv: "выбирать",
+    sv: "выбрать",
+    translation: "elegir / seleccionar",
+    exampleNsv: { ru: "Я выбираю профессию.", es: "Elijo una profesión." },
+    exampleSv: { ru: "Я выбрал русский язык.", es: "Elegí el ruso." },
+    conjugationNsv: { yo: "выбираю", tu: "выбираешь", el: "выбирает", nosotros: "выбираем", ellos: "выбирают" },
+    conjugationSv: { yo: "выберу", tu: "выберешь", el: "выберет", nosotros: "выберем", ellos: "выберут" },
+  },
+  {
+    nsv: "изменять",
+    sv: "изменить",
+    translation: "cambiar / modificar",
+    exampleNsv: { ru: "Я изменяю планы.", es: "Cambio los planes." },
+    exampleSv: { ru: "Он изменил своё решение.", es: "Cambió su decisión." },
+    conjugationNsv: { yo: "изменяю", tu: "изменяешь", el: "изменяет", nosotros: "изменяем", ellos: "изменяют" },
+    conjugationSv: { yo: "изменю", tu: "изменишь", el: "изменит", nosotros: "изменим", ellos: "изменят" },
+  },
+  {
+    nsv: "разрешать",
+    sv: "разрешить",
+    translation: "permitir",
+    exampleNsv: { ru: "Отец разрешает гулять.", es: "El padre permite salir a pasear." },
+    exampleSv: { ru: "Мама разрешила мне пойти.", es: "Mamá me permitió ir." },
+    conjugationNsv: { yo: "разрешаю", tu: "разрешаешь", el: "разрешает", nosotros: "разрешаем", ellos: "разрешают" },
+    conjugationSv: { yo: "разрешу", tu: "разрешишь", el: "разрешит", nosotros: "разрешим", ellos: "разрешат" },
+  },
+  {
+    nsv: "запрещать",
+    sv: "запретить",
+    translation: "prohibir",
+    exampleNsv: { ru: "Здесь запрещают курить.", es: "Aquí prohíben fumar." },
+    exampleSv: { ru: "Врач запретил курить.", es: "El médico prohibió fumar." },
+    conjugationNsv: { yo: "запрещаю", tu: "запрещаешь", el: "запрещает", nosotros: "запрещаем", ellos: "запрещают" },
+    conjugationSv: { yo: "запрещу", tu: "запретишь", el: "запретит", nosotros: "запретим", ellos: "запретят" },
+  },
+  {
+    nsv: "мешать",
+    sv: "помешать",
+    translation: "molestar / estorbar",
+    exampleNsv: { ru: "Шум мешает работать.", es: "El ruido molesta para trabajar." },
+    exampleSv: { ru: "Телефон помешал сну.", es: "El teléfono interrumpió el sueño." },
+    conjugationNsv: { yo: "мешаю", tu: "мешаешь", el: "мешает", nosotros: "мешаем", ellos: "мешают" },
+    conjugationSv: { yo: "помешаю", tu: "помешаешь", el: "помешает", nosotros: "помешаем", ellos: "помешают" },
+  },
+  {
+    nsv: "провожать",
+    sv: "проводить",
+    translation: "acompañar / despedir",
+    exampleNsv: { ru: "Я провожаю друга на вокзал.", es: "Acompaño a mi amigo a la estación." },
+    exampleSv: { ru: "Я проводил гостя.", es: "Acompañé al invitado." },
+    conjugationNsv: { yo: "провожаю", tu: "провожаешь", el: "провожает", nosotros: "провожаем", ellos: "провожают" },
+    conjugationSv: { yo: "провожу", tu: "проводишь", el: "проводит", nosotros: "проводим", ellos: "проводят" },
+  },
+  {
+    nsv: "ошибаться",
+    sv: "ошибиться",
+    translation: "equivocarse",
+    exampleNsv: { ru: "Студент часто ошибается.", es: "El estudiante se equivoca a menudo." },
+    exampleSv: { ru: "Я ошибся в расчётах.", es: "Me equivoqué en los cálculos." },
+    conjugationNsv: { yo: "ошибаюсь", tu: "ошибаешься", el: "ошибается", nosotros: "ошибаемся", ellos: "ошибаются" },
+    conjugationSv: { yo: "ошибусь", tu: "ошибёшься", el: "ошибётся", nosotros: "ошибёмся", ellos: "ошибутся" },
+  },
+  {
+    nsv: "стараться",
+    sv: "постараться",
+    translation: "esforzarse",
+    exampleNsv: { ru: "Я стараюсь учиться хорошо.", es: "Me esfuerzo por estudiar bien." },
+    exampleSv: { ru: "Я постарался и сдал экзамен.", es: "Me esforcé y aprobé el examen." },
+    conjugationNsv: { yo: "стараюсь", tu: "стараешься", el: "старается", nosotros: "стараемся", ellos: "стараются" },
+    conjugationSv: { yo: "постараюсь", tu: "постараешься", el: "постарается", nosotros: "постараемся", ellos: "постараются" },
+  },
+  {
+    nsv: "пытаться",
+    sv: "попробовать",
+    translation: "intentar / probar",
+    exampleNsv: { ru: "Я пытаюсь говорить по-русски.", es: "Intento hablar ruso." },
+    exampleSv: { ru: "Я попробовал русский чай.", es: "Probé el té ruso." },
+    conjugationNsv: { yo: "пытаюсь", tu: "пытаешься", el: "пытается", nosotros: "пытаемся", ellos: "пытаются" },
+    conjugationSv: { yo: "попробую", tu: "попробуешь", el: "попробует", nosotros: "попробуем", ellos: "попробуют" },
+  },
+  {
+    nsv: "начинаться",
+    sv: "начаться",
+    translation: "empezar / comenzar (reflexivo)",
+    exampleNsv: { ru: "Урок начинается в 9.", es: "La clase empieza a las 9." },
+    exampleSv: { ru: "Концерт начался в 7.", es: "El concierto empezó a las 7." },
+    conjugationNsv: { yo: "начинаюсь", tu: "начинаешься", el: "начинается", nosotros: "начинаемся", ellos: "начинаются" },
+    conjugationSv: { yo: "начнусь", tu: "начнёшься", el: "начнётся", nosotros: "начнёмся", ellos: "начнутся" },
+  },
+  {
+    nsv: "заканчиваться",
+    sv: "закончиться",
+    translation: "terminar / acabarse (reflexivo)",
+    exampleNsv: { ru: "Фильм заканчивается ночью.", es: "La película termina de noche." },
+    exampleSv: { ru: "Урок закончился вовремя.", es: "La clase terminó a tiempo." },
+    conjugationNsv: { yo: "заканчиваюсь", tu: "заканчиваешься", el: "заканчивается", nosotros: "заканчиваемся", ellos: "заканчиваются" },
+    conjugationSv: { yo: "закончусь", tu: "закончишься", el: "закончится", nosotros: "закончимся", ellos: "закончатся" },
+  },
+  {
+    nsv: "кончать",
+    sv: "кончить",
+    translation: "terminar",
+    exampleNsv: { ru: "Я кончаю работу.", es: "Termino el trabajo." },
+    exampleSv: { ru: "Я кончил университет.", es: "Terminé la universidad." },
+    conjugationNsv: { yo: "кончаю", tu: "кончаешь", el: "кончает", nosotros: "кончаем", ellos: "кончают" },
+    conjugationSv: { yo: "кончу", tu: "кончишь", el: "кончит", nosotros: "кончим", ellos: "кончат" },
+  },
+  {
+    nsv: "продолжать",
+    sv: "продолжить",
+    translation: "continuar",
+    exampleNsv: { ru: "Я продолжаю учить русский.", es: "Continúo estudiando ruso." },
+    exampleSv: { ru: "Я продолжил работу.", es: "Continué el trabajo." },
+    conjugationNsv: { yo: "продолжаю", tu: "продолжаешь", el: "продолжает", nosotros: "продолжаем", ellos: "продолжают" },
+    conjugationSv: { yo: "продолжу", tu: "продолжишь", el: "продолжит", nosotros: "продолжим", ellos: "продолжат" },
+  },
+  {
+    nsv: "класть",
+    sv: "положить",
+    translation: "poner",
+    exampleNsv: { ru: "Я кладу книгу на стол.", es: "Pongo el libro sobre la mesa." },
+    exampleSv: { ru: "Я положил тетрадь на стол.", es: "Puse el cuaderno sobre la mesa." },
+    conjugationNsv: { yo: "кладу", tu: "кладёшь", el: "кладёт", nosotros: "кладём", ellos: "кладут" },
+    conjugationSv: { yo: "положу", tu: "положишь", el: "положит", nosotros: "положим", ellos: "положат" },
+  },
+  {
+    nsv: "ловить",
+    sv: "поймать",
+    translation: "atrapar",
+    exampleNsv: { ru: "Кот ловит мышь.", es: "El gato atrapa el ratón." },
+    exampleSv: { ru: "Я поймал мяч.", es: "Atrapé la pelota." },
+    conjugationNsv: { yo: "ловлю", tu: "ловишь", el: "ловит", nosotros: "ловим", ellos: "ловят" },
+    conjugationSv: { yo: "поймаю", tu: "поймаешь", el: "поймает", nosotros: "поймаем", ellos: "поймают" },
+  },
+  {
+    nsv: "узнавать",
+    sv: "узнать",
+    translation: "reconocer / enterarse",
+    exampleNsv: { ru: "Я узнаю новости каждый день.", es: "Me entero de las noticias cada día." },
+    exampleSv: { ru: "Я узнал друга на улице.", es: "Reconocí a un amigo en la calle." },
+    conjugationNsv: { yo: "узнаю", tu: "узнаёшь", el: "узнаёт", nosotros: "узнаём", ellos: "узнают" },
+    conjugationSv: { yo: "узнаю", tu: "узнаешь", el: "узнает", nosotros: "узнаем", ellos: "узнают" },
+  },
+  {
+    nsv: "уезжать",
+    sv: "уехать",
+    translation: "irse (en transporte)",
+    exampleNsv: { ru: "Я уезжаю в Москву.", es: "Me voy a Moscú (en transporte)." },
+    exampleSv: { ru: "Я уехал в Россию.", es: "Me fui a Rusia." },
+    conjugationNsv: { yo: "уезжаю", tu: "уезжаешь", el: "уезжает", nosotros: "уезжаем", ellos: "уезжают" },
+    conjugationSv: { yo: "уеду", tu: "уедешь", el: "уедет", nosotros: "уедем", ellos: "уедут" },
+  },
+  {
+    nsv: "приезжать",
+    sv: "приехать",
+    translation: "llegar (en transporte)",
+    exampleNsv: { ru: "Я приезжаю в Москву завтра.", es: "Llego a Moscú mañana." },
+    exampleSv: { ru: "Я приехал в Россию.", es: "Llegué a Rusia." },
+    conjugationNsv: { yo: "приезжаю", tu: "приезжаешь", el: "приезжает", nosotros: "приезжаем", ellos: "приезжают" },
+    conjugationSv: { yo: "приеду", tu: "приедешь", el: "приедет", nosotros: "приедем", ellos: "приедут" },
+  },
+  {
+    nsv: "уходить",
+    sv: "уйти",
+    translation: "irse (caminando)",
+    exampleNsv: { ru: "Я ухожу из дома.", es: "Me voy de casa." },
+    exampleSv: { ru: "Я ушёл из кафе.", es: "Me fui del café." },
+    conjugationNsv: { yo: "ухожу", tu: "уходишь", el: "уходит", nosotros: "уходим", ellos: "уходят" },
+    conjugationSv: { yo: "уйду", tu: "уйдёшь", el: "уйдёт", nosotros: "уйдём", ellos: "уйдут" },
+  },
+  {
+    nsv: "приходить",
+    sv: "прийти",
+    translation: "llegar (caminando)",
+    exampleNsv: { ru: "Я прихожу домой поздно.", es: "Llego a casa tarde." },
+    exampleSv: { ru: "Я пришёл домой в 8.", es: "Llegué a casa a las 8." },
+    conjugationNsv: { yo: "прихожу", tu: "приходишь", el: "приходит", nosotros: "приходим", ellos: "приходят" },
+    conjugationSv: { yo: "приду", tu: "придёшь", el: "придёт", nosotros: "придём", ellos: "придут" },
+  },
+  {
+    nsv: "платить",
+    sv: "заплатить",
+    translation: "pagar",
+    exampleNsv: { ru: "Я плачу за обед.", es: "Pago la comida." },
+    exampleSv: { ru: "Я заплатил за билеты.", es: "Pagué las entradas." },
+    conjugationNsv: { yo: "плачу", tu: "платишь", el: "платит", nosotros: "платим", ellos: "платят" },
+    conjugationSv: { yo: "заплачу", tu: "заплатишь", el: "заплатит", nosotros: "заплатим", ellos: "заплатят" },
+  },
+  {
+    nsv: "умирать",
+    sv: "умереть",
+    translation: "morir",
+    exampleNsv: { ru: "Герой не умирает в памяти.", es: "El héroe no muere en el recuerdo." },
+    exampleSv: { ru: "Писатель умер в Москве.", es: "El escritor murió en Moscú." },
+    conjugationNsv: { yo: "умираю", tu: "умираешь", el: "умирает", nosotros: "умираем", ellos: "умирают" },
+    conjugationSv: { yo: "умру", tu: "умрёшь", el: "умрёт", nosotros: "умрём", ellos: "умрут" },
+  },
+  {
+    nsv: "рождаться",
+    sv: "родиться",
+    translation: "nacer",
+    exampleNsv: { ru: "Дети рождаются счастливыми.", es: "Los niños nacen felices." },
+    exampleSv: { ru: "Я родился в Москве.", es: "Nací en Moscú." },
+    conjugationNsv: { yo: "рождаюсь", tu: "рождаешься", el: "рождается", nosotros: "рождаемся", ellos: "рождаются" },
+    conjugationSv: { yo: "рожусь", tu: "родишься", el: "родится", nosotros: "родимся", ellos: "родятся" },
+  },
+  {
+    nsv: "любить",
+    sv: "полюбить",
+    translation: "amar / querer",
+    exampleNsv: { ru: "Я люблю русский язык.", es: "Amo el idioma ruso." },
+    exampleSv: { ru: "Я полюбил Москву.", es: "Me enamoré de Moscú." },
+    conjugationNsv: { yo: "люблю", tu: "любишь", el: "любит", nosotros: "любим", ellos: "любят" },
+    conjugationSv: { yo: "полюблю", tu: "полюбишь", el: "полюбит", nosotros: "полюбим", ellos: "полюбят" },
+  },
+  {
+    nsv: "нравиться",
+    sv: "понравиться",
+    translation: "gustar",
+    exampleNsv: { ru: "Мне нравится Москва.", es: "Me gusta Moscú." },
+    exampleSv: { ru: "Мне понравился фильм.", es: "Me gustó la película." },
+    conjugationNsv: { yo: "нравлюсь", tu: "нравишься", el: "нравится", nosotros: "нравимся", ellos: "нравятся" },
+    conjugationSv: { yo: "понравлюсь", tu: "понравишься", el: "понравится", nosotros: "понравимся", ellos: "понравятся" },
+  },
+  {
+    nsv: "работать",
+    sv: "поработать",
+    translation: "trabajar",
+    exampleNsv: { ru: "Я работаю в банке.", es: "Trabajo en un banco." },
+    exampleSv: { ru: "Я поработал и отдохнул.", es: "Trabajé un rato y descansé." },
+    conjugationNsv: { yo: "работаю", tu: "работаешь", el: "работает", nosotros: "работаем", ellos: "работают" },
+    conjugationSv: { yo: "поработаю", tu: "поработаешь", el: "поработает", nosotros: "поработаем", ellos: "поработают" },
+  },
+  {
+    nsv: "отдыхать",
+    sv: "отдохнуть",
+    translation: "descansar",
+    exampleNsv: { ru: "Я отдыхаю дома.", es: "Descanso en casa." },
+    exampleSv: { ru: "Я отдохнул на море.", es: "Descansé en el mar." },
+    conjugationNsv: { yo: "отдыхаю", tu: "отдыхаешь", el: "отдыхает", nosotros: "отдыхаем", ellos: "отдыхают" },
+    conjugationSv: { yo: "отдохну", tu: "отдохнёшь", el: "отдохнёт", nosotros: "отдохнём", ellos: "отдохнут" },
+  },
+  {
+    nsv: "уставать",
+    sv: "устать",
+    translation: "cansarse",
+    exampleNsv: { ru: "Я устаю после работы.", es: "Me canso después del trabajo." },
+    exampleSv: { ru: "Я устал после дороги.", es: "Me cansé después del viaje." },
+    conjugationNsv: { yo: "устаю", tu: "устаёшь", el: "устаёт", nosotros: "устаём", ellos: "устают" },
+    conjugationSv: { yo: "устану", tu: "устанешь", el: "устанет", nosotros: "устанем", ellos: "устанут" },
+  },
+  {
+    nsv: "жить",
+    sv: "пожить",
+    translation: "vivir",
+    exampleNsv: { ru: "Я живу в Москве.", es: "Vivo en Moscú." },
+    exampleSv: { ru: "Я пожил в России год.", es: "Viví en Rusia un año." },
+    conjugationNsv: { yo: "живу", tu: "живёшь", el: "живёт", nosotros: "живём", ellos: "живут" },
+    conjugationSv: { yo: "поживу", tu: "поживёшь", el: "поживёт", nosotros: "поживём", ellos: "поживут" },
+  },
+  {
+    nsv: "мечтать",
+    sv: "помечтать",
+    translation: "soñar / fantasear",
+    exampleNsv: { ru: "Я мечтаю о России.", es: "Sueño con Rusia." },
+    exampleSv: { ru: "Я помечтал и заснул.", es: "Soñé un rato y me dormí." },
+    conjugationNsv: { yo: "мечтаю", tu: "мечтаешь", el: "мечтает", nosotros: "мечтаем", ellos: "мечтают" },
+    conjugationSv: { yo: "помечтаю", tu: "помечтаешь", el: "помечтает", nosotros: "помечтаем", ellos: "помечтают" },
+  },
+  {
+    nsv: "мыть",
+    sv: "помыть",
+    translation: "lavar",
+    exampleNsv: { ru: "Я мою посуду.", es: "Lavo los platos." },
+    exampleSv: { ru: "Я помыл руки.", es: "Me lavé las manos." },
+    conjugationNsv: { yo: "мою", tu: "моешь", el: "моет", nosotros: "моем", ellos: "моют" },
+    conjugationSv: { yo: "помою", tu: "помоешь", el: "помоет", nosotros: "помоем", ellos: "помоют" },
+  },
+  {
+    nsv: "строить",
+    sv: "построить",
+    translation: "construir",
+    exampleNsv: { ru: "Рабочие строят дом.", es: "Los obreros construyen una casa." },
+    exampleSv: { ru: "Город построили за год.", es: "Construyeron la ciudad en un año." },
+    conjugationNsv: { yo: "строю", tu: "строишь", el: "строит", nosotros: "строим", ellos: "строят" },
+    conjugationSv: { yo: "построю", tu: "построишь", el: "построит", nosotros: "построим", ellos: "построят" },
+  },
+  {
+    nsv: "приносить",
+    sv: "принести",
+    translation: "traer",
+    exampleNsv: { ru: "Я приношу цветы.", es: "Traigo flores." },
+    exampleSv: { ru: "Я принёс книгу другу.", es: "Traje un libro a mi amigo." },
+    conjugationNsv: { yo: "приношу", tu: "приносишь", el: "приносит", nosotros: "приносим", ellos: "приносят" },
+    conjugationSv: { yo: "принесу", tu: "принесёшь", el: "принесёт", nosotros: "принесём", ellos: "принесут" },
+  },
+  {
+    nsv: "уносить",
+    sv: "унести",
+    translation: "llevarse",
+    exampleNsv: { ru: "Ветер уносит листья.", es: "El viento se lleva las hojas." },
+    exampleSv: { ru: "Я унёс вещи домой.", es: "Me llevé las cosas a casa." },
+    conjugationNsv: { yo: "уношу", tu: "уносишь", el: "уносит", nosotros: "уносим", ellos: "уносят" },
+    conjugationSv: { yo: "унесу", tu: "унесёшь", el: "унесёт", nosotros: "унесём", ellos: "унесут" },
   },
 ];
 
@@ -5042,6 +5987,236 @@ export const READING_TEXTS: ReadingText[] = [
       { ru: "карандаш", es: "lápiz" },
     ],
   },
+  {
+    id: "t26",
+    title: "Город Плёс",
+    level: "B1 · Intermedio",
+    textRu:
+      "Плёс — это мой родной город. || Этот город находится в центре России, на Волге. || На карте мира нет этого города, потому что Плёс очень маленький. || Но это старинный русский город, ему уже пятьсот лет. || В Плёсе есть Дом-музей художника Исаака Ильича Левитана. || Этот известный художник очень любил природу, и поэтому он жил и работал в этом тихом зелёном городе. || Он видел вокруг красивые, живописные места: невысокие горы, леса, реку Волгу. || Левитан написал здесь картины: «Вечер. Золотой Плёс», «После дождя. Плёс» и другие. || Русский писатель Антон Павлович Чехов дружил с И. И. Левитаном. || Раньше и сейчас туристы и молодые художники часто бывают в Плёсе. || Им нравятся эти красивые живописные места. || Они интересуются этим городом и его историей. || Художники любят работать здесь, рисовать. || Их всегда можно встретить на берегу Волги. || Они очень любят этот прекрасный город.",
+    textEs:
+      "Plios es mi ciudad natal. || Esta ciudad está en el centro de Rusia, junto al Volga. || En el mapamundi no está esta ciudad, porque Plios es muy pequeña. || Pero es una antigua ciudad rusa, ya tiene quinientos años. || En Plios está la Casa-museo del pintor Isaak Ilich Levitan. || Este famoso pintor amaba mucho la naturaleza, y por eso vivió y trabajó en esta tranquila y verde ciudad. || Veía a su alrededor bellos y pintorescos lugares: montañas no muy altas, bosques, el río Volga. || Levitan pintó aquí sus cuadros: «Tarde. Plios dorado», «Después de la lluvia. Plios» y otros. || El escritor ruso Antón Pávlovich Chéjov era amigo de I. I. Levitan. || Antes y ahora los turistas y los jóvenes pintores visitan a menudo Plios. || Les gustan estos bellos lugares pintorescos. || Se interesan por esta ciudad y su historia. || A los pintores les gusta trabajar aquí, dibujar. || Siempre se les puede encontrar a orillas del Volga. || Aman mucho esta hermosa ciudad.",
+    vocab: [
+      { ru: "город", es: "ciudad" },
+      { ru: "Волга", es: "Volga" },
+      { ru: "художник", es: "pintor" },
+      { ru: "Левитан", es: "Levitan" },
+      { ru: "музей", es: "museo" },
+      { ru: "природа", es: "naturaleza" },
+      { ru: "живописный", es: "pintoresco" },
+      { ru: "карта", es: "mapa" },
+      { ru: "старинный", es: "antiguo" },
+      { ru: "берег", es: "orilla" },
+      { ru: "туристы", es: "turistas" },
+      { ru: "история", es: "historia" },
+    ],
+  },
+  {
+    id: "t27",
+    title: "Улица Чистые пруды",
+    level: "B1 · Intermedio",
+    textRu:
+      "Улица Чистые пруды — это старая московская улица в центре Москвы. || Эта улица небольшая, но известная. || История этой небольшой московской улицы очень интересная. || Там находятся старые пруды. || Раньше, три века назад, то были грязные пруды. || Но в тысяча семьсот третьем году Александр Меньшиков, секретарь русского царя Петра Первого, купил это место и приказал очистить пруды. || После этого люди дали этой небольшой улице название «Чистые пруды». || Москвичи хорошо знают и любят эту красивую улицу. || Летом на этой зелёной улице гуляют влюблённые. || А зимой на прудах делают каток, и молодёжь катается здесь на коньках. || На этой улице находится известный в Москве Театр Современник. || На этой улице жил русский писатель Юрий Нагибин. || Он написал об этой улице книгу, которая называется «Чистые пруды».",
+    textEs:
+      "La calle Estanques Limpios es una antigua calle moscovita en el centro de Moscú. || Esta calle no es grande, pero es conocida. || La historia de esta pequeña calle moscovita es muy interesante. || Allí hay antiguos estanques. || Antes, hace tres siglos, eran estanques sucios. || Pero en mil setecientos tres, Alejandro Ménshikov, secretario del zar ruso Pedro el Grande, compró este lugar y mandó limpiar los estanques. || Después de esto la gente dio a esta pequeña calle el nombre de «Estanques Limpios». || Los moscovitas conocen bien y aman esta hermosa calle. || En verano, por esta calle verde pasean los enamorados. || Y en invierno en los estanques se hace una pista de hielo, y los jóvenes patinan aquí. || En esta calle se encuentra el famoso en Moscú Teatro Sovreménnik. || En esta calle vivió el escritor ruso Yuri Naguibin. || Escribió sobre esta calle un libro que se llama «Estanques Limpios».",
+    vocab: [
+      { ru: "улица", es: "calle" },
+      { ru: "пруд", es: "estanque" },
+      { ru: "история", es: "historia" },
+      { ru: "театр", es: "teatro" },
+      { ru: "Москва", es: "Moscú" },
+      { ru: "московский", es: "moscovita" },
+      { ru: "грязный", es: "sucio" },
+      { ru: "чистый", es: "limpio" },
+      { ru: "влюблённые", es: "enamorados" },
+      { ru: "каток", es: "pista de hielo" },
+      { ru: "писатель", es: "escritor" },
+      { ru: "книга", es: "libro" },
+    ],
+  },
+  {
+    id: "t28",
+    title: "Завтрак",
+    level: "B1 · Intermedio",
+    textRu:
+      "Молодой писатель Александр Орлов жил в прекрасном старом русском городе Ростове, снимал недорогую маленькую квартиру и писал книги. || Однажды он получил интересное письмо от читательницы, которая прочитала его новую книгу. || Она написала, что приедет на три дня в Ростов, хочет встретиться с ним в одном известном дорогом ресторане и поговорить. || У неё будет только один свободный день — воскресенье. || У Александра не было денег, чтобы пойти в дорогой ресторан, но он хотел встретиться с ней. || Когда она пришла, он очень удивился: она была не молодая и не красивая. || Звали её Клара. || Они вошли в ресторан и сели за свободный столик. || Когда Александр открыл ресторанное меню, у него потемнело в глазах: цены были огромные. || Клара заказала чёрную икру, свежую морскую рыбу, овощной салат, фрукты и французское шампанское. || А Александр взял самое дешёвое блюдо — жареное мясо с картошкой, и воду. || Прошло двадцать лет. || Однажды в театре Клара увидела известного популярного писателя. || Это был Александр Орлов. || Сколько лет, сколько зим! — улыбнулась она. — Как летит время! Вы помните нашу первую встречу? || Конечно, он помнил тот завтрак.",
+    textEs:
+      "El joven escritor Alejandro Orlov vivía en la hermosa y antigua ciudad rusa de Rostov, alquilaba un pequeño apartamento barato y escribía libros. || Una vez recibió una carta interesante de una lectora que había leído su nuevo libro. || Ella escribió que vendría tres días a Rostov, quería encontrarse con él en un restaurante caro y conocido y hablar. || Ella tendría solo un día libre: el domingo. || Alejandro no tenía dinero para ir a un restaurante caro, pero quería verla. || Cuando ella llegó, él se sorprendió mucho: no era joven ni hermosa. || Se llamaba Clara. || Entraron al restaurante y se sentaron en una mesa libre. || Cuando Alejandro abrió la carta del restaurante, se le nubló la vista: los precios eran enormes. || Clara pidió caviar negro, pescado de mar fresco, ensalada de verduras, fruta y champán francés. || Y Alejandro pidió el plato más barato: carne asada con patatas, y agua. || Pasaron veinte años. || Una vez en el teatro Clara vio a un famoso escritor popular. || Era Alejandro Orlov. || ¡Cuántos años, cuántos inviernos! — sonrió ella. — ¡Cómo vuela el tiempo! ¿Recuerda nuestro primer encuentro? || Claro que recordaba aquel desayuno.",
+    vocab: [
+      { ru: "писатель", es: "escritor" },
+      { ru: "ресторан", es: "restaurante" },
+      { ru: "икра", es: "caviar" },
+      { ru: "шампанское", es: "champán" },
+      { ru: "меню", es: "menú" },
+      { ru: "читательница", es: "lectora" },
+      { ru: "книга", es: "libro" },
+      { ru: "дорогой", es: "caro" },
+      { ru: "дешёвый", es: "barato" },
+      { ru: "свежий", es: "fresco" },
+      { ru: "заказать", es: "pedir" },
+      { ru: "встреча", es: "encuentro" },
+    ],
+  },
+  {
+    id: "t29",
+    title: "Жди меня",
+    level: "B1 · Intermedio",
+    textRu:
+      "По телевизору можно посмотреть передачу «Жди меня». || В этой популярной телевизионной передаче люди ищут друг друга. || В последней передаче выступал молодой человек. || Его зовут Владимир, он учится в Московском военном институте на третьем курсе. || Летом он отдыхал в Сочи на Чёрном море. || Когда он возвращался из Сочи в Москву, в поезде он познакомился с девушкой. || Они ехали в одном вагоне и всю дорогу разговаривали. || Они говорили о жизни, о любви, о музыке, об учёбе, о будущем. || Ему очень понравилась эта девушка, понравились её мысли и слова. || Это была любовь с первого взгляда. || Они долго говорили и не заметили, что поезд уже приехал в её родной город Воронеж. || Поезд стоял там только пять минут. || Девушка взяла свои вещи и быстро вышла из поезда. || Они даже не успели сказать друг другу до свидания. || Когда Владимир приехал домой, он понял, что любит эту девушку и хочет найти её. || Но как? Ведь он даже не узнал её адрес! || Тогда он позвонил в передачу «Жди меня», потому что эта передача помогает людям найти друг друга. || Он рассказал журналисту всё, что знал о ней: у неё очень красивое имя — Ульяна. || Журналист поехал в Воронеж и наконец нашёл Ульяну. || Так молодые люди, которые познакомились в поезде, наконец встретились.",
+    textEs:
+      "Por la televisión se puede ver el programa «Espérame». || En este popular programa de televisión la gente se busca mutuamente. || En el último programa apareció un joven. || Se llama Vladímir, estudia en el Instituto Militar de Moscú, en tercer curso. || En verano descansó en Sochi, junto al Mar Negro. || Cuando regresaba de Sochi a Moscú, en el tren conoció a una chica. || Iban en el mismo vagón y durante todo el camino hablaron. || Hablaron de la vida, del amor, de la música, de los estudios, del futuro. || Le gustó mucho esta chica, le gustaron sus ideas y sus palabras. || Fue amor a primera vista. || Hablaron mucho tiempo y no se dieron cuenta de que el tren ya había llegado a su ciudad natal, Vorónezh. || El tren paraba allí solo cinco minutos. || La chica cogió sus cosas y salió rápidamente del tren. || Ni siquiera tuvieron tiempo de despedirse. || Cuando Vladímir llegó a casa, comprendió que amaba a esa chica y quería encontrarla. || ¿Pero cómo? ¡Ni siquiera sabía su dirección! || Entonces llamó al programa «Espérame», porque este programa ayuda a la gente a encontrarse. || Le contó al periodista todo lo que sabía de ella: tiene un nombre muy hermoso, Uliana. || El periodista fue a Vorónezh y por fin encontró a Uliana. || Así los jóvenes que se conocieron en el tren, por fin se reencontraron.",
+    vocab: [
+      { ru: "поезд", es: "tren" },
+      { ru: "любовь", es: "amor" },
+      { ru: "телепередача", es: "programa de televisión" },
+      { ru: "журналист", es: "periodista" },
+      { ru: "девушка", es: "chica" },
+      { ru: "встретиться", es: "encontrarse" },
+      { ru: "найти", es: "encontrar" },
+      { ru: "вагон", es: "vagón" },
+      { ru: "адрес", es: "dirección" },
+      { ru: "познакомиться", es: "conocerse" },
+      { ru: "возвращаться", es: "regresar" },
+      { ru: "первый взгляд", es: "primera mirada" },
+    ],
+  },
+  {
+    id: "t30",
+    title: "Свадебный марш",
+    level: "B1 · Intermedio",
+    textRu:
+      "Людмила была хорошим музыкантом. || Вся её жизнь была связана с классической музыкой. || День, когда она взяла в руки скрипку, стал для неё самым счастливым днём. || В пять лет она начала учиться в музыкальной школе. || Потом училась в музыкальном училище и Московской консерватории. || Когда Людмила окончила консерваторию, её пригласили в симфонический оркестр. || Работа была очень серьёзная и интересная, но зарплата была очень маленькая, поэтому Людмила ушла из оркестра. || В это время она нашла новую работу — во Дворце бракосочетаний. || Сначала работа ей нравилась, потому что каждый день она видела молодые счастливые лица. || Молодые люди приходили сюда зарегистрировать свой брак, стать мужем и женой. || Людмила играла для них свадебный марш Мендельсона. || Но однажды Людмила с ужасом поняла, что она уже ненавидит эту музыку и не может больше играть её. || Однажды вечером Людмила возвращалась домой с своей скрипкой. || В подземном переходе она услышала прекрасную музыку и остановилась, чтобы послушать. || Два музыканта играли джаз. || Музыка была такой энергичной и жизнерадостной, что Людмила не смогла уйти. || Она открыла футляр, взяла скрипку и начала играть. || Любовь к музыке вернулась к ней. || Джаз оказался прекрасной удивительно интересной музыкой, с которой Людмила теперь не хотела расставаться. || У Людмилы появились добрые друзья. || Одного музыканта звали Эдик, другого, высокого музыканта с рыжей бородой, звали Андрей. || Андрей часто провожал Людмилу домой. || Однажды Андрей подарил Людмиле цветы и предложил ей стать его женой.",
+    textEs:
+      "Liudmila era una buena música. || Toda su vida estaba vinculada a la música clásica. || El día en que tomó el violín en sus manos fue para ella el día más feliz. || A los cinco años empezó a estudiar en la escuela de música. || Después estudió en el conservatorio y en el Conservatorio de Moscú. || Cuando Liudmila terminó el conservatorio, la invitaron a la orquesta sinfónica. || El trabajo era muy serio e interesante, pero el sueldo era muy pequeño, por eso Liudmila dejó la orquesta. || En ese momento encontró un nuevo trabajo: en el Palacio de Matrimonios. || Al principio le gustaba el trabajo, porque cada día veía rostros jóvenes y felices. || Los jóvenes venían aquí a registrar su matrimonio, a convertirse en marido y mujer. || Liudmila tocaba para ellos la marcha nupcial de Mendelssohn. || Pero un día Liudmila comprendió con horror que ya odiaba esa música y no podía seguir tocándola. || Una tarde Liudmila volvía a casa con su violín. || En el paso subterráneo escuchó una música preciosa y se detuvo para escuchar. || Dos músicos tocaban jazz. || La música era tan enérgica y alegre que Liudmila no pudo irse. || Abrió el estuche, cogió el violín y empezó a tocar. || El amor por la música volvió a ella. || El jazz resultó ser una música preciosa y sorprendentemente interesante, con la que Liudmila ya no quería separarse. || Liudmila tuvo buenos amigos. || Un músico se llamaba Édik, al otro, un músico alto con barba pelirroja, se llamaba Andréi. || Andréi a menudo acompañaba a Liudmila a casa. || Una vez Andréi le regaló flores a Liudmila y le propuso que fuera su esposa.",
+    vocab: [
+      { ru: "музыкант", es: "músico" },
+      { ru: "скрипка", es: "violín" },
+      { ru: "свадьба", es: "boda" },
+      { ru: "джаз", es: "jazz" },
+      { ru: "марш", es: "marcha" },
+      { ru: "оркестр", es: "orquesta" },
+      { ru: "консерватория", es: "conservatorio" },
+      { ru: "бракосочетание", es: "matrimonio" },
+      { ru: "подземный переход", es: "paso subterráneo" },
+      { ru: "ненавидеть", es: "odiar" },
+      { ru: "жизнерадостный", es: "alegre" },
+      { ru: "футляр", es: "estuche" },
+    ],
+  },
+  {
+    id: "t31",
+    title: "Картина",
+    level: "B1 · Intermedio",
+    textRu:
+      "Маша Новикова, студентка исторического факультета МГУ, прекрасно сдала летнюю сессию и стала думать, куда можно поехать отдохнуть. || Бабушка Маши, Ольга Петровна, посоветовала внучке поехать в Крым, в Ялту, на Чёрное море. || Маша не хотела ехать одна, поэтому она позвонила своей подруге Лене и предложила ей отдохнуть на юге вместе. || Лена согласилась, и девушки поехали в Ялту. || Один раз девушки решили пойти в Ялтинский городской музей, в котором можно посмотреть старые и современные картины. || В самом большом зале Маша долго и внимательно рассматривала картины известного русского художника И. К. Айвазовского. || В последнем зале Маша подошла к одной картине, которая ей очень понравилась: около моря на большом камне сидела девушка. || Маша стояла и думала: наверное, она мечтает о любви и ждёт своего прекрасного принца. || Ой, Маша, посмотри, это же ты на картине! — закричала Лена. — Эта девушка очень похожа на тебя! || Действительно, девушка на картине была похожа на Машу, как две капли воды. || Только у тебя волосы светлые и короткие, а у неё тёмные длинные косы. || Но картина была старая. Художник написал эту картину очень давно, сорок лет назад. || Чей это портрет? Кто эта девушка, на которую так похожа Маша? || Здесь была какая-то тайна! || Когда подруги вернулись домой в Москву, Маша, конечно, рассказала своей бабушке об этой странной картине. || Нет, здесь нет никакой тайны, — сказала Ольга Петровна. — На картине — это мой портрет. || Очень давно, когда мне было двадцать четыре года, мы с сестрой поехали на неделю на море в Ялту. || Недалеко от нас на берегу работал немолодой художник. || Однажды он сказал, что хочет меня нарисовать. Так появилась эта картина.",
+    textEs:
+      "Masha Novikova, estudiante de la Facultad de Historia de la Universidad Estatal de Moscú, aprobó muy bien los exámenes de verano y empezó a pensar adónde ir de vacaciones. || La abuela de Masha, Olga Petrovna, aconsejó a su nieta que fuera a Crimea, a Yalta, junto al Mar Negro. || Masha no quería ir sola, así que llamó a su amiga Lena y le propuso descansar juntas en el sur. || Lena aceptó y las chicas se fueron a Yalta. || Un día las chicas decidieron ir al Museo Municipal de Yalta, donde se pueden ver cuadros antiguos y modernos. || En la sala más grande Masha observó mucho rato y con atención los cuadros del famoso pintor ruso I. K. Aivazovski. || En la última sala Masha se acercó a un cuadro que le gustó mucho: junto al mar, sobre una gran piedra, estaba sentada una chica. || Masha estaba de pie y pensaba: seguramente sueña con el amor y espera a su príncipe hermoso. || — ¡Ay, Masha, mira, eres tú en el cuadro! — gritó Lena. — ¡Esta chica se parece mucho a ti! || En efecto, la chica del cuadro se parecía a Masha como dos gotas de agua. || — Solo que tú tienes el pelo rubio y corto, y ella tiene trenzas oscuras y largas. || Pero el cuadro era antiguo. El pintor lo había pintado hace mucho tiempo, cuarenta años atrás. || ¿De quién es este retrato? ¿Quién es esta chica que se parece tanto a Masha? || ¡Había aquí algún misterio! || Cuando las amigas volvieron a casa, a Moscú, Masha, por supuesto, le contó a su abuela este extraño cuadro. || — No, aquí no hay ningún misterio, — dijo Olga Petrovna. — En el cuadro está mi retrato. || Hace mucho tiempo, cuando tenía veinticuatro años, mi hermana y yo fuimos una semana al mar, a Yalta. || Cerca de nosotros, en la orilla, trabajaba un pintor mayor. || Un día dijo que quería dibujarme. Así apareció este cuadro.",
+    vocab: [
+      { ru: "картина", es: "cuadro" },
+      { ru: "музей", es: "museo" },
+      { ru: "портрет", es: "retrato" },
+      { ru: "художник", es: "pintor" },
+      { ru: "бабушка", es: "abuela" },
+      { ru: "внучка", es: "nieta" },
+      { ru: "похожий", es: "parecido" },
+      { ru: "тайна", es: "misterio" },
+      { ru: "сессия", es: "exámenes" },
+      { ru: "берег", es: "orilla" },
+      { ru: "девушка", es: "chica" },
+      { ru: "косы", es: "trenzas" },
+    ],
+  },
+  {
+    id: "t32",
+    title: "Храм Христа Спасителя",
+    level: "B1 · Intermedio",
+    textRu:
+      "Двадцать пятого декабря тысяча восемьсот двенадцатого года кончилась война России с Наполеоном. || Когда последний солдат наполеоновской армии уходил с русской земли, император Александр Первый дал обещание построить памятник-храм в честь освобождения России от врагов. || Этот храм должен был стать всенародным храмом, символом победы над Наполеоном. || В тысяча восемьсот двадцать седьмом году российская Академия художеств объявила конкурс на лучший проект храма. || Победителем стал архитектор Александр Лаврентьевич Витберг. || Но, к сожалению, проект не осуществился. || Новый русский император Николай Первый решил продолжать строительство, но по другому проекту. || Он сам выбрал место на берегу Москвы-реки, рядом с Кремлём. || В тысяча восемьсот тридцать восьмом году по проекту архитектора Константина Андреевича Тона начали новое строительство храма Христа Спасителя. || Храм строили очень медленно. || В тысяча восемьсот пятьдесят девятом году строительство храма закончилось и началась работа художников, которая продолжалась двадцать лет. || Золотые купола храма Христа Спасителя были видны издалека из любой точки города. || В тридцатые годы двадцатого века советское правительство решило изменить центр Москвы и храм разрушили. || В годы перестройки началось возрождение России, возрождение русских традиций, возрождение русской православной церкви. || Осенью тысяча девятьсот девяносто четвёртого года правительство Москвы решило восстановить храм Христа Спасителя. || В две тысячи году строительство храма закончили. || На Рождество все увидели золотые купола храма и услышали, как снова зазвонили его колокола.",
+    textEs:
+      "El veinticinco de diciembre de mil ochocientos doce terminó la guerra de Rusia contra Napoleón. || Cuando el último soldado del ejército napoleónico abandonaba tierra rusa, el emperador Alejandro I prometió construir un monumento-templo en honor a la liberación de Rusia de los enemigos. || Este templo debía ser un templo de todo el pueblo, símbolo de la victoria sobre Napoleón. || En mil ochocientos veintisiete la Academia Rusa de Bellas Artes anunció un concurso para el mejor proyecto del templo. || El ganador fue el arquitecto Alejandro Lavréntievich Vitberg. || Pero, por desgracia, el proyecto no se realizó. || El nuevo zar ruso Nicolás I decidió continuar la construcción, pero con otro proyecto. || Él mismo eligió el lugar a orillas del río Moscú, junto al Kremlin. || En mil ochocientos treinta y ocho, según el proyecto del arquitecto Konstantín Andréyevich Ton, comenzó la nueva construcción del templo de Cristo Salvador. || El templo se construyó muy lentamente. || En mil ochocientos cincuenta y nueve terminó la construcción del templo y empezó el trabajo de los artistas, que duró veinte años. || Las cúpulas doradas del templo de Cristo Salvador se veían desde lejos desde cualquier punto de la ciudad. || En los años treinta del siglo veinte el gobierno soviético decidió cambiar el centro de Moscú y el templo fue destruido. || En los años de la perestroika empezó el renacer de Rusia, el renacer de las tradiciones rusas, el renacer de la Iglesia Ortodoxa Rusa. || En otoño de mil novecientos noventa y cuatro el gobierno de Moscú decidió restaurar el templo de Cristo Salvador. || En el año dos mil terminó la construcción del templo. || En Navidad todos vieron las cúpulas doradas del templo y oyeron cómo volvieron a sonar sus campanas.",
+    vocab: [
+      { ru: "храм", es: "templo" },
+      { ru: "собор", es: "catedral" },
+      { ru: "история", es: "historia" },
+      { ru: "строительство", es: "construcción" },
+      { ru: "разрушить", es: "destruir" },
+      { ru: "восстановить", es: "restaurar" },
+      { ru: "купол", es: "cúpula" },
+      { ru: "колокол", es: "campana" },
+      { ru: "архитектор", es: "arquitecto" },
+      { ru: "проект", es: "proyecto" },
+      { ru: "победа", es: "victoria" },
+      { ru: "возрождение", es: "renacer" },
+    ],
+  },
+  {
+    id: "t33",
+    title: "Москва. Красная площадь",
+    level: "B1 · Intermedio",
+    textRu:
+      "Все знают, что центр Москвы — это Красная площадь. || А знаете ли вы, почему главная площадь Москвы называется Красной? || Конечно, знаете. || Красная площадь значит Красивая. || Название площади происходит от древнерусского слова «красно» в значении «красиво». || Но это название появилось в середине семнадцатого века, а до этого площадь называлась просто «Пожар», потому что деревянные дома в Москве часто горели. || Когда враги подходили близко к городу, в Москве начинались сильные пожары, и часто пожары начинались именно от Кремля: горела деревянная Москва. || На Красной площади есть Лобное место, то есть специальное место для казни. || Но на Лобном месте никого никогда не казнили. || С этого места глашатаи читали царские указы, в которых цари обращались к простым людям. || В тысяча шестьсот одиннадцатом году, когда в России не было законного царя, а враги хотели захватить Москву и посадить на трон своего царя, гражданин Минин и князь Пожарский вышли на Красную площадь и обратились к народу с призывом собрать деньги и создать народную армию. || В тысяча восемьсот восемнадцатом году в самом центре Красной площади поставили памятник народным героям — гражданину Минину и князю Пожарскому. || Это первый скульптурный памятник в Москве. || На Красной площади находится собор Василия Блаженного. || Его построили в тысяча пятьсот пятьдесят втором году при царе Иване Грозном в честь победы над Казанью. || Напротив собора, на другой стороне Красной площади, находится Исторический музей. || Здесь проходили многочисленные парады и демонстрации. || Два самых известных парада люди помнят до сих пор. || Первый из них прошёл седьмого ноября тысяча девятьсот сорок первого года. || Шла война, враг был под Москвой. || Солдаты прямо с Красной площади уходили защищать столицу. || Второй знаменитый парад — парад Победы двадцать четвёртого июня тысяча девятьсот сорок пятого года. || Страна праздновала победу над фашистской Германией.",
+    textEs:
+      "Todos saben que el centro de Moscú es la Plaza Roja. || ¿Pero sabéis por qué la plaza principal de Moscú se llama Roja? || Claro que lo sabéis. || Plaza Roja significa Plaza Hermosa. || El nombre de la plaza proviene de la antigua palabra rusa «krasno» en el sentido de «hermoso». || Pero este nombre apareció a mediados del siglo diecisiete, y antes la plaza se llamaba simplemente «Incendio», porque las casas de madera de Moscú se incendiaban a menudo. || Cuando los enemigos se acercaban a la ciudad, en Moscú empezaban fuertes incendios, y a menudo los incendios comenzaban precisamente desde el Kremlin: ardía la Moscú de madera. || En la Plaza Roja está el Lugnoye Mesto, es decir, un lugar especial para ejecuciones. || Pero en el Lugnoye Mesto a nadie se ejecutó nunca. || Desde este lugar los pregoneros leían los edictos del zar, en los que los zares se dirigían al pueblo llano. || En mil seiscientos once, cuando en Rusia no había zar legítimo, y los enemigos querían apoderarse de Moscú y poner en el trono a su zar, el ciudadano Minin y el príncipe Pozharski salieron a la Plaza Roja y se dirigieron al pueblo con un llamamiento a reunir dinero y crear un ejército popular. || En mil ochocientos dieciocho, en el mismo centro de la Plaza Roja, levantaron un monumento a los héroes populares: al ciudadano Minin y al príncipe Pozharski. || Es el primer monumento escultórico de Moscú. || En la Plaza Roja se encuentra la catedral de San Basilio. || La construyeron en mil quinientos cincuenta y dos, bajo el zar Iván el Terrible, en honor a la victoria sobre Kazán. || Frente a la catedral, en el otro lado de la Plaza Roja, está el Museo Histórico. || Aquí tuvieron lugar numerosos desfiles y manifestaciones. || La gente recuerda todavía los dos desfiles más famosos. || El primero tuvo lugar el siete de noviembre de mil novecientos cuarenta y uno. || Había guerra, el enemigo estaba cerca de Moscú. || Los soldados desde la Plaza Roja marchaban a defender la capital. || El segundo desfile famoso es el desfile de la Victoria, el veinticuatro de junio de mil novecientos cuarenta y cinco. || El país celebraba la victoria sobre la Alemania fascista.",
+    vocab: [
+      { ru: "площадь", es: "plaza" },
+      { ru: "Кремль", es: "Kremlin" },
+      { ru: "собор", es: "catedral" },
+      { ru: "памятник", es: "monumento" },
+      { ru: "парад", es: "desfile" },
+      { ru: "Лобное место", es: "Lugnoye Mesto" },
+      { ru: "царь", es: "zar" },
+      { ru: "пожар", es: "incendio" },
+      { ru: "гражданин", es: "ciudadano" },
+      { ru: "князь", es: "príncipe" },
+      { ru: "победа", es: "victoria" },
+      { ru: "музей", es: "museo" },
+    ],
+  },
+  {
+    id: "t34",
+    title: "Первый день в Москве",
+    level: "A2 · Elemental",
+    textRu:
+      "Где провести свой первый день в Москве? || Конечно, на Арбате. || Дэн, Пьер и Лора весь день гуляли по Арбату. || Они пообедали в кафе, отдохнули и решили пойти в Музей изобразительных искусств имени А. С. Пушкина. || Но никто из них точно не знал, где находится этот музей. || Тогда они решили узнать об этом у прохожих на улице. || Дэн подошёл к одному молодому человеку и спросил его: «Скажите, пожалуйста, где находится музей имени Пушкина?» || На Волхонке, недалеко от станции метро «Кропоткинская», — ответили им. || А как добраться до музея? Удобнее всего доехать на метро, здесь рядом станция метро «Арбатская». || А можно дойти до музея пешком или это далеко? || Нет, недалеко. Идите прямо по Гоголевскому бульвару до станции метро «Кропоткинская». Слева от метро будет музей. || Я так устала, не хочу идти пешком, я возьму такси, — сказала Лора. || А я поеду на метро. Говорят, что Московское метро очень красивое и удобное, — сказал Дэн. || Тогда я пойду пешком. Ходить пешком — полезно для здоровья. Посмотрим, кто из нас придёт первым! — сказал Пьер. || Пьер шёл к музею двадцать минут. || Через пятнадцать минут пришёл Дэн, который поехал на метро. || Ещё через пятнадцать минут приехала Лора. || Лора, мы ждём тебя уже полчаса. Где ты была? — закричали Дэн и Пьер. || Я ехала на такси и попала в пробку. В Москве так много машин! Лучше бы я пошла пешком! — устало сказала Лора.",
+    textEs:
+      "¿Dónde pasar vuestro primer día en Moscú? || Claro, en el Arbát. || Dan, Pierre y Lora pasaron todo el día paseando por el Arbát. || Almorzaron en un café, descansaron y decidieron ir al Museo de Bellas Artes Pushkin. || Pero ninguno sabía exactamente dónde está ese museo. || Entonces decidieron preguntárselo a los transeúntes en la calle. || Dan se acercó a un joven y le preguntó: «Por favor, ¿dónde está el museo Pushkin?» || En Volkhonka, cerca de la estación de metro «Kropótkinskaya», le respondieron. || ¿Y cómo llegar al museo? Lo más cómodo es ir en metro, aquí cerca está la estación «Arbátskaya». || ¿Y se puede ir al museo a pie o está lejos? || No, no está lejos. Vayan recto por el bulevar Gógol hasta la estación de metro «Kropótkinskaya». A la izquierda del metro estará el museo. || Estoy tan cansada, no quiero ir a pie, tomaré un taxi, — dijo Lora. || Y yo iré en metro. Dicen que el metro de Moscú es muy bonito y cómodo, — dijo Dan. || Entonces yo iré a pie. Caminar es bueno para la salud. ¡Vamos a ver quién llega primero! — dijo Pierre. || Pierre caminó hasta el museo durante veinte minutos. || Quince minutos después llegó Dan, que había ido en metro. || Otros quince minutos después llegó Lora. || Lora, te llevamos esperando media hora. ¿Dónde estabas? — gritaron Dan y Pierre. || Iba en taxi y me quedé atrapada en un atasco. ¡En Moscú hay tantos coches! ¡Habría sido mejor ir a pie! — dijo Lora, cansada.",
+    vocab: [
+      { ru: "метро", es: "metro" },
+      { ru: "музей", es: "museo" },
+      { ru: "прогулка", es: "paseo" },
+      { ru: "бульвар", es: "bulevar" },
+      { ru: "такси", es: "taxi" },
+      { ru: "пешком", es: "a pie" },
+      { ru: "станция", es: "estación" },
+      { ru: "пробка", es: "atasco" },
+      { ru: "прохожий", es: "transeúnte" },
+      { ru: "Арбат", es: "Arbát" },
+      { ru: "узнать", es: "averiguar" },
+      { ru: "кафе", es: "café" },
+    ],
+  },
+  {
+    id: "t35",
+    title: "Ахматова в Париже",
+    level: "B1 · Intermedio",
+    textRu:
+      "Анна Ахматова — яркая звезда русской поэзии. || Её стихи знают и любят все люди в России. || Первая книга стихов Анны Ахматовой называлась «Вечер». || Эта книга появилась в России в тысяча девятьсот двенадцатом году, когда молодой поэтессе было только двадцать три года. || В Москве, в Литературном музее, находится двести её портретов и фотографий. || А в Петербурге, где долгие годы жила Анна Ахматова, есть её музей. || У неё были друзья не только в России, но и за границей. || Знаменитый итальянский художник Амадео Модильяни написал самый известный портрет Ахматовой. || В тысяча девятьсот четырнадцатом году в Петербурге Анна Ахматова познакомилась с художником Борисом Анрепом. || Они очень понравились друг другу. || Зимой они гуляли по холодному зимнему Петербургу, обедали в ресторане, слушали музыку, читали друг другу свои стихи. || А когда Борис Анреп должен был уехать за границу, Анна Ахматова подарила на память своему близкому другу очень красивое кольцо. || Это кольцо Анна получила в подарок от своей бабушки. || Это было старинное золотое кольцо с бриллиантом. || Возьми, — сказала она. — Это тебе. Ты уедешь. Мы больше не увидимся. || А приеду, — сказал он. || В тысяча девятьсот шестнадцатом году Борис Анреп уехал в Англию и больше не вернулся в Россию. || Долгие годы он берёг кольцо, которое подарила ему Анна Ахматова. || За границей он часто вспоминал о ней. || В письме своему близкому другу Борис Анреп писал: «Для меня Анна Ахматова — это вся Россия». || В тысяча девятьсот шестьдесят четвёртом году Анна Ахматова поехала за границу, а потом она поехала в Париж, где в это время работал Борис Анреп. || Они встретились через сорок восемь лет в Париже. || Они вспоминали свою молодость, говорили о литературе, о Петербурге, о друзьях. || Это была их последняя встреча.",
+    textEs:
+      "Anna Ajmátova es una estrella brillante de la poesía rusa. || Sus poemas los conocen y aman todos en Rusia. || El primer libro de poemas de Anna Ajmátova se llamaba «Tarde». || Este libro apareció en Rusia en mil novecientos doce, cuando la joven poeta tenía solo veintitrés años. || En Moscú, en el Museo Literario, hay doscientos retratos y fotografías suyas. || Y en Petersburgo, donde durante muchos años vivió Anna Ajmátova, está su museo. || Tenía amigos no solo en Rusia, sino también en el extranjero. || El famoso pintor italiano Amedeo Modigliani pintó el retrato más conocido de Ajmátova. || En mil novecientos catorce, en Petersburgo, Anna Ajmátova conoció al pintor Borís Anrep. || Se gustaron mucho mutuamente. || En invierno paseaban por el frío Petersburgo invernal, almorzaban en un restaurante, escuchaban música, se leían sus poemas. || Y cuando Borís Anrep debía irse al extranjero, Anna Ajmátova regaló como recuerdo a su amigo íntimo un anillo muy hermoso. || Este anillo Anna lo había recibido como regalo de su abuela. || Era un anillo antiguo de oro con brillante. || — Toma, — dijo ella. — Es para ti. Te vas. Ya no nos veremos. || — Y volveré, — dijo él. || En mil novecientos dieciséis Borís Anrep se fue a Inglaterra y no volvió a Rusia. || Durante muchos años guardó el anillo que le había regalado Anna Ajmátova. || En el extranjero la recordaba a menudo. || En una carta a su amigo íntimo, Borís Anrep escribió: «Para mí Anna Ajmátova es toda Rusia». || En mil novecientos sesenta y cuatro Anna Ajmátova viajó al extranjero y luego fue a París, donde en ese tiempo trabajaba Borís Anrep. || Se encontraron cuarenta y ocho años después en París. || Recordaron su juventud, hablaron de literatura, de Petersburgo, de amigos. || Fue su último encuentro.",
+    vocab: [
+      { ru: "поэтесса", es: "poeta" },
+      { ru: "стихи", es: "poemas" },
+      { ru: "икона", es: "icono" },
+      { ru: "кольцо", es: "anillo" },
+      { ru: "Париж", es: "París" },
+      { ru: "художник", es: "pintor" },
+      { ru: "портрет", es: "retrato" },
+      { ru: "память", es: "recuerdo" },
+      { ru: "музей", es: "museo" },
+      { ru: "встреча", es: "encuentro" },
+      { ru: "молодость", es: "juventud" },
+      { ru: "подарок", es: "regalo" },
+    ],
+  },
 ];
 
 // ============================================================
@@ -5635,3 +6810,291 @@ export const FLASHCARDS: Flashcard[] = (() => {
   }
   return cards;
 })();
+
+// ============================================================
+//  SECCIONES DE GRAMÁTICA AVANZADA
+//  Basadas en Дорога в Россию 2 (Базовый Уровень)
+// ============================================================
+
+export interface GrammarSection {
+  id: string;
+  title: string;           // Russian title
+  titleEs: string;         // Spanish title
+  icon: string;            // lucide icon name
+  content: {
+    subtitle: string;
+    explanation: string;
+    examples: { ru: string; es: string }[];
+    table?: {
+      headers: string[];
+      rows: string[][];
+    };
+  }[];
+}
+
+export const GRAMMAR_SECTIONS: GrammarSection[] = [
+  // 1. VERB ASPECTS FORMATION
+  {
+    id: "aspect-formation",
+    title: "Образование видовых пар",
+    titleEs: "Formación de pares aspectuales (НСВ/СВ)",
+    icon: "Sparkles",
+    content: [
+      {
+        subtitle: "Prefijos (más comunes)",
+        explanation: "El aspecto perfectivo (СВ) se forma añadiendo un prefijo al imperfectivo (НСВ). Los prefijos más comunes son: на-, вы-, про-, по-, с-, за-, у-, при-, до-, пере-, о-.",
+        examples: [
+          { ru: "писать → написать", es: "escribir → haber escrito" },
+          { ru: "читать → прочитать", es: "leer → haber leído" },
+          { ru: "делать → сделать", es: "hacer → haber hecho" },
+          { ru: "смотреть → посмотреть", es: "mirar → haber mirado" },
+          { ru: "слушать → послушать", es: "escuchar → haber escuchado" },
+        ],
+      },
+      {
+        subtitle: "Sufijos -ну- / -и-",
+        explanation: "Algunos verbos cambian el sufijo: НСВ con -ыва-/-ива- o -а-/-я- → СВ con -и- o -ну-.",
+        examples: [
+          { ru: "прыгать → прыгнуть", es: "saltar → dar un salto" },
+          { ru: "решать → решить", es: "decidir → haber decidido" },
+          { ru: "повторять → повторить", es: "repetir → haber repetido" },
+          { ru: "показывать → показать", es: "mostrar → haber mostrado" },
+        ],
+      },
+      {
+        subtitle: "Cambios vocálicos internos",
+        explanation: "Alternancia о/а, и/е en la raíz. El СВ suele tener -и- o -о-, el НСВ tiene -а- o -е-.",
+        examples: [
+          { ru: "собирать → собрать", es: "recoger → haber recogido" },
+          { ru: "отвечать → ответить", es: "responder → haber respondido" },
+          { ru: "понимать → понять", es: "entender → haber entendido" },
+        ],
+      },
+      {
+        subtitle: "Verbos de raíces distintas (supletivos)",
+        explanation: "Algunos pares aspectuales tienen raíces completamente diferentes. Hay que memorizarlos.",
+        examples: [
+          { ru: "говорить → сказать", es: "hablar → decir" },
+          { ru: "брать → взять", es: "tomar → coger" },
+          { ru: "класть → положить", es: "poner → haber puesto" },
+          { ru: "ловить → поймать", es: "atrapar → haber atrapado" },
+        ],
+      },
+    ],
+  },
+
+  // 2. VERBS OF MOTION
+  {
+    id: "verbs-motion",
+    title: "Глаголы движения",
+    titleEs: "Verbos de movimiento",
+    icon: "ArrowRight",
+    content: [
+      {
+        subtitle: "Verbos unidireccionales vs multidireccionales",
+        explanation: "El ruso distingue entre movimiento en una dirección (unidireccional: идти, ехать) y movimiento en múltiples direcciones o habitual (multidireccional: ходить, ездить).",
+        examples: [
+          { ru: "идти (a pie, una dirección)", es: "ir caminando (en un momento específico)" },
+          { ru: "ходить (a pie, varias direcciones/habitual)", es: "ir caminando (habitual o ida y vuelta)" },
+          { ru: "ехать (en vehículo, una dirección)", es: "ir en transporte (en un momento específico)" },
+          { ru: "ездить (en vehículo, varias direcciones/habitual)", es: "ir en transporte (habitual o ida y vuelta)" },
+        ],
+      },
+      {
+        subtitle: "Verbos de movimiento con prefijos",
+        explanation: "Los prefijos añaden matices direccionales a los verbos de movimiento. Cada prefijo crea un par aspectual nuevo.",
+        table: {
+          headers: ["Prefijo", "Significado", "НСВ", "СВ"],
+          rows: [
+            ["при-", "llegada", "приходить", "прийти"],
+            ["у-", "ida/salida", "уходить", "уйти"],
+            ["вы-", "salida hacia fuera", "выходить", "выйти"],
+            ["в-/во-", "entrada hacia dentro", "входить", "войти"],
+            ["под-", "acercarse", "подходить", "подойти"],
+            ["от-", "alejarse", "отходить", "отойти"],
+            ["пере-", "cruzar", "переходить", "перейти"],
+            ["до-", "llegar hasta", "доходить", "дойти"],
+            ["об-", "rodear", "обходить", "обойти"],
+            ["про-", "pasar por", "проходить", "пройти"],
+          ],
+        },
+      },
+    ],
+  },
+
+  // 3. COMPLEX SENTENCES
+  {
+    id: "complex-sentences",
+    title: "Сложные предложения",
+    titleEs: "Oraciones complejas",
+    icon: "BookText",
+    content: [
+      {
+        subtitle: "Oraciones de relativo con «который»",
+        explanation: "Который (que/cual) concuerda en género y número con el sustantivo al que reemplaza, pero toma el caso según su función en la oración subordinada. El caso depende del verbo o preposición en la subordinada.",
+        examples: [
+          { ru: "Это друг, который живёт в Москве. (Nom.)", es: "Este es el amigo que vive en Moscú." },
+          { ru: "Это друг, которого я знаю. (Acus.)", es: "Este es el amigo al que conozco." },
+          { ru: "Это друг, которому я звоню. (Dat.)", es: "Este es el amigo al que llamo." },
+          { ru: "Это друг, с которым я гуляю. (Inst.)", es: "Este es el amigo con el que paseo." },
+          { ru: "Это друг, о котором я говорю. (Prep.)", es: "Este es el amigo del que hablo." },
+        ],
+        table: {
+          headers: ["Caso", "Masc", "Fem", "Neut", "Plural"],
+          rows: [
+            ["Nominativo", "который", "которая", "которое", "которые"],
+            ["Genitivo", "которого", "которой", "которого", "которых"],
+            ["Dativo", "которому", "которой", "которому", "которым"],
+            ["Acusativo", "который/которого", "которую", "которое", "которые/которых"],
+            ["Instrumental", "которым", "которой", "которым", "которыми"],
+            ["Preposicional", "котором", "которой", "котором", "которых"],
+          ],
+        },
+      },
+      {
+        subtitle: "Oraciones condicionales con «если»",
+        explanation: "Если... то... (si... entonces...). Hay dos tipos: real (futuro/presente) e irreal (condicional con бы).",
+        examples: [
+          { ru: "Если будет дождь, я останусь дома. (real)", es: "Si llueve, me quedaré en casa." },
+          { ru: "Если бы у меня были деньги, я бы поехал в Россию. (irreal)", es: "Si tuviera dinero, iría a Rusia." },
+        ],
+      },
+      {
+        subtitle: "Oraciones concesivas con «хотя»",
+        explanation: "Хотя (aunque) introduce una concesión. La oración principal expresa lo que ocurre a pesar de la condición.",
+        examples: [
+          { ru: "Хотя было холодно, мы гуляли.", es: "Aunque hacía frío, paseamos." },
+          { ru: "Хотя я живу в Москве только 6 месяцев, я уже неплохо знаю город.", es: "Aunque vivo en Moscú solo 6 meses, ya conozco bastante la ciudad." },
+        ],
+      },
+      {
+        subtitle: "Oraciones finales con «чтобы»",
+        explanation: "Чтобы (para que) expresa propósito o deseo. Después de чтобы, el verbo va en pasado (было/делал) o en infinitivo.",
+        examples: [
+          { ru: "Я приехал в Россию, чтобы изучать русский язык.", es: "Vine a Rusia para estudiar ruso." },
+          { ru: "Я хочу, чтобы мой друг тоже приехал в Москву.", es: "Quiero que mi amigo también venga a Moscú." },
+          { ru: "Чтобы быть здоровым, надо заниматься спортом.", es: "Para estar sano, hay que hacer deporte." },
+        ],
+      },
+      {
+        subtitle: "Discurso directo e indirecto",
+        explanation: "Para convertir discurso directo en indirecto: 1) Cambiar pronombres personales. 2) Cambiar tiempos verbales (presente→pasado). 3) Eliminar comillas. 4) Imperativos → чтобы + pasado. 5) Preguntas → ли (si) o pronombres interrogativos.",
+        examples: [
+          { ru: "Антон: «Я иду в кино» → Антон сказал, что он идёт в кино.", es: "Anton: «Voy al cine» → Anton dijo que iba al cine." },
+          { ru: "Мама: «Не опаздывай!» → Мама сказала, чтобы я не опаздывал.", es: "Mamá: «¡No llegues tarde!» → Mamá dijo que no llegara tarde." },
+          { ru: "«Ты знаешь?» → Он спросил, знаю ли я.", es: "«¿Sabes?» → Él preguntó si sabía." },
+        ],
+      },
+    ],
+  },
+
+  // 4. NUMBERS AND TIME
+  {
+    id: "numbers-time",
+    title: "Числа и время",
+    titleEs: "Números y tiempo",
+    icon: "Trophy",
+    content: [
+      {
+        subtitle: "Declinación de números",
+        explanation: "Los números en ruso se declinan. Los cardinales 1, 2, 3, 4 tienen reglas especiales: después de 1 → nominativo; 2-4 → genitivo singular; 5-20 → genitivo plural.",
+        table: {
+          headers: ["Número", "Caso del sustantivo", "Ejemplo"],
+          rows: [
+            ["1 (один)", "Nominativo", "один студент"],
+            ["2, 3, 4", "Genitivo singular", "три студента"],
+            ["5-20", "Genitivo plural", "пять студентов"],
+            ["21", "Nominativo", "двадцать один студент"],
+            ["22-24", "Genitivo singular", "двадцать два студента"],
+            ["25+", "Genitivo plural", "двадцать пять студентов"],
+          ],
+        },
+      },
+      {
+        subtitle: "Expresiones de tiempo",
+        explanation: "El ruso tiene varias formas de expresar tiempo: años, meses, días de la semana, estaciones, y horas del día.",
+        table: {
+          headers: ["Concepto", "Ruso", "Español"],
+          rows: [
+            ["Días", "понедельник, вторник, среда, четверг, пятница, суббота, воскресенье", "lunes...domingo"],
+            ["Meses", "январь, февраль, март, апрель, май, июнь, июль, август, сентябрь, октябрь, ноябрь, декабрь", "enero...diciembre"],
+            ["Estaciones", "зима, весна, лето, осень", "invierno, primavera, verano, otoño"],
+            ["Año", "год", "año"],
+            ["Semana", "неделя", "semana"],
+            ["Mes", "месяц", "mes"],
+            ["Día", "день", "día"],
+            ["Hora", "час", "hora"],
+            ["Minuto", "минута", "minuto"],
+          ],
+        },
+      },
+      {
+        subtitle: "La hora en ruso",
+        explanation: "Para preguntar la hora: Сколько времени? o Который час? Las respuestas usan nominativo para 1 час, y genitivo para horas 2-4 (часа) y 5+ (часов).",
+        examples: [
+          { ru: "Сейчас 2 часа.", es: "Son las 2." },
+          { ru: "Сейчас 5 часов.", es: "Son las 5." },
+          { ru: "7 часов 10 минут.", es: "Las 7 y 10." },
+          { ru: "Который час?", es: "¿Qué hora es?" },
+        ],
+      },
+      {
+        subtitle: "Expresiones temporales con casos",
+        explanation: "Diferentes casos se usan para expresar tiempo: Preposicional para meses/años (в январе, в 2024 году), Acusativo para días de la semana (в понедельник), Instrumental para estaciones (зимой, летом).",
+        examples: [
+          { ru: "в январе (Prep.) — en enero", es: "en enero" },
+          { ru: "в понедельник (Acus.) — el lunes", es: "el lunes" },
+          { ru: "зимой (Inst.) — en invierno", es: "en invierno" },
+          { ru: "в прошлом году (Prep.) — el año pasado", es: "el año pasado" },
+          { ru: "на прошлой неделе (Prep.) — la semana pasada", es: "la semana pasada" },
+        ],
+      },
+    ],
+  },
+
+  // 5. POSSESSIVE PRONOUN СВОЙ
+  {
+    id: "possessive-svoy",
+    title: "Местоимение «свой»",
+    titleEs: "Pronombre «свой» (propio)",
+    icon: "Users",
+    content: [
+      {
+        subtitle: "Uso de свой vs. мой/твой/его",
+        explanation: "Свой se usa cuando el poseedor es el sujeto de la oración. Se declina como мой. Se usa para la 3ª persona (он/она/они) para evitar ambigüedad: 'свой' = suyo propio, 'его/её/их' = de otra persona.",
+        examples: [
+          { ru: "Я взял свой учебник. (mi propio libro)", es: "Tomé mi libro." },
+          { ru: "Он взял свой учебник. (su propio libro)", es: "Él tomó su libro." },
+          { ru: "Он взял его учебник. (el libro de otra persona)", es: "Él tomó el libro de él (de otro)." },
+        ],
+        table: {
+          headers: ["Persona", "Con свой", "Con pronombre personal"],
+          rows: [
+            ["я", "свой (mi propio)", "мой (mi)"],
+            ["ты", "свой (tu propio)", "твой (tu)"],
+            ["он", "свой (su propio)", "его (de él)"],
+            ["она", "свой (su propio)", "её (de ella)"],
+            ["мы", "свой (nuestro propio)", "наш (nuestro)"],
+            ["вы", "свой (su propio)", "ваш (su)"],
+            ["они", "свой (su propio)", "их (de ellos)"],
+          ],
+        },
+      },
+      {
+        subtitle: "Declinación de свой",
+        explanation: "Свой se declina en todos los casos, igual que мой. La diferencia clave: свой siempre se refiere al sujeto de la oración.",
+        table: {
+          headers: ["Caso", "Masc", "Fem", "Neut", "Plural"],
+          rows: [
+            ["Nom.", "свой", "своя", "своё", "свои"],
+            ["Gen.", "своего", "своей", "своего", "своих"],
+            ["Dat.", "своему", "своей", "своему", "своим"],
+            ["Acus.", "свой/своего", "свою", "своё", "свои/своих"],
+            ["Inst.", "своим", "своей", "своим", "своими"],
+            ["Prep.", "своём", "своей", "своём", "своих"],
+          ],
+        },
+      },
+    ],
+  },
+];

@@ -42,6 +42,7 @@ import { cn } from "@/lib/utils";
 import { HomeView } from "@/components/views/home-view";
 import { TheoryView } from "@/components/views/theory-view";
 import { AspectsView } from "@/components/views/aspects-view";
+import { GrammarView } from "@/components/views/grammar-view";
 import { FlashcardsView } from "@/components/views/flashcards-view";
 import { ReadingView } from "@/components/views/reading-view";
 import { VocabGame } from "@/components/games/vocab-game";
@@ -62,6 +63,7 @@ type ViewId =
   | "home"
   | "theory"
   | "aspects"
+  | "grammar"
   | "flashcards"
   | "reading"
   | "mistakes"
@@ -265,6 +267,20 @@ export default function RusoApp() {
             </Accordion>
 
             <NavButton
+              active={view === "aspects"}
+              onClick={() => goTo("aspects")}
+              icon={Sparkles}
+              label={t("navAspects", lang)}
+            />
+
+            <NavButton
+              active={view === "grammar"}
+              onClick={() => goTo("grammar")}
+              icon={BookText}
+              label={t("navGrammar", lang)}
+            />
+
+            <NavButton
               active={view === "flashcards"}
               onClick={() => goTo("flashcards")}
               icon={Layers}
@@ -367,6 +383,7 @@ export default function RusoApp() {
             <TheoryView caseId={selectedCaseId} onSelectCase={(c) => goTo("theory", c)} />
           )}
           {view === "aspects" && <AspectsView />}
+          {view === "grammar" && <GrammarView />}
           {view === "flashcards" && <FlashcardsView />}
           {view === "reading" && <ReadingView />}
           {view === "game-vocab" && <VocabGame />}

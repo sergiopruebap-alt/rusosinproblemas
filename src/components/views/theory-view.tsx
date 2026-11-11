@@ -10,6 +10,9 @@ import {
   ListTree,
   Quote,
   ArrowRight,
+  Type,
+  Users,
+  AlertCircle,
 } from "lucide-react";
 import {
   Card,
@@ -113,15 +116,24 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
 
         <CardContent>
           <Tabs value={tab} onValueChange={setTab}>
-            <TabsList className="glass border-white/[0.08] p-1 grid w-full grid-cols-2 md:grid-cols-4">
+            <TabsList className="glass border-white/[0.08] p-1 grid w-full grid-cols-3 sm:grid-cols-4 lg:grid-cols-7">
               <TabsTrigger value="usos" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
                 <BookOpen className="h-3.5 w-3.5 mr-1" /> {t("tabUsos", lang)}
               </TabsTrigger>
               <TabsTrigger value="terminaciones" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
                 <TableIcon className="h-3.5 w-3.5 mr-1" /> {t("tabEndings", lang)}
               </TabsTrigger>
+              <TabsTrigger value="adjetivos" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
+                <Type className="h-3.5 w-3.5 mr-1" /> {t("tabAdjectives", lang)}
+              </TabsTrigger>
+              <TabsTrigger value="pronombres" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
+                <Users className="h-3.5 w-3.5 mr-1" /> {t("tabPronouns", lang)}
+              </TabsTrigger>
               <TabsTrigger value="verbos" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
                 <ListTree className="h-3.5 w-3.5 mr-1" /> {t("tabVerbs", lang)}
+              </TabsTrigger>
+              <TabsTrigger value="reglas" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
+                <AlertCircle className="h-3.5 w-3.5 mr-1" /> {t("tabRules", lang)}
               </TabsTrigger>
               <TabsTrigger value="ejemplos" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
                 <Quote className="h-3.5 w-3.5 mr-1" /> {t("tabExamples", lang)}
@@ -213,6 +225,101 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
               </p>
             </TabsContent>
 
+            {/* Adjetivos */}
+            <TabsContent value="adjetivos" className="mt-4 space-y-3">
+              {loc.adjectiveEndings && loc.adjectiveEndings.length > 0 ? (
+                <>
+                  <div className="rounded-xl glass border-white/[0.08] overflow-hidden">
+                    <Table>
+                      <TableHeader>
+                        <TableRow className="border-white/[0.08] hover:bg-transparent">
+                          <TableHead className="font-medium text-zinc-400 bg-white/[0.02]">{t("typeCol", lang)}</TableHead>
+                          <TableHead className="font-medium text-zinc-400 bg-white/[0.02]">{t("endingCol", lang)}</TableHead>
+                          <TableHead className="font-medium text-zinc-400 bg-white/[0.02]">{t("combinedCol", lang)}</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {loc.adjectiveEndings.map((a, i) => (
+                          <TableRow key={i} className="border-white/[0.06] hover:bg-amber-500/[0.04]">
+                            <TableCell className="text-xs text-zinc-400 whitespace-nowrap">
+                              {a.type}
+                            </TableCell>
+                            <TableCell className="font-mono text-amber-300 whitespace-nowrap">
+                              {a.singular}
+                            </TableCell>
+                            <TableCell>
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
+                                <span className="font-serif text-zinc-100">{a.exampleAdj}</span>
+                                <span className="text-zinc-600">+</span>
+                                <span className="font-serif text-zinc-100">{a.exampleNoun}</span>
+                                <ArrowRight className="h-3 w-3 text-zinc-600" />
+                                <span className="font-serif text-amber-200">{a.combined}</span>
+                              </div>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                  <p className="text-xs text-zinc-500">
+                    {t("noteAdjective", lang)}
+                  </p>
+                </>
+              ) : null}
+            </TabsContent>
+
+            {/* Pronombres */}
+            <TabsContent value="pronombres" className="mt-4 space-y-4">
+              {loc.pronounTable && loc.pronounTable.length > 0 ? (
+                <div className="rounded-xl glass border-white/[0.08] overflow-hidden">
+                  <div className="max-h-96 overflow-y-auto custom-scroll">
+                    <Table>
+                      <TableHeader className="sticky top-0 z-10">
+                        <TableRow className="border-white/[0.08] hover:bg-transparent">
+                          <TableHead className="font-medium text-zinc-400 bg-zinc-950/95 backdrop-blur-sm">{t("typeCol", lang)}</TableHead>
+                          <TableHead className="font-medium text-zinc-400 bg-zinc-950/95 backdrop-blur-sm">{t("pronounCol", lang)}</TableHead>
+                          <TableHead className="font-medium text-zinc-400 bg-zinc-950/95 backdrop-blur-sm">{t("formCol", lang)}</TableHead>
+                          <TableHead className="font-medium text-zinc-400 bg-zinc-950/95 backdrop-blur-sm">{t("translationCol", lang)}</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {loc.pronounTable.map((p, i) => (
+                          <TableRow key={i} className="border-white/[0.06] hover:bg-amber-500/[0.04]">
+                            <TableCell className="text-xs text-zinc-400 whitespace-nowrap">{p.type}</TableCell>
+                            <TableCell className="font-serif text-base text-zinc-100 whitespace-nowrap">{p.pronoun}</TableCell>
+                            <TableCell className="font-serif text-base text-amber-300 whitespace-nowrap">{p.form}</TableCell>
+                            <TableCell className="text-xs text-zinc-400 italic">{p.translation}</TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </div>
+              ) : null}
+
+              {loc.demonstrative && (
+                <div>
+                  <h4 className="font-medium text-zinc-100 mb-2 flex items-center gap-2">
+                    <Users className="h-4 w-4 text-amber-400" />
+                    {t("demonstrativeTitle", lang)}
+                  </h4>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {[
+                      { label: t("masculineLabel", lang), form: loc.demonstrative.masculine },
+                      { label: t("feminineLabel", lang), form: loc.demonstrative.feminine },
+                      { label: t("neuterLabel", lang), form: loc.demonstrative.neuter },
+                      { label: t("pluralLabel", lang), form: loc.demonstrative.plural },
+                    ].map((d) => (
+                      <div key={d.label} className="rounded-lg glass border-white/[0.08] p-3 text-center lift-on-hover">
+                        <div className="text-[10px] tracking-label text-zinc-500 mb-1">{d.label}</div>
+                        <div className="font-serif text-lg text-amber-300">{d.form}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </TabsContent>
+
             {/* Verbos y preposiciones */}
             <TabsContent value="verbos" className="mt-4 space-y-4">
               <div>
@@ -255,6 +362,43 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
                   </div>
                 </div>
               )}
+            </TabsContent>
+
+            {/* Reglas especiales */}
+            <TabsContent value="reglas" className="mt-4 space-y-3">
+              {loc.specialRules && loc.specialRules.length > 0 ? (
+                loc.specialRules.map((r, i) => (
+                  <div
+                    key={i}
+                    className="rounded-xl glass border-white/[0.08] p-4 lift-on-hover"
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold border", colorNum(caso.id))}>
+                        {i + 1}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-medium text-zinc-100 mb-1">
+                          {r.title}
+                        </h4>
+                        <p className="text-sm text-zinc-400 leading-relaxed mb-3">
+                          {r.explanation}
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {r.examples.map((ex, j) => (
+                            <Badge
+                              key={j}
+                              variant="secondary"
+                              className="bg-amber-500/10 text-amber-300 border border-amber-500/20 font-serif text-sm"
+                            >
+                              {ex}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              ) : null}
             </TabsContent>
 
             {/* Ejemplos */}

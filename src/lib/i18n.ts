@@ -66,6 +66,9 @@ export const UI = {
   // Aspect theory nav
   navAspects: { es: "Aspectos НСВ / СВ", en: "Aspects НСВ / СВ" },
 
+  // Advanced grammar nav
+  navGrammar: { es: "Gramática", en: "Grammar" },
+
   // Games nav
   gameAspect: { es: "Pares НСВ/СВ", en: "НСВ/СВ pairs" },
   gameVocab: { es: "Vocabulario por caso", en: "Vocabulary by case" },
@@ -208,13 +211,33 @@ export const UI = {
   tabEndings: { es: "Terminaciones", en: "Endings" },
   tabVerbs: { es: "Verbos", en: "Verbs" },
   tabExamples: { es: "Ejemplos", en: "Examples" },
+  tabAdjectives: { es: "Adjetivos", en: "Adjectives" },
+  tabPronouns: { es: "Pronombres", en: "Pronouns" },
+  tabRules: { es: "Reglas", en: "Rules" },
   typeCol: { es: "Tipo", en: "Type" },
   singularCol: { es: "Singular", en: "Singular" },
   pluralCol: { es: "Plural", en: "Plural" },
   exampleCol: { es: "Ejemplo", en: "Example" },
+  endingCol: { es: "Terminación", en: "Ending" },
+  combinedCol: { es: "Combinado", en: "Combined" },
+  pronounCol: { es: "Pronombre", en: "Pronoun" },
+  formCol: { es: "Forma", en: "Form" },
+  translationCol: { es: "Traducción", en: "Translation" },
+  demonstrativeTitle: {
+    es: "Pronombre demostrativo este",
+    en: "Demonstrative pronoun este",
+  },
+  masculineLabel: { es: "Masculino", en: "Masculine" },
+  feminineLabel: { es: "Femenino", en: "Feminine" },
+  neuterLabel: { es: "Neutro", en: "Neuter" },
+  pluralLabel: { es: "Plural", en: "Plural" },
   noteEnding: {
     es: "Las terminaciones en rojo indican el cambio respecto al nominativo. Algunas terminaciones pueden variar por reglas ortográficas.",
     en: "Endings in red indicate the change from the nominative. Some endings may vary due to spelling rules.",
+  },
+  noteAdjective: {
+    es: "Las terminaciones de los adjetivos concuerdan en género, número y caso con el sustantivo. Las formas blandas (ий, яя, ее, ие) se usan tras consonantes blandas y después de к, г, х.",
+    en: "Adjective endings agree with the noun in gender, number and case. Soft forms (ий, яя, ее, ие) are used after soft consonants and after к, г, х.",
   },
   triggerVerbsTitle: {
     es: "Verbos que rigen este caso",
