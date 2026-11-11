@@ -74,6 +74,7 @@ export const UI = {
   gameOrder: { es: "Ordenar oraciones", en: "Order sentences" },
   gameCase: { es: "¿Qué caso es?", en: "Which case is it?" },
   gameQuestion: { es: "¿A qué pregunta?", en: "Which question?" },
+  gameQuestionForm: { es: "Formar Preguntas", en: "Form Questions" },
   gameMatch: { es: "Relacionar palabras", en: "Match words" },
 
   // Home
@@ -437,6 +438,20 @@ export const UI = {
   questionFeedback: {
     es: "Consejo: memoriza las preguntas de cada caso (¿Кто? ¿Что? = nominativo / acusativo animado, ¿Кому? = dativo, ¿С кем? = instrumental…).",
     en: "Tip: memorize the questions of each case (Кто? Что? = nominative / animate accusative, Кому? = dative, С кем? = instrumental…).",
+  },
+
+  // Question formation game (Formar Preguntas)
+  questionFormTitle: {
+    es: "Formar Preguntas",
+    en: "Form Questions",
+  },
+  questionFormDesc: {
+    es: "A partir de la respuesta, forma la pregunta correcta ordenando las palabras (o escribiéndola en ruso).",
+    en: "From the answer, form the correct question by arranging the words (or typing it in Russian).",
+  },
+  questionFormFeedback: {
+    es: "Consejo: observa qué información de la respuesta falta en la pregunta (lugar, tiempo, persona, objeto) y usa la pregunta correspondiente (Где? Когда? Кто? Что? Куда?…).",
+    en: "Tip: notice which information from the answer is missing in the question (place, time, person, object) and use the matching question word (Где? Когда? Кто? Что? Куда?…).",
   },
 
   // Match game

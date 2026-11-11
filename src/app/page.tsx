@@ -50,6 +50,7 @@ import { FillBlankGame } from "@/components/games/fill-blank-game";
 import { OrderGame } from "@/components/games/order-game";
 import { CaseGame } from "@/components/games/case-game";
 import { QuestionGame } from "@/components/games/question-game";
+import { QuestionFormGame } from "@/components/games/question-form-game";
 import { MatchGame } from "@/components/games/match-game";
 import { AspectGame } from "@/components/games/aspect-game";
 import { SpellingGame } from "@/components/games/spelling-game";
@@ -71,6 +72,7 @@ type ViewId =
   | "game-order"
   | "game-case"
   | "game-question"
+  | "game-question-form"
   | "game-match"
   | "game-aspect"
   | "game-spelling";
@@ -90,6 +92,7 @@ const GAME_ITEMS: NavItem[] = [
   { id: "game-order", labelKey: "gameOrder", icon: BookOpen },
   { id: "game-case", labelKey: "gameCase", icon: GraduationCap },
   { id: "game-question", labelKey: "gameQuestion", icon: Trophy },
+  { id: "game-question-form", labelKey: "gameQuestionForm", icon: Trophy },
   { id: "game-match", labelKey: "gameMatch", icon: Layers },
 ];
 
@@ -372,6 +375,7 @@ export default function RusoApp() {
           {view === "game-order" && <OrderGame />}
           {view === "game-case" && <CaseGame />}
           {view === "game-question" && <QuestionGame />}
+          {view === "game-question-form" && <QuestionFormGame />}
           {view === "game-match" && <MatchGame />}
           {view === "game-aspect" && <AspectGame />}
           {view === "game-spelling" && <SpellingGame />}
