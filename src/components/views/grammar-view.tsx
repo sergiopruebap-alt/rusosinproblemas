@@ -214,8 +214,8 @@ export function GrammarView({ onLaunchExam }: { onLaunchExam?: () => void } = {}
                 </CardTitle>
                 <CardDescription className="text-base">
                   {lang === "es"
-                    ? "20 secciones de gramática rusa basadas en los libros «Дорога в Россию 1 (Элементарный уровень)» y «Дорога в Россию 2 (Базовый Уровень)»: casos, conjugación, tiempos, aspectos, verbos de movimiento, participios, gerundios, oraciones complejas y más."
-                    : "20 Russian grammar sections based on «Дорога в Россию 1 (Elementary Level)» and «Дорога в Россию 2 (Basic Level)»: cases, conjugation, tenses, aspects, verbs of motion, participles, gerunds, complex sentences and more."}
+                    ? "20 secciones de gramática rusa basadas en los libros «Дорога в Россию 1 (Элементарный уровень)» y «Дорога в Россию 2 (Базовый Уровень)»: casos, conjugación, tiempos, aspectos, verbos de movimiento, participios, gerundios, oraciones complejas y más. Estudia en orden: empieza por la sección 1/20 marcada con «Empieza aquí»."
+                    : "20 Russian grammar sections based on «Дорога в Россию 1 (Elementary Level)» and «Дорога в Россию 2 (Basic Level)»: cases, conjugation, tenses, aspects, verbs of motion, participles, gerunds, complex sentences and more. Study in order: start with section 1/20 marked «Start here»."}
                 </CardDescription>
               </div>
               {onLaunchExam && (
@@ -236,84 +236,147 @@ export function GrammarView({ onLaunchExam }: { onLaunchExam?: () => void } = {}
             </div>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {GRAMMAR_SECTIONS.map((section) => {
-                const Icon = ICONS[section.icon] ?? Sparkles;
-                const accent = accentFor(section.id);
-                const loc = pickGrammar(section, lang);
-                const blocks = section.content.length;
-                const tables = section.content.filter((c) => c.table).length;
-                const examples = section.content.reduce(
-                  (acc, c) => acc + (c.examples?.length ?? 0),
-                  0
-                );
-                return (
-                  <button
-                    key={section.id}
-                    onClick={() => {
-                      setSelectedId(section.id);
-                      if (typeof window !== "undefined") {
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                      }
-                    }}
-                    className={cn(
-                      "group relative text-left rounded-xl glass border p-5 transition-all lift-on-hover",
-                      "hover:glow-soft hover:-translate-y-0.5",
-                      accent.ring
-                    )}
-                  >
-                    <div className="flex items-start gap-3 mb-3">
-                      <div
-                        className={cn(
-                          "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border",
-                          accent.bg,
-                          accent.ring,
-                          accent.text
-                        )}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-serif text-base font-semibold text-zinc-100 leading-tight">
-                          {section.title}
-                        </h3>
-                        <p className={cn("text-xs mt-0.5 font-medium", accent.text)}>
-                          {loc.title}
-                        </p>
-                      </div>
-                    </div>
-                    <p className="text-xs text-zinc-400 line-clamp-3 leading-relaxed mb-3">
-                      {section.content[0]?.explanation ?? ""}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 text-[10px] text-zinc-500">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.04] border border-white/[0.06] px-2 py-0.5">
-                        <ListTree className="h-3 w-3" /> {blocks}{" "}
-                        {lang === "es" ? "bloques" : "blocks"}
+            {/* Group sections by book, in study order */}
+            {(() => {
+              // Sort sections by studyOrder
+              const sorted = [...GRAMMAR_SECTIONS].sort((a, b) => a.studyOrder - b.studyOrder);
+              // Group by book
+              const groups: { book: string; sections: typeof sorted }[] = [];
+              for (const s of sorted) {
+                let g = groups.find((x) => x.book === s.book);
+                if (!g) {
+                  g = { book: s.book, sections: [] };
+                  groups.push(g);
+                }
+                g.sections.push(s);
+              }
+              return groups.map((group) => (
+                <div key={group.book} className="mb-6 last:mb-0">
+                  {/* Book header divider */}
+                  <div className="flex items-center gap-3 mb-3 mt-2">
+                    <div className={cn(
+                      "h-px flex-1",
+                      group.book === "Дорога в Россию 1" ? "bg-amber-500/30" : "bg-violet-500/30"
+                    )} />
+                    <Badge variant="outline" className={cn(
+                      "text-[11px] font-serif",
+                      group.book === "Дорога в Россию 1"
+                        ? "border-amber-500/40 bg-amber-500/15 text-amber-300"
+                        : "border-violet-500/40 bg-violet-500/15 text-violet-300"
+                    )}>
+                      {group.book}
+                      <span className="opacity-60 ml-1">
+                        {group.book === "Дорога в Россию 1"
+                          ? (lang === "es" ? "· Elemental" : "· Elementary")
+                          : (lang === "es" ? "· Básico" : "· Basic")}
                       </span>
-                      {tables > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.04] border border-white/[0.06] px-2 py-0.5">
-                          <BookText className="h-3 w-3" /> {tables}{" "}
-                          {lang === "es" ? "tablas" : "tables"}
-                        </span>
-                      )}
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.04] border border-white/[0.06] px-2 py-0.5">
-                        <Quote className="h-3 w-3" /> {examples}{" "}
-                        {lang === "es" ? "ejemplos" : "examples"}
-                      </span>
-                    </div>
-                    <div
-                      className={cn(
-                        "mt-3 inline-flex items-center gap-1 text-xs font-medium opacity-70 group-hover:opacity-100 transition-opacity",
-                        accent.text
-                      )}
-                    >
-                      {lang === "es" ? "Estudiar tema" : "Study topic"}
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+                    </Badge>
+                    <div className={cn(
+                      "h-px flex-1",
+                      group.book === "Дорога в Россию 1" ? "bg-amber-500/30" : "bg-violet-500/30"
+                    )} />
+                  </div>
+                  {/* Section cards */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {group.sections.map((section) => {
+                      const Icon = ICONS[section.icon] ?? Sparkles;
+                      const accent = accentFor(section.id);
+                      const loc = pickGrammar(section, lang);
+                      const blocks = section.content.length;
+                      const tables = section.content.filter((c) => c.table).length;
+                      const examples = section.content.reduce(
+                        (acc, c) => acc + (c.examples?.length ?? 0),
+                        0
+                      );
+                      const isStart = section.studyOrder === 1;
+                      return (
+                        <button
+                          key={section.id}
+                          onClick={() => {
+                            setSelectedId(section.id);
+                            if (typeof window !== "undefined") {
+                              window.scrollTo({ top: 0, behavior: "smooth" });
+                            }
+                          }}
+                          className={cn(
+                            "group relative text-left rounded-xl glass border p-5 transition-all lift-on-hover",
+                            "hover:glow-soft hover:-translate-y-0.5",
+                            accent.ring,
+                            isStart && "ring-2 ring-amber-500/40"
+                          )}
+                        >
+                          {/* Study order badge — top-right corner */}
+                          <div className="absolute top-3 right-3 flex flex-col items-end gap-1">
+                            <span className={cn(
+                              "inline-flex items-center justify-center h-6 min-w-6 px-1.5 rounded-full text-[10px] font-bold border",
+                              group.book === "Дорога в Россию 1"
+                                ? "bg-amber-500/15 border-amber-500/30 text-amber-300"
+                                : "bg-violet-500/15 border-violet-500/30 text-violet-300"
+                            )}>
+                              {section.studyOrder}/20
+                            </span>
+                            {isStart && (
+                              <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[9px] font-bold px-1.5 py-0.5 uppercase tracking-label">
+                                <Sparkles className="h-2.5 w-2.5" />
+                                {lang === "es" ? "Empieza aquí" : "Start here"}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-start gap-3 mb-3">
+                            <div
+                              className={cn(
+                                "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border",
+                                accent.bg,
+                                accent.ring,
+                                accent.text
+                              )}
+                            >
+                              <Icon className="h-5 w-5" />
+                            </div>
+                            <div className="min-w-0 flex-1 pr-12">
+                              <h3 className="font-serif text-base font-semibold text-zinc-100 leading-tight">
+                                {section.title}
+                              </h3>
+                              <p className={cn("text-xs mt-0.5 font-medium", accent.text)}>
+                                {loc.title}
+                              </p>
+                            </div>
+                          </div>
+                          <p className="text-xs text-zinc-400 line-clamp-3 leading-relaxed mb-3">
+                            {section.content[0]?.explanation ?? ""}
+                          </p>
+                          <div className="flex flex-wrap gap-1.5 text-[10px] text-zinc-500">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.04] border border-white/[0.06] px-2 py-0.5">
+                              <ListTree className="h-3 w-3" /> {blocks}{" "}
+                              {lang === "es" ? "bloques" : "blocks"}
+                            </span>
+                            {tables > 0 && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.04] border border-white/[0.06] px-2 py-0.5">
+                                <BookText className="h-3 w-3" /> {tables}{" "}
+                                {lang === "es" ? "tablas" : "tables"}
+                              </span>
+                            )}
+                            <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.04] border border-white/[0.06] px-2 py-0.5">
+                              <Quote className="h-3 w-3" /> {examples}{" "}
+                              {lang === "es" ? "ejemplos" : "examples"}
+                            </span>
+                          </div>
+                          <div
+                            className={cn(
+                              "mt-3 inline-flex items-center gap-1 text-xs font-medium opacity-70 group-hover:opacity-100 transition-opacity",
+                              accent.text
+                            )}
+                          >
+                            {lang === "es" ? "Estudiar tema" : "Study topic"}
+                            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ));
+            })()}
           </CardContent>
         </Card>
       </div>

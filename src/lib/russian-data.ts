@@ -6821,6 +6821,8 @@ export interface GrammarSection {
   title: string;           // Russian title
   titleEs: string;         // Spanish title
   icon: string;            // lucide icon name
+  book: "Дорога в Россию 1" | "Дорога в Россию 2";  // source book
+  studyOrder: number;      // recommended study order (1..20)
   content: {
     subtitle: string;
     explanation: string;
@@ -6839,6 +6841,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Образование видовых пар",
     titleEs: "Formación de pares aspectuales (НСВ/СВ)",
     icon: "Sparkles",
+    book: "Дорога в Россию 2",
+    studyOrder: 10,
     content: [
       {
         subtitle: "Prefijos (más comunes)",
@@ -6889,6 +6893,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Глаголы движения",
     titleEs: "Verbos de movimiento",
     icon: "ArrowRight",
+    book: "Дорога в Россию 2",
+    studyOrder: 11,
     content: [
       {
         subtitle: "Verbos unidireccionales vs multidireccionales",
@@ -6928,6 +6934,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Сложные предложения",
     titleEs: "Oraciones complejas",
     icon: "BookText",
+    book: "Дорога в Россию 2",
+    studyOrder: 12,
     content: [
       {
         subtitle: "Oraciones de relativo con «который»",
@@ -6994,6 +7002,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Числа и время",
     titleEs: "Números y tiempo",
     icon: "Trophy",
+    book: "Дорога в Россию 2",
+    studyOrder: 13,
     content: [
       {
         subtitle: "Declinación de números",
@@ -7058,6 +7068,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Местоимение «свой»",
     titleEs: "Pronombre «свой» (propio)",
     icon: "Users",
+    book: "Дорога в Россию 2",
+    studyOrder: 14,
     content: [
       {
         subtitle: "Uso de свой vs. мой/твой/его",
@@ -7104,6 +7116,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Спряжение глаголов",
     titleEs: "Conjugación verbal (1ª y 2ª conjugación)",
     icon: "Sparkles",
+    book: "Дорога в Россию 1",
+    studyOrder: 2,
     content: [
       {
         subtitle: "Dos conjugaciones",
@@ -7159,6 +7173,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Времена глагола",
     titleEs: "Tiempos verbales (pasado, presente, futuro)",
     icon: "ArrowRight",
+    book: "Дорога в Россию 1",
+    studyOrder: 3,
     content: [
       {
         subtitle: "Pasado",
@@ -7212,6 +7228,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Повелительное наклонение",
     titleEs: "Modo imperativo (formación y uso)",
     icon: "Sparkles",
+    book: "Дорога в Россию 1",
+    studyOrder: 4,
     content: [
       {
         subtitle: "Formación regular",
@@ -7260,6 +7278,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Возвратные глаголы",
     titleEs: "Verbos reflexivos (-ся / -сь)",
     icon: "Users",
+    book: "Дорога в Россию 1",
+    studyOrder: 5,
     content: [
       {
         subtitle: "Forma: -ся / -сь",
@@ -7307,6 +7327,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Краткая форма прилагательных",
     titleEs: "Forma breve de los adjetivos",
     icon: "Type",
+    book: "Дорога в Россию 1",
+    studyOrder: 6,
     content: [
       {
         subtitle: "Formación de la forma breve",
@@ -7356,6 +7378,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Система местоимений",
     titleEs: "Sistema pronominal completo",
     icon: "Users",
+    book: "Дорога в Россию 1",
+    studyOrder: 1,
     content: [
       {
         subtitle: "Personales — declinación completa",
@@ -7419,6 +7443,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Числительные",
     titleEs: "Numerales (cardinales, ordinales, colectivos)",
     icon: "Trophy",
+    book: "Дорога в Россию 1",
+    studyOrder: 7,
     content: [
       {
         subtitle: "Cardinales 1-20",
@@ -7479,6 +7505,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Союзы",
     titleEs: "Conjunciones básicas y enlaces",
     icon: "BookText",
+    book: "Дорога в Россию 1",
+    studyOrder: 8,
     content: [
       {
         subtitle: "Copulativas: и, тоже, также",
@@ -7534,6 +7562,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Отрицание",
     titleEs: "Negación (не, нет, ни)",
     icon: "AlertCircle",
+    book: "Дорога в Россию 1",
+    studyOrder: 9,
     content: [
       {
         subtitle: "«не» con verbos",
@@ -7583,6 +7613,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Причастия",
     titleEs: "Participios (activos y pasivos)",
     icon: "Sparkles",
+    book: "Дорога в Россию 2",
+    studyOrder: 15,
     content: [
       {
         subtitle: "Participio activo presente (НСВ)",
@@ -7640,6 +7672,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Деепричастия",
     titleEs: "Gerundios (НСВ y СВ)",
     icon: "ArrowRight",
+    book: "Дорога в Россию 2",
+    studyOrder: 16,
     content: [
       {
         subtitle: "Gerundio imperfectivo (НСВ)",
@@ -7676,6 +7710,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Условное наклонение",
     titleEs: "Modo condicional (бы)",
     icon: "BookText",
+    book: "Дорога в Россию 2",
+    studyOrder: 17,
     content: [
       {
         subtitle: "Condicional real",
@@ -7712,6 +7748,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Словообразование",
     titleEs: "Formación de palabras",
     icon: "ListTree",
+    book: "Дорога в Россию 2",
+    studyOrder: 18,
     content: [
       {
         subtitle: "Prefijos espaciales y direccionales",
@@ -7762,6 +7800,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Составные союзы",
     titleEs: "Conjunciones compuestas y enlaces formales",
     icon: "BookText",
+    book: "Дорога в Россию 2",
+    studyOrder: 19,
     content: [
       {
         subtitle: "Concesivas formales",
@@ -7811,6 +7851,8 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     title: "Косвенная речь",
     titleEs: "Estilo indirecto avanzado",
     icon: "Quote",
+    book: "Дорога в Россию 2",
+    studyOrder: 20,
     content: [
       {
         subtitle: "Afirmaciones: что + pasado",
