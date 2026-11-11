@@ -56,6 +56,8 @@ import { MatchGame } from "@/components/games/match-game";
 import { AspectGame } from "@/components/games/aspect-game";
 import { SpellingGame } from "@/components/games/spelling-game";
 import { GrammarGame } from "@/components/games/grammar-game";
+import { MemoryGame } from "@/components/games/memory-game";
+import { LearningPathView } from "@/components/views/learning-path-view";
 import { MistakesView } from "@/components/views/mistakes-view";
 import { ExercisesView } from "@/components/views/exercises-view";
 import { ProgressCircle } from "@/components/shared/progress-circle";
@@ -66,6 +68,8 @@ type ViewId =
   | "aspects"
   | "grammar"
   | "grammar-exam"
+  | "learning-path"
+  | "memory-game"
   | "flashcards"
   | "reading"
   | "mistakes"
@@ -103,6 +107,7 @@ const GAME_ITEMS: NavItem[] = [
 export default function RusoApp() {
   const [view, setView] = useState<ViewId>("home");
   const [selectedCaseId, setSelectedCaseId] = useState<string>(CASES[0].id);
+  const [selectedStageId, setSelectedStageId] = useState<number>(1);
   const hydrated = useHydratedStore();
   const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, exportProgress, importProgress } = useSrs();
   const { theme, setTheme } = useTheme();
@@ -111,6 +116,14 @@ export default function RusoApp() {
   const goTo = (v: ViewId, caseId?: string) => {
     if (caseId) setSelectedCaseId(caseId);
     setView(v);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const goToStage = (stageId: number) => {
+    setSelectedStageId(stageId);
+    setView("memory-game");
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -291,6 +304,14 @@ export default function RusoApp() {
             />
 
             <NavButton
+              active={view === "learning-path" || view === "memory-game"}
+              onClick={() => goTo("learning-path")}
+              icon={GraduationCap}
+              label={t("navLearningPath", lang)}
+              badge={"450"}
+            />
+
+            <NavButton
               active={view === "flashcards"}
               onClick={() => goTo("flashcards")}
               icon={Layers}
@@ -395,6 +416,8 @@ export default function RusoApp() {
           {view === "aspects" && <AspectsView />}
           {view === "grammar" && <GrammarView onLaunchExam={() => goTo("grammar-exam")} />}
           {view === "grammar-exam" && <GrammarGame />}
+          {view === "learning-path" && <LearningPathView onLaunchStage={goToStage} />}
+          {view === "memory-game" && <MemoryGame stageId={selectedStageId} onExit={() => goTo("learning-path")} />}
           {view === "flashcards" && <FlashcardsView />}
           {view === "reading" && <ReadingView />}
           {view === "game-vocab" && <VocabGame />}

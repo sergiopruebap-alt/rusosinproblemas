@@ -69,6 +69,12 @@ export const UI = {
   // Advanced grammar nav
   navGrammar: { es: "Gramática", en: "Grammar" },
   navGrammarExam: { es: "Examen de gramática", en: "Grammar exam" },
+  navLearningPath: { es: "Ruta de aprendizaje", en: "Learning path" },
+  learningPathTitle: { es: "Ruta de aprendizaje", en: "Learning path" },
+  learningPathDesc: {
+    es: "Recorre 15 etapas temáticas con 450 frases. Cada frase pasa por un ciclo de memoria fading: estudio, copia difuminada, copia muy difuminada, producción desde la traducción y dictado.",
+    en: "Travel through 15 themed stages with 450 phrases. Each phrase goes through a fading memory cycle: study, blurred copy, very blurred, production from translation, and dictation.",
+  },
   grammarExamTitle: { es: "Examen de gramática", en: "Grammar exam" },
   grammarExamDesc: {
     es: "Pon a prueba tu dominio con preguntas tipo examen TRKI basadas en Дорога в Россию 1 y 2. Cuatro modos: examen completo, por tema, oraciones formales y nivel B2.",
