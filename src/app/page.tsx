@@ -55,6 +55,7 @@ import { QuestionFormGame } from "@/components/games/question-form-game";
 import { MatchGame } from "@/components/games/match-game";
 import { AspectGame } from "@/components/games/aspect-game";
 import { SpellingGame } from "@/components/games/spelling-game";
+import { GrammarGame } from "@/components/games/grammar-game";
 import { MistakesView } from "@/components/views/mistakes-view";
 import { ExercisesView } from "@/components/views/exercises-view";
 import { ProgressCircle } from "@/components/shared/progress-circle";
@@ -64,6 +65,7 @@ type ViewId =
   | "theory"
   | "aspects"
   | "grammar"
+  | "grammar-exam"
   | "flashcards"
   | "reading"
   | "mistakes"
@@ -281,6 +283,14 @@ export default function RusoApp() {
             />
 
             <NavButton
+              active={view === "grammar-exam"}
+              onClick={() => goTo("grammar-exam")}
+              icon={Trophy}
+              label={t("navGrammarExam", lang)}
+              badge={"TRKI"}
+            />
+
+            <NavButton
               active={view === "flashcards"}
               onClick={() => goTo("flashcards")}
               icon={Layers}
@@ -383,7 +393,8 @@ export default function RusoApp() {
             <TheoryView caseId={selectedCaseId} onSelectCase={(c) => goTo("theory", c)} />
           )}
           {view === "aspects" && <AspectsView />}
-          {view === "grammar" && <GrammarView />}
+          {view === "grammar" && <GrammarView onLaunchExam={() => goTo("grammar-exam")} />}
+          {view === "grammar-exam" && <GrammarGame />}
           {view === "flashcards" && <FlashcardsView />}
           {view === "reading" && <ReadingView />}
           {view === "game-vocab" && <VocabGame />}

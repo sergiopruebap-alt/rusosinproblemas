@@ -2569,6 +2569,684 @@ export const GRAMMAR_SECTIONS_EN: Record<string, {
       },
     ],
   },
+
+  // === 15 new grammar sections (English translations) ===
+  "verb-conjugation": {
+    titleEn: "Verb conjugation (1st and 2nd conjugation)",
+    content: [
+      {
+        subtitle: "Two conjugations",
+        explanation: "Russian verbs are grouped into two conjugations according to the vowel of the ending: 1st conjugation (-ешь, -ет, -ем, -ете, -ут/-ют) and 2nd conjugation (-ишь, -ит, -им, -ите, -ат/-ят). Most verbs in -ать/-ять are 1st; verbs in -ить are 2nd.",
+        examples: [
+          { en: "to read (1st conjugation, regular)" },
+          { en: "to speak (2nd conjugation, regular)" },
+        ],
+        table: {
+          headers: ["Pronoun", "1st conj. (читать)", "2nd conj. (говорить)", "1st conj. exception (жить)"],
+          rows: [
+            ["я", "читаю", "говорю", "живу"],
+            ["ты", "читаешь", "говоришь", "живёшь"],
+            ["он/она", "читает", "говорит", "живёт"],
+            ["мы", "читаем", "говорим", "живём"],
+            ["вы", "читаете", "говорите", "живёте"],
+            ["они", "читают", "говорят", "живут"],
+          ],
+        },
+      },
+      {
+        subtitle: "Exceptions of the 2nd conjugation",
+        explanation: "Eleven verbs end in -ать/-еть but are conjugated as 2nd conjugation. They must be memorized: гнать, держать, смотреть, видеть, дышать, слышать, ненавидеть, обидеть, терпеть, зависеть, вертеть. Also бежать (mixed) and давать, злиться, стелить (1st).",
+        examples: [
+          { en: "to look (2nd exception)" },
+          { en: "to see (2nd exception)" },
+          { en: "to hear (2nd exception)" },
+        ],
+      },
+      {
+        subtitle: "Mixed conjugation (бежать, хотеть)",
+        explanation: "бежать is conjugated: бегу, бежишь, бежит, бежим, бежите, бегут (1st in plural, 2nd in singular). хотеть: хочу, хочешь, хочет, хотим, хотите, хотят (mixed 1st and 2nd).",
+        examples: [
+          { en: "to run" },
+          { en: "to want" },
+        ],
+      },
+      {
+        subtitle: "The verbs «быть» and «есть»",
+        explanation: "In the present tense the verb быть (to be) is almost always omitted. In the future it is conjugated with быть: буду, будешь, будет, будем, будете, будут. «Есть» is used for 'there is' / existence: У меня есть книга (I have a book).",
+        examples: [
+          { en: "I will be in Moscow tomorrow." },
+          { en: "I have time." },
+          { en: "She did not have time. (быть in neuter past)" },
+        ],
+      },
+    ],
+  },
+  "verb-tenses": {
+    titleEn: "Verb tenses (past, present, future)",
+    content: [
+      {
+        subtitle: "Past",
+        explanation: "The past is formed with the stem + -л (masc.), -ла (fem.), -ло (neut.), -ли (plural). It agrees with the subject in gender and number, NOT in person. Verbs in -ти (нести → нёс, несла́), reflexive verbs -ся/-сь (-ся after a consonant, -сь after a vowel).",
+        examples: [
+          { en: "I was reading the book. (man / woman)" },
+          { en: "She was speaking Russian." },
+          { en: "We studied in Moscow." },
+          { en: "He was carrying the bag. (нести, exception)" },
+        ],
+        table: {
+          headers: ["Person", "Masc", "Fem", "Neut", "Plural"],
+          rows: [
+            ["я / ты / он", "читал", "—", "—", "—"],
+            ["я / ты / она", "—", "читала", "—", "—"],
+            ["оно", "—", "—", "читало", "—"],
+            ["мы / вы / они", "—", "—", "—", "читали"],
+          ],
+        },
+      },
+      {
+        subtitle: "Present (НСВ only)",
+        explanation: "The present exists only for the imperfective aspect (НСВ). It is formed according to the 1st or 2nd conjugation. The perfective (СВ) has no present: its 'present' is the simple future (прочитаю = I will have read).",
+        examples: [
+          { en: "I read the book every day." },
+          { en: "She is writing a letter." },
+        ],
+      },
+      {
+        subtitle: "Simple future (СВ only)",
+        explanation: "The simple future is formed by conjugating a perfective verb: напишу, напишешь, напишет... It indicates a future action viewed as a result.",
+        examples: [
+          { en: "I will write the letter tomorrow." },
+          { en: "He will finish reading the book by evening." },
+        ],
+      },
+      {
+        subtitle: "Compound future (НСВ only)",
+        explanation: "To express a prolonged or repetitive future action (process), 'быть' in the future + infinitive of the imperfective (НСВ) is used: буду читать, будешь писать, будут работать.",
+        examples: [
+          { en: "I will read all evening." },
+          { en: "What will you do tomorrow?" },
+        ],
+      },
+    ],
+  },
+  "imperative-mood": {
+    titleEn: "Imperative mood (formation and use)",
+    content: [
+      {
+        subtitle: "Regular formation",
+        explanation: "Imperative: stem of the 1st person singular + -и (if stressed) or -й (if not). If the 1st person ends in -ую/-юю → -уй/-юй. Plural: add -те.",
+        examples: [
+          { en: "to read → read!" },
+          { en: "to write → write!" },
+          { en: "to speak → speak!" },
+          { en: "to study → study!" },
+        ],
+      },
+      {
+        subtitle: "Formal and polite imperative (-те)",
+        explanation: "To address someone politely (formal вы) or several people, add -те to the imperative: читайте, говорите. This is the form used in formal situations, with strangers, and in official correspondence.",
+        examples: [
+          { en: "Please, speak more slowly. (formal)" },
+          { en: "Wait for me, please. (formal/plural)" },
+          { en: "Show me your passport, please. (formal)" },
+        ],
+      },
+      {
+        subtitle: "Irregular and frequent imperatives",
+        explanation: "Some imperatives do not follow the regular rule: дать → дай/дайте, есть → ешь/ешьте, лечь → ляг/лягте, ехать → поезжай/поезжайте (not «ехай»), бежать → беги/бегите, пить → пей/пейте.",
+        examples: [
+          { en: "Give me the book, please." },
+          { en: "Eat the soup!" },
+          { en: "Go straight. (not: ехай)" },
+          { en: "Go to sleep." },
+        ],
+      },
+      {
+        subtitle: "Polite invitation with «давай / давайте»",
+        explanation: "To propose a joint action: давай / давайте + infinitive (НСВ or СВ), or «давай + 1st person plural»: Давай пообедаем (Let's have lunch), Давайте учиться вместе (Let's study together).",
+        examples: [
+          { en: "Let's get to know each other!" },
+          { en: "Let's go to Moscow together." },
+          { en: "Let's work." },
+        ],
+      },
+    ],
+  },
+  "reflexive-verbs": {
+    titleEn: "Reflexive verbs (-ся / -сь)",
+    content: [
+      {
+        subtitle: "Form: -ся / -сь",
+        explanation: "The postfix -ся is added after a consonant (-юсь, -шся); -сь after a vowel (я моюсь, она моется). -ся = pure reflexive (to wash oneself), reciprocal (to see each other), passive-reflexive (книга продаётся — the book is sold), intransitive (мне нравится — I like).",
+        examples: [
+          { en: "I wash (myself) every morning. (reflexive)" },
+          { en: "They met in the park. (reciprocal)" },
+          { en: "The book is sold in the shop. (passive)" },
+          { en: "I like Moscow. (intransitive)" },
+        ],
+      },
+      {
+        subtitle: "Verbs that are only reflexive",
+        explanation: "There are verbs that exist only with -ся (without a non-reflexive form): смеяться (to laugh), бояться (to fear), надеяться (to hope), нравиться (to be pleasing), стараться (to try), оставаться (to stay), получаться (to turn out), казаться (to seem).",
+        examples: [
+          { en: "He is afraid of the dark." },
+          { en: "The children are laughing." },
+          { en: "Masha hopes for the best." },
+        ],
+      },
+      {
+        subtitle: "Difference between reflexive / non-reflexive",
+        explanation: "Many verbs change meaning with -ся: возвращать (to return something) → возвращаться (to come back); останавливать (to stop something) → останавливаться (to stop oneself); начинать (to start something) → начинаться (to begin, by itself).",
+        examples: [
+          { en: "I return the book. → I return home." },
+          { en: "The lesson starts at 9. → The teacher starts the lesson." },
+        ],
+        table: {
+          headers: ["Verb", "Meaning", "With -ся", "Meaning with -ся"],
+          rows: [
+            ["возвращать", "to return", "возвращаться", "to come back"],
+            ["останавливать", "to stop (something)", "останавливаться", "to stop (oneself)"],
+            ["начинать", "to start (something)", "начинаться", "to begin (by itself)"],
+            ["открывать", "to open (something)", "открываться", "to open"],
+            ["собирать", "to gather", "собираться", "to gather; to prepare"],
+          ],
+        },
+      },
+    ],
+  },
+  "short-adjectives": {
+    titleEn: "Short form of adjectives",
+    content: [
+      {
+        subtitle: "Formation of the short form",
+        explanation: "It is formed by removing the ending of the long masculine: новый → нов, новая → нова, новое → ново, новые → новы. In soft adjectives: синий → синь (rare in use). Used only as a predicate (not as an attribute).",
+        examples: [
+          { en: "Moscow is beautiful. (not: красивая in the predicate)" },
+          { en: "This question is important." },
+          { en: "The book is interesting." },
+          { en: "The children are ready." },
+        ],
+        table: {
+          headers: ["Long", "Short masc", "Short fem", "Short neut", "Short plural"],
+          rows: [
+            ["новый", "нов", "нова", "ново", "новы"],
+            ["важный", "важен", "важна", "важно", "важны"],
+            ["красивый", "красив", "красива", "красиво", "красивы"],
+            ["свободный", "свободен", "свободна", "свободно", "свободны"],
+            ["готовый", "готов", "готова", "готово", "готовы"],
+          ],
+        },
+      },
+      {
+        subtitle: "«ь theme»: fugitive consonant",
+        explanation: "In adjectives whose stem ends in -н- preceded by a consonant, the short masculine inserts «е» or «ё» (fugitive consonant): сильный → силен, полный → полон, голодный → голоден, больной → болен.",
+        examples: [
+          { en: "He is strong. (from сильный)" },
+          { en: "I am hungry. (from голодный)" },
+          { en: "He is sick. (from больной)" },
+        ],
+      },
+      {
+        subtitle: "Main uses",
+        explanation: "The short form is used especially in predicates in formal/literary style, in proverbs and set phrases, and in impersonal constructions with a dative complement: Мне холодно (I am cold), Ему весело (He is having fun), Это ясно (This is clear).",
+        examples: [
+          { en: "The city is beautiful in autumn. (formal)" },
+          { en: "I am cold. (impersonal)" },
+          { en: "We find it interesting." },
+          { en: "Friendship is strong. (proverbial)" },
+        ],
+      },
+    ],
+  },
+  "pronoun-system": {
+    titleEn: "Complete pronoun system",
+    content: [
+      {
+        subtitle: "Personal — full declension",
+        explanation: "Personal pronouns decline in all 6 cases. он/она/оно have a special genitive: его/её/его. они has the genitive их (not the verb «их»).",
+        examples: [
+          { en: "I am going to school. (Nom.)" },
+          { en: "I don't have time. (Gen.: меня)" },
+          { en: "I am cold. (Dat.: мне)" },
+          { en: "I see him. (Acc.: его)" },
+          { en: "We are going with him. (Inst.: ним)" },
+          { en: "I am thinking about him. (Prep.: нём)" },
+        ],
+        table: {
+          headers: ["Case", "я", "ты", "он", "она", "мы", "вы", "они"],
+          rows: [
+            ["Nom.", "я", "ты", "он", "она", "мы", "вы", "они"],
+            ["Gen.", "меня", "тебя", "его", "её", "нас", "вас", "их"],
+            ["Dat.", "мне", "тебе", "ему", "ей", "нам", "вам", "им"],
+            ["Acc.", "меня", "тебя", "его", "её", "нас", "вас", "их"],
+            ["Inst.", "мной", "тобой", "им", "ей", "нами", "вами", "ими"],
+            ["Prep.", "мне", "тебе", "нём", "ней", "нас", "вас", "них"],
+          ],
+        },
+      },
+      {
+        subtitle: "Possessives — declension of мой, твой, наш, ваш",
+        explanation: "Possessives decline like soft adjectives. его/её/их do NOT decline. The construction «у + genitive» is used for possession: У меня есть книга (I have a book).",
+        examples: [
+          { en: "This is my friend. (masc Nom.)" },
+          { en: "I see my (female) friend. (fem Acc.: мою)" },
+          { en: "We are talking about our friend. (Prep.: нашем)" },
+          { en: "My friend has a car. (Gen.: моего)" },
+        ],
+      },
+      {
+        subtitle: "Demonstratives: этот, тот, такой, столько",
+        explanation: "этот (this), тот (that): decline in all 6 cases. такой (such/of this kind), столько (so many). Demonstratives agree with the noun in gender, number, and case.",
+        examples: [
+          { en: "This student studies well." },
+          { en: "I know that person." },
+          { en: "In that case..." },
+          { en: "So many books!" },
+        ],
+      },
+      {
+        subtitle: "Interrogatives: кто, что, какой, чей, сколько, где, куда, откуда",
+        explanation: "кто (who) declines like a noun (кто, кого, кому, кого, кем, ком). что (what) has genitive/dative/acc. чего, чему, что, чем, чём. чей declines like a possessive. какой declines like an adjective.",
+        examples: [
+          { en: "Who is it? — It is my brother." },
+          { en: "What are you doing?" },
+          { en: "Whose book is this? — Mine." },
+          { en: "Which language are you studying?" },
+        ],
+      },
+    ],
+  },
+  "numerals-system": {
+    titleEn: "Numerals (cardinal, ordinal, collective)",
+    content: [
+      {
+        subtitle: "Cardinals 1-20",
+        explanation: "Cardinals from 1 to 20: один (1), две (2 fem.), три (3), четыре (4), пять (5), шесть (6), семь (7), восемь (8), девять (9), десять (10), одиннадцать (11), двенадцать (12), тринадцать (13), четырнадцать (14), пятнадцать (15), шестнадцать (16), семнадцать (17), восемнадцать (18), девятнадцать (19), двадцать (20).",
+        examples: [
+          { en: "I have one brother and two sisters." },
+          { en: "There are five books on the table." },
+        ],
+        table: {
+          headers: ["Number", "Russian", "Number", "Russian"],
+          rows: [
+            ["1", "один (m), одна (f), одно (n)", "11", "одиннадцать"],
+            ["2", "два (m/n), две (f)", "12", "двенадцать"],
+            ["3", "три", "13", "тринадцать"],
+            ["4", "четыре", "14", "четырнадцать"],
+            ["5", "пять", "15", "пятнадцать"],
+            ["6", "шесть", "16", "шестнадцать"],
+            ["7", "семь", "17", "семнадцать"],
+            ["8", "восемь", "18", "восемнадцать"],
+            ["9", "девять", "19", "девятнадцать"],
+            ["10", "десять", "20", "двадцать"],
+          ],
+        },
+      },
+      {
+        subtitle: "Tens, hundreds, thousands",
+        explanation: "Tens: двадцать (20), тридцать (30), сорок (40, irregular), пятьдесят (50), шестьдесят (60), семьдесят (70), восемьдесят (80), девяносто (90, irregular), сто (100), двести (200), триста (300), четыреста (400), пятьсот (500), шестьсот (600), семьсот (700), восемьсот (800), девятьсот (900), тысяча (1000), миллион (10⁶), миллиард (10⁹).",
+        examples: [
+          { en: "forty rubles" },
+          { en: "ninety minutes" },
+          { en: "two hundred and fifty rubles" },
+          { en: "five thousand students" },
+        ],
+      },
+      {
+        subtitle: "Ordinals",
+        explanation: "Ordinals: первый (1st), второй (2nd), третий (3rd, irregular), четвёртый (4th), пятый (5th), шестой (6th), седьмой (7th), восьмой (8th), девятый (9th), десятый (10th). They decline like adjectives. For '21st' = двадцать первый.",
+        examples: [
+          { en: "This is my first time in Moscow." },
+          { en: "He lives on the fifth floor." },
+          { en: "the twenty-first century" },
+        ],
+      },
+      {
+        subtitle: "Agreement: key rules",
+        explanation: "After 1 → nominative singular (один студент). After 2, 3, 4 → genitive singular (два студента). After 5+ → genitive plural (пять студентов). For compound numbers, the last digit governs: 21 студент, 22 студента, 25 студентов.",
+        examples: [
+          { en: "1 student, 2 students, 5 students" },
+          { en: "21 students, 22 students" },
+        ],
+      },
+    ],
+  },
+  "basic-conjunctions": {
+    titleEn: "Basic conjunctions and linkers",
+    content: [
+      {
+        subtitle: "Copulative: и, тоже, также",
+        explanation: "и (and), тоже (also, between clauses), также (also, more formal). «а» (and/but, soft contrast). «и... и...» = both... and... (copulative emphasis).",
+        examples: [
+          { en: "I read and write." },
+          { en: "Masha studies in Moscow, and I — in St. Petersburg." },
+          { en: "Both my friend and I love Russian music." },
+          { en: "I also want to go." },
+        ],
+      },
+      {
+        subtitle: "Disjunctive: или, либо",
+        explanation: "или (or), либо (or, more formal). «или... или...» = either... or... (exclusive disjunction). «ни... ни...» = neither... nor... (with negation).",
+        examples: [
+          { en: "Do you want tea or coffee?" },
+          { en: "Either you go, or I go." },
+          { en: "I know neither English nor German." },
+        ],
+      },
+      {
+        subtitle: "Adversative: но, однако, зато",
+        explanation: "но (but), однако (however, formal), зато (on the other hand, conversely — often with a positive nuance). «а» also introduces contrast.",
+        examples: [
+          { en: "I am tired but satisfied." },
+          { en: "The book is expensive, but on the other hand it is interesting." },
+          { en: "He is young, however very talented. (formal)" },
+        ],
+      },
+      {
+        subtitle: "Causal: потому что, так как, поскольку",
+        explanation: "потому что (because, after the main clause), так как (since, more formal), поскольку (given that, formal), ибо (for, literary).",
+        examples: [
+          { en: "I study Russian because I love Russian culture." },
+          { en: "Since it was late, we went home." },
+          { en: "Since you asked, I will answer. (formal)" },
+        ],
+      },
+      {
+        subtitle: "Consecutive: поэтому, так что",
+        explanation: "поэтому (therefore, so), так что (so, so that). «поэтому» introduces the consequence as a new clause; «так что» links more closely.",
+        examples: [
+          { en: "It rained hard, so we stayed home." },
+          { en: "I am tired, so I'll go to sleep." },
+        ],
+      },
+    ],
+  },
+  "negation": {
+    titleEn: "Negation (не, нет, ни)",
+    content: [
+      {
+        subtitle: "«не» with verbs",
+        explanation: "«не» is placed directly before the verb: не хочу, не знаю, не был. With compound verbs with «быть» in the future: не буду, не будет. «не» + impersonal verb in the past: Я не был / не была (with gender).",
+        examples: [
+          { en: "I don't understand." },
+          { en: "I have not been to Moscow. (man)" },
+          { en: "She has not been to Moscow." },
+        ],
+      },
+      {
+        subtitle: "«нет» = there is not / is not",
+        explanation: "«нет» is used in existential clauses with the genitive: У меня нет времени (I don't have time). Здесь нет студентов (There are no students here). Вчера не было уроков (Yesterday there were no lessons).",
+        examples: [
+          { en: "I don't have a car." },
+          { en: "There is no telephone here." },
+          { en: "Yesterday it did not rain." },
+          { en: "Tomorrow there will be no exam." },
+        ],
+      },
+      {
+        subtitle: "«ни» emphatic negative particle",
+        explanation: "«ни» is used in double constructions «ни... ни...» (= neither... nor...): Я не знаю ни английского, ни немецкого. Also in fixed expressions: никто (nobody), ничто (nothing), нигде (nowhere), никогда (never), никак (in no way).",
+        examples: [
+          { en: "I saw no one." },
+          { en: "I know nothing." },
+          { en: "He has never been to Russia." },
+          { en: "I found the book nowhere." },
+          { en: "I know neither French nor German. (double)" },
+        ],
+      },
+      {
+        subtitle: "Negation with pronouns: «не» vs «ни»",
+        explanation: "With negative pronouns (никто, ничто, никакой) double negation is required: the verb goes with «не»: Я никого не видел (literally: I nobody did not see). In contrast: «не кого» (there is no one whom) — without duplication.",
+        examples: [
+          { en: "Nobody came. (double negation)" },
+          { en: "Nothing matters." },
+          { en: "I have nothing to say. (without duplication)" },
+        ],
+      },
+    ],
+  },
+  "participles": {
+    titleEn: "Participles (active and passive)",
+    content: [
+      {
+        subtitle: "Present active participle (НСВ)",
+        explanation: "Formed with the 3rd person plural (они) without -ут/-ют/-ат/-ят + -ущий/-ущая/-ущее/-ущие (1st conjugation) or -ащий/-ащая/-ащее/-ащие (2nd conjugation). Means: the one doing the action in the present.",
+        examples: [
+          { en: "reader" },
+          { en: "The student who is reading the book is my friend." },
+          { en: "the one who is speaking" },
+          { en: "The girl who is speaking Russian is from Moscow." },
+        ],
+      },
+      {
+        subtitle: "Past active participle (НСВ and СВ)",
+        explanation: "Stem of the masculine past + -вший/-вшая/-вшее/-вшие: читавший, говоривший. Means: the one who was doing / has done the action.",
+        examples: [
+          { en: "the one who was writing" },
+          { en: "The students who wrote the test left." },
+          { en: "The friend who lived in Moscow has arrived." },
+        ],
+      },
+      {
+        subtitle: "Present passive participle (НСВ)",
+        explanation: "Stem of the 1st person plural (мы) without -ем/-им + -емый/-ая/-ое/-ые (1st) or -имый (-ая/-ое/-ые) (2nd). Means: the one receiving the action in the present. Passive form of the present.",
+        examples: [
+          { en: "that which is being read" },
+          { en: "loved (passive participle)" },
+          { en: "The book read by everyone is interesting." },
+        ],
+      },
+      {
+        subtitle: "Past passive participle",
+        explanation: "Frequent forms: -нн- (from verbs in -ать/-ять: прочитанный, написанный), -енн- (from verbs in -ить/-еть: построенный, решенный), -т- (irregular forms: взятый, начатый, понятый). Means: that which has received the action.",
+        examples: [
+          { en: "read" },
+          { en: "written" },
+          { en: "solved" },
+          { en: "taken" },
+          { en: "The book read by me is very interesting." },
+        ],
+      },
+      {
+        subtitle: "Passive construction with -ся",
+        explanation: "Alternative to the passive participle: use the verb with -ся in the 3rd person: Книга читается всеми (The book is read by everyone). More frequent in spoken language than the past passive participle.",
+        examples: [
+          { en: "The house is being built by the workers." },
+          { en: "This novel is being written by a famous author." },
+        ],
+      },
+    ],
+  },
+  "gerunds": {
+    titleEn: "Gerunds (НСВ and СВ)",
+    content: [
+      {
+        subtitle: "Imperfective gerund (НСВ)",
+        explanation: "Formed with the stem of «они» + -я (1st and 2nd conjugation): читать → читая, говорить → говоря, писать → (пишут) → пиша (rare, «написывая» is used instead). Indicates action simultaneous with the main verb.",
+        examples: [
+          { en: "While reading the book, I was taking notes." },
+          { en: "Speaking Russian, he made mistakes." },
+          { en: "Going to school, I met a friend." },
+        ],
+      },
+      {
+        subtitle: "Perfective gerund (СВ)",
+        explanation: "Formed with the stem of the masculine past + -в / -вши / -ши: прочитать → прочитав, написать → написав, увидеть → увидев. Indicates action prior to the main verb. -вши with reflexives: умывшись.",
+        examples: [
+          { en: "Having read the book, I went to sleep." },
+          { en: "Having finished university, he became an engineer." },
+          { en: "Having smiled, she left." },
+        ],
+      },
+      {
+        subtitle: "Rules of use",
+        explanation: "The subject of the gerund must be the same as that of the main verb. Common mistake!: «Идя домой, начался дождь» is incorrect (the subject of «начался» is «дождь», not «I»). Correct: «Когда я шёл домой, начался дождь».",
+        examples: [
+          { en: "While reading, I take notes. (correct)" },
+          { en: "Approaching the city, it started to rain. (incorrect)" },
+        ],
+      },
+    ],
+  },
+  "conditional-mood": {
+    titleEn: "Conditional mood (бы)",
+    content: [
+      {
+        subtitle: "Real conditional",
+        explanation: "If the condition is real: «если + future» → future. Если будет время, я приду (If I have time, I will come). If the condition is permanent: «если + present» → present: Если хочешь, идём (If you want, let's go).",
+        examples: [
+          { en: "If it rains, I will stay home." },
+          { en: "If you want, we are going to the cinema." },
+        ],
+      },
+      {
+        subtitle: "Unreal conditional (subjunctive)",
+        explanation: "Unreal conditional with «бы» (particle) + past. бы can go after если, after the verb, or after the pronoun. If the subject is in the past, бы follows it: я бы пошёл (I would go).",
+        examples: [
+          { en: "If I had money, I would go to Russia." },
+          { en: "I would read this book if I had time." },
+          { en: "In your place, I would not do that. (formal)" },
+        ],
+      },
+      {
+        subtitle: "Wishes with бы",
+        explanation: "«бы» with the past expresses a polite wish: Я бы хотел (I would like), Я бы хотел поехать (I would like to go). Softer than «хочу» (I want). «Хотелось бы» is even more polite.",
+        examples: [
+          { en: "I would like a cup of coffee." },
+          { en: "I would like to know your opinion. (formal)" },
+          { en: "I would like to meet you. (formal)" },
+        ],
+      },
+    ],
+  },
+  "word-formation": {
+    titleEn: "Word formation",
+    content: [
+      {
+        subtitle: "Spatial and directional prefixes",
+        explanation: "Prefixes modify the meaning of verbs and nouns. The most frequent: при- (arrival), у- (departure), вы- (exit), в-/во- (entry), под- (approach), от- (moving away), пере- (crossing), до- (reaching), об- (going around), про- (passing by), на- (accumulation), с-/со- (descent/union), за- (beginning).",
+        examples: [
+          { en: "to go → to arrive, to leave, to enter, to exit, to reach, to cross" },
+          { en: "to run → to arrive running, to flee, to enter running, to exit running" },
+        ],
+        table: {
+          headers: ["Prefix", "Meaning", "НСВ verb", "СВ verb"],
+          rows: [
+            ["при-", "arrival", "приходить", "прийти"],
+            ["у-", "departure", "уходить", "уйти"],
+            ["вы-", "exit", "выходить", "выйти"],
+            ["в-/во-", "entry", "входить", "войти"],
+            ["пере-", "crossing", "переходить", "перейти"],
+            ["до-", "reaching", "доходить", "дойти"],
+            ["об-", "going around", "обходить", "обойти"],
+          ],
+        },
+      },
+      {
+        subtitle: "Noun suffixes: people",
+        explanation: "-тель (profession: учитель, строитель, писатель), -ник (agent/object: ученик, рабочий → worker), -ик (diminutive-professional: студентик, школьник), -ист (of Greek origin: журналист, таксист), -ка (feminine: студентка, учительница), -ость (abstract: радость, нежность).",
+        examples: [
+          { en: "to teach → teacher (m/f)" },
+          { en: "to build → builder" },
+          { en: "to work → worker" },
+          { en: "magazine → journalist" },
+        ],
+      },
+      {
+        subtitle: "Adjective suffixes",
+        explanation: "-н- (basic: книга → книжный, музыка → музыкальный), -ск- (relational: Москва → московский, университет → университетский), -ов-/-ев- (material: дуб → дубовый, песок → песчаный), -к- (diminutive: маленький, короткий), -лив- (prone to: разговорчивый, ленивый), -чив- (with tendency: находчивый).",
+        examples: [
+          { en: "Moscow → Muscovite" },
+          { en: "forest → of the forest" },
+          { en: "book → of a book" },
+          { en: "sea → maritime" },
+        ],
+      },
+    ],
+  },
+  "compound-conjunctions": {
+    titleEn: "Compound conjunctions and formal linkers",
+    content: [
+      {
+        subtitle: "Formal concessives",
+        explanation: "несмотря на + accusative (in spite of), хотя (although), несмотря на то что (in spite of the fact that). Formal conciseness very frequent in journalistic and academic texts.",
+        examples: [
+          { en: "In spite of the rain, we went for a walk." },
+          { en: "In spite of the fact that it was late, he kept working." },
+          { en: "Although I am tired, I am satisfied with the result." },
+        ],
+      },
+      {
+        subtitle: "Formal causals",
+        explanation: "в связи с + instrumental (in connection with / due to), благодаря + dative (thanks to — positive nuance), из-за + genitive (because of — negative nuance), по причине + genitive (for the reason of — formal), в результате + genitive (as a result of).",
+        examples: [
+          { en: "Due to bad weather, the flight has been postponed. (formal)" },
+          { en: "Thanks to the doctor, he recovered." },
+          { en: "Because of the traffic jams, I was late." },
+          { en: "As a result of the reforms, the economy grew." },
+        ],
+      },
+      {
+        subtitle: "Formal temporals",
+        explanation: "в течение + genitive (during), в продолжение + genitive (during, formal), в заключение (in conclusion), до того как (before + past), после того как (after), с тех пор как (since), как только (as soon as).",
+        examples: [
+          { en: "In the course of an hour, I will finish the book." },
+          { en: "After I had lunch, I went for a walk." },
+          { en: "As soon as I arrived, it started to rain." },
+          { en: "In conclusion, I would like to thank you." },
+        ],
+      },
+      {
+        subtitle: "Formal consecutive and final",
+        explanation: "таким образом (thus / in this way), следовательно (consequently), значит (so), в результате (as a result), с целью + genitive (with the aim of), ради + genitive (for the sake of), для того чтобы (so that).",
+        examples: [
+          { en: "Thus, we have reached a conclusion. (formal)" },
+          { en: "Consequently, the plan must be changed. (formal)" },
+          { en: "I came with the aim of studying Russian. (formal)" },
+          { en: "To learn a language, one must read a lot." },
+        ],
+      },
+    ],
+  },
+  "reported-speech": {
+    titleEn: "Advanced reported speech",
+    content: [
+      {
+        subtitle: "Statements: что + past",
+        explanation: "With verbs of saying (сказать, говорить, ответить, спросить) in the past, direct speech is transformed: present → past, future → future in the past, first-person pronouns → third-person.",
+        examples: [
+          { en: "Anton: «I work in a bank» → Anton said that he works/worked in a bank." },
+          { en: "Masha: «I will study Russian» → Masha said that she will/would study Russian." },
+        ],
+      },
+      {
+        subtitle: "General questions: ли",
+        explanation: "Yes/no questions are introduced with «ли» (whether) after the verb/pronoun. The order is: subject + ли + verb. «Ты знаешь?» → «Он спросил, знаю ли я» (He asked whether I knew).",
+        examples: [
+          { en: "«Do you know Anton?» → He asked whether I knew Anton." },
+          { en: "«Is there a metro in Moscow?» → The tourist asked whether there is a metro in Moscow." },
+        ],
+      },
+      {
+        subtitle: "Questions with interrogative pronouns",
+        explanation: "Questions with interrogative words (кто, что, где, куда, когда, почему, как, чей, какой) are introduced directly, without «ли». The order changes: the interrogative goes at the beginning.",
+        examples: [
+          { en: "«Where do you live?» → He asked where I live." },
+          { en: "«What time is it?» → He asked what time it was." },
+          { en: "«Why were you late?» → The teacher asked why I had been late." },
+        ],
+      },
+      {
+        subtitle: "Indirect imperatives: чтобы + past",
+        explanation: "Imperatives in reported speech are transformed into «чтобы + past»: «Помоги мне!» → Он попросил, чтобы я ему помогал (He asked me to help him). «Не приходи!» → Он сказал, чтобы я не приходил.",
+        examples: [
+          { en: "Mom: «Don't be late!» → Mom said that I shouldn't be late." },
+          { en: "Teacher: «Repeat the rule» → The teacher asked us to repeat the rule." },
+          { en: "Doctor: «Take the medicine» → The doctor advised me to take the medicine." },
+        ],
+      },
+    ],
+  },
 };
 
 // Pick localized grammar section (Spanish or English)

@@ -10,6 +10,10 @@ import {
   ChevronLeft,
   ListTree,
   Quote,
+  Type,
+  AlertCircle,
+  GraduationCap,
+  PlayCircle,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -41,6 +45,11 @@ const ICONS: Record<string, LucideIcon> = {
   BookText,
   Trophy,
   Users,
+  Type,
+  AlertCircle,
+  ListTree,
+  Quote,
+  GraduationCap,
 };
 
 // Per-section accent colors
@@ -75,13 +84,105 @@ const ACCENTS: Record<string, { ring: string; bg: string; text: string; bar: str
     text: "text-teal-300",
     bar: "from-teal-400 via-teal-500 to-emerald-400",
   },
+  // New Дорога в Россию 1 sections
+  "verb-conjugation": {
+    ring: "border-sky-500/30",
+    bg: "bg-sky-500/[0.08]",
+    text: "text-sky-300",
+    bar: "from-sky-400 via-sky-500 to-cyan-400",
+  },
+  "verb-tenses": {
+    ring: "border-indigo-500/30",
+    bg: "bg-indigo-500/[0.08]",
+    text: "text-indigo-300",
+    bar: "from-indigo-400 via-indigo-500 to-violet-400",
+  },
+  "imperative-mood": {
+    ring: "border-rose-500/30",
+    bg: "bg-rose-500/[0.08]",
+    text: "text-rose-300",
+    bar: "from-rose-400 via-rose-500 to-orange-400",
+  },
+  "reflexive-verbs": {
+    ring: "border-cyan-500/30",
+    bg: "bg-cyan-500/[0.08]",
+    text: "text-cyan-300",
+    bar: "from-cyan-400 via-cyan-500 to-teal-400",
+  },
+  "short-adjectives": {
+    ring: "border-amber-500/30",
+    bg: "bg-amber-500/[0.08]",
+    text: "text-amber-300",
+    bar: "from-amber-400 via-orange-500 to-amber-400",
+  },
+  "pronoun-system": {
+    ring: "border-fuchsia-500/30",
+    bg: "bg-fuchsia-500/[0.08]",
+    text: "text-fuchsia-300",
+    bar: "from-fuchsia-400 via-pink-500 to-rose-400",
+  },
+  "numerals-system": {
+    ring: "border-violet-500/30",
+    bg: "bg-violet-500/[0.08]",
+    text: "text-violet-300",
+    bar: "from-violet-400 via-purple-500 to-fuchsia-400",
+  },
+  "basic-conjunctions": {
+    ring: "border-emerald-500/30",
+    bg: "bg-emerald-500/[0.08]",
+    text: "text-emerald-300",
+    bar: "from-emerald-400 via-green-500 to-lime-400",
+  },
+  "negation": {
+    ring: "border-red-500/30",
+    bg: "bg-red-500/[0.08]",
+    text: "text-red-300",
+    bar: "from-red-400 via-rose-500 to-red-400",
+  },
+  // New Дорога в Россию 2 sections
+  "participles": {
+    ring: "border-blue-500/30",
+    bg: "bg-blue-500/[0.08]",
+    text: "text-blue-300",
+    bar: "from-blue-400 via-indigo-500 to-violet-400",
+  },
+  "gerunds": {
+    ring: "border-pink-500/30",
+    bg: "bg-pink-500/[0.08]",
+    text: "text-pink-300",
+    bar: "from-pink-400 via-rose-500 to-fuchsia-400",
+  },
+  "conditional-mood": {
+    ring: "border-purple-500/30",
+    bg: "bg-purple-500/[0.08]",
+    text: "text-purple-300",
+    bar: "from-purple-400 via-violet-500 to-indigo-400",
+  },
+  "word-formation": {
+    ring: "border-lime-500/30",
+    bg: "bg-lime-500/[0.08]",
+    text: "text-lime-300",
+    bar: "from-lime-400 via-green-500 to-emerald-400",
+  },
+  "compound-conjunctions": {
+    ring: "border-teal-500/30",
+    bg: "bg-teal-500/[0.08]",
+    text: "text-teal-300",
+    bar: "from-teal-400 via-cyan-500 to-sky-400",
+  },
+  "reported-speech": {
+    ring: "border-orange-500/30",
+    bg: "bg-orange-500/[0.08]",
+    text: "text-orange-300",
+    bar: "from-orange-400 via-amber-500 to-yellow-400",
+  },
 };
 
 function accentFor(id: string) {
   return ACCENTS[id] ?? ACCENTS["aspect-formation"];
 }
 
-export function GrammarView() {
+export function GrammarView({ onLaunchExam }: { onLaunchExam?: () => void } = {}) {
   const { lang } = useLang();
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -98,22 +199,41 @@ export function GrammarView() {
         <Card className="overflow-hidden glass-elevated border-white/[0.08] glow-soft">
           <div className="h-1.5 bg-gradient-to-r from-amber-400 via-rose-400 to-violet-400" />
           <CardHeader>
-            <Badge
-              variant="outline"
-              className="border-amber-500/30 bg-amber-500/15 text-amber-300 mb-2 w-fit"
-            >
-              {lang === "es" ? "Teoría · Gramática avanzada" : "Theory · Advanced grammar"}
-            </Badge>
-            <CardTitle className="font-serif text-2xl md:text-3xl text-gradient-light">
-              {lang === "es"
-                ? "Gramática rusa · Дорога в Россию 2"
-                : "Russian grammar · Дорога в Россию 2"}
-            </CardTitle>
-            <CardDescription className="text-base">
-              {lang === "es"
-                ? "Secciones de gramática rusa basadas en el libro «Дорога в Россию 2 (Базовый Уровень)»: aspectos verbales, verbos de movimiento, oraciones complejas, números/tiempo y el pronombre «свой»."
-                : "Russian grammar sections based on the book «Дорога в Россию 2 (Базовый Уровень)»: verb aspects, verbs of motion, complex sentences, numbers/time and the pronoun «свой»."}
-            </CardDescription>
+            <div className="flex items-start justify-between gap-4 flex-wrap">
+              <div className="min-w-0 flex-1">
+                <Badge
+                  variant="outline"
+                  className="border-amber-500/30 bg-amber-500/15 text-amber-300 mb-2 w-fit"
+                >
+                  {lang === "es" ? "Teoría · Gramática completa" : "Theory · Complete grammar"}
+                </Badge>
+                <CardTitle className="font-serif text-2xl md:text-3xl text-gradient-light">
+                  {lang === "es"
+                    ? "Gramática rusa · Дорога в Россию 1 y 2"
+                    : "Russian grammar · Дорога в Россию 1 and 2"}
+                </CardTitle>
+                <CardDescription className="text-base">
+                  {lang === "es"
+                    ? "20 secciones de gramática rusa basadas en los libros «Дорога в Россию 1 (Элементарный уровень)» y «Дорога в Россию 2 (Базовый Уровень)»: casos, conjugación, tiempos, aspectos, verbos de movimiento, participios, gerundios, oraciones complejas y más."
+                    : "20 Russian grammar sections based on «Дорога в Россию 1 (Elementary Level)» and «Дорога в Россию 2 (Basic Level)»: cases, conjugation, tenses, aspects, verbs of motion, participles, gerunds, complex sentences and more."}
+                </CardDescription>
+              </div>
+              {onLaunchExam && (
+                <Button
+                  onClick={onLaunchExam}
+                  size="lg"
+                  className="gap-2 btn-amber border-transparent hover:btn-amber shrink-0"
+                >
+                  <PlayCircle className="h-5 w-5" />
+                  <span className="font-semibold">
+                    {lang === "es" ? "Modo examen" : "Exam mode"}
+                  </span>
+                  <Badge variant="secondary" className="bg-white/20 text-white border-transparent ml-1">
+                    {lang === "es" ? "TRKI / B1-B2" : "TRKI / B1-B2"}
+                  </Badge>
+                </Button>
+              )}
+            </div>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

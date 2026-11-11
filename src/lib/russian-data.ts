@@ -7097,4 +7097,755 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
       },
     ],
   },
+
+  // 6. VERB CONJUGATION (Дорога в Россию 1)
+  {
+    id: "verb-conjugation",
+    title: "Спряжение глаголов",
+    titleEs: "Conjugación verbal (1ª y 2ª conjugación)",
+    icon: "Sparkles",
+    content: [
+      {
+        subtitle: "Dos conjugaciones",
+        explanation: "Los verbos rusos se agrupan en dos conjugaciones según la vocal de la terminación: 1ª conjugación (-ешь, -ет, -ем, -ете, -ут/-ют) y 2ª conjugación (-ишь, -ит, -им, -ите, -ат/-ят). La mayoría de los verbos en -ать/-ять son de 1ª; los verbos en -ить son de 2ª.",
+        examples: [
+          { ru: "читать → я чита́ю, ты чи́таешь, он чи́тает, мы чи́таем, вы чи́таете, они́ чита́ют (1ª)", es: "leer (1ª conjugación, regular)" },
+          { ru: "говори́ть → я говорю́, ты говори́шь, он говори́т, мы говори́м, вы говори́те, они́ говоря́т (2ª)", es: "hablar (2ª conjugación, regular)" },
+        ],
+        table: {
+          headers: ["Pronombre", "1ª conj. (читать)", "2ª conj. (говорить)", "1ª conj. exception (жить)"],
+          rows: [
+            ["я", "читаю", "говорю", "живу"],
+            ["ты", "читаешь", "говоришь", "живёшь"],
+            ["он/она", "читает", "говорит", "живёт"],
+            ["мы", "читаем", "говорим", "живём"],
+            ["вы", "читаете", "говорите", "живёте"],
+            ["они", "читают", "говорят", "живут"],
+          ],
+        },
+      },
+      {
+        subtitle: "Excepciones de la 2ª conjugación",
+        explanation: "Once verbos terminan en -ать/-еть/-еть pero se conjugan como 2ª conjugación. Hay que memorizarlos: гнать, держать, смотреть, видеть, дышать, слышать, ненавидеть, обидеть, терпеть, зависеть, вертеть. También бежать (mixto) и давать, злиться, стелить (1ª).",
+        examples: [
+          { ru: "смотреть → смо́трю, смо́тришь, смо́трит, смо́трим, смо́трите, смо́трят", es: "mirar (2ª excepción)" },
+          { ru: "видеть → ви́жу, ви́дишь, ви́дит, ви́дим, ви́дите, ви́дят", es: "ver (2ª excepción)" },
+          { ru: "слышать → слы́шу, слы́шишь, слы́шит, слы́шим, слы́шите, слы́шат", es: "oír (2ª excepción)" },
+        ],
+      },
+      {
+        subtitle: "Conjugación mixta (бежать, хотеть)",
+        explanation: "бежать se conjuga: бегу, бежишь, бежит, бежим, бежите, бегут (1ª en plural, 2ª en singular). хотеть: хочу, хочешь, хочет, хотим, хотите, хотят (1ª y 2ª mixtas).",
+        examples: [
+          { ru: "бежать → бегу, бежишь, бежит, бежим, бежите, бегут", es: "correr" },
+          { ru: "хотеть → хочу, хочешь, хочет, хотим, хотите, хотят", es: "querer" },
+        ],
+      },
+      {
+        subtitle: "Verbo «быть» y «есть»",
+        explanation: "En presente el verbo быть (ser/estar) se omite casi siempre. En futuro se conjuga conбыть: буду, будешь, будет, будем, будете, будут. «Есть» se usa para «hay» / existencia: У меня есть книга (Tengo un libro).",
+        examples: [
+          { ru: "Я буду в Москве завтра.", es: "Estaré en Moscú mañana." },
+          { ru: "У меня есть время.", es: "Tengo tiempo." },
+          { ru: "У неё не было времени.", es: "Ella no tenía tiempo. (быть en pasado neutro)" },
+        ],
+      },
+    ],
+  },
+
+  // 7. VERB TENSES (Дорога в Россию 1)
+  {
+    id: "verb-tenses",
+    title: "Времена глагола",
+    titleEs: "Tiempos verbales (pasado, presente, futuro)",
+    icon: "ArrowRight",
+    content: [
+      {
+        subtitle: "Pasado",
+        explanation: "El pasado se forma con la raíz + -л (masc.), -ла (fem.), -ло (neut.), -ли (plural). Concordea con el sujeto en género y número, NO en persona. Verbos en -ти (нести → нёс, несла́), verbos reflexivos -ся/-сь (-ся después de consonante, -сь después de vocal).",
+        examples: [
+          { ru: "Я читал / читала книгу.", es: "Yo leía el libro. (hombre / mujer)" },
+          { ru: "Она говорила по-русски.", es: "Ella hablaba en ruso." },
+          { ru: "Мы учились в Москве.", es: "Estudiamos en Moscú." },
+          { ru: "Он нёс сумку.", es: "Él llevaba la bolsa. (нести, excepción)" },
+        ],
+        table: {
+          headers: ["Persona", "Masc", "Fem", "Neut", "Plural"],
+          rows: [
+            ["я / ты / он", "читал", "—", "—", "—"],
+            ["я / ты / она", "—", "читала", "—", "—"],
+            ["оно", "—", "—", "читало", "—"],
+            ["мы / вы / они", "—", "—", "—", "читали"],
+          ],
+        },
+      },
+      {
+        subtitle: "Presente (solo НСВ)",
+        explanation: "El presente solo existe para el aspecto imperfectivo (НСВ). Se forma según la 1ª o 2ª conjugación. El СВ no tiene presente: su «presente» es el futuro simple (прочитаю = yo habré leído).",
+        examples: [
+          { ru: "Я читаю книгу каждый день. (НСВ)", es: "Leo el libro cada día." },
+          { ru: "Она пишет письмо.", es: "Ella escribe una carta." },
+        ],
+      },
+      {
+        subtitle: "Futuro simple (solo СВ)",
+        explanation: "El futuro simple se forma conjugando un verbo perfectivo: напишу, напишешь, напишет... Indica una acción futura vista como resultado.",
+        examples: [
+          { ru: "Я напишу письмо завтра. (СВ)", es: "Escribiré la carta mañana." },
+          { ru: "Он прочитает книгу к вечеру.", es: "Él terminará de leer el libro para la noche." },
+        ],
+      },
+      {
+        subtitle: "Futuro compuesto (только НСВ)",
+        explanation: "Para expresar una acción futura prolongada o repetitiva (proceso), se usa «быть» en futuro + infinitivo del НСВ: буду читать, будешь писать, будут работать.",
+        examples: [
+          { ru: "Я буду читать весь вечер. (НСВ)", es: "Leeré durante toda la tarde." },
+          { ru: "Что ты будешь делать завтра?", es: "¿Qué vas a hacer mañana?" },
+        ],
+      },
+    ],
+  },
+
+  // 8. IMPERATIVE MOOD (Дорога в Россию 1)
+  {
+    id: "imperative-mood",
+    title: "Повелительное наклонение",
+    titleEs: "Modo imperativo (formación y uso)",
+    icon: "Sparkles",
+    content: [
+      {
+        subtitle: "Formación regular",
+        explanation: "Imperativo: raíz de la 1ª persona singular + -и (si acentuada) o -й (si no). Si la 1ª persona acaba en -ую/-юю → -уй/-юй. Plural: añade -те.",
+        examples: [
+          { ru: "читать → я чита́ю → читай / читайте", es: "leer → ¡lee!" },
+          { ru: "писать → я пишу́ → пиши / пишите", es: "escribir → ¡escribe!" },
+          { ru: "говорить → я говорю́ → говори / говорите", es: "hablar → ¡habla!" },
+          { ru: "учиться → я учу́сь → учись / учитесь", es: "estudiar → ¡estudia!" },
+        ],
+      },
+      {
+        subtitle: "Imperativo formal y cortés (-те)",
+        explanation: "Para dirigirse cortésmente a una persona (вы formal) o a varias, se añade -те al imperativo: читайте, говорите. Es la forma de uso en situaciones formales, con desconocidos, en cartas oficiales.",
+        examples: [
+          { ru: "Пожалуйста, говорите медленнее.", es: "Por favor, hable más despacio. (formal)" },
+          { ru: "Подождите меня, пожалуйста.", es: "Espéreme, por favor. (formal/plural)" },
+          { ru: "Покажите, пожалуйста, ваш паспорт.", es: "Muestre, por favor, su pasaporte. (formal)" },
+        ],
+      },
+      {
+        subtitle: "Imperativos irregulares y frecuentes",
+        explanation: "Algunos imperativos no siguen la regla regular: дать → дай/дайте, есть → ешь/ешьте, лечь → ляг/лягте, ехать → поезжай/поезжайте (no «ехай»), бежать → беги/бегите, пить → пей/пейте.",
+        examples: [
+          { ru: "Дай мне, пожалуйста, книгу.", es: "Dame el libro, por favor." },
+          { ru: "Ешь суп!", es: "¡Come la sopa!" },
+          { ru: "Поезжайте прямо.", es: "Vaya recto. (no: ехай)" },
+          { ru: "Ляг спать.", es: "Acuéstate a dormir." },
+        ],
+      },
+      {
+        subtitle: "Invitación cortés con «давай / давайте»",
+        explanation: "Para proponer una acción conjunta: давай / давайте + infinitivo НСВ o СВ, o «давай + 1ª persona plural»: Давай пообедаем (Vamos a almorzar), Давайте учиться вместе (Estudiemos juntos).",
+        examples: [
+          { ru: "Давайте познакомимся!", es: "¡Conozcámonos!" },
+          { ru: "Давай поедем в Москву вместе.", es: "Vamos a ir juntos a Moscú." },
+          { ru: "Давайте работать.", es: "Vamos a trabajar." },
+        ],
+      },
+    ],
+  },
+
+  // 9. REFLEXIVE VERBS (Дорога в Россию 1)
+  {
+    id: "reflexive-verbs",
+    title: "Возвратные глаголы",
+    titleEs: "Verbos reflexivos (-ся / -сь)",
+    icon: "Users",
+    content: [
+      {
+        subtitle: "Forma: -ся / -сь",
+        explanation: "El postfijo -ся se añade tras consonante (-юсь, -шся); -сь tras vocal (я моюсь, она моется). -ся = reflexivo puro (lavarse), recíproco (verse los unos a los otros), pasivo-reflexivo (книга продаётся), intransitivo (мне нравится).",
+        examples: [
+          { ru: "Я умываюсь каждое утро. (reflexivo)", es: "Me lavo cada mañana." },
+          { ru: "Они встретились в парке. (recíproco)", es: "Se encontraron en el parque." },
+          { ru: "Книга продаётся в магазине. (pasivo)", es: "El libro se vende en la tienda." },
+          { ru: "Мне нравится Москва. (intransitivo)", es: "Me gusta Moscú." },
+        ],
+      },
+      {
+        subtitle: "Verbos solo reflexivos",
+        explanation: "Hay verbos que solo existen con -ся (sin forma no reflexiva): смеяться (reír), бояться (temer), надеяться (esperar), нравиться (gustar), нравиться, стараться (esforzarse), оставаться (quedarse), получаться (salir/resultar), казаться (parecer).",
+        examples: [
+          { ru: "Он боится темноты.", es: "Él teme a la oscuridad." },
+          { ru: "Дети смеются.", es: "Los niños se ríen." },
+          { ru: "Маша надеется на лучшее.", es: "Masha espera lo mejor." },
+        ],
+      },
+      {
+        subtitle: "Diferencia reflexivo / no reflexivo",
+        explanation: "Muchos verbos cambian de significado con -ся: возвращать (devolver algo) → возвращаться (volver, regresar); останавливать (parar algo) → останавливаться (detenerse); начинать (empezar algo) → начинаться (empezar, de por sí).",
+        examples: [
+          { ru: "Я возвращаю книгу. → Я возвращаюсь домой.", es: "Devuelvo el libro. → Vuelvo a casa." },
+          { ru: "Урок начинается в 9. → Учитель начинает урок.", es: "La clase empieza a las 9. → El profesor empieza la clase." },
+        ],
+        table: {
+          headers: ["Verbo", "Significado", "Con -ся", "Significado con -ся"],
+          rows: [
+            ["возвращать", "devolver", "возвращаться", "volver, regresar"],
+            ["останавливать", "parar (algo)", "останавливаться", "detenerse"],
+            ["начинать", "empezar (algo)", "начинаться", "empezar (por sí)"],
+            ["открывать", "abrir (algo)", "открываться", "abrirse"],
+            ["собирать", "recoger", "собираться", "reunirse; prepararse"],
+          ],
+        },
+      },
+    ],
+  },
+
+  // 10. SHORT-FORM ADJECTIVES (Дорога в Россию 1)
+  {
+    id: "short-adjectives",
+    title: "Краткая форма прилагательных",
+    titleEs: "Forma breve de los adjetivos",
+    icon: "Type",
+    content: [
+      {
+        subtitle: "Formación de la forma breve",
+        explanation: "Se forma quitando la terminación del masculino largo: новый → нов, новая → нова, новое → ново, новые → новы. En adjetivos blandos: синий → синь (raro en uso). Solo se usa en predicado (no en atributo).",
+        examples: [
+          { ru: "Москва красива. (no: красивая en predicado neutro)", es: "Moscú es hermosa." },
+          { ru: "Этот вопрос важен.", es: "Esta pregunta es importante." },
+          { ru: "Книга интересна.", es: "El libro es interesante." },
+          { ru: "Дети готовы.", es: "Los niños están listos." },
+        ],
+        table: {
+          headers: ["Largo", "Breve masc", "Breve fem", "Breve neut", "Breve plural"],
+          rows: [
+            ["новый", "нов", "нова", "ново", "новы"],
+            ["важный", "важен", "важна", "важно", "важны"],
+            ["красивый", "красив", "красива", "красиво", "красивы"],
+            ["свободный", "свободен", "свободна", "свободно", "свободны"],
+            ["готовый", "готов", "готова", "готово", "готовы"],
+          ],
+        },
+      },
+      {
+        subtitle: "«Tema ь»: consonante fugitiva",
+        explanation: "En adjetivos con raíz en -н- precedida de consonante, el masculino breve inserta «е» o «ё» (consonante fugitiva): сильный → силен, полный → полон, голодный → голоден, больной → болен.",
+        examples: [
+          { ru: "Он силён. (de сильный)", es: "Él es fuerte." },
+          { ru: "Я голоден. (de голодный)", es: "Tengo hambre." },
+          { ru: "Он болен. (de больной)", es: "Él está enfermo." },
+        ],
+      },
+      {
+        subtitle: "Usos principales",
+        explanation: "La forma breve se usa sobre todo en predicados en estilo formal/libresco, en proverbios y frases hechas, y en construcciones impersonales con complemento en dativo: Мне холодно (Tengo frío), Ему весело (Él se divierte), Это ясно (Esto es claro).",
+        examples: [
+          { ru: "Город прекрасен осенью.", es: "La ciudad es preciosa en otoño. (formal)" },
+          { ru: "Мне холодно. (impersonal)", es: "Tengo frío." },
+          { ru: "Нам интересно.", es: "Nos resulta interesante." },
+          { ru: "Дружба крепка.", es: "La amistad es fuerte. (proverbial)" },
+        ],
+      },
+    ],
+  },
+
+  // 11. PRONOUN SYSTEM (Дорога в Россию 1)
+  {
+    id: "pronoun-system",
+    title: "Система местоимений",
+    titleEs: "Sistema pronominal completo",
+    icon: "Users",
+    content: [
+      {
+        subtitle: "Personales — declinación completa",
+        explanation: "Los pronombres personales se declinan en los 6 casos. он/она/оно tienen genitivo especial: его/её/его. они tiene genitivo их (no «их» del verbo).",
+        examples: [
+          { ru: "Я иду в школу. (Nom.)", es: "Yo voy a la escuela." },
+          { ru: "У меня нет времени. (Gen.: меня)", es: "No tengo tiempo." },
+          { ru: "Мне холодно. (Dat.: мне)", es: "Tengo frío." },
+          { ru: "Я вижу его. (Acus.: его)", es: "Lo veo a él." },
+          { ru: "Мы идём с ним. (Inst.: ним)", es: "Vamos con él." },
+          { ru: "Я думаю о нём. (Prep.: нём)", es: "Pienso en él." },
+        ],
+        table: {
+          headers: ["Caso", "я", "ты", "он", "она", "мы", "вы", "они"],
+          rows: [
+            ["Nom.", "я", "ты", "он", "она", "мы", "вы", "они"],
+            ["Gen.", "меня", "тебя", "его", "её", "нас", "вас", "их"],
+            ["Dat.", "мне", "тебе", "ему", "ей", "нам", "вам", "им"],
+            ["Acus.", "меня", "тебя", "его", "её", "нас", "вас", "их"],
+            ["Inst.", "мной", "тобой", "им", "ей", "нами", "вами", "ими"],
+            ["Prep.", "мне", "тебе", "нём", "ней", "нас", "вас", "них"],
+          ],
+        },
+      },
+      {
+        subtitle: "Posesivos — declinación de мой, твой, наш, ваш",
+        explanation: "Los posesivos se declinan como adjetivos blandos.его/её/их NO se declinan. Construcción de «у + genitivo» para posesión: У меня есть книга (Tengo un libro).",
+        examples: [
+          { ru: "Это мой друг. (masc Nom.)", es: "Este es mi amigo." },
+          { ru: "Я вижу мою подругу. (fem Acus.: мою)", es: "Veo a mi amiga." },
+          { ru: "Мы говорим о нашем друге. (Prep.: нашем)", es: "Hablamos de nuestro amigo." },
+          { ru: "У моего друга есть машина. (Gen.: моего)", es: "Mi amigo tiene un coche." },
+        ],
+      },
+      {
+        subtitle: "Demostrativos: этот, тот, такой, столько",
+        explanation: "этот (este), тот (aquel): se declinan en los 6 casos. такой (tal/este tipo), столько (tanto/a). Demostrativos concuerdan con el sustantivo en género, número y caso.",
+        examples: [
+          { ru: "Этот студент учится хорошо.", es: "Este estudiante estudia bien." },
+          { ru: "Я знаю того человека.", es: "Conozco a aquella persona." },
+          { ru: "В таком случае...", es: "En tal caso..." },
+          { ru: "Столько книг!", es: "¡Tantos libros!" },
+        ],
+      },
+      {
+        subtitle: "Interrogativos: кто, что, какой, чей, сколько, где, куда, откуда",
+        explanation: "кто (quién) se declina como sustantivo (кто, кого, кому, кого, кем, ком). что (qué) tiene genitivo/dativo/acus. чего, чему, что, чем, чём. чей se declina como posesivo. какой se declina como adjetivo.",
+        examples: [
+          { ru: "Кто это? — Это мой брат.", es: "¿Quién es? — Es mi hermano." },
+          { ru: "Что ты делаешь?", es: "¿Qué haces?" },
+          { ru: "Чей это учебник? — Мой.", es: "¿De quién es este libro? — Mío." },
+          { ru: "Какой язык ты учишь?", es: "¿Qué idioma estudias?" },
+        ],
+      },
+    ],
+  },
+
+  // 12. NUMERALS SYSTEM (Дорога в Россию 1)
+  {
+    id: "numerals-system",
+    title: "Числительные",
+    titleEs: "Numerales (cardinales, ordinales, colectivos)",
+    icon: "Trophy",
+    content: [
+      {
+        subtitle: "Cardinales 1-20",
+        explanation: "Los cardinales del 1 al 20: один (1), две (2 fem.), три (3), четыре (4), пять (5), шесть (6), семь (7), восемь (8), девять (9), десять (10), одиннадцать (11), двенадцать (12), тринадцать (13), четырнадцать (14), пятнадцать (15), шестнадцать (16), семнадцать (17), восемнадцать (18), девятнадцать (19), двадцать (20).",
+        examples: [
+          { ru: "У меня один брат и две сестры.", es: "Tengo un hermano y dos hermanas." },
+          { ru: "На столе пять книг.", es: "Hay cinco libros en la mesa." },
+        ],
+        table: {
+          headers: ["Número", "Ruso", "Número", "Ruso"],
+          rows: [
+            ["1", "один (m), одна (f), одно (n)", "11", "одиннадцать"],
+            ["2", "два (m/n), две (f)", "12", "двенадцать"],
+            ["3", "три", "13", "тринадцать"],
+            ["4", "четыре", "14", "четырнадцать"],
+            ["5", "пять", "15", "пятнадцать"],
+            ["6", "шесть", "16", "шестнадцать"],
+            ["7", "семь", "17", "семнадцать"],
+            ["8", "восемь", "18", "восемнадцать"],
+            ["9", "девять", "19", "девятнадцать"],
+            ["10", "десять", "20", "двадцать"],
+          ],
+        },
+      },
+      {
+        subtitle: "Decenas, centenas, millares",
+        explanation: "Decenas: двадцать (20), тридцать (30), сорок (40, irregular), пятьдесят (50), шестьдесят (60), семьдесят (70), восемьдесят (80), девяносто (90, irregular), сто (100), двести (200), триста (300), четыреста (400), пятьсот (500), шестьсот (600), семьсот (700), восемьсот (800), девятьсот (900), тысяча (1000), миллион (106), миллиард (109).",
+        examples: [
+          { ru: "сорок рублей", es: "cuarenta rublos" },
+          { ru: "девяносто минут", es: "noventa minutos" },
+          { ru: "двести пятьдесят рублей", es: "doscientos cincuenta rublos" },
+          { ru: "пять тысяч студентов", es: "cinco mil estudiantes" },
+        ],
+      },
+      {
+        subtitle: "Ordinales",
+        explanation: "Ordinales: первый (1º), второй (2º), третий (3º, irregular), четвёртый (4º), пятый (5º), шестой (6º), седьмой (7º), восьмой (8º), девятый (9º), десятый (10º). Se declinan como adjetivos. Para «21º» = двадцать первый.",
+        examples: [
+          { ru: "Это мой первый раз в Москве.", es: "Es mi primera vez en Moscú." },
+          { ru: "Он живёт на пятом этаже.", es: "Vive en el quinto piso." },
+          { ru: "двадцать первый век", es: "el siglo veintiuno" },
+        ],
+      },
+      {
+        subtitle: "Concordancia: reglas clave",
+        explanation: "Tras 1 → nominativo singular (один студент). Tras 2, 3, 4 → genitivo singular (два студента). Tras 5+ → genitivo plural (пять студентов). Para números compuestos, rige la última cifra: 21 студент, 22 студента, 25 студентов.",
+        examples: [
+          { ru: "один студент, два студента, пять студентов", es: "1 estudiante, 2 estudiantes, 5 estudiantes" },
+          { ru: "двадцать один студент, двадцать два студента", es: "21 estudiantes, 22 estudiantes" },
+        ],
+      },
+    ],
+  },
+
+  // 13. BASIC CONJUNCTIONS (Дорога в Россию 1)
+  {
+    id: "basic-conjunctions",
+    title: "Союзы",
+    titleEs: "Conjunciones básicas y enlaces",
+    icon: "BookText",
+    content: [
+      {
+        subtitle: "Copulativas: и, тоже, также",
+        explanation: "и (y), тоже (también, entre cláusulas), также (también, más formal). «а» (y/pero, contraste suave). «и... и...» = tanto... como... (énfasis copulativo).",
+        examples: [
+          { ru: "Я читаю и пишу.", es: "Leo y escribo." },
+          { ru: "Маша учится в Москве, а я — в San Petersburgo.", es: "Masha estudia en Moscú, y yo, en San Petersburgo." },
+          { ru: "И я, и мой друг любим русскую музыку.", es: "Tanto yo como mi amigo amamos la música rusa." },
+          { ru: "Я тоже хочу поехать.", es: "Yo también quiero ir." },
+        ],
+      },
+      {
+        subtitle: "Disyuntivas: или, либо",
+        explanation: "или (o), либо (o, más formal). «или... или...» = o... o... (disyunción exclusiva). «ни... ни...» = ni... ni... (con negación).",
+        examples: [
+          { ru: "Хочешь чай или кофе?", es: "¿Quieres té o café?" },
+          { ru: "Или ты идёшь, или я иду.", es: "O vas tú, o voy yo." },
+          { ru: "Я не знаю ни английского, ни немецкого.", es: "No sé ni inglés ni alemán." },
+        ],
+      },
+      {
+        subtitle: "Adversativas: но, однако, зато",
+        explanation: "но (pero), однако (sin embargo, formal), зато (en cambio, por el contrario — a menudo con matiz positivo). «а» también introduce contraste.",
+        examples: [
+          { ru: "Я устал, но доволен.", es: "Estoy cansado pero satisfecho." },
+          { ru: "Книга дорогая, зато интересная.", es: "El libro es caro, pero en cambio es interesante." },
+          { ru: "Он молод, однако очень талантлив.", es: "Es joven, sin embargo muy talentoso. (formal)" },
+        ],
+      },
+      {
+        subtitle: "Causales: потому что, так как, поскольку",
+        explanation: "потому что (porque, después de la cláusula principal), так как (ya que, más formal), поскольку (dado que, formal), ибо (pues, librero).",
+        examples: [
+          { ru: "Я учу русский, потому что я люблю русскую культуру.", es: "Estudio ruso porque amo la cultura rusa." },
+          { ru: "Так как было поздно, мы пошли домой.", es: "Ya que era tarde, nos fuimos a casa." },
+          { ru: "Поскольку вы спросили, я отвечу.", es: "Dado que usted preguntó, responderé. (formal)" },
+        ],
+      },
+      {
+        subtitle: "Consecutivas: поэтому, так что",
+        explanation: "поэтому (por eso, por lo tanto), так что (así que, de modo que). «поэтому» introduce la consecuencia como nueva cláusula; «так что» enlaza más estrechamente.",
+        examples: [
+          { ru: "Был сильный дождь, поэтому мы остались дома.", es: "Llovió fuerte, por eso nos quedamos en casa." },
+          { ru: "Я устал, так что пойду спать.", es: "Estoy cansado, así que me voy a dormir." },
+        ],
+      },
+    ],
+  },
+
+  // 14. NEGATION (Дорога в Россию 1)
+  {
+    id: "negation",
+    title: "Отрицание",
+    titleEs: "Negación (не, нет, ни)",
+    icon: "AlertCircle",
+    content: [
+      {
+        subtitle: "«не» con verbos",
+        explanation: "«не» se pone directamente delante del verbo: не хочу, не знаю, не был. Con verbos compuestos con «быть» en futuro: не буду, не будет. «не» + verbo impersonal en pasado: Я не был / не была (con género).",
+        examples: [
+          { ru: "Я не понимаю.", es: "No entiendo." },
+          { ru: "Я не был в Москве. (masc)", es: "No he estado en Moscú. (hombre)" },
+          { ru: "Она не была в Москве. (fem)", es: "Ella no ha estado en Moscú." },
+        ],
+      },
+      {
+        subtitle: "«нет» = no hay / no está",
+        explanation: "«нет» se usa en cláusulas existenciales con genitivo: У меня нет времени (Tengo = No tengo tiempo). Здесь нет студентов (No hay estudiantes aquí). Вчера не было уроков (Ayer no hubo clases).",
+        examples: [
+          { ru: "У меня нет машины.", es: "No tengo coche." },
+          { ru: "Здесь нет телефона.", es: "No hay teléfono aquí." },
+          { ru: "Вчера не было дождя.", es: "Ayer no llovió." },
+          { ru: "Завтра не будет экзамена.", es: "Mañana no habrá examen." },
+        ],
+      },
+      {
+        subtitle: "«ни» partícula negativa enfática",
+        explanation: "«ни» se usa en construcciones dobles «ни... ни...» (= ni... ni...): Я не знаю ни английского, ни немецкого. También en expresiones fijas: никто (nadie), ничто (nada), нигде (en ninguna parte), никогда (nunca), никак (de ningún modo).",
+        examples: [
+          { ru: "Я никого не видел.", es: "No vi a nadie." },
+          { ru: "Я ничего не знаю.", es: "No sé nada." },
+          { ru: "Он никогда не был в России.", es: "Él nunca ha estado en Rusia." },
+          { ru: "Я нигде не нашёл книгу.", es: "No encontré el libro en ninguna parte." },
+          { ru: "Я не знаю ни français, ни alemán. (doble)", es: "No sé ni francés ni alemán." },
+        ],
+      },
+      {
+        subtitle: "Negación con pronombres: «не» vs «ни»",
+        explanation: "Con pronombres negativos (никто, ничто, никакой) se exige doble negación: el verbo va con «не»: Я никого не видел (literal: Yo a nadie no vi). En contraste: «не кого» (no hay a quien) — sin duplicar.",
+        examples: [
+          { ru: "Никто не пришёл. (doble negación)", es: "Nadie vino." },
+          { ru: "Ничего не важно.", es: "Nada importa." },
+          { ru: "Мне нечего сказать. (sin duplicar)", es: "No tengo nada que decir." },
+        ],
+      },
+    ],
+  },
+
+  // 15. PARTICIPLES (Дорога в Россию 2)
+  {
+    id: "participles",
+    title: "Причастия",
+    titleEs: "Participios (activos y pasivos)",
+    icon: "Sparkles",
+    content: [
+      {
+        subtitle: "Participio activo presente (НСВ)",
+        explanation: "Se forma con la 3ª persona plural (они) sin -ут/-ют/-ат/-ят + -ущий/-ющая/-ущее/-ущие (1ª conjugación) o -ащий/-ащая/-ащее/-ащие (2ª conjugación). Significa: el que hace la acción en presente.",
+        examples: [
+          { ru: "читать → читающий (que lee)", es: "lector" },
+          { ru: "Студент, читающий книгу, мой друг.", es: "El estudiante que lee el libro es mi amigo." },
+          { ru: "говорить → говорящий (que habla)", es: "el que habla" },
+          { ru: "Девушка, говорящая по-русски, из Москвы.", es: "La chica que habla ruso es de Moscú." },
+        ],
+      },
+      {
+        subtitle: "Participio activo pasado (НСВ y СВ)",
+        explanation: "Raíz del pasado masculino + -вший/-вшая/-вшее/-вшие: читавший, говоривший. Significa: el que hacía / ha hecho la acción.",
+        examples: [
+          { ru: "писать → писавший (que escribía)", es: "el que escribía" },
+          { ru: "Студенты, написавшие тест, ушли.", es: "Los estudiantes que escribieron el examen se fueron." },
+          { ru: "Друг, живший в Москве, приехал.", es: "El amigo que vivía en Moscú ha llegado." },
+        ],
+      },
+      {
+        subtitle: "Participio pasivo presente (НСВ)",
+        explanation: "Raíz de la 1ª persona plural (мы) sin -ем/-им + -емый/-ая/-ое/-ые (1ª) o -имый (-ая/-ое/-ые) (2ª). Significa: el que recibe la acción en presente. Forma pasiva del presente.",
+        examples: [
+          { ru: "читать → читаемый (que es leído)", es: "que se lee" },
+          { ru: "любить → любимый (amado)", es: "amado (participio pasivo)" },
+          { ru: "Книга, читаемая всеми, интересна.", es: "El libro leído por todos es interesante." },
+        ],
+      },
+      {
+        subtitle: "Participio pasivo pasado",
+        explanation: "Formas frecuentes: -нн- (от глагolos en -ать/-ять: прочитанный, написанный), -енн- (de verbos en -ить/-еть: построенный, решенный), -т- (formas irregulares: взятый, начатый, понятый). Significa: lo que ha recibido la acción.",
+        examples: [
+          { ru: "прочитать → прочитанный (leído)", es: "que ha sido leído" },
+          { ru: "написать → написанный (escrito)", es: "escrito" },
+          { ru: "решить → решённый (resuelto)", es: "resuelto" },
+          { ru: "взять → взятый (tomado)", es: "tomado" },
+          { ru: "Книга, прочитанная мной, очень интересна.", es: "El libro leído por mí es muy interesante." },
+        ],
+      },
+      {
+        subtitle: "Construcción pasiva con -ся",
+        explanation: "Alternativa al participio pasivo: usar el verbo en -ся en 3ª persona: Книга читается всеми (El libro es leído por todos). Más frecuente en lengua hablada que el participio pasivo pasado.",
+        examples: [
+          { ru: "Дом строится рабочими.", es: "La casa es construida por los trabajadores." },
+          { ru: "Этот роман пишется известным автором.", es: "Esta novela es escrita por un autor famoso." },
+        ],
+      },
+    ],
+  },
+
+  // 16. GERUNDS (Дорога в Россию 2)
+  {
+    id: "gerunds",
+    title: "Деепричастия",
+    titleEs: "Gerundios (НСВ y СВ)",
+    icon: "ArrowRight",
+    content: [
+      {
+        subtitle: "Gerundio imperfectivo (НСВ)",
+        explanation: "Se forma con la raíz de «они» + -я (1ª y 2ª conj.): читать → читая, говорить → говоря, писать → (пишут) → пиша (raro, se usa «написывая»). Indica acción simultánea al verbo principal.",
+        examples: [
+          { ru: "Читая книгу, я делал notas.", es: "Leyendo el libro, tomaba notas." },
+          { ru: "Говоря по-русски, он ошибался.", es: "Hablando ruso, se equivocaba." },
+          { ru: "Идя в школу, я встретил друга.", es: "Yendo a la escuela, me encontré con un amigo." },
+        ],
+      },
+      {
+        subtitle: "Gerundio perfectivo (СВ)",
+        explanation: "Se forma con raíz del pasado masculino + -в / -вши / -ши: прочитать → прочитав, написать → написав, увидеть → увидев. Indica acción anterior al verbo principal. -вши con reflexivos: умывшись.",
+        examples: [
+          { ru: "Прочитав книгу, я лёг спать.", es: "Habiendo leído el libro, me acosté a dormir." },
+          { ru: "Окончив университет, он стал инженером.", es: "Habiendo terminado la universidad, se hizo ingeniero." },
+          { ru: "Улыбнувшись, она вышла.", es: "Habiendo sonreído, salió." },
+        ],
+      },
+      {
+        subtitle: "Reglas de uso",
+        explanation: "El sujeto del gerundio debe ser el mismo que el del verbo principal. ¡Error frecuente!: «Идя домой, начался дождь» es incorrecto (el sujeto de «начался» es «дождь», no «yo»). Correcto: «Когда я шёл домой, начался дождь».",
+        examples: [
+          { ru: "Читая, я делаю notas. (correcto)", es: "Mientras leo, tomo notas." },
+          { ru: "Подъезжая к городу, пошёл дождь. (incorrecto)", es: "Al acercarme a la ciudad, empezó a llover. (sujeto distinto)" },
+        ],
+      },
+    ],
+  },
+
+  // 17. CONDITIONAL MOOD (Дорога в Россию 2)
+  {
+    id: "conditional-mood",
+    title: "Условное наклонение",
+    titleEs: "Modo condicional (бы)",
+    icon: "BookText",
+    content: [
+      {
+        subtitle: "Condicional real",
+        explanation: "Si la condición es real: «если + futuro» → futuro. Если будет время, я приду (Si tengo tiempo, vendré). Si la condición es permanente: «если + presente» → presente: Если хочешь, идём (Si quieres, vamos).",
+        examples: [
+          { ru: "Если будет дождь, я останусь дома.", es: "Si llueve, me quedaré en casa." },
+          { ru: "Если ты хочешь, мы идём в кино.", es: "Si quieres, vamos al cine." },
+        ],
+      },
+      {
+        subtitle: "Condicional irreal (сослагательное)",
+        explanation: "Condicional irreal con «бы» (partícula) + pasado. бы puede ir después de если, del verbo o del pronombre. Si el sujeto está en pasado, бы se pospone: я бы пошёл (yo iría).",
+        examples: [
+          { ru: "Если бы у меня были деньги, я бы поехал в Россию.", es: "Si tuviera dinero, iría a Rusia." },
+          { ru: "Я бы прочитал эту книгу, если бы у меня было время.", es: "Leería este libro si tuviera tiempo." },
+          { ru: "На вашем месте я бы так не делал.", es: "En su lugar, yo no haría eso. (formal)" },
+        ],
+      },
+      {
+        subtitle: "Deseos con бы",
+        explanation: "«бы» con pasado expresa deseo cortés: Я бы хотел (Me gustaría), Я бы хотел поехать (Quisiera ir). Más suave que «хочу» (quiero). «Хотелось бы» es aún más cortés.",
+        examples: [
+          { ru: "Я бы хотел чашку кофе.", es: "Me gustaría una taza de café." },
+          { ru: "Мне хотелось бы узнать ваше мнение.", es: "Quisiera conocer su opinión. (formal)" },
+          { ru: "Я бы хотел познакомиться с вами.", es: "Quisiera conocerle. (formal)" },
+        ],
+      },
+    ],
+  },
+
+  // 18. WORD FORMATION (Дорога в Россию 2)
+  {
+    id: "word-formation",
+    title: "Словообразование",
+    titleEs: "Formación de palabras",
+    icon: "ListTree",
+    content: [
+      {
+        subtitle: "Prefijos espaciales y direccionales",
+        explanation: "Los prefijos modifican el significado de verbos y sustantivos. Los más frecuentes: при- (llegada), у- (ida), вы- (salida), в-/во- (entrada), под- (acercarse), от- (alejarse), пере- (cruzar), до- (llegar hasta), об- (rodear), про- (pasar), на- (acumulación), с-/со- (descenso/unión), за- (inicio).",
+        examples: [
+          { ru: "идти → прийти, уйти, войти, выйти, дойти, перейти", es: "ir → llegar, irse, entrar, salir, llegar hasta, cruzar" },
+          { ru: "бежать → прибежать, убежать, вбежать, выбежать", es: "correr → llegar corriendo, huir, entrar corriendo, salir corriendo" },
+        ],
+        table: {
+          headers: ["Prefijo", "Significado", "Verbo НСВ", "Verbo СВ"],
+          rows: [
+            ["при-", "llegada", "приходить", "прийти"],
+            ["у-", "ida", "уходить", "уйти"],
+            ["вы-", "salida", "выходить", "выйти"],
+            ["в-/во-", "entrada", "входить", "войти"],
+            ["пере-", "cruzar", "переходить", "перейти"],
+            ["до-", "llegar hasta", "доходить", "дойти"],
+            ["об-", "rodear", "обходить", "обойти"],
+          ],
+        },
+      },
+      {
+        subtitle: "Sufijos de sustantivos: personas",
+        explanation: "-тель (profesión: учитель, строитель, писатель), -ник (agente/objeto: ученик, рабочий → trabajник), -ик (diminutivo-profesional: студентик, школьник), -ист (de origen griego: танцор→танцевал, журналист, таксист), -ка (femenino: студентка, учительница), -ость (abstracto: радость, нежность).",
+        examples: [
+          { ru: "учить → учитель, учительница", es: "enseñar → profesor (m/f)" },
+          { ru: "строить → строитель", es: "construir → constructor" },
+          { ru: "работать → рабочий", es: "trabajar → obrero" },
+          { ru: "журнал → журналист", es: "revista → periodista" },
+        ],
+      },
+      {
+        subtitle: "Sufijos de adjetivos",
+        explanation: "-н- (базовый: книга → книжный, музыка → музыкальный), -ск- (relacional: Москва → московский, университет → университетский), -ов-/-ев- (материал: дуб → дубовый, песок → песчаный), -к- (diminutivo: маленький, короткий), -лив- (propenso: разговорчивый, ленивый), -чив- (con tendencia: находчивый).",
+        examples: [
+          { ru: "Москва → московский", es: "Moscú → moscovita" },
+          { ru: "лес → лесной", es: "bosque → forestal" },
+          { ru: "книга → книжный", es: "libro → de libro" },
+          { ru: "море → морской", es: "mar → marítimo" },
+        ],
+      },
+    ],
+  },
+
+  // 19. COMPOUND CONJUNCTIONS (Дорога в Россию 2)
+  {
+    id: "compound-conjunctions",
+    title: "Составные союзы",
+    titleEs: "Conjunciones compuestas y enlaces formales",
+    icon: "BookText",
+    content: [
+      {
+        subtitle: "Concesivas formales",
+        explanation: "несмотря на + acusativo (a pesar de), хотя (aunque), несмотря на то что (a pesar de que). Concisión formal muy frecuente en textos periodísticos y académicos.",
+        examples: [
+          { ru: "Несмотря на дождь, мы пошли гулять.", es: "A pesar de la lluvia, fuimos a pasear." },
+          { ru: "Несмотря на то что было поздно, он продолжал работать.", es: "A pesar de que era tarde, seguía trabajando." },
+          { ru: "Хотя я устал, я доволен результатом.", es: "Aunque estoy cansado, estoy satisfecho con el resultado." },
+        ],
+      },
+      {
+        subtitle: "Causales formales",
+        explanation: "в связи с + instrumental (en relación con / debido a), благодаря + dativo (gracias a — matiz positivo), из-за + genitivo (a causa de — matiz negativo), по причине + genitivo (por motivo de — formal), в результате + genitivo (como resultado de).",
+        examples: [
+          { ru: "В связи с плохой погодой рейс отложен.", es: "Debido al mal tiempo, el vuelo se ha aplazado. (formal)" },
+          { ru: "Благодаря врачу он выздоровел.", es: "Gracias al médico se recuperó." },
+          { ru: "Из-за пробок я опоздал.", es: "Por los atascos llegué tarde." },
+          { ru: "В результате реформ экономика выросла.", es: "Como resultado de las reformas, la economía creció." },
+        ],
+      },
+      {
+        subtitle: "Temporales formales",
+        explanation: "в течение + genitivo (durante), в продолжение + genitivo (durante, formal), в заключение (en conclusión), до того как (antes de que + pasado), после того как (después de que), с тех пор как (desde que), как только (tan pronto como).",
+        examples: [
+          { ru: "В течение часа я прочитаю книгу.", es: "En el transcurso de una hora terminaré el libro." },
+          { ru: "После того как я пообедал, я пошёл гулять.", es: "Después de almorzar, salí a pasear." },
+          { ru: "Как только я пришёл, начался дождь.", es: "Apenas llegué, empezó a llover." },
+          { ru: "В заключение хочу поблагодарить вас.", es: "Para terminar, quiero agradecerle." },
+        ],
+      },
+      {
+        subtitle: "Consecutivas y finales formales",
+        explanation: "таким образом (así pues / de este modo), следовательно (por consiguiente), значит (entonces), в результате (en consecuencia), с целью + genitivo (con el fin de), ради + genitivo (por / para), для того чтобы (para que).",
+        examples: [
+          { ru: "Таким образом, мы пришли к выводу.", es: "Así pues, llegamos a la conclusión. (formal)" },
+          { ru: "Следовательно, нужно изменить план.", es: "Por consiguiente, hay que cambiar el plan. (formal)" },
+          { ru: "Я приехал с целью изучения русского.", es: "Vine con el fin de estudiar ruso. (formal)" },
+          { ru: "Для того чтобы выучить язык, надо много читать.", es: "Para aprender un idioma, hay que leer mucho." },
+        ],
+      },
+    ],
+  },
+
+  // 20. REPORTED SPEECH (Дорога в Россию 2)
+  {
+    id: "reported-speech",
+    title: "Косвенная речь",
+    titleEs: "Estilo indirecto avanzado",
+    icon: "Quote",
+    content: [
+      {
+        subtitle: "Afirmaciones: что + pasado",
+        explanation: "Con verbos de decir (сказать, говорить, ответить, спросить) en pasado, el discurso directo se transforma: presente → pasado, futuro → futuro en pasado, primeros pronombres → terceros.",
+        examples: [
+          { ru: "Антон: «Я работаю в банке» → Антон сказал, что он работает в банке.", es: "Anton: «Trabajo en un banco» → Anton dijo que trabaja/trabajaba en un banco." },
+          { ru: "Маша: «Я буду учить русский» → Маша сказала, что она будет учить русский.", es: "Masha: «Voy a estudiar ruso» → Masha dijo que estudiará/estudiaría ruso." },
+        ],
+      },
+      {
+        subtitle: "Preguntas generales: ли",
+        explanation: "Las preguntas de sí/no se introducen con «ли» (si) tras el verbo/pronombre. El orden es: sujeto + ли + verbo. «Ты знаешь?» → «Он спросил, знаю ли я» (Él preguntó si sabía).",
+        examples: [
+          { ru: "«Ты знаешь Антона?» → Он спросил, знаю ли я Антона.", es: "«¿Conoces a Anton?» → Él preguntó si conocía a Anton." },
+          { ru: "«В Москве есть метро?» → Турист спросил, есть ли в Москве метро.", es: "«¿Hay metro en Moscú?» → El turista preguntó si había metro en Moscú." },
+        ],
+      },
+      {
+        subtitle: "Preguntas con pronombres interrogativos",
+        explanation: "Las preguntas con palabras interrogativas (кто, что, где, куда, когда, почему, как, чей, какой) se introducen directamente, sin «ли». El orden cambia: el interrogativo va al principio.",
+        examples: [
+          { ru: "«Где ты живёшь?» → Он спросил, где я живу.", es: "«¿Dónde vives?» → Él preguntó dónde vivo." },
+          { ru: "«Который час?» → Он спросил, который час.", es: "«¿Qué hora es?» → Él preguntó qué hora era." },
+          { ru: "«Почему ты опоздал?» → Учитель спросил, почему я опоздал.", es: "«¿Por qué llegaste tarde?» → El profesor preguntó por qué había llegado tarde." },
+        ],
+      },
+      {
+        subtitle: "Imperativos indirectos: чтобы + pasado",
+        explanation: "Los imperativos en discurso indirecto se transforman en «чтобы + pasado»: «Помоги мне!» → Он попросил, чтобы я ему помогал (Me pidió que le ayudara). «Не приходи!» → Он сказал, чтобы я не приходил.",
+        examples: [
+          { ru: "Мама: «Не опаздывай!» → Мама сказала, чтобы я не опаздывал.", es: "Mamá: «¡No llegues tarde!» → Mamá dijo que no llegara tarde." },
+          { ru: "Учитель: «Повторите правило» → Учитель попросил, чтобы мы повторили правило.", es: "Profesor: «Repitan la regla» → El profesor pidió que repitiéramos la regla." },
+          { ru: "Доктор: «Принимайте лекарство» → Доктор посоветовал, чтобы я принимал лекарство.", es: "Doctor: «Tome la medicina» → El doctor aconsejó que tomara la medicina." },
+        ],
+      },
+    ],
+  },
 ];

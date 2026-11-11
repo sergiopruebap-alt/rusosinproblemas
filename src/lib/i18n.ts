@@ -68,6 +68,12 @@ export const UI = {
 
   // Advanced grammar nav
   navGrammar: { es: "Gramática", en: "Grammar" },
+  navGrammarExam: { es: "Examen de gramática", en: "Grammar exam" },
+  grammarExamTitle: { es: "Examen de gramática", en: "Grammar exam" },
+  grammarExamDesc: {
+    es: "Pon a prueba tu dominio con preguntas tipo examen TRKI basadas en Дорога в Россию 1 y 2. Cuatro modos: examen completo, por tema, oraciones formales y nivel B2.",
+    en: "Test your mastery with TRKI-style exam questions based on Дорога в Россию 1 and 2. Four modes: full exam, by topic, formal sentences and B2 level.",
+  },
 
   // Games nav
   gameAspect: { es: "Pares НСВ/СВ", en: "НСВ/СВ pairs" },
