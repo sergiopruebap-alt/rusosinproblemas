@@ -16,9 +16,10 @@ import { cn } from "@/lib/utils";
 
 interface Question {
   word: VocabWord;
-  options: string[];     // for options mode
-  forceTyping: boolean;  // progressive difficulty: force typing after 2+ correct
-  hideLetterHints: boolean; // level 3+: no letter hints
+  options: string[];     // for options mode — guaranteed unique by construction
+  forceTyping: boolean;  // smart: 2+ correct in spelling game → typing mode
+  hideLetterHints: boolean; // smart: 4+ correct → no letter hints (mastery)
+  correctCount: number;  // times this word has been answered correctly in spelling game
 }
 
 const TOTAL = 20;
@@ -26,22 +27,18 @@ const TOTAL = 20;
 function makeQuestions(
   cards: Record<string, any>,
   practicedWordIds: string[],
-  wordAttempts: Record<string, number>
+  wordAttempts: Record<string, number>,
+  wordCorrect: Record<string, number>
 ): Question[] {
   // Priorizar palabras NUNCA practicadas primero, para que el usuario vea palabras nuevas
   // en cada sesión hasta haber pasado por todas las 135.
-  // Dentro de las no practicadas: orden aleatorio.
-  // Dentro de las ya practicadas: las que se han intentado menos veces primero.
   const sorted = [...VOCAB].sort((a, b) => {
     const aPracticed = practicedWordIds.includes(a.id);
     const bPracticed = practicedWordIds.includes(b.id);
-    // Priority 1: not-yet-practiced words come first
     if (aPracticed !== bPracticed) return aPracticed ? 1 : -1;
-    // Priority 2 (within same practiced-state): fewer attempts first
     const aAttempts = wordAttempts[a.id] ?? 0;
     const bAttempts = wordAttempts[b.id] ?? 0;
     if (aAttempts !== bAttempts) return aAttempts - bAttempts;
-    // Priority 3 (legacy): words being learned in flashcards (reps 1-3)
     const aCard = cards[`fc-${a.id}-nom`];
     const bCard = cards[`fc-${b.id}-nom`];
     const aReps = aCard?.reps ?? 0;
@@ -55,22 +52,36 @@ function makeQuestions(
   return shuffle(sorted)
     .slice(0, Math.min(TOTAL, VOCAB.length))
     .map((w) => {
-      const card = cards[`fc-${w.id}-nom`];
-      const reps = card?.reps ?? 0;
-      // Progressive difficulty matching flashcard recall levels
-      const forceTyping = reps >= 2;
-      const hideLetterHints = reps >= 4;
+      // SMART DIFFICULTY based on spelling-game-specific correct count
+      // (not flashcard reps which are a separate system).
+      //   0-1 correct: options mode (recognition)
+      //   2-3 correct: typing mode WITH letter hints (production with help)
+      //   4+  correct: typing mode WITHOUT letter hints (full mastery)
+      const correctCount = wordCorrect[w.id] ?? 0;
+      const forceTyping = correctCount >= 2;
+      const hideLetterHints = correctCount >= 4;
 
-      const distractors = shuffle(
-        VOCAB.filter((v) => v.id !== w.id)
-          .map((v) => v.nominative)
-      ).slice(0, 3);
+      // Distractors: dedupe by nominative AND exclude the target word's nominative.
+      // Previously: VOCAB had duplicate nominatives → repeated options bug.
+      // Now: build a Set of unique nominatives that differ from the target.
+      const distractorPool = Array.from(
+        new Set(
+          VOCAB
+            .filter((v) => v.id !== w.id && v.nominative !== w.nominative)
+            .map((v) => v.nominative)
+        )
+      );
+      const distractors = shuffle(distractorPool).slice(0, 3);
+
+      // Final options: target + 3 unique distractors, all distinct by construction
+      const options = shuffle([w.nominative, ...distractors]);
 
       return {
         word: w,
-        options: shuffle([w.nominative, ...distractors]),
+        options,
         forceTyping,
         hideLetterHints,
+        correctCount,  // expose for UI badge
       };
     });
 }
@@ -89,7 +100,7 @@ export function SpellingGame() {
   const { play } = useTTS();
 
   const [questions, setQuestions] = useState<Question[]>(() =>
-    makeQuestions(cards, spellingStats.practicedWordIds, spellingStats.wordAttempts)
+    makeQuestions(cards, spellingStats.practicedWordIds, spellingStats.wordAttempts, spellingStats.wordCorrect)
   );
   const [idx, setIdx] = useState(0);
   const [input, setInput] = useState("");
@@ -101,7 +112,7 @@ export function SpellingGame() {
   const [autoPlayedAudio, setAutoPlayedAudio] = useState(false);
 
   const restart = () => {
-    setQuestions(makeQuestions(cards, spellingStats.practicedWordIds, spellingStats.wordAttempts));
+    setQuestions(makeQuestions(cards, spellingStats.practicedWordIds, spellingStats.wordAttempts, spellingStats.wordCorrect));
     setIdx(0);
     setInput("");
     setSubmitted(false);
@@ -335,12 +346,48 @@ export function SpellingGame() {
           </div>
         )}
 
-        {/* Progressive difficulty badge */}
-        {q.forceTyping && !submitted && (
-          <div className="flex justify-end">
-            <Badge className="bg-violet-500/15 text-violet-300 border-0 text-xs">
-              <PencilLine className="h-3 w-3 mr-1" /> {t("typingChallenge", lang)}
-            </Badge>
+        {/* Smart difficulty badge — shows the user's progress on THIS word
+            (how many times answered correctly in the spelling game).
+            This is the "intelligent" progression the user requested:
+            0-1 correct → options mode (recognition)
+            2-3 correct → typing mode WITH hints (production + help)
+            4+ correct  → typing mode NO hints (full mastery) */}
+        {!submitted && (
+          <div className="flex justify-end items-center gap-2 flex-wrap">
+            {/* Per-word correct count dots: ●●○○ = 2 correct out of 4 to reach mastery */}
+            <div className="flex items-center gap-1 text-[10px] text-zinc-500">
+              <span className="uppercase tracking-label">
+                {lang === "es" ? "Aciertos:" : "Correct:"}
+              </span>
+              {[0, 1, 2, 3].map((i) => (
+                <span
+                  key={i}
+                  className={cn(
+                    "h-1.5 w-1.5 rounded-full",
+                    i < q.correctCount ? "bg-emerald-400" : "bg-zinc-700"
+                  )}
+                />
+              ))}
+              <span className="ml-1 font-mono">{q.correctCount}/4</span>
+            </div>
+            {/* Mode badge */}
+            {q.forceTyping ? (
+              <Badge className={cn(
+                "border-0 text-xs",
+                q.hideLetterHints
+                  ? "bg-fuchsia-500/15 text-fuchsia-300"
+                  : "bg-violet-500/15 text-violet-300"
+              )}>
+                <PencilLine className="h-3 w-3 mr-1" />
+                {q.hideLetterHints
+                  ? (lang === "es" ? "Maestría (escritura sin pistas)" : "Mastery (no hints)")
+                  : (lang === "es" ? "Escritura (con pistas)" : "Typing (with hints)")}
+              </Badge>
+            ) : (
+              <Badge className="bg-sky-500/15 text-sky-300 border-0 text-xs">
+                {lang === "es" ? "Reconocimiento (opciones)" : "Recognition (options)"}
+              </Badge>
+            )}
           </div>
         )}
 
