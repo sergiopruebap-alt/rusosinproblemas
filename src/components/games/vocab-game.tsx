@@ -5,6 +5,7 @@ import { Layers } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { VOCAB, CASES, CaseId } from "@/lib/russian-data";
 import { HighlightEnding } from "@/components/shared/highlight";
+import { PlayButton } from "@/components/shared/play-button";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
 import { useLang, t } from "@/lib/i18n";
@@ -178,8 +179,15 @@ export function VocabGame() {
             <div className="text-xs text-zinc-500 mb-1">
               {t("dictForm", lang)}
             </div>
-            <div className="font-serif text-3xl font-bold mb-2 text-zinc-100">
+            <div className="font-serif text-3xl font-bold mb-2 text-zinc-100 flex items-center justify-center gap-2">
               {q.word.nominative}
+              <PlayButton
+                text={q.word.nominative}
+                size="sm"
+                variant="icon"
+                labelEs="Escuchar palabra"
+                labelEn="Listen to word"
+              />
             </div>
             <div className="text-sm text-zinc-400 italic">
               «{pickVocab(q.word, lang)}»
@@ -217,7 +225,11 @@ export function VocabGame() {
         <AnswerFeedback
           status={status}
           correctAnswer={q.correct}
-          explanation={`«${q.word.nominative}» ${lang === "es" ? "en" : "in"} ${caseName(caso, lang)}: ${q.correct}. ${pickedCase.questions[0]?.ru ?? ""} = ${pickedCase.questions[0]?.lang ?? ""}.`}
+          explanation={
+            lang === "es"
+              ? `«${q.word.nominative}» (${pickVocab(q.word, lang)}) en ${caseName(caso, lang)} = ${q.correct}. ${caseShort(caso, lang)}.`
+              : `«${q.word.nominative}» (${pickVocab(q.word, lang)}) in ${caseName(caso, lang)} = ${q.correct}. ${caseShort(caso, lang)}.`
+          }
           onNext={next}
         />
       </div>
