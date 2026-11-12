@@ -341,32 +341,11 @@ export function VocabGame() {
               </div>
             </div>
 
-            {/* Textbook example sentence from the case theory */}
-            {pickedCase.exampleSentences.length > 0 && (
-              <div className="rounded-md bg-sky-500/[0.06] border-l-2 border-sky-500/40 p-2 mb-2">
-                <div className="text-[10px] font-semibold text-sky-400 mb-1 uppercase tracking-wide">
-                  {lang === "es" ? "📖 Ejemplo del libro" : "📖 Textbook example"}
-                </div>
-                <div className="flex items-start gap-1.5">
-                  <PlayButton
-                    text={pickedCase.exampleSentences[0].ru}
-                    size="sm"
-                    variant="icon"
-                    className="mt-0.5"
-                    labelEs="Escuchar ejemplo del libro"
-                    labelEn="Listen to textbook example"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <div className="font-serif text-sm text-zinc-100">
-                      {pickedCase.exampleSentences[0].ru}
-                    </div>
-                    <div className="text-xs text-zinc-500 italic">
-                      {pickedCase.exampleSentences[0].lang}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
+            {/* NOTE: Previously showed a "textbook example" from the case theory,
+                but it was a GENERIC example (e.g. "Я живу в Москве.") that had
+                NO relation to the specific word being tested (e.g. "кот").
+                Removed because it was confusing and irrelevant. The template
+                sentence above already uses the actual word in context. */}
 
             <div className="mt-3 flex justify-end">
               <Button size="sm" onClick={next} className="btn-amber border-transparent hover:btn-amber">
