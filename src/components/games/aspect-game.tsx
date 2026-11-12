@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { Sparkles, ArrowRight, BookOpen, CheckCircle2, XCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ASPECT_PAIRS, AspectPair } from "@/lib/russian-data";
-import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
+import { GameShell, GameResults, shuffle } from "./_shared";
+import { PlayButton } from "@/components/shared/play-button";
 import { useSrs } from "@/lib/store";
 import { useLang, t } from "@/lib/i18n";
 import { pickAspect } from "@/lib/i18n-data";
@@ -19,8 +21,18 @@ interface Question {
 
 const TOTAL = 10;
 
+// Level badge colors
+function levelColor(level?: string): string {
+  switch (level) {
+    case "A1": return "bg-amber-500/15 text-amber-300 border-amber-500/30";
+    case "A2": return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+    case "B1": return "bg-sky-500/15 text-sky-300 border-sky-500/30";
+    case "B2": return "bg-violet-500/15 text-violet-300 border-violet-500/30";
+    default: return "bg-zinc-500/15 text-zinc-300 border-zinc-500/30";
+  }
+}
+
 function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record<string, number> }): Question[] {
-  // Priorizar pares aspectuales NO practicados primero, luego por menor número de intentos
   const sortedPairs = shuffle(ASPECT_PAIRS).sort((a, b) => {
     const aSeen = stats.practicedItemIds.includes(a.nsv);
     const bSeen = stats.practicedItemIds.includes(b.nsv);
@@ -41,7 +53,6 @@ function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record
     used.add(key);
     const correct = askSv ? pair.sv : pair.nsv;
 
-    // distractores: otros СВ (o НСВ) del mismo tipo
     const pool = ASPECT_PAIRS.filter((p) => p !== pair);
     const distractores = shuffle(
       pool.map((p) => (askSv ? p.sv : p.nsv))
@@ -55,6 +66,26 @@ function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record
     });
   }
   return qs;
+}
+
+// Generate a helpful suggestion when the user answers wrong.
+// Explains WHY the correct answer is correct based on aspect formation rules.
+function generateSuggestion(pair: AspectPair, askSv: boolean, userAnswer: string, lang: "es" | "en"): string {
+  const correctVerb = askSv ? pair.sv : pair.nsv;
+  const shownVerb = askSv ? pair.nsv : pair.sv;
+  const correctAspect = askSv ? "СВ" : "НСВ";
+  const shownAspect = askSv ? "НСВ" : "СВ";
+
+  if (lang === "es") {
+    return `El verbo «${shownVerb}» (${shownAspect}) forma su pareja ${correctAspect} como «${correctVerb}». ` +
+      `Regla clave: НСВ describe el proceso o hábito (¿qué hacía?), СВ describe el resultado (¿qué hizo/hizo?). ` +
+      `Ejemplo НСВ: ${pair.exampleNsv.ru} (${pair.exampleNsv.es}). ` +
+      `Ejemplo СВ: ${pair.exampleSv.ru} (${pair.exampleSv.es}).`;
+  }
+  return `The verb «${shownVerb}» (${shownAspect}) forms its ${correctAspect} pair as «${correctVerb}». ` +
+    `Key rule: НСВ describes process or habit (what was one doing?), СВ describes result (what did one do?). ` +
+    `НСВ example: ${pair.exampleNsv.ru} (${pair.exampleNsv.es}). ` +
+    `СВ example: ${pair.exampleSv.ru} (${pair.exampleSv.es}).`;
 }
 
 export function AspectGame() {
@@ -81,7 +112,6 @@ export function AspectGame() {
     const q = questions[idx];
     const isCorrect = opt === q.correct;
     if (isCorrect) setScore((s) => s + 1);
-    // Track this aspect pair (keyed by nsv) as practiced
     recordGameAttempt("aspect", q.pair.nsv, isCorrect);
   };
 
@@ -124,6 +154,7 @@ export function AspectGame() {
   const pickedAspect = pickAspect(q.pair, lang);
   const status =
     selected === null ? null : selected === q.correct ? "correct" : "incorrect";
+  const isCorrect = status === "correct";
 
   return (
     <GameShell
@@ -138,7 +169,17 @@ export function AspectGame() {
     >
       <div className="space-y-4">
         <div className="rounded-lg border border-white/[0.08] p-5 glass glow-soft text-center">
-          <div className="flex items-center justify-center gap-2 mb-3">
+          {/* Level + book badge row */}
+          <div className="flex items-center justify-center gap-2 mb-3 flex-wrap">
+            <Badge variant="outline" className={cn("text-[10px] border", levelColor(q.pair.level))}>
+              {q.pair.level ?? "A1"}
+            </Badge>
+            {q.pair.book && (
+              <Badge variant="outline" className="text-[10px] border-white/[0.08] bg-white/[0.04] text-zinc-400">
+                <BookOpen className="h-2.5 w-2.5 mr-0.5" />
+                {q.pair.book === "Дорога в Россию 1" ? "Д1" : "Д2"}
+              </Badge>
+            )}
             <Badge
               className={
                 shownAspect === "НСВ"
@@ -151,7 +192,16 @@ export function AspectGame() {
           </div>
 
           <div className="text-xs text-zinc-500 mb-1">{t("verbGiven", lang)}</div>
-          <div className="font-serif text-3xl font-bold mb-2 text-zinc-100">{shown}</div>
+          <div className="font-serif text-3xl font-bold mb-2 text-zinc-100 flex items-center justify-center gap-2">
+            {shown}
+            <PlayButton
+              text={shown}
+              size="sm"
+              variant="icon"
+              labelEs="Escuchar"
+              labelEn="Listen"
+            />
+          </div>
           <div className="text-sm text-zinc-400 italic mb-4">
             «{pickedAspect.translation}»
           </div>
@@ -174,7 +224,7 @@ export function AspectGame() {
 
         <div className="grid grid-cols-2 gap-2">
           {q.options.map((opt) => {
-            const isCorrect = opt === q.correct;
+            const isCorrectOpt = opt === q.correct;
             const isPicked = opt === selected;
             return (
               <button
@@ -184,9 +234,9 @@ export function AspectGame() {
                 className={cn(
                   "rounded-md border-2 px-4 py-3 font-serif text-lg transition-all",
                   !selected && "border-white/[0.08] hover:border-amber-500/40 hover:bg-amber-500/[0.08] text-zinc-100",
-                  selected && isCorrect && "border-emerald-500/50 bg-emerald-500/10 text-emerald-300",
-                  selected && isPicked && !isCorrect && "border-rose-500/50 bg-rose-500/10 text-rose-300",
-                  selected && !isCorrect && !isPicked && "border-white/[0.08] opacity-50"
+                  selected && isCorrectOpt && "border-emerald-500/50 bg-emerald-500/10 text-emerald-300",
+                  selected && isPicked && !isCorrectOpt && "border-rose-500/50 bg-rose-500/10 text-rose-300",
+                  selected && !isCorrectOpt && !isPicked && "border-white/[0.08] opacity-50"
                 )}
               >
                 {opt}
@@ -195,13 +245,121 @@ export function AspectGame() {
           })}
         </div>
 
-        <AnswerFeedback
-          status={status}
-          correctAnswer={q.correct}
-          explanation={`«${q.pair.nsv}» (НСВ) ↔ «${q.pair.sv}» (СВ) — ${pickedAspect.translation}. ${lang === "es" ? "НСВ = proceso/hábito · СВ = resultado/una vez." : "НСВ = process/habit · СВ = result/once."}`}
-          onNext={next}
-        />
+        {/* CUSTOM FEEDBACK — shows the correct answer with audio,
+            BOTH НСВ/СВ examples (so user sees how each is used),
+            and a suggestion explaining WHY the answer is correct when wrong. */}
+        {selected && (
+          <div
+            className={cn(
+              "rounded-lg p-4 border backdrop-blur-sm animate-scale-in",
+              isCorrect
+                ? "bg-emerald-500/10 border-emerald-500/30"
+                : "bg-rose-500/10 border-rose-500/30"
+            )}
+          >
+            <div className="flex items-start gap-3 mb-3">
+              {isCorrect ? (
+                <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
+              ) : (
+                <XCircle className="h-5 w-5 text-rose-400 shrink-0 mt-0.5" />
+              )}
+              <div className="flex-1">
+                {/* Correct answer (always shown) */}
+                <div className="flex items-center gap-2 flex-wrap mb-1">
+                  {!isCorrect && (
+                    <span className="text-zinc-400 text-xs">
+                      {t("correct2", lang)}:
+                    </span>
+                  )}
+                  <span className="font-serif text-lg text-amber-300">
+                    {q.correct}
+                  </span>
+                  <PlayButton
+                    text={q.correct}
+                    size="sm"
+                    variant="icon"
+                    labelEs="Escuchar"
+                    labelEn="Listen"
+                  />
+                  {isCorrect && (
+                    <span className="text-[10px] text-emerald-400/70 italic">
+                      (auto-played)
+                    </span>
+                  )}
+                </div>
+                {/* Pair summary */}
+                <div className="text-xs text-zinc-400 mb-3">
+                  «{q.pair.nsv}» (НСВ) ↔ «{q.pair.sv}» (СВ) — {pickedAspect.translation}
+                </div>
+              </div>
+            </div>
+
+            {/* НСВ example */}
+            <div className="rounded-md bg-amber-500/[0.06] border-l-2 border-amber-500/40 p-2 mb-2">
+              <div className="text-[10px] font-semibold text-amber-400 mb-1 uppercase tracking-wide flex items-center gap-1">
+                <span>НСВ · {lang === "es" ? "Imperfectivo (proceso)" : "Imperfective (process)"}</span>
+              </div>
+              <div className="flex items-start gap-1.5">
+                <PlayButton
+                  text={q.pair.exampleNsv.ru}
+                  size="sm"
+                  variant="icon"
+                  className="mt-0.5"
+                  labelEs="Escuchar ejemplo НСВ"
+                  labelEn="Listen to НСВ example"
+                />
+                <div className="flex-1 min-w-0">
+                  <div className="font-serif text-sm text-zinc-100">{q.pair.exampleNsv.ru}</div>
+                  <div className="text-xs text-zinc-500 italic">{q.pair.exampleNsv.es}</div>
+                </div>
+              </div>
+            </div>
+
+            {/* СВ example */}
+            <div className="rounded-md bg-rose-500/[0.06] border-l-2 border-rose-500/40 p-2 mb-2">
+              <div className="text-[10px] font-semibold text-rose-400 mb-1 uppercase tracking-wide flex items-center gap-1">
+                <span>СВ · {lang === "es" ? "Perfectivo (resultado)" : "Perfective (result)"}</span>
+              </div>
+              <div className="flex items-start gap-1.5">
+                <PlayButton
+                  text={q.pair.exampleSv.ru}
+                  size="sm"
+                  variant="icon"
+                  className="mt-0.5"
+                  labelEs="Escuchar ejemplo СВ"
+                  labelEn="Listen to СВ example"
+                />
+                <div className="flex-1 min-w-0">
+                  <div className="font-serif text-sm text-zinc-100">{q.pair.exampleSv.ru}</div>
+                  <div className="text-xs text-zinc-500 italic">{q.pair.exampleSv.es}</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Suggestion when wrong — explains the rule and why the correct answer is correct */}
+            {!isCorrect && (
+              <div className="rounded-md bg-sky-500/[0.06] border-l-2 border-sky-500/40 p-2 mt-2">
+                <div className="text-[10px] font-semibold text-sky-400 mb-1 uppercase tracking-wide">
+                  {lang === "es" ? "💡 Sugerencia" : "💡 Hint"}
+                </div>
+                <div className="text-xs text-zinc-300 leading-relaxed">
+                  {generateSuggestion(q.pair, q.askSv, selected, lang)}
+                </div>
+              </div>
+            )}
+
+            <div className="mt-3 flex justify-end">
+              <Button size="sm" onClick={next} className="btn-amber border-transparent hover:btn-amber">
+                {idx + 1 >= questions.length
+                  ? (lang === "es" ? "Ver resultados" : "See results")
+                  : t("continue", lang)}
+                <ArrowRight className="h-3.5 w-3.5 ml-1" />
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
     </GameShell>
   );
 }
+
