@@ -1,17 +1,21 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
+import { useSrs } from "@/lib/store";
 
 // ============================================================
 //  Hook useTTS — reproductor de audio TTS para texto ruso.
 //  Llama al endpoint /api/tts con el texto + voz + velocidad,
-//  recibe un blob WAV y lo reproduce con un <audio> oculto.
+//  recibe un blob WAV/MP3 y lo reproduce con un <audio> oculto.
 //  Cachea por (texto, voz, velocidad) en memoria del navegador.
+//
+//  La voz y velocidad por defecto se leen del store Zustand
+//  (configurables desde la UI con el selector de voz).
 // ============================================================
 
 interface TTSOptions {
-  voice?: string;   // default "xiaochen"
-  speed?: number;   // default 1.0 (0.5..2.0)
+  voice?: string;   // override; default = store.ttsVoice ("olga")
+  speed?: number;   // override; default = store.ttsSpeed (0.9)
 }
 
 const blobCache = new Map<string, string>(); // key -> objectURL
@@ -25,11 +29,12 @@ export function useTTS() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const { ttsVoice, ttsSpeed } = useSrs();
 
   const play = useCallback(
     async (text: string, opts: TTSOptions = {}) => {
-      const voice = opts.voice ?? "xiaochen";
-      const speed = opts.speed ?? 1.0;
+      const voice = opts.voice ?? ttsVoice ?? "olga";
+      const speed = opts.speed ?? ttsSpeed ?? 0.9;
       if (!text.trim()) return;
 
       const key = buildKey(text, voice, speed);
@@ -80,7 +85,7 @@ export function useTTS() {
         setLoading(false);
       }
     },
-    []
+    [ttsVoice, ttsSpeed]
   );
 
   const stop = useCallback(() => {
@@ -90,5 +95,6 @@ export function useTTS() {
     }
   }, []);
 
-  return { play, stop, loading, error };
+  return { play, stop, loading, error, voice: ttsVoice, speed: ttsSpeed };
 }
+

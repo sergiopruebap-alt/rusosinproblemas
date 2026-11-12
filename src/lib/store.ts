@@ -56,6 +56,10 @@ interface SrsState {
   inputMode: "options" | "typing";
   // errores registrados
   mistakes: Mistake[];
+  // voz TTS seleccionada por el usuario (default "olga" = Yandex Ольга Russian)
+  ttsVoice: string;
+  // velocidad TTS seleccionada por el usuario (default 0.9 — lento para aprendizaje)
+  ttsSpeed: number;
 
   // ====== CURRICULUM / LECCIONES ======
   // Progreso por lección: actividades completadas + nota del mini-examen
@@ -80,6 +84,9 @@ interface SrsState {
   // modo de entrada
   toggleInputMode: () => void;
   setInputMode: (v: "options" | "typing") => void;
+  // TTS voz y velocidad
+  setTtsVoice: (v: string) => void;
+  setTtsSpeed: (s: number) => void;
   // errores
   recordMistake: (m: Omit<Mistake, "id" | "timestamp" | "reviewed" | "reviewCount">) => void;
   markMistakeReviewed: (id: string, correct: boolean) => void;
@@ -133,6 +140,8 @@ export const useSrs = create<SrsState>()(
       inputMode: "options",
       mistakes: [],
       lessonProgress: {},
+      ttsVoice: "olga",
+      ttsSpeed: 0.9,
 
       reviewCard: (id, answer) => {
         const state = get();
@@ -228,6 +237,9 @@ export const useSrs = create<SrsState>()(
       // modo de entrada
       toggleInputMode: () => set((s) => ({ inputMode: s.inputMode === "options" ? "typing" : "options" })),
       setInputMode: (v) => set({ inputMode: v }),
+      // TTS settings
+      setTtsVoice: (v) => set({ ttsVoice: v }),
+      setTtsSpeed: (s) => set({ ttsSpeed: Math.max(0.1, Math.min(3.0, s)) }),
 
       // errores / mistakes
       recordMistake: (m) => {
@@ -340,6 +352,8 @@ export const useSrs = create<SrsState>()(
           lessonProgress: state.lessonProgress,
           showTranslations: state.showTranslations,
           inputMode: state.inputMode,
+          ttsVoice: state.ttsVoice,
+          ttsSpeed: state.ttsSpeed,
         };
         return JSON.stringify(data, null, 2);
       },
@@ -359,6 +373,8 @@ export const useSrs = create<SrsState>()(
             lessonProgress: data.lessonProgress ?? {},
             showTranslations: data.showTranslations ?? false,
             inputMode: data.inputMode ?? "options",
+            ttsVoice: data.ttsVoice ?? "olga",
+            ttsSpeed: data.ttsSpeed ?? 0.9,
           });
           return true;
         } catch {
@@ -379,6 +395,8 @@ export const useSrs = create<SrsState>()(
           gameRecords: {},
           mistakes: [],
           lessonProgress: {},
+          ttsVoice: "olga",
+          ttsSpeed: 0.9,
         });
       },
     }),

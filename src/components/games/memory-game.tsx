@@ -165,7 +165,7 @@ export function MemoryGame({ stageId, onExit }: Props) {
     if (currentPhase === "study" || currentPhase === "dictation") {
       // Small delay to let UI settle
       const timer = setTimeout(() => {
-        play(currentPhrase.ru, { voice: "xiaochen", speed: 0.9 });
+        play(currentPhrase.ru, {});
       }, 300);
       return () => clearTimeout(timer);
     }
@@ -372,7 +372,7 @@ export function MemoryGame({ stageId, onExit }: Props) {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => play(currentPhrase.ru, { voice: "xiaochen", speed: 0.9 })}
+                    onClick={() => play(currentPhrase.ru, {})}
                     disabled={ttsLoading}
                     className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:text-amber-300 hover:border-amber-500/30 gap-1.5"
                   >
@@ -457,7 +457,7 @@ export function MemoryGame({ stageId, onExit }: Props) {
                   </div>
                   <Button
                     variant="outline"
-                    onClick={() => play(currentPhrase.ru, { voice: "xiaochen", speed: 0.9 })}
+                    onClick={() => play(currentPhrase.ru, {})}
                     disabled={ttsLoading}
                     className="bg-white/[0.04] border-violet-500/30 text-violet-200 hover:bg-violet-500/15 hover:text-violet-100 hover:border-violet-500/50 gap-1.5"
                   >

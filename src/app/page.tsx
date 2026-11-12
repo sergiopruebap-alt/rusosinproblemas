@@ -63,6 +63,7 @@ import { LessonView } from "@/components/views/lesson-view";
 import { MistakesView } from "@/components/views/mistakes-view";
 import { ExercisesView } from "@/components/views/exercises-view";
 import { ProgressCircle } from "@/components/shared/progress-circle";
+import { VoiceSelector } from "@/components/shared/voice-selector";
 
 type ViewId =
   | "home"
@@ -235,6 +236,8 @@ export default function RusoApp() {
                 {showTranslations ? t("translationsOn", lang) : t("translationsOff", lang)}
               </span>
             </Button>
+            {/* Voice selector (TTS) */}
+            <VoiceSelector />
             {/* Language toggle */}
             <Button
               variant="outline"
