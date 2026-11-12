@@ -74,7 +74,7 @@ function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record
 }
 
 export function QuestionGame() {
-  const { recordGame, gameStats, recordGameAttempt } = useSrs();
+  const { recordGame, gameStats, recordGameAttempt, recordMistake } = useSrs();
   const { lang } = useLang();
   const questionStats = gameStats["question"] ?? { practicedItemIds: [], itemAttempts: {}, itemCorrect: {} };
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions(questionStats));
@@ -97,7 +97,17 @@ export function QuestionGame() {
     const q = questions[idx];
     const isCorrect = opt === q.correct;
     if (isCorrect) setScore((s) => s + 1);
-    // Track this sentence as practiced
+    else {
+      recordMistake({
+        gameId: "question",
+        questionRu: q.sentence.ru,
+        questionLang: q.sentence.es,
+        userAnswer: opt,
+        correctAnswer: q.correct,
+        explanation: lang === "es" ? `La palabra resaltada responde a «${q.correct}»` : `The highlighted word answers «${q.correct}»`,
+        caseId: q.sentence.caseUsed,
+      });
+    }
     recordGameAttempt("question", q.sentence.id, isCorrect);
   };
 

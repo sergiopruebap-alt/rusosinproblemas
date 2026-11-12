@@ -46,7 +46,7 @@ function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record
 }
 
 export function CaseGame() {
-  const { recordGame, gameStats, recordGameAttempt } = useSrs();
+  const { recordGame, gameStats, recordGameAttempt, recordMistake } = useSrs();
   const { lang } = useLang();
   const caseStats = gameStats["case"] ?? { practicedItemIds: [], itemAttempts: {}, itemCorrect: {} };
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions(caseStats));
@@ -69,7 +69,19 @@ export function CaseGame() {
     const q = questions[idx];
     const isCorrect = opt === q.correct;
     if (isCorrect) setScore((s) => s + 1);
-    // Track this sentence as practiced
+    else {
+      const caso = CASES.find((c) => c.id === q.correct)!;
+      const pickedCase = pickCase(caso, lang);
+      recordMistake({
+        gameId: "case",
+        questionRu: q.sentence.ru,
+        questionLang: q.sentence.es,
+        userAnswer: opt,
+        correctAnswer: q.correct,
+        explanation: `${caseName(caso, lang)}. ${caseShort(caso, lang)}.`,
+        caseId: q.correct,
+      });
+    }
     recordGameAttempt("case", q.sentence.id, isCorrect);
   };
 

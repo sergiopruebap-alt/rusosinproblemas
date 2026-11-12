@@ -89,7 +89,7 @@ function generateSuggestion(pair: AspectPair, askSv: boolean, userAnswer: string
 }
 
 export function AspectGame() {
-  const { recordGame, gameStats, recordGameAttempt } = useSrs();
+  const { recordGame, gameStats, recordGameAttempt, recordMistake } = useSrs();
   const { lang } = useLang();
   const aspectStats = gameStats["aspect"] ?? { practicedItemIds: [], itemAttempts: {}, itemCorrect: {} };
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions(aspectStats));
@@ -110,8 +110,20 @@ export function AspectGame() {
     if (selected) return;
     setSelected(opt);
     const q = questions[idx];
+    const pickedAspect = pickAspect(q.pair, lang);
     const isCorrect = opt === q.correct;
     if (isCorrect) setScore((s) => s + 1);
+    else {
+      // Record mistake so it appears in "Mis errores"
+      recordMistake({
+        gameId: "aspect",
+        questionRu: `${q.askSv ? q.pair.nsv : q.pair.sv} → ${q.askSv ? "СВ" : "НСВ"}?`,
+        questionLang: `${pickedAspect.translation} → ${q.askSv ? "СВ" : "НСВ"}`,
+        userAnswer: opt,
+        correctAnswer: q.correct,
+        explanation: `«${q.pair.nsv}» (НСВ) ↔ «${q.pair.sv}» (СВ) — ${pickedAspect.translation}. ${lang === "es" ? "НСВ = proceso · СВ = resultado" : "НСВ = process · СВ = result"}.`,
+      });
+    }
     recordGameAttempt("aspect", q.pair.nsv, isCorrect);
   };
 

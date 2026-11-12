@@ -123,7 +123,7 @@ function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record
 }
 
 export function VocabGame() {
-  const { recordGame, gameStats, recordGameAttempt } = useSrs();
+  const { recordGame, gameStats, recordGameAttempt, recordMistake } = useSrs();
   const { lang } = useLang();
   const vocabStats = gameStats["vocab"] ?? { practicedItemIds: [], itemAttempts: {}, itemCorrect: {} };
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions(vocabStats));
@@ -144,9 +144,21 @@ export function VocabGame() {
     if (selected) return;
     setSelected(option);
     const q = questions[idx];
+    const caso = CASES.find((c) => c.id === q.caseId)!;
     const isCorrect = option === q.correct;
     if (isCorrect) {
       setScore((s) => s + 1);
+    } else {
+      // Record mistake so it appears in "Mis errores" for active recall
+      recordMistake({
+        gameId: "vocab",
+        questionRu: `${q.word.nominative} → ${caseName(caso, lang)}?`,
+        questionLang: `«${q.word.nominative}» (${pickVocab(q.word, lang)}) → ${caseName(caso, lang)}`,
+        userAnswer: option,
+        correctAnswer: q.correct,
+        explanation: `«${q.word.nominative}» (${pickVocab(q.word, lang)}) en ${caseName(caso, lang)} = ${q.correct}. ${caseShort(caso, lang)}.`,
+        caseId: q.caseId,
+      });
     }
     // Track this word as practiced
     recordGameAttempt("vocab", q.wordId, isCorrect);

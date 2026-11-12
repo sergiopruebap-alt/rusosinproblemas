@@ -76,7 +76,7 @@ function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record
 }
 
 export function ConjugGame() {
-  const { recordGame, gameStats, recordGameAttempt } = useSrs();
+  const { recordGame, gameStats, recordGameAttempt, recordMistake } = useSrs();
   const { lang } = useLang();
   const conjugStats = gameStats["conjug"] ?? { practicedItemIds: [], itemAttempts: {}, itemCorrect: {} };
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions(conjugStats));
@@ -99,7 +99,17 @@ export function ConjugGame() {
     const q = questions[idx];
     const isCorrect = opt === q.correct;
     if (isCorrect) setScore((s) => s + 1);
-    // Track this conjugation as practiced
+    else {
+      const pronoun = q.quiz.forms[q.formIdx];
+      recordMistake({
+        gameId: "conjug",
+        questionRu: `${q.quiz.infinitive} (${pronoun.pronounRu})`,
+        questionLang: `${q.quiz.translation} (${pronoun.pronounEs})`,
+        userAnswer: opt,
+        correctAnswer: q.correct,
+        explanation: `${q.quiz.infinitive} (${q.quiz.translation}) + ${pronoun.pronounRu} = ${q.correct}`,
+      });
+    }
     recordGameAttempt("conjug", q.quiz.id, isCorrect);
   };
 

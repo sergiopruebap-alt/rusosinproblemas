@@ -33,7 +33,7 @@ function makeInitialState(stats: { practicedItemIds: string[]; itemAttempts: Rec
 }
 
 export function OrderGame() {
-  const { recordGame, gameStats, recordGameAttempt } = useSrs();
+  const { recordGame, gameStats, recordGameAttempt, recordMistake } = useSrs();
   const { lang } = useLang();
   const orderStats = gameStats["order"] ?? { practicedItemIds: [], itemAttempts: {}, itemCorrect: {} };
   const [state, setState] = useState<GameState>(() => makeInitialState(orderStats));
@@ -83,7 +83,18 @@ export function OrderGame() {
     setSubmitted(true);
     const isCorrect = placed.every((w, i) => w === current.words[i]);
     if (isCorrect) setScore((s) => s + 1);
-    // Track this ordering sentence as practiced
+    else {
+      recordMistake({
+        gameId: "order",
+        questionRu: current.words.join(" "),
+        questionLang: lang === "es" ? current.es : current.es,
+        userAnswer: placed.join(" "),
+        correctAnswer: current.words.join(" "),
+        explanation: lang === "es"
+          ? `Orden correcto: ${current.words.join(" ")}`
+          : `Correct order: ${current.words.join(" ")}`,
+      });
+    }
     recordGameAttempt("order", current.id, isCorrect);
   };
 
