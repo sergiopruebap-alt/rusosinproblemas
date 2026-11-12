@@ -91,6 +91,16 @@ interface SrsState {
     wordCorrect: Record<string, number>;  // wordId -> times answered correctly
   };
 
+  // ====== GENERIC GAME STATS — tracking para TODOS los minijuegos ======
+  // Estructura idéntica a spellingStats pero aplicada a cada juego.
+  // Permite: coverage % real, priorizar items no vistos, smart difficulty.
+  // Key = gameId (sin prefijo "game-"): "vocab", "conjug", "fill", etc.
+  gameStats: Record<string, {
+    practicedItemIds: string[];
+    itemAttempts: Record<string, number>;
+    itemCorrect: Record<string, number>;
+  }>;
+
   // ====== CURRICULUM / LECCIONES ======
   // Progreso por lección: actividades completadas + nota del mini-examen
   lessonProgress: Record<string, {
@@ -125,6 +135,9 @@ interface SrsState {
   // Spelling game — tracking de palabras practicadas
   recordSpellingAttempt: (wordId: string, correct: boolean) => void;
   clearSpellingStats: () => void;
+  // Generic game stats — tracking para todos los minijuegos
+  recordGameAttempt: (gameId: string, itemId: string, correct: boolean) => void;
+  clearGameStats: (gameId: string) => void;
   // errores
   recordMistake: (m: Omit<Mistake, "id" | "timestamp" | "reviewed" | "reviewCount">) => void;
   markMistakeReviewed: (id: string, correct: boolean) => void;
@@ -187,6 +200,7 @@ export const useSrs = create<SrsState>()(
         wordAttempts: {},
         wordCorrect: {},
       },
+      gameStats: {},
 
       reviewCard: (id, answer) => {
         const state = get();
@@ -337,6 +351,45 @@ export const useSrs = create<SrsState>()(
             wordCorrect: {},
           },
         }),
+      // Generic game stats — track practiced items per game
+      recordGameAttempt: (gameId, itemId, correct) => {
+        const state = get();
+        const prev = state.gameStats[gameId] ?? {
+          practicedItemIds: [],
+          itemAttempts: {},
+          itemCorrect: {},
+        };
+        const alreadyPracticed = prev.practicedItemIds.includes(itemId);
+        const newPracticed = alreadyPracticed
+          ? prev.practicedItemIds
+          : [...prev.practicedItemIds, itemId];
+        const newAttempts = {
+          ...prev.itemAttempts,
+          [itemId]: (prev.itemAttempts[itemId] ?? 0) + 1,
+        };
+        const newCorrect = correct
+          ? {
+              ...prev.itemCorrect,
+              [itemId]: (prev.itemCorrect[itemId] ?? 0) + 1,
+            }
+          : prev.itemCorrect;
+        set({
+          gameStats: {
+            ...state.gameStats,
+            [gameId]: {
+              practicedItemIds: newPracticed,
+              itemAttempts: newAttempts,
+              itemCorrect: newCorrect,
+            },
+          },
+        });
+      },
+      clearGameStats: (gameId) => {
+        const state = get();
+        const next = { ...state.gameStats };
+        delete next[gameId];
+        set({ gameStats: next });
+      },
 
       // errores / mistakes
       recordMistake: (m) => {
@@ -454,6 +507,7 @@ export const useSrs = create<SrsState>()(
           memoryGameProgress: state.memoryGameProgress,
           grammarGameProgress: state.grammarGameProgress,
           spellingStats: state.spellingStats,
+          gameStats: state.gameStats,
         };
         return JSON.stringify(data, null, 2);
       },
@@ -482,6 +536,7 @@ export const useSrs = create<SrsState>()(
               wordAttempts: {},
               wordCorrect: {},
             },
+            gameStats: data.gameStats ?? {},
           });
           return true;
         } catch {
@@ -511,6 +566,7 @@ export const useSrs = create<SrsState>()(
             wordAttempts: {},
             wordCorrect: {},
           },
+          gameStats: {},
         });
       },
     }),

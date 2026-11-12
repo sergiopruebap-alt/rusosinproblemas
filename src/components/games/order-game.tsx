@@ -18,8 +18,14 @@ interface GameState {
   pool: string[]; // palabras de la pregunta actual
 }
 
-function makeInitialState(): GameState {
-  const queue = shuffle(ORDERING_SENTENCES);
+function makeInitialState(stats: { practicedItemIds: string[]; itemAttempts: Record<string, number> }): GameState {
+  // Priorizar oraciones NO practicadas primero, luego por menor número de intentos
+  const queue = shuffle(ORDERING_SENTENCES).sort((a, b) => {
+    const aSeen = stats.practicedItemIds.includes(a.id);
+    const bSeen = stats.practicedItemIds.includes(b.id);
+    if (aSeen !== bSeen) return aSeen ? 1 : -1;
+    return (stats.itemAttempts[a.id] ?? 0) - (stats.itemAttempts[b.id] ?? 0);
+  });
   return {
     queue,
     pool: shuffle(queue[0].words),
@@ -27,9 +33,10 @@ function makeInitialState(): GameState {
 }
 
 export function OrderGame() {
-  const { recordGame } = useSrs();
+  const { recordGame, gameStats, recordGameAttempt } = useSrs();
   const { lang } = useLang();
-  const [state, setState] = useState<GameState>(makeInitialState);
+  const orderStats = gameStats["order"] ?? { practicedItemIds: [], itemAttempts: {}, itemCorrect: {} };
+  const [state, setState] = useState<GameState>(() => makeInitialState(orderStats));
   const { queue, pool } = state;
 
   const [idx, setIdx] = useState(0);
@@ -45,7 +52,7 @@ export function OrderGame() {
   }
 
   const restart = () => {
-    setState(makeInitialState());
+    setState(makeInitialState(orderStats));
     setIdx(0);
     setPlaced([]);
     setSubmitted(false);
@@ -76,6 +83,8 @@ export function OrderGame() {
     setSubmitted(true);
     const isCorrect = placed.every((w, i) => w === current.words[i]);
     if (isCorrect) setScore((s) => s + 1);
+    // Track this ordering sentence as practiced
+    recordGameAttempt("order", current.id, isCorrect);
   };
 
   const next = () => {

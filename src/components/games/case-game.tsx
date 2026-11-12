@@ -19,14 +19,20 @@ interface Question {
 
 const TOTAL = 10;
 
-function makeQuestions(): Question[] {
+function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record<string, number> }): Question[] {
+  // Priorizar oraciones NO practicadas primero, luego por menor número de intentos
+  const sortedSentences = shuffle(SENTENCES).sort((a, b) => {
+    const aSeen = stats.practicedItemIds.includes(a.id);
+    const bSeen = stats.practicedItemIds.includes(b.id);
+    if (aSeen !== bSeen) return aSeen ? 1 : -1;
+    return (stats.itemAttempts[a.id] ?? 0) - (stats.itemAttempts[b.id] ?? 0);
+  });
   const qs: Question[] = [];
   const used = new Set<string>();
-  const sentences = shuffle(SENTENCES);
   let attempts = 0;
   while (qs.length < TOTAL && attempts < 100) {
     attempts++;
-    const s = sentences[(qs.length + attempts) % sentences.length];
+    const s = sortedSentences[(qs.length + attempts - 1) % sortedSentences.length];
     if (used.has(s.id)) continue;
     used.add(s.id);
 
@@ -34,22 +40,23 @@ function makeQuestions(): Question[] {
     const others = shuffle(CASES.filter((c) => c.id !== s.caseUsed)).slice(0, 3);
     const options = shuffle([s.caseUsed, ...others.map((c) => c.id)]);
     qs.push({ sentence: s, options, correct: s.caseUsed });
-    if (qs.length >= sentences.length) break;
+    if (qs.length >= sortedSentences.length) break;
   }
   return qs;
 }
 
 export function CaseGame() {
-  const { recordGame } = useSrs();
+  const { recordGame, gameStats, recordGameAttempt } = useSrs();
   const { lang } = useLang();
-  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
+  const caseStats = gameStats["case"] ?? { practicedItemIds: [], itemAttempts: {}, itemCorrect: {} };
+  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions(caseStats));
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<CaseId | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
   const restart = () => {
-    setQuestions(makeQuestions());
+    setQuestions(makeQuestions(caseStats));
     setIdx(0);
     setSelected(null);
     setScore(0);
@@ -59,7 +66,11 @@ export function CaseGame() {
   const submit = (opt: CaseId) => {
     if (selected) return;
     setSelected(opt);
-    if (opt === questions[idx].correct) setScore((s) => s + 1);
+    const q = questions[idx];
+    const isCorrect = opt === q.correct;
+    if (isCorrect) setScore((s) => s + 1);
+    // Track this sentence as practiced
+    recordGameAttempt("case", q.sentence.id, isCorrect);
   };
 
   const next = () => {

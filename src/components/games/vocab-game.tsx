@@ -21,13 +21,23 @@ interface Question {
 
 const TOTAL = 10;
 
-function makeQuestions(): Question[] {
+function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record<string, number> }): Question[] {
+  // Priorizar palabras NO practicadas primero, luego por menor número de intentos
+  const sortedVocab = shuffle(VOCAB).sort((a, b) => {
+    const aSeen = stats.practicedItemIds.includes(a.id);
+    const bSeen = stats.practicedItemIds.includes(b.id);
+    if (aSeen !== bSeen) return aSeen ? 1 : -1;
+    return (stats.itemAttempts[a.id] ?? 0) - (stats.itemAttempts[b.id] ?? 0);
+  });
+
   const qs: Question[] = [];
   const usedPairs = new Set<string>();
+  let wordIdx = 0;
   let attempts = 0;
   while (qs.length < TOTAL && attempts < 100) {
     attempts++;
-    const w = VOCAB[Math.floor(Math.random() * VOCAB.length)];
+    const w = sortedVocab[wordIdx % sortedVocab.length];
+    wordIdx++;
     const caseRow = CASES[Math.floor(Math.random() * CASES.length)];
     if (caseRow.id === "nominative") continue; // demasiado fácil
     const key = `${w.id}-${caseRow.id}`;
@@ -67,16 +77,17 @@ function makeQuestions(): Question[] {
 }
 
 export function VocabGame() {
-  const { recordGame } = useSrs();
+  const { recordGame, gameStats, recordGameAttempt } = useSrs();
   const { lang } = useLang();
-  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
+  const vocabStats = gameStats["vocab"] ?? { practicedItemIds: [], itemAttempts: {}, itemCorrect: {} };
+  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions(vocabStats));
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
   const restart = () => {
-    setQuestions(makeQuestions());
+    setQuestions(makeQuestions(vocabStats));
     setIdx(0);
     setSelected(null);
     setScore(0);
@@ -86,9 +97,13 @@ export function VocabGame() {
   const submit = (option: string) => {
     if (selected) return;
     setSelected(option);
-    if (option === questions[idx].correct) {
+    const q = questions[idx];
+    const isCorrect = option === q.correct;
+    if (isCorrect) {
       setScore((s) => s + 1);
     }
+    // Track this word as practiced
+    recordGameAttempt("vocab", q.wordId, isCorrect);
   };
 
   const next = () => {

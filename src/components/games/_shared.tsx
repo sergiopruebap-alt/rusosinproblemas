@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, useState, useEffect, useRef } from "react";
 import {
   Gamepad2,
   RotateCcw,
@@ -16,6 +16,8 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { useSrs } from "@/lib/store";
 import { useLang, t } from "@/lib/i18n";
+import { PlayButton } from "@/components/shared/play-button";
+import { useTTS } from "@/hooks/use-tts";
 import { cn } from "@/lib/utils";
 
 interface GameShellProps {
@@ -160,6 +162,22 @@ export function AnswerFeedback({
 }: AnswerFeedbackProps) {
   const { lang } = useLang();
   const { showTranslations } = useSrs();
+  const { play } = useTTS();
+  const playedRef = useRef(false);
+
+  // Auto-play audio of the correct Russian answer when feedback is shown.
+  // This applies to BOTH correct and incorrect answers:
+  // - Correct: hear the word you just wrote/selected → reinforces listening
+  // - Incorrect: hear the correct answer → learn pronunciation
+  useEffect(() => {
+    if (status && correctAnswer && !playedRef.current) {
+      playedRef.current = true;
+      play(correctAnswer);
+    }
+    // Reset when status clears (next question)
+    if (!status) playedRef.current = false;
+  }, [status, correctAnswer, play]);
+
   if (!status) return null;
   const correct = status === "correct";
   return (
@@ -182,12 +200,31 @@ export function AnswerFeedback({
           </div>
         )}
         <div className="flex-1 text-sm">
-          {!correct && correctAnswer && (
-            <div className="font-medium text-zinc-100 mb-1">
-              {t("correct2", lang)}:{" "}
-              <span className="font-serif text-base text-amber-300">
+          {/* ALWAYS show the correct Russian answer (not just on incorrect).
+              Previously: only shown when incorrect, which meant the user
+              didn't see the Russian word when they got it right. */}
+          {correctAnswer && (
+            <div className="font-medium text-zinc-100 mb-1 flex items-center gap-2 flex-wrap">
+              {!correct && (
+                <span className="text-zinc-400 text-xs">
+                  {t("correct2", lang)}:
+                </span>
+              )}
+              <span className="font-serif text-lg text-amber-300">
                 {correctAnswer}
               </span>
+              <PlayButton
+                text={correctAnswer}
+                size="sm"
+                variant="icon"
+                labelEs="Escuchar"
+                labelEn="Listen"
+              />
+              {correct && (
+                <span className="text-[10px] text-emerald-400/70 italic">
+                  {lang === "es" ? "(reproducido automáticamente)" : "(auto-played)"}
+                </span>
+              )}
             </div>
           )}
           {/* Solo mostrar explicación si los subtítulos están activados */}

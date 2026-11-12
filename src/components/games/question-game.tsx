@@ -45,10 +45,17 @@ function optionGloss(opt: QuestionOption, lang: Lang): string {
 
 // Mapeamos cada sentencia a su "pregunta" ya guardada; pero permitimos
 // distractores del pool global para variedad.
-function makeQuestions(): Question[] {
+function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record<string, number> }): Question[] {
+  // Priorizar oraciones NO practicadas primero, luego por menor número de intentos
+  const sortedSentences = shuffle(SENTENCES).sort((a, b) => {
+    const aSeen = stats.practicedItemIds.includes(a.id);
+    const bSeen = stats.practicedItemIds.includes(b.id);
+    if (aSeen !== bSeen) return aSeen ? 1 : -1;
+    return (stats.itemAttempts[a.id] ?? 0) - (stats.itemAttempts[b.id] ?? 0);
+  });
   const qs: Question[] = [];
   const used = new Set<string>();
-  for (const s of shuffle(SENTENCES)) {
+  for (const s of sortedSentences) {
     if (used.has(s.id) || qs.length >= TOTAL) continue;
     used.add(s.id);
 
@@ -67,16 +74,17 @@ function makeQuestions(): Question[] {
 }
 
 export function QuestionGame() {
-  const { recordGame } = useSrs();
+  const { recordGame, gameStats, recordGameAttempt } = useSrs();
   const { lang } = useLang();
-  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
+  const questionStats = gameStats["question"] ?? { practicedItemIds: [], itemAttempts: {}, itemCorrect: {} };
+  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions(questionStats));
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
   const restart = () => {
-    setQuestions(makeQuestions());
+    setQuestions(makeQuestions(questionStats));
     setIdx(0);
     setSelected(null);
     setScore(0);
@@ -86,7 +94,11 @@ export function QuestionGame() {
   const submit = (opt: string) => {
     if (selected) return;
     setSelected(opt);
-    if (opt === questions[idx].correct) setScore((s) => s + 1);
+    const q = questions[idx];
+    const isCorrect = opt === q.correct;
+    if (isCorrect) setScore((s) => s + 1);
+    // Track this sentence as practiced
+    recordGameAttempt("question", q.sentence.id, isCorrect);
   };
 
   const next = () => {

@@ -19,13 +19,22 @@ interface Question {
 
 const TOTAL = 10;
 
-function makeQuestions(): Question[] {
+function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record<string, number> }): Question[] {
+  // Priorizar pares aspectuales NO practicados primero, luego por menor número de intentos
+  const sortedPairs = shuffle(ASPECT_PAIRS).sort((a, b) => {
+    const aSeen = stats.practicedItemIds.includes(a.nsv);
+    const bSeen = stats.practicedItemIds.includes(b.nsv);
+    if (aSeen !== bSeen) return aSeen ? 1 : -1;
+    return (stats.itemAttempts[a.nsv] ?? 0) - (stats.itemAttempts[b.nsv] ?? 0);
+  });
   const qs: Question[] = [];
   const used = new Set<string>();
+  let pairIdx = 0;
   let attempts = 0;
   while (qs.length < TOTAL && attempts < 200) {
     attempts++;
-    const pair = ASPECT_PAIRS[Math.floor(Math.random() * ASPECT_PAIRS.length)];
+    const pair = sortedPairs[pairIdx % sortedPairs.length];
+    pairIdx++;
     const askSv = Math.random() > 0.5;
     const key = `${pair.nsv}-${askSv}`;
     if (used.has(key)) continue;
@@ -49,16 +58,17 @@ function makeQuestions(): Question[] {
 }
 
 export function AspectGame() {
-  const { recordGame } = useSrs();
+  const { recordGame, gameStats, recordGameAttempt } = useSrs();
   const { lang } = useLang();
-  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
+  const aspectStats = gameStats["aspect"] ?? { practicedItemIds: [], itemAttempts: {}, itemCorrect: {} };
+  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions(aspectStats));
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
   const restart = () => {
-    setQuestions(makeQuestions());
+    setQuestions(makeQuestions(aspectStats));
     setIdx(0);
     setSelected(null);
     setScore(0);
@@ -68,7 +78,11 @@ export function AspectGame() {
   const submit = (opt: string) => {
     if (selected) return;
     setSelected(opt);
-    if (opt === questions[idx].correct) setScore((s) => s + 1);
+    const q = questions[idx];
+    const isCorrect = opt === q.correct;
+    if (isCorrect) setScore((s) => s + 1);
+    // Track this aspect pair (keyed by nsv) as practiced
+    recordGameAttempt("aspect", q.pair.nsv, isCorrect);
   };
 
   const next = () => {

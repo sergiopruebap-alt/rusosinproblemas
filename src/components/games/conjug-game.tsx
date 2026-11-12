@@ -36,13 +36,23 @@ function pronounGloss(pronounEs: string, pronounRu: string, lang: "es" | "en"): 
   return PRONOUN_EN[pronounRu] ?? pronounEs;
 }
 
-function makeQuestions(): Question[] {
+function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record<string, number> }): Question[] {
+  // Priorizar conjugaciones NO practicadas primero, luego por menor número de intentos
+  const sortedConjug = shuffle(CONJUGATIONS).sort((a, b) => {
+    const aSeen = stats.practicedItemIds.includes(a.id);
+    const bSeen = stats.practicedItemIds.includes(b.id);
+    if (aSeen !== bSeen) return aSeen ? 1 : -1;
+    return (stats.itemAttempts[a.id] ?? 0) - (stats.itemAttempts[b.id] ?? 0);
+  });
+
   const qs: Question[] = [];
   const seen = new Set<string>();
+  let quizIdx = 0;
   let attempts = 0;
   while (qs.length < TOTAL && attempts < 100) {
     attempts++;
-    const quiz = CONJUGATIONS[Math.floor(Math.random() * CONJUGATIONS.length)];
+    const quiz = sortedConjug[quizIdx % sortedConjug.length];
+    quizIdx++;
     const formIdx = Math.floor(Math.random() * quiz.forms.length);
     const key = `${quiz.id}-${formIdx}`;
     if (seen.has(key)) continue;
@@ -66,16 +76,17 @@ function makeQuestions(): Question[] {
 }
 
 export function ConjugGame() {
-  const { recordGame } = useSrs();
+  const { recordGame, gameStats, recordGameAttempt } = useSrs();
   const { lang } = useLang();
-  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
+  const conjugStats = gameStats["conjug"] ?? { practicedItemIds: [], itemAttempts: {}, itemCorrect: {} };
+  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions(conjugStats));
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
   const restart = () => {
-    setQuestions(makeQuestions());
+    setQuestions(makeQuestions(conjugStats));
     setIdx(0);
     setSelected(null);
     setScore(0);
@@ -85,7 +96,11 @@ export function ConjugGame() {
   const submit = (opt: string) => {
     if (selected) return;
     setSelected(opt);
-    if (opt === questions[idx].correct) setScore((s) => s + 1);
+    const q = questions[idx];
+    const isCorrect = opt === q.correct;
+    if (isCorrect) setScore((s) => s + 1);
+    // Track this conjugation as practiced
+    recordGameAttempt("conjug", q.quiz.id, isCorrect);
   };
 
   const next = () => {

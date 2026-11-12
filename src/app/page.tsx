@@ -26,7 +26,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useSrs } from "@/lib/store";
-import { CASES, FLASHCARDS, VOCAB } from "@/lib/russian-data";
+import { CASES, FLASHCARDS, VOCAB, CONJUGATIONS, FILL_BLANKS, SENTENCES, ASPECT_PAIRS, ORDERING_SENTENCES } from "@/lib/russian-data";
 import { CURRICULUM_MODULES } from "@/lib/curriculum-data";
 import { LEARNING_STAGES } from "@/lib/learning-path-data";
 import { useTheme } from "next-themes";
@@ -117,7 +117,7 @@ export default function RusoApp() {
   const [selectedStageId, setSelectedStageId] = useState<number>(1);
   const [selectedLessonId, setSelectedLessonId] = useState<string>("a1-l1");
   const hydrated = useHydratedStore();
-  const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, exportProgress, importProgress, lessonProgress, memoryGameProgress, spellingStats, cards } = useSrs();
+  const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, exportProgress, importProgress, lessonProgress, memoryGameProgress, spellingStats, cards, gameStats } = useSrs();
   const { theme, setTheme } = useTheme();
   const { lang, toggle } = useLang();
 
@@ -392,25 +392,36 @@ export default function RusoApp() {
                         <div className="space-y-0.5 pl-1">
                           {GAME_ITEMS.map((g) => {
                             const record = hydrated ? gameRecords[g.id.replace("game-", "")] : undefined;
-                            // Fix: gameMax must match the ACTUAL question count per game
-                            // - spelling: use vocab coverage % (special) — 135 words total
-                            // - match: 15 (PER_ROUND=5 × ROUNDS=3)
-                            // - order: 45 (ORDERING_SENTENCES.length)
-                            // - vocab, conjug, fill, case, question, question-form, aspect: 10 each
-                            // - grammar (in this list as "game-spelling" etc): handled per-id
-                            const gameMax =
-                              g.id === "game-spelling" ? 20 :
-                              g.id === "game-match" ? 15 :
-                              g.id === "game-order" ? 45 :  // was incorrectly 10!
-                              10;
-                            // For spelling: show vocab coverage % (X/135) instead of session score
-                            // This is the REAL progress indicator the user wants
-                            const pct =
-                              g.id === "game-spelling"
-                                ? spellingPct
-                                : record && record.best > 0
-                                  ? Math.min(100, (record.best / gameMax) * 100)
-                                  : 0;
+                            // Map game ID → total item count for that game's content
+                            const GAME_TOTALS: Record<string, number> = {
+                              "game-spelling": VOCAB.length,           // 135
+                              "game-vocab": VOCAB.length,               // 135 (uses vocab words)
+                              "game-conjug": CONJUGATIONS.length,       // 30
+                              "game-fill": FILL_BLANKS.length,          // 49
+                              "game-order": ORDERING_SENTENCES.length,  // 45
+                              "game-case": SENTENCES.length,            // 90
+                              "game-question": SENTENCES.length,        // 90
+                              "game-aspect": ASPECT_PAIRS.length,       // 71
+                              "game-match": 15,                         // PER_ROUND * ROUNDS
+                              "game-question-form": 30,                 // question formation count
+                            };
+                            const gameId = g.id.replace("game-", "");
+                            const totalItems = GAME_TOTALS[g.id] ?? 10;
+
+                            // Coverage % = unique items practiced / total items
+                            // For spelling: use spellingStats (dedicated tracker)
+                            // For all others: use gameStats (generic tracker)
+                            const stats = hydrated
+                              ? (g.id === "game-spelling"
+                                ? { practicedItemIds: spellingStats.practicedWordIds }
+                                : (gameStats[gameId] ?? { practicedItemIds: [] }))
+                              : { practicedItemIds: [] };
+                            const practicedCount = stats.practicedItemIds.length;
+                            const coveragePct = totalItems > 0 ? Math.round((practicedCount / totalItems) * 100) : 0;
+
+                            // Show coverage % as the progress circle for ALL games
+                            const pct = coveragePct;
+
                             return (
                               <button
                                 key={g.id}
@@ -424,11 +435,6 @@ export default function RusoApp() {
                               >
                                 <g.icon className="h-3.5 w-3.5" />
                                 <span className="flex-1">{t(g.labelKey, lang)}</span>
-                                {record && record.best > 0 && g.id !== "game-spelling" && (
-                                  <span className="text-xs text-amber-400/80">
-                                    ★{record.best}
-                                  </span>
-                                )}
                                 {pct > 0 && <ProgressCircle percentage={pct} size={20} />}
                               </button>
                             );

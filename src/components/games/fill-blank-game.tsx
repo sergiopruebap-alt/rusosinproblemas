@@ -17,14 +17,22 @@ type Question = FillBlank;
 
 const TOTAL = 10;
 
-function makeQuestions(): Question[] {
-  return shuffle(FILL_BLANKS).slice(0, Math.min(TOTAL, FILL_BLANKS.length));
+function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record<string, number> }): Question[] {
+  // Priorizar items NO practicados primero, luego por menor número de intentos
+  const sorted = shuffle(FILL_BLANKS).sort((a, b) => {
+    const aSeen = stats.practicedItemIds.includes(a.id);
+    const bSeen = stats.practicedItemIds.includes(b.id);
+    if (aSeen !== bSeen) return aSeen ? 1 : -1;
+    return (stats.itemAttempts[a.id] ?? 0) - (stats.itemAttempts[b.id] ?? 0);
+  });
+  return sorted.slice(0, Math.min(TOTAL, FILL_BLANKS.length));
 }
 
 export function FillBlankGame() {
-  const { recordGame, inputMode, setInputMode, recordMistake } = useSrs();
+  const { recordGame, inputMode, setInputMode, recordMistake, gameStats, recordGameAttempt } = useSrs();
   const { lang } = useLang();
-  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions());
+  const fillStats = gameStats["fill"] ?? { practicedItemIds: [], itemAttempts: {}, itemCorrect: {} };
+  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions(fillStats));
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [typedAnswer, setTypedAnswer] = useState("");
@@ -32,7 +40,7 @@ export function FillBlankGame() {
   const [finished, setFinished] = useState(false);
 
   const restart = () => {
-    setQuestions(makeQuestions());
+    setQuestions(makeQuestions(fillStats));
     setIdx(0);
     setSelected(null);
     setTypedAnswer("");
@@ -44,7 +52,8 @@ export function FillBlankGame() {
     if (selected) return;
     setSelected(opt);
     const q = questions[idx];
-    if (opt === q.answer) {
+    const isCorrect = opt === q.answer;
+    if (isCorrect) {
       setScore((s) => s + 1);
     } else {
       recordMistake({
@@ -57,6 +66,8 @@ export function FillBlankGame() {
         caseId: q.caseUsed,
       });
     }
+    // Track this item as practiced
+    recordGameAttempt("fill", q.id, isCorrect);
   };
 
   const submitTyped = () => {
@@ -78,6 +89,8 @@ export function FillBlankGame() {
         caseId: q.caseUsed,
       });
     }
+    // Track this item as practiced
+    recordGameAttempt("fill", q.id, isCorrect);
   };
 
   const next = () => {
