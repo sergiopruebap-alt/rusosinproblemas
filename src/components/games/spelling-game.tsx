@@ -1,15 +1,17 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { PencilLine, Eye, Lightbulb } from "lucide-react";
+import { useState, useMemo, useEffect } from "react";
+import { PencilLine, Eye, Lightbulb, Volume2, Loader2, CheckCircle2, XCircle, ArrowRight, RotateCcw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { VOCAB, VocabWord } from "@/lib/russian-data";
-import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
+import { GameShell, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
 import { useLang, t } from "@/lib/i18n";
 import { pickVocab, categoryLabel, genderLabel } from "@/lib/i18n-data";
 import { CyrillicKeyboard } from "@/components/shared/cyrillic-keyboard";
+import { PlayButton } from "@/components/shared/play-button";
+import { useTTS } from "@/hooks/use-tts";
 import { cn } from "@/lib/utils";
 
 interface Question {
@@ -21,20 +23,32 @@ interface Question {
 
 const TOTAL = 20;
 
-function makeQuestions(cards: Record<string, any>): Question[] {
-  // Priorizar palabras que se han repasado en flashcards (tienen card state)
-  // Ordenar: PRIMERO las palabras que se están aprendiendo en flashcards (reps 1-3)
-  // luego las dominadas (reps >= 4, para reforzar), luego las nuevas (reps 0)
+function makeQuestions(
+  cards: Record<string, any>,
+  practicedWordIds: string[],
+  wordAttempts: Record<string, number>
+): Question[] {
+  // Priorizar palabras NUNCA practicadas primero, para que el usuario vea palabras nuevas
+  // en cada sesión hasta haber pasado por todas las 135.
+  // Dentro de las no practicadas: orden aleatorio.
+  // Dentro de las ya practicadas: las que se han intentado menos veces primero.
   const sorted = [...VOCAB].sort((a, b) => {
+    const aPracticed = practicedWordIds.includes(a.id);
+    const bPracticed = practicedWordIds.includes(b.id);
+    // Priority 1: not-yet-practiced words come first
+    if (aPracticed !== bPracticed) return aPracticed ? 1 : -1;
+    // Priority 2 (within same practiced-state): fewer attempts first
+    const aAttempts = wordAttempts[a.id] ?? 0;
+    const bAttempts = wordAttempts[b.id] ?? 0;
+    if (aAttempts !== bAttempts) return aAttempts - bAttempts;
+    // Priority 3 (legacy): words being learned in flashcards (reps 1-3)
     const aCard = cards[`fc-${a.id}-nom`];
     const bCard = cards[`fc-${b.id}-nom`];
     const aReps = aCard?.reps ?? 0;
     const bReps = bCard?.reps ?? 0;
-    // Priority: words being learned (1-3) > mastered (4+, reinforce) > new (0)
     const aPriority = aReps >= 1 && aReps <= 3 ? 3 : aReps >= 4 ? 2 : 1;
     const bPriority = bReps >= 1 && bReps <= 3 ? 3 : bReps >= 4 ? 2 : 1;
     if (bPriority !== aPriority) return bPriority - aPriority;
-    // Within same priority, prefer higher reps first (more familiar = more ready for writing)
     return bReps - aReps;
   });
 
@@ -43,14 +57,10 @@ function makeQuestions(cards: Record<string, any>): Question[] {
     .map((w) => {
       const card = cards[`fc-${w.id}-nom`];
       const reps = card?.reps ?? 0;
-      // Progressive difficulty matching flashcard recall levels:
-      // reps 0-1: options mode (recognition)
-      // reps 2-3: force typing with letter hints
-      // reps >= 4: force typing WITHOUT letter hints (full mastery)
+      // Progressive difficulty matching flashcard recall levels
       const forceTyping = reps >= 2;
       const hideLetterHints = reps >= 4;
 
-      // Generate options (correct + 3 distractors)
       const distractors = shuffle(
         VOCAB.filter((v) => v.id !== w.id)
           .map((v) => v.nominative)
@@ -67,8 +77,20 @@ function makeQuestions(cards: Record<string, any>): Question[] {
 
 export function SpellingGame() {
   const { lang } = useLang();
-  const { recordGame, recordMistake, inputMode, setInputMode, cards } = useSrs();
-  const [questions, setQuestions] = useState<Question[]>(() => makeQuestions(cards));
+  const {
+    recordGame,
+    recordMistake,
+    inputMode,
+    setInputMode,
+    cards,
+    spellingStats,
+    recordSpellingAttempt,
+  } = useSrs();
+  const { play } = useTTS();
+
+  const [questions, setQuestions] = useState<Question[]>(() =>
+    makeQuestions(cards, spellingStats.practicedWordIds, spellingStats.wordAttempts)
+  );
   const [idx, setIdx] = useState(0);
   const [input, setInput] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
@@ -76,9 +98,10 @@ export function SpellingGame() {
   const [revealed, setRevealed] = useState<number[]>([]);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [autoPlayedAudio, setAutoPlayedAudio] = useState(false);
 
   const restart = () => {
-    setQuestions(makeQuestions(cards));
+    setQuestions(makeQuestions(cards, spellingStats.practicedWordIds, spellingStats.wordAttempts));
     setIdx(0);
     setInput("");
     setSubmitted(false);
@@ -86,13 +109,26 @@ export function SpellingGame() {
     setScore(0);
     setFinished(false);
     setSelected(null);
+    setAutoPlayedAudio(false);
   };
 
   const q = questions[idx];
   const target = q?.word.nominative ?? "";
 
-  // Determine effective mode: if forceTyping (progressive difficulty), use typing
   const effectiveMode: "options" | "typing" = q?.forceTyping ? "typing" : inputMode;
+
+  // Auto-play audio of the Russian word when answered CORRECTLY
+  // (so the user hears the word they just wrote → reinforces listening recognition)
+  useEffect(() => {
+    if (!submitted || !q || autoPlayedAudio) return;
+    const isCorrectNow = effectiveMode === "typing"
+      ? input.trim().toLowerCase() === target.toLowerCase()
+      : selected === target;
+    if (isCorrectNow) {
+      setAutoPlayedAudio(true);
+      play(target);
+    }
+  }, [submitted, q, autoPlayedAudio, effectiveMode, input, selected, target, play]);
 
   const submitTyped = () => {
     if (submitted || !input.trim()) return;
@@ -112,6 +148,8 @@ export function SpellingGame() {
         explanation: `${pickVocab(q.word, lang)} — ${genderLabel(q.word.gender, lang)} · ${categoryLabel(q.word.category, lang)}`,
       });
     }
+    // Track this word as practiced
+    recordSpellingAttempt(q.word.id, isCorrect);
   };
 
   const submitOption = (opt: string) => {
@@ -131,6 +169,8 @@ export function SpellingGame() {
         explanation: `${pickVocab(q.word, lang)} — ${genderLabel(q.word.gender, lang)} · ${categoryLabel(q.word.category, lang)}`,
       });
     }
+    // Track this word as practiced
+    recordSpellingAttempt(q.word.id, isCorrect);
   };
 
   const next = () => {
@@ -143,6 +183,7 @@ export function SpellingGame() {
       setSubmitted(false);
       setRevealed([]);
       setSelected(null);
+      setAutoPlayedAudio(false);
     }
   };
 
@@ -154,7 +195,6 @@ export function SpellingGame() {
     }
   };
 
-  // Show the word with revealed letters as hints (typing mode only)
   const displayWord = target.split("").map((ch, i) => {
     if (revealed.includes(i) || submitted) return ch;
     return "_";
@@ -164,7 +204,16 @@ export function SpellingGame() {
     return <div className="text-center py-12 text-zinc-500">{t("loading", lang)}</div>;
   }
 
+  // Compute vocabulary coverage stats
+  const totalVocab = VOCAB.length;
+  const practicedCount = spellingStats.practicedWordIds.length;
+  const coveragePct = totalVocab > 0 ? Math.round((practicedCount / totalVocab) * 100) : 0;
+  const newWordsThisSession = questions.filter(
+    (qq) => !spellingStats.practicedWordIds.includes(qq.word.id)
+  ).length;
+
   if (finished) {
+    const sessionPct = questions.length > 0 ? Math.round((score / questions.length) * 100) : 0;
     return (
       <GameShell
         gameId="spelling"
@@ -176,12 +225,49 @@ export function SpellingGame() {
         score={score}
         onRestart={restart}
       >
-        <GameResults
-          score={score}
-          total={questions.length}
-          onRestart={restart}
-          feedback={t("spellingFeedback", lang)}
-        />
+        {/* Session result */}
+        <div className="text-center py-6 space-y-3">
+          <div className="text-5xl font-bold text-gradient-amber">
+            {score} <span className="text-zinc-600">/</span> {questions.length}
+          </div>
+          <div className="text-sm text-zinc-500">({sessionPct}% {lang === "es" ? "de aciertos esta sesión" : "correct this session"})</div>
+        </div>
+        {/* Vocab coverage — the REAL progress indicator */}
+        <div className="rounded-lg glass border-white/[0.08] p-4 mb-4">
+          <div className="text-[10px] tracking-label text-zinc-500 mb-2 uppercase">
+            {lang === "es" ? "Vocabulario total practicado" : "Total vocabulary practiced"}
+          </div>
+          <div className="flex items-center justify-between mb-2">
+            <div>
+              <span className="text-2xl font-bold text-emerald-300 font-serif">{practicedCount}</span>
+              <span className="text-zinc-500 text-sm"> / {totalVocab} </span>
+              <span className="text-xs text-zinc-500">{lang === "es" ? "palabras únicas" : "unique words"}</span>
+            </div>
+            <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
+              {coveragePct}% {lang === "es" ? "cubierto" : "covered"}
+            </Badge>
+          </div>
+          <div className="h-2 rounded-full bg-white/[0.06] overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all"
+              style={{ width: `${coveragePct}%` }}
+            />
+          </div>
+          <div className="text-[10px] text-zinc-500 mt-2 leading-relaxed">
+            {coveragePct === 100
+              ? (lang === "es"
+                  ? "¡Has practicado TODAS las palabras! Ahora las estás repitiendo para afianzarlas."
+                  : "You've practiced ALL the words! Now you're cycling through them to reinforce.")
+              : (lang === "es"
+                  ? `Te faltan ${totalVocab - practicedCount} palabras por practicar. En esta sesión practicaste ${newWordsThisSession} palabras nuevas.`
+                  : `${totalVocab - practicedCount} words left to practice. This session you practiced ${newWordsThisSession} new words.`)}
+          </div>
+        </div>
+        <div className="flex justify-center gap-2">
+          <Button onClick={restart} className="btn-amber border-transparent hover:btn-amber">
+            <RotateCcw className="h-4 w-4 mr-1" /> {t("playAgain", lang)}
+          </Button>
+        </div>
       </GameShell>
     );
   }
@@ -204,6 +290,23 @@ export function SpellingGame() {
       onRestart={restart}
     >
       <div className="space-y-4">
+        {/* Vocab coverage mini-header — always visible so user knows real progress */}
+        <div className="rounded-md glass border-white/[0.06] px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+          <span className="text-zinc-500">
+            {lang === "es" ? "Vocabulario cubierto:" : "Vocab coverage:"}
+          </span>
+          <span className="text-emerald-300 font-semibold font-serif">
+            {practicedCount}/{totalVocab}
+          </span>
+          <div className="flex-1 h-1 rounded-full bg-white/[0.06] overflow-hidden max-w-32">
+            <div
+              className="h-full bg-gradient-to-r from-emerald-400 to-teal-500"
+              style={{ width: `${coveragePct}%` }}
+            />
+          </div>
+          <span className="text-zinc-500">{coveragePct}%</span>
+        </div>
+
         {/* Mode toggle inside the game (only if not forceTyping) */}
         {!submitted && !q.forceTyping && (
           <div className="flex justify-end gap-1">
@@ -257,7 +360,7 @@ export function SpellingGame() {
             </div>
 
             {/* Letter hint display (typing mode only, NOT in mastered mode) */}
-            {effectiveMode === "typing" && !q.hideLetterHints && (
+            {effectiveMode === "typing" && !q.hideLetterHints && !submitted && (
               <div className="font-serif text-3xl font-bold tracking-wider mb-4 min-h-[3rem] flex items-center justify-center text-zinc-100">
                 {displayWord}
               </div>
@@ -321,23 +424,81 @@ export function SpellingGame() {
                 })}
               </div>
             )}
-
-            {/* Submitted result display */}
-            {submitted && effectiveMode === "typing" && (
-              <div className="font-serif text-xl mt-2">
-                <span className="text-zinc-500">{lang === "es" ? "Tu respuesta: " : "Your answer: "}</span>
-                <span className={isCorrect ? "text-emerald-400" : "text-rose-400 line-through"}>{input.trim()}</span>
-              </div>
-            )}
           </div>
         </div>
 
-        {/* Actions */}
-        {!submitted ? (
+        {/* CUSTOM FEEDBACK — always shows the Russian word (large) + audio button,
+            whether the answer was correct or incorrect.
+            Replaces the standard AnswerFeedback which only showed the answer on incorrect. */}
+        {submitted && (
+          <div
+            className={cn(
+              "rounded-lg p-4 border backdrop-blur-sm animate-scale-in",
+              isCorrect
+                ? "bg-emerald-500/10 border-emerald-500/30"
+                : "bg-rose-500/10 border-rose-500/30"
+            )}
+          >
+            <div className="flex items-start gap-3">
+              {isCorrect ? (
+                <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-400 shrink-0 mt-0.5">
+                  <CheckCircle2 className="h-5 w-5" />
+                </div>
+              ) : (
+                <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-rose-500/20 text-rose-400 shrink-0 mt-0.5">
+                  <XCircle className="h-5 w-5" />
+                </div>
+              )}
+              <div className="flex-1 min-w-0">
+                {/* The Russian word — ALWAYS shown (large, with audio button) */}
+                <div className="flex items-center gap-2 flex-wrap mb-1">
+                  <span className="font-serif text-2xl text-zinc-50 leading-tight">
+                    {target}
+                  </span>
+                  <PlayButton
+                    text={target}
+                    size="md"
+                    variant="icon"
+                    labelEs="Escuchar palabra rusa"
+                    labelEn="Listen to Russian word"
+                  />
+                  {isCorrect && (
+                    <span className="text-[10px] text-emerald-400/80 italic">
+                      {lang === "es" ? "(reproducción automática al acertar)" : "(auto-played on correct)"}
+                    </span>
+                  )}
+                </div>
+                {/* Translation (smaller, secondary) */}
+                <div className="text-sm text-zinc-400 italic mb-1">
+                  {pickVocab(q.word, lang)} — {genderLabel(q.word.gender, lang)} · {categoryLabel(q.word.category, lang)}
+                </div>
+                {/* If incorrect, also show the user's wrong answer */}
+                {!isCorrect && (
+                  <div className="text-xs text-rose-300/80 mt-1">
+                    {lang === "es" ? "Tu respuesta: " : "Your answer: "}
+                    <span className="font-serif line-through">
+                      {effectiveMode === "typing" ? input.trim() : selected}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="mt-3 flex justify-end">
+              <Button size="sm" onClick={next} className="btn-amber border-transparent hover:btn-amber">
+                {idx + 1 >= questions.length
+                  ? (lang === "es" ? "Ver resultados" : "See results")
+                  : t("continue", lang)}
+                <ArrowRight className="h-3.5 w-3.5 ml-1" />
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {/* Action buttons BEFORE submit (typing mode) */}
+        {!submitted && (
           <div className="flex justify-center gap-2">
             {effectiveMode === "typing" && (
               <>
-                {/* Only show reveal letter button if NOT in mastered mode */}
                 {!q.hideLetterHints && (
                   <Button variant="outline" size="sm" onClick={revealLetter} disabled={revealed.length >= target.length} className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:border-amber-500/30 hover:text-amber-300">
                     <Lightbulb className="h-3.5 w-3.5 mr-1" /> {t("revealLetter", lang)} ({revealed.length}/{target.length})
@@ -349,13 +510,6 @@ export function SpellingGame() {
               </>
             )}
           </div>
-        ) : (
-          <AnswerFeedback
-            status={isCorrect ? "correct" : "incorrect"}
-            correctAnswer={target}
-            explanation={`${pickVocab(q.word, lang)} — ${genderLabel(q.word.gender, lang)} · ${categoryLabel(q.word.category, lang)}`}
-            onNext={next}
-          />
         )}
       </div>
     </GameShell>

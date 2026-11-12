@@ -82,6 +82,15 @@ interface SrsState {
     phase: "menu" | "playing" | "results";
   } | null;
 
+  // ====== SPELLING GAME — tracking de palabras practicadas ======
+  // Permite saber cuántas palabras únicas ha practicado el usuario
+  // (no solo cuántas en esta sesión) y priorizar las NO practicadas.
+  spellingStats: {
+    practicedWordIds: string[];          // unique word IDs ever practiced
+    wordAttempts: Record<string, number>; // wordId -> total times attempted
+    wordCorrect: Record<string, number>;  // wordId -> times answered correctly
+  };
+
   // ====== CURRICULUM / LECCIONES ======
   // Progreso por lección: actividades completadas + nota del mini-examen
   lessonProgress: Record<string, {
@@ -113,6 +122,9 @@ interface SrsState {
   clearMemoryGameProgress: (stageId: number) => void;
   saveGrammarGameProgress: (progress: { modeId: string | null; topicFilter: string | null; questionIds: string[]; currentIdx: number; score: number; phase: "menu" | "playing" | "results" }) => void;
   clearGrammarGameProgress: () => void;
+  // Spelling game — tracking de palabras practicadas
+  recordSpellingAttempt: (wordId: string, correct: boolean) => void;
+  clearSpellingStats: () => void;
   // errores
   recordMistake: (m: Omit<Mistake, "id" | "timestamp" | "reviewed" | "reviewCount">) => void;
   markMistakeReviewed: (id: string, correct: boolean) => void;
@@ -170,6 +182,11 @@ export const useSrs = create<SrsState>()(
       ttsSpeed: 0.9,
       memoryGameProgress: {},
       grammarGameProgress: null,
+      spellingStats: {
+        practicedWordIds: [],
+        wordAttempts: {},
+        wordCorrect: {},
+      },
 
       reviewCard: (id, answer) => {
         const state = get();
@@ -286,6 +303,40 @@ export const useSrs = create<SrsState>()(
       },
       saveGrammarGameProgress: (progress) => set({ grammarGameProgress: progress }),
       clearGrammarGameProgress: () => set({ grammarGameProgress: null }),
+      // Spelling game — track practiced words
+      recordSpellingAttempt: (wordId, correct) => {
+        const state = get();
+        const prev = state.spellingStats;
+        const alreadyPracticed = prev.practicedWordIds.includes(wordId);
+        const newPracticed = alreadyPracticed
+          ? prev.practicedWordIds
+          : [...prev.practicedWordIds, wordId];
+        const newAttempts = {
+          ...prev.wordAttempts,
+          [wordId]: (prev.wordAttempts[wordId] ?? 0) + 1,
+        };
+        const newCorrect = correct
+          ? {
+              ...prev.wordCorrect,
+              [wordId]: (prev.wordCorrect[wordId] ?? 0) + 1,
+            }
+          : prev.wordCorrect;
+        set({
+          spellingStats: {
+            practicedWordIds: newPracticed,
+            wordAttempts: newAttempts,
+            wordCorrect: newCorrect,
+          },
+        });
+      },
+      clearSpellingStats: () =>
+        set({
+          spellingStats: {
+            practicedWordIds: [],
+            wordAttempts: {},
+            wordCorrect: {},
+          },
+        }),
 
       // errores / mistakes
       recordMistake: (m) => {
@@ -402,6 +453,7 @@ export const useSrs = create<SrsState>()(
           ttsSpeed: state.ttsSpeed,
           memoryGameProgress: state.memoryGameProgress,
           grammarGameProgress: state.grammarGameProgress,
+          spellingStats: state.spellingStats,
         };
         return JSON.stringify(data, null, 2);
       },
@@ -425,6 +477,11 @@ export const useSrs = create<SrsState>()(
             ttsSpeed: data.ttsSpeed ?? 0.9,
             memoryGameProgress: data.memoryGameProgress ?? {},
             grammarGameProgress: data.grammarGameProgress ?? null,
+            spellingStats: data.spellingStats ?? {
+              practicedWordIds: [],
+              wordAttempts: {},
+              wordCorrect: {},
+            },
           });
           return true;
         } catch {
@@ -449,6 +506,11 @@ export const useSrs = create<SrsState>()(
           ttsSpeed: 0.9,
           memoryGameProgress: {},
           grammarGameProgress: null,
+          spellingStats: {
+            practicedWordIds: [],
+            wordAttempts: {},
+            wordCorrect: {},
+          },
         });
       },
     }),
