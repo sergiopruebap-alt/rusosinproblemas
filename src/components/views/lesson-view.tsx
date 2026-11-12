@@ -92,10 +92,17 @@ export function LessonView({ lessonId, onExit, onNavigate, onNextLesson }: Props
 
   const launchActivity = (activityId: string) => {
     if (!lesson) return;
-    // Mark as completed immediately when launched (will be properly tracked in dedicated views later)
-    completeLessonActivity(lesson.id, activityId);
+    // IMPORTANT: Do NOT mark the activity as complete here.
+    // The user explicitly decides when to mark an activity as done
+    // via the "Marcar como completado" button. This prevents the bug
+    // where launching an activity (and then leaving mid-way) marked
+    // it as completed when it wasn't.
+    //
+    // The mini-exam ("exam" activity) is the only exception: it's
+    // marked complete via setLessonExamScore when the user passes
+    // the exam with >=80%.
 
-    // Navigate to appropriate view
+    // Navigate to appropriate view (no marking)
     switch (activityId) {
       case "theory": {
         const ref = lesson.theoryRef;
@@ -108,7 +115,7 @@ export function LessonView({ lessonId, onExit, onNavigate, onNextLesson }: Props
         } else if (ref.kind === "memory-stage") {
           onNavigate("memory-game", { stageId: ref.stageId });
         } else if (ref.kind === "exam-simulation") {
-          // No theory to study for exam simulation — mark as done
+          // No theory to study for exam simulation — just stay on lesson view
         }
         break;
       }
@@ -132,6 +139,15 @@ export function LessonView({ lessonId, onExit, onNavigate, onNextLesson }: Props
         if (examUnlocked) setExamMode(true);
         break;
     }
+  };
+
+  // Explicit "mark as done" — called when the user clicks the
+  // "Marcar como completado" button on an activity card.
+  // This is the ONLY way pre-exam activities get marked complete
+  // (the exam itself is marked complete via setLessonExamScore on pass).
+  const markActivityDone = (activityId: string) => {
+    if (!lesson) return;
+    completeLessonActivity(lesson.id, activityId);
   };
 
   // ---------- EXAM MODE: render the mini-exam ----------
@@ -282,8 +298,8 @@ export function LessonView({ lessonId, onExit, onNavigate, onNextLesson }: Props
                     </p>
                   </div>
 
-                  {/* Action button */}
-                  <div className="shrink-0">
+                  {/* Action buttons: separate "Empezar" (launch) from "Marcar como completado" (mark done) */}
+                  <div className="shrink-0 flex flex-col items-end gap-1">
                     {isDone ? (
                       <span className="text-[10px] text-emerald-400 inline-flex items-center gap-1">
                         <CheckCircle2 className="h-3 w-3" />
@@ -295,27 +311,42 @@ export function LessonView({ lessonId, onExit, onNavigate, onNextLesson }: Props
                         {lang === "es" ? "Bloqueado" : "Locked"}
                       </span>
                     ) : (
-                      <Button
-                        size="sm"
-                        onClick={() => launchActivity(activity.id)}
-                        className={cn(
-                          isExam
-                            ? "bg-rose-500/20 border border-rose-500/40 text-rose-200 hover:bg-rose-500/30"
-                            : "btn-amber border-transparent hover:btn-amber"
+                      <>
+                        {/* Launch button — opens the activity view WITHOUT marking it as done */}
+                        <Button
+                          size="sm"
+                          onClick={() => launchActivity(activity.id)}
+                          className={cn(
+                            isExam
+                              ? "bg-rose-500/20 border border-rose-500/40 text-rose-200 hover:bg-rose-500/30"
+                              : "btn-amber border-transparent hover:btn-amber"
+                          )}
+                        >
+                          {isExam ? (
+                            <>
+                              <Target className="h-3.5 w-3.5 mr-1" />
+                              {lang === "es" ? "Empezar examen" : "Start exam"}
+                            </>
+                          ) : (
+                            <>
+                              <PlayCircle className="h-3.5 w-3.5 mr-1" />
+                              {lang === "es" ? "Abrir" : "Open"}
+                            </>
+                          )}
+                        </Button>
+                        {/* Mark-as-done button — only for non-exam activities.
+                            The exam auto-marks itself when the user passes it (≥80%). */}
+                        {!isExam && (
+                          <button
+                            onClick={() => markActivityDone(activity.id)}
+                            className="text-[10px] text-zinc-500 hover:text-emerald-300 transition-colors inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-transparent hover:border-emerald-500/30 hover:bg-emerald-500/[0.06]"
+                            title={lang === "es" ? "Marcar esta actividad como completada cuando la hayas terminado" : "Mark this activity as completed once you've finished it"}
+                          >
+                            <CheckCircle2 className="h-3 w-3" />
+                            {lang === "es" ? "Marcar hecho" : "Mark done"}
+                          </button>
                         )}
-                      >
-                        {isExam ? (
-                          <>
-                            <Target className="h-3.5 w-3.5 mr-1" />
-                            {lang === "es" ? "Empezar examen" : "Start exam"}
-                          </>
-                        ) : (
-                          <>
-                            <PlayCircle className="h-3.5 w-3.5 mr-1" />
-                            {lang === "es" ? "Empezar" : "Start"}
-                          </>
-                        )}
-                      </Button>
+                      </>
                     )}
                   </div>
                 </div>
