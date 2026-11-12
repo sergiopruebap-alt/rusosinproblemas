@@ -1,16 +1,61 @@
 "use client";
 
 import { useState } from "react";
-import { Layers } from "lucide-react";
+import { Layers, ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { VOCAB, CASES, CaseId } from "@/lib/russian-data";
 import { HighlightEnding } from "@/components/shared/highlight";
 import { PlayButton } from "@/components/shared/play-button";
-import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
+import { GameShell, GameResults, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
 import { useLang, t } from "@/lib/i18n";
 import { pickVocab, pickCase, caseName, caseShort, genderLabel, categoryLabel } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
+
+// Template sentences per case — show the DECLINED WORD in context.
+// These use the specific word being tested, not just generic examples.
+function caseTemplate(
+  caseId: CaseId,
+  declined: string,
+  translation: string,
+  lang: "es" | "en"
+): { ru: string; lang: string } {
+  const templates: Record<CaseId, { ru: string; es: string; en: string }> = {
+    genitive: {
+      ru: `У меня нет ${declined}.`,
+      es: `No tengo ${translation}.`,
+      en: `I don't have ${translation}.`,
+    },
+    dative: {
+      ru: `Я звоню ${declined}.`,
+      es: `Llamo a ${translation}.`,
+      en: `I call ${translation}.`,
+    },
+    accusative: {
+      ru: `Я вижу ${declined}.`,
+      es: `Veo ${translation}.`,
+      en: `I see ${translation}.`,
+    },
+    instrumental: {
+      ru: `Я горжусь ${declined}.`,
+      es: `Me enorgullezco de ${translation}.`,
+      en: `I'm proud of ${translation}.`,
+    },
+    prepositional: {
+      ru: `Я думаю о ${declined}.`,
+      es: `Pienso en ${translation}.`,
+      en: `I think about ${translation}.`,
+    },
+    nominative: {
+      ru: `${declined} — это интересно.`,
+      es: `${translation} es interesante.`,
+      en: `${translation} is interesting.`,
+    },
+  };
+  const tpl = templates[caseId];
+  return { ru: tpl.ru, lang: lang === "es" ? tpl.es : tpl.en };
+}
 
 interface Question {
   wordId: string;
@@ -222,16 +267,117 @@ export function VocabGame() {
           })}
         </div>
 
-        <AnswerFeedback
-          status={status}
-          correctAnswer={q.correct}
-          explanation={
-            lang === "es"
-              ? `«${q.word.nominative}» (${pickVocab(q.word, lang)}) en ${caseName(caso, lang)} = ${q.correct}. ${caseShort(caso, lang)}.`
-              : `«${q.word.nominative}» (${pickVocab(q.word, lang)}) in ${caseName(caso, lang)} = ${q.correct}. ${caseShort(caso, lang)}.`
-          }
-          onNext={next}
-        />
+        {/* CUSTOM FEEDBACK — shows correct answer with audio,
+            PLUS a template sentence using the declined word in context,
+            PLUS a textbook example sentence from the case theory. */}
+        {selected && (
+          <div
+            className={cn(
+              "rounded-lg p-4 border backdrop-blur-sm animate-scale-in",
+              status === "correct"
+                ? "bg-emerald-500/10 border-emerald-500/30"
+                : "bg-rose-500/10 border-rose-500/30"
+            )}
+          >
+            <div className="flex items-start gap-3 mb-3">
+              {status === "correct" ? (
+                <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
+              ) : (
+                <XCircle className="h-5 w-5 text-rose-400 shrink-0 mt-0.5" />
+              )}
+              <div className="flex-1">
+                {/* Correct answer (always shown) */}
+                <div className="flex items-center gap-2 flex-wrap mb-1">
+                  {status !== "correct" && (
+                    <span className="text-zinc-400 text-xs">
+                      {t("correct2", lang)}:
+                    </span>
+                  )}
+                  <span className="font-serif text-lg text-amber-300">
+                    {q.correct}
+                  </span>
+                  <PlayButton
+                    text={q.correct}
+                    size="sm"
+                    variant="icon"
+                    labelEs="Escuchar"
+                    labelEn="Listen"
+                  />
+                  {status === "correct" && (
+                    <span className="text-[10px] text-emerald-400/70 italic">
+                      (auto-played)
+                    </span>
+                  )}
+                </div>
+                {/* Summary */}
+                <div className="text-xs text-zinc-400 mb-3">
+                  «{q.word.nominative}» ({pickVocab(q.word, lang)}) {lang === "es" ? "en" : "in"} {caseName(caso, lang)} = {q.correct}. {caseShort(caso, lang)}.
+                </div>
+              </div>
+            </div>
+
+            {/* Example sentence using the declined word in context */}
+            <div className="rounded-md bg-amber-500/[0.06] border-l-2 border-amber-500/40 p-2 mb-2">
+              <div className="text-[10px] font-semibold text-amber-400 mb-1 uppercase tracking-wide">
+                {lang === "es" ? "📝 Ejemplo con esta palabra" : "📝 Example with this word"}
+              </div>
+              <div className="flex items-start gap-1.5">
+                <PlayButton
+                  text={caseTemplate(q.caseId, q.correct, pickVocab(q.word, lang), lang).ru}
+                  size="sm"
+                  variant="icon"
+                  className="mt-0.5"
+                  labelEs="Escuchar ejemplo"
+                  labelEn="Listen to example"
+                />
+                <div className="flex-1 min-w-0">
+                  <div className="font-serif text-sm text-zinc-100">
+                    {caseTemplate(q.caseId, q.correct, pickVocab(q.word, lang), lang).ru}
+                  </div>
+                  <div className="text-xs text-zinc-500 italic">
+                    {caseTemplate(q.caseId, q.correct, pickVocab(q.word, lang), lang).lang}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Textbook example sentence from the case theory */}
+            {pickedCase.exampleSentences.length > 0 && (
+              <div className="rounded-md bg-sky-500/[0.06] border-l-2 border-sky-500/40 p-2 mb-2">
+                <div className="text-[10px] font-semibold text-sky-400 mb-1 uppercase tracking-wide">
+                  {lang === "es" ? "📖 Ejemplo del libro" : "📖 Textbook example"}
+                </div>
+                <div className="flex items-start gap-1.5">
+                  <PlayButton
+                    text={pickedCase.exampleSentences[0].ru}
+                    size="sm"
+                    variant="icon"
+                    className="mt-0.5"
+                    labelEs="Escuchar ejemplo del libro"
+                    labelEn="Listen to textbook example"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div className="font-serif text-sm text-zinc-100">
+                      {pickedCase.exampleSentences[0].ru}
+                    </div>
+                    <div className="text-xs text-zinc-500 italic">
+                      {pickedCase.exampleSentences[0].lang}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="mt-3 flex justify-end">
+              <Button size="sm" onClick={next} className="btn-amber border-transparent hover:btn-amber">
+                {idx + 1 >= questions.length
+                  ? (lang === "es" ? "Ver resultados" : "See results")
+                  : t("continue", lang)}
+                <ArrowRight className="h-3.5 w-3.5 ml-1" />
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
     </GameShell>
   );
