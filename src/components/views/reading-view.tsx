@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { READING_TEXTS } from "@/lib/russian-data";
 import { useLang, t } from "@/lib/i18n";
 import { pickReading } from "@/lib/i18n-data";
+import { PlayButton } from "@/components/shared/play-button";
 import { cn } from "@/lib/utils";
 
 export function ReadingView() {
@@ -94,15 +95,26 @@ export function ReadingView() {
           {/* Frases */}
           <div className="space-y-3">
             {ruSentences.map((ru, i) => (
-              <div key={i} className="border-l-2 border-white/[0.12] pl-4 py-1">
-                <p className="font-serif text-lg text-zinc-100 leading-relaxed">
-                  {ru}
-                </p>
-                {showTranslation && langSentences[i] && (
-                  <p className="text-sm text-zinc-400 italic mt-1">
-                    {langSentences[i]}
+              <div key={i} className="border-l-2 border-white/[0.12] pl-4 py-1 flex items-start gap-2">
+                {/* Play button for this sentence */}
+                <PlayButton
+                  text={ru}
+                  size="md"
+                  variant="icon"
+                  className="mt-0.5"
+                  labelEs="Escuchar esta frase"
+                  labelEn="Listen to this sentence"
+                />
+                <div className="flex-1 min-w-0">
+                  <p className="font-serif text-lg text-zinc-100 leading-relaxed">
+                    {ru}
                   </p>
-                )}
+                  {showTranslation && langSentences[i] && (
+                    <p className="text-sm text-zinc-400 italic mt-1">
+                      {langSentences[i]}
+                    </p>
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -119,10 +131,19 @@ export function ReadingView() {
                     key={v.ru}
                     className="flex items-center justify-between rounded-md border border-white/[0.08] bg-white/[0.03] px-3 py-2"
                   >
-                    <span className="font-serif text-base text-zinc-100">
-                      {v.ru}
-                    </span>
-                    <span className="text-xs text-zinc-500">{v.lang}</span>
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <PlayButton
+                        text={v.ru}
+                        size="sm"
+                        variant="icon"
+                        labelEs="Escuchar palabra"
+                        labelEn="Listen to word"
+                      />
+                      <span className="font-serif text-base text-zinc-100 truncate">
+                        {v.ru}
+                      </span>
+                    </div>
+                    <span className="text-xs text-zinc-500 shrink-0">{v.lang}</span>
                   </div>
                 ))}
               </div>

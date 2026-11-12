@@ -17,6 +17,7 @@ import { caseName } from "@/lib/i18n-data";
 import { shuffle } from "@/components/games/_shared";
 import { cn } from "@/lib/utils";
 import { CyrillicKeyboard } from "@/components/shared/cyrillic-keyboard";
+import { PlayButton } from "@/components/shared/play-button";
 
 export function ExercisesView() {
   const { lang } = useLang();
@@ -215,7 +216,16 @@ export function ExercisesView() {
       {/* Exercise */}
       <div className="rounded-lg border border-white/[0.08] p-5 glass glow-soft">
         <div className="text-center py-2">
-          <div className="text-xs text-zinc-500 mb-2">{t("fillBlank2", lang)}</div>
+          <div className="text-xs text-zinc-500 mb-2 flex items-center justify-center gap-2">
+            <span>{t("fillBlank2", lang)}</span>
+            <PlayButton
+              text={q.sentence.replace(/___/g, q.nominative)}
+              size="sm"
+              variant="icon"
+              labelEs="Escuchar frase"
+              labelEn="Listen to sentence"
+            />
+          </div>
           <div className="font-serif text-xl text-zinc-100 leading-relaxed mb-4 min-h-[3rem] flex items-center justify-center">
             {q.sentence.split("___").map((part, i, arr) => (
               <span key={i}>

@@ -26,6 +26,7 @@ import { FLASHCARDS, CASES, Flashcard, SENTENCES, VOCAB, ASPECT_PAIRS } from "@/
 import { useSrs, ReviewAnswer } from "@/lib/store";
 import { HighlightText } from "@/components/shared/highlight";
 import { CyrillicKeyboard } from "@/components/shared/cyrillic-keyboard";
+import { PlayButton } from "@/components/shared/play-button";
 import { useLang, t } from "@/lib/i18n";
 import { pickSentence, pickVocab, pickAspect, CASES_EN } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
@@ -422,8 +423,15 @@ export function FlashcardsView() {
                 <div className="flex justify-center">
                   <TypeBadge type={current.type} />
                 </div>
-                <div className="font-serif text-4xl md:text-6xl font-bold text-gradient-light break-words">
+                <div className="font-serif text-4xl md:text-6xl font-bold text-gradient-light break-words flex items-center justify-center gap-3 flex-wrap">
                   {current.front}
+                  <PlayButton
+                    text={current.front}
+                    size="md"
+                    variant="icon"
+                    labelEs="Escuchar pronunciación"
+                    labelEn="Listen to pronunciation"
+                  />
                 </div>
                 {current.hint && (
                   <div className="text-sm text-zinc-500 italic">
@@ -450,8 +458,15 @@ export function FlashcardsView() {
               </div>
             ) : (
               <div className="space-y-4 animate-fade-in">
-                <div className="font-serif text-xl md:text-2xl text-zinc-500">
+                <div className="font-serif text-xl md:text-2xl text-zinc-500 flex items-center justify-center gap-2 flex-wrap">
                   {current.front}
+                  <PlayButton
+                    text={current.front}
+                    size="sm"
+                    variant="icon"
+                    labelEs="Escuchar"
+                    labelEn="Listen"
+                  />
                 </div>
                 <div className="divider-gradient my-2 mx-auto w-12" />
                 <div className="text-2xl md:text-3xl font-medium text-gradient-amber">

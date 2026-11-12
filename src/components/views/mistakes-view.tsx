@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useSrs, Mistake } from "@/lib/store";
 import { useLang, t } from "@/lib/i18n";
+import { PlayButton } from "@/components/shared/play-button";
 import { cn } from "@/lib/utils";
 
 export function MistakesView() {
@@ -258,7 +259,16 @@ export function MistakesView() {
                   </div>
                   <div>
                     <div className="text-xs text-zinc-500 mb-0.5">{t("correctAnswer2", lang)}:</div>
-                    <div className="font-serif text-emerald-400">{m.correctAnswer}</div>
+                    <div className="font-serif text-emerald-400 flex items-center gap-1.5">
+                      <PlayButton
+                        text={m.correctAnswer}
+                        size="sm"
+                        variant="icon"
+                        labelEs="Escuchar respuesta correcta"
+                        labelEn="Listen to correct answer"
+                      />
+                      <span>{m.correctAnswer}</span>
+                    </div>
                   </div>
                 </div>
                 {m.explanation && (

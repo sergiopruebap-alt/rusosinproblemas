@@ -34,6 +34,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CASES, CaseId } from "@/lib/russian-data";
 import { HighlightText, HighlightEnding } from "@/components/shared/highlight";
+import { PlayButton } from "@/components/shared/play-button";
 import { useLang, t } from "@/lib/i18n";
 import { pickCase } from "@/lib/i18n-data";
 import { cn } from "@/lib/utils";
@@ -159,8 +160,18 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
                         {u.explanation}
                       </p>
                       <div className="rounded-lg glass-strong border-l-2 border-amber-500/50 p-3">
-                        <div className="font-serif text-lg text-zinc-50">
-                          <HighlightText text={u.example.ru} highlight={u.example.highlight} />
+                        <div className="font-serif text-lg text-zinc-50 flex items-start gap-2">
+                          <PlayButton
+                            text={u.example.ru}
+                            size="sm"
+                            variant="icon"
+                            className="mt-1"
+                            labelEs="Escuchar ejemplo"
+                            labelEn="Listen to example"
+                          />
+                          <span className="flex-1">
+                            <HighlightText text={u.example.ru} highlight={u.example.highlight} />
+                          </span>
                         </div>
                         <div className="text-sm text-zinc-400 italic mt-1">
                           {u.example.lang}
@@ -406,13 +417,23 @@ export function TheoryView({ caseId, onSelectCase }: Props) {
               {loc.exampleSentences.map((s, i) => (
                 <div
                   key={i}
-                  className="rounded-lg glass border-white/[0.08] p-3 lift-on-hover"
+                  className="rounded-lg glass border-white/[0.08] p-3 lift-on-hover flex items-start gap-2"
                 >
-                  <div className="font-serif text-lg text-zinc-100">
-                    <HighlightText text={s.ru} highlight={s.highlight} />
-                  </div>
-                  <div className="text-sm text-zinc-400 italic mt-1">
-                    {s.lang}
+                  <PlayButton
+                    text={s.ru}
+                    size="sm"
+                    variant="icon"
+                    className="mt-1"
+                    labelEs="Escuchar ejemplo"
+                    labelEn="Listen to example"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div className="font-serif text-lg text-zinc-100">
+                      <HighlightText text={s.ru} highlight={s.highlight} />
+                    </div>
+                    <div className="text-sm text-zinc-400 italic mt-1">
+                      {s.lang}
+                    </div>
                   </div>
                 </div>
               ))}

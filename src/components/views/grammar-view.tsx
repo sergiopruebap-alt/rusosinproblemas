@@ -36,6 +36,7 @@ import {
 import { GRAMMAR_SECTIONS } from "@/lib/russian-data";
 import { useLang } from "@/lib/i18n";
 import { pickGrammar } from "@/lib/i18n-data";
+import { PlayButton } from "@/components/shared/play-button";
 import { cn } from "@/lib/utils";
 
 // Map of icon name -> component
@@ -479,13 +480,23 @@ export function GrammarView({ onLaunchExam }: { onLaunchExam?: () => void } = {}
                     {block.examples.map((ex, i) => (
                       <div
                         key={i}
-                        className="rounded-lg glass-strong border-l-2 border-amber-500/50 p-3"
+                        className="rounded-lg glass-strong border-l-2 border-amber-500/50 p-3 flex items-start gap-2"
                       >
-                        <div className="font-serif text-base text-zinc-50 leading-snug">
-                          {ex.ru}
-                        </div>
-                        <div className="text-sm text-zinc-400 italic mt-1">
-                          {ex.lang}
+                        <PlayButton
+                          text={ex.ru}
+                          size="sm"
+                          variant="icon"
+                          className="mt-0.5"
+                          labelEs="Escuchar ejemplo"
+                          labelEn="Listen to example"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <div className="font-serif text-base text-zinc-50 leading-snug">
+                            {ex.ru}
+                          </div>
+                          <div className="text-sm text-zinc-400 italic mt-1">
+                            {ex.lang}
+                          </div>
                         </div>
                       </div>
                     ))}

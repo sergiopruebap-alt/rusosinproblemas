@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/table";
 import { ASPECT_PAIRS, ASPECT_THEORY } from "@/lib/russian-data";
 import { HighlightText } from "@/components/shared/highlight";
+import { PlayButton } from "@/components/shared/play-button";
 import { useLang, t } from "@/lib/i18n";
 import { pickAspect } from "@/lib/i18n-data";
 
@@ -190,8 +191,16 @@ export function AspectsView() {
                       <div className="text-[11px] font-semibold text-amber-400 mb-0.5 uppercase tracking-wide">
                         {lang === "es" ? "Ejemplo НСВ:" : "Example НСВ:"}
                       </div>
-                      <div className="font-serif text-sm text-zinc-100">
-                        {p.exampleNsv.ru}
+                      <div className="font-serif text-sm text-zinc-100 flex items-start gap-1.5">
+                        <PlayButton
+                          text={p.exampleNsv.ru}
+                          size="sm"
+                          variant="icon"
+                          className="mt-0.5"
+                          labelEs="Escuchar НСВ"
+                          labelEn="Listen to НСВ"
+                        />
+                        <span className="flex-1">{p.exampleNsv.ru}</span>
                       </div>
                       <div className="text-xs text-zinc-400 italic mt-1">
                         {loc.exampleNsv}
@@ -233,8 +242,16 @@ export function AspectsView() {
                       <div className="text-[11px] font-semibold text-rose-400 mb-0.5 uppercase tracking-wide">
                         {lang === "es" ? "Ejemplo СВ:" : "Example СВ:"}
                       </div>
-                      <div className="font-serif text-sm text-zinc-100">
-                        {p.exampleSv.ru}
+                      <div className="font-serif text-sm text-zinc-100 flex items-start gap-1.5">
+                        <PlayButton
+                          text={p.exampleSv.ru}
+                          size="sm"
+                          variant="icon"
+                          className="mt-0.5"
+                          labelEs="Escuchar СВ"
+                          labelEn="Listen to СВ"
+                        />
+                        <span className="flex-1">{p.exampleSv.ru}</span>
                       </div>
                       <div className="text-xs text-zinc-400 italic mt-1">
                         {loc.exampleSv}
