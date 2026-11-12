@@ -129,18 +129,44 @@ function typeIcon(type: ExamQuestionType) {
 
 export function GrammarGame() {
   const { lang } = useLang();
-  const { recordGame, recordMistake, showTranslations } = useSrs();
-  const [mode, setMode] = useState<Mode>("menu");
-  const [modeId, setModeId] = useState<string | null>(null);
-  const [topicFilter, setTopicFilter] = useState<string | null>(null);
-  const [questions, setQuestions] = useState<ExamQuestion[]>([]);
-  const [currentIdx, setCurrentIdx] = useState(0);
-  const [score, setScore] = useState(0);
+  const { recordGame, recordMistake, showTranslations, grammarGameProgress, saveGrammarGameProgress, clearGrammarGameProgress } = useSrs();
+
+  // Restore persisted session on mount (if any)
+  // We store the question IDs (not the full objects) so we can re-fetch them.
+  const restored = grammarGameProgress;
+  const restoredQuestions = restored && restored.questionIds.length > 0
+    ? restored.questionIds
+        .map((id) => EXAM_QUESTIONS.find((q) => q.id === id))
+        .filter(Boolean) as ExamQuestion[]
+    : [];
+
+  const [mode, setMode] = useState<Mode>(restored?.phase === "playing" || restored?.phase === "results" ? restored.phase : "menu");
+  const [modeId, setModeId] = useState<string | null>(restored?.modeId ?? null);
+  const [topicFilter, setTopicFilter] = useState<string | null>(restored?.topicFilter ?? null);
+  const [questions, setQuestions] = useState<ExamQuestion[]>(restoredQuestions);
+  const [currentIdx, setCurrentIdx] = useState(restored?.currentIdx ?? 0);
+  const [score, setScore] = useState(restored?.score ?? 0);
   const [userInput, setUserInput] = useState("");
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   const [showHint, setShowHint] = useState(false);
+
+  // Persist progress to store on every state change so the user can navigate
+  // away and come back without losing their place.
+  useEffect(() => {
+    // Only save when in playing or results phase (not menu)
+    if (mode === "playing" || mode === "results") {
+      saveGrammarGameProgress({
+        modeId,
+        topicFilter,
+        questionIds: questions.map((q) => q.id),
+        currentIdx,
+        score,
+        phase: mode,
+      });
+    }
+  }, [mode, modeId, topicFilter, questions, currentIdx, score, saveGrammarGameProgress]);
 
   // Pick questions when starting
   const startGame = (m: ModeDef, topicId?: string) => {
@@ -165,6 +191,8 @@ export function GrammarGame() {
   };
 
   const backToMenu = () => {
+    // Clear persisted session — going back to menu means starting fresh next time
+    clearGrammarGameProgress();
     setMode("menu");
     setQuestions([]);
     setUserInput("");

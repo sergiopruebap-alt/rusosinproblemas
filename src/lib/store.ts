@@ -61,6 +61,27 @@ interface SrsState {
   // velocidad TTS seleccionada por el usuario (default 0.9 — lento para aprendizaje)
   ttsSpeed: number;
 
+  // ====== SESIONES DE JUEGO PERSISTENTES ======
+  // Permite al usuario navegar a otra sección sin perder el progreso
+  // del juego que tenía en curso. Al volver, se restaura exactamente donde lo dejó.
+  // memoryGameProgress: keyed by stageId
+  memoryGameProgress: Record<number, {
+    phraseIdx: number;
+    phaseIdx: number;
+    score: number;
+    attempts: number;
+    done: boolean;
+  }>;
+  // grammarGameProgress: single session (the user only plays one at a time)
+  grammarGameProgress: {
+    modeId: string | null;
+    topicFilter: string | null;
+    questionIds: string[];  // ordered list of question IDs being answered
+    currentIdx: number;
+    score: number;
+    phase: "menu" | "playing" | "results";
+  } | null;
+
   // ====== CURRICULUM / LECCIONES ======
   // Progreso por lección: actividades completadas + nota del mini-examen
   lessonProgress: Record<string, {
@@ -87,6 +108,11 @@ interface SrsState {
   // TTS voz y velocidad
   setTtsVoice: (v: string) => void;
   setTtsSpeed: (s: number) => void;
+  // Sesiones persistentes de juegos
+  saveMemoryGameProgress: (stageId: number, progress: { phraseIdx: number; phaseIdx: number; score: number; attempts: number; done: boolean }) => void;
+  clearMemoryGameProgress: (stageId: number) => void;
+  saveGrammarGameProgress: (progress: { modeId: string | null; topicFilter: string | null; questionIds: string[]; currentIdx: number; score: number; phase: "menu" | "playing" | "results" }) => void;
+  clearGrammarGameProgress: () => void;
   // errores
   recordMistake: (m: Omit<Mistake, "id" | "timestamp" | "reviewed" | "reviewCount">) => void;
   markMistakeReviewed: (id: string, correct: boolean) => void;
@@ -142,6 +168,8 @@ export const useSrs = create<SrsState>()(
       lessonProgress: {},
       ttsVoice: "google",
       ttsSpeed: 0.9,
+      memoryGameProgress: {},
+      grammarGameProgress: null,
 
       reviewCard: (id, answer) => {
         const state = get();
@@ -240,6 +268,24 @@ export const useSrs = create<SrsState>()(
       // TTS settings
       setTtsVoice: (v) => set({ ttsVoice: v }),
       setTtsSpeed: (s) => set({ ttsSpeed: Math.max(0.1, Math.min(3.0, s)) }),
+      // Persistent game sessions
+      saveMemoryGameProgress: (stageId, progress) => {
+        const state = get();
+        set({
+          memoryGameProgress: {
+            ...state.memoryGameProgress,
+            [stageId]: progress,
+          },
+        });
+      },
+      clearMemoryGameProgress: (stageId) => {
+        const state = get();
+        const next = { ...state.memoryGameProgress };
+        delete next[stageId];
+        set({ memoryGameProgress: next });
+      },
+      saveGrammarGameProgress: (progress) => set({ grammarGameProgress: progress }),
+      clearGrammarGameProgress: () => set({ grammarGameProgress: null }),
 
       // errores / mistakes
       recordMistake: (m) => {
@@ -354,6 +400,8 @@ export const useSrs = create<SrsState>()(
           inputMode: state.inputMode,
           ttsVoice: state.ttsVoice,
           ttsSpeed: state.ttsSpeed,
+          memoryGameProgress: state.memoryGameProgress,
+          grammarGameProgress: state.grammarGameProgress,
         };
         return JSON.stringify(data, null, 2);
       },
@@ -375,6 +423,8 @@ export const useSrs = create<SrsState>()(
             inputMode: data.inputMode ?? "options",
             ttsVoice: data.ttsVoice ?? "google",
             ttsSpeed: data.ttsSpeed ?? 0.9,
+            memoryGameProgress: data.memoryGameProgress ?? {},
+            grammarGameProgress: data.grammarGameProgress ?? null,
           });
           return true;
         } catch {
@@ -397,6 +447,8 @@ export const useSrs = create<SrsState>()(
           lessonProgress: {},
           ttsVoice: "google",
           ttsSpeed: 0.9,
+          memoryGameProgress: {},
+          grammarGameProgress: null,
         });
       },
     }),

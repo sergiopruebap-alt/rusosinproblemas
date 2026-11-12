@@ -137,7 +137,7 @@ function POSLegend({ lang }: { lang: "es" | "en" }) {
 
 export function MemoryGame({ stageId, onExit }: Props) {
   const { lang } = useLang();
-  const { recordGame } = useSrs();
+  const { recordGame, memoryGameProgress, saveMemoryGameProgress, clearMemoryGameProgress } = useSrs();
   const { play, loading: ttsLoading } = useTTS();
 
   const stage: LearningStage | undefined = useMemo(
@@ -146,15 +146,24 @@ export function MemoryGame({ stageId, onExit }: Props) {
   );
   const phrases = useMemo(() => phrasesByStage(stageId), [stageId]);
 
-  const [phraseIdx, setPhraseIdx] = useState(0);
-  const [phaseIdx, setPhaseIdx] = useState(0); // index into PHASES
+  // Restore persisted progress (if any) — keyed by stageId, so each stage
+  // remembers its own position independently. Survives navigation away/back.
+  const savedProgress = memoryGameProgress[stageId];
+  const [phraseIdx, setPhraseIdx] = useState(savedProgress?.phraseIdx ?? 0);
+  const [phaseIdx, setPhaseIdx] = useState(savedProgress?.phaseIdx ?? 0); // index into PHASES
   const [userInput, setUserInput] = useState("");
   const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
-  const [score, setScore] = useState(0);
-  const [attempts, setAttempts] = useState(0);
+  const [score, setScore] = useState(savedProgress?.score ?? 0);
+  const [attempts, setAttempts] = useState(savedProgress?.attempts ?? 0);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   const [showTranslation, setShowTranslation] = useState(true);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(savedProgress?.done ?? false);
+
+  // Persist progress to store on every state change so the user can navigate
+  // away and come back without losing their place.
+  useEffect(() => {
+    saveMemoryGameProgress(stageId, { phraseIdx, phaseIdx, score, attempts, done });
+  }, [stageId, phraseIdx, phaseIdx, score, attempts, done, saveMemoryGameProgress]);
 
   const currentPhrase: LearningPhrase | undefined = phrases[phraseIdx];
   const currentPhase: Phase = done ? "results" : (currentPhrase ? PHASES[phaseIdx] : "results");
@@ -245,6 +254,8 @@ export function MemoryGame({ stageId, onExit }: Props) {
   };
 
   const restartStage = () => {
+    // Clear persisted progress so the next mount starts fresh
+    clearMemoryGameProgress(stageId);
     setPhraseIdx(0);
     setPhaseIdx(0);
     setUserInput("");
