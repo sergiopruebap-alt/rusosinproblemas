@@ -143,7 +143,7 @@ async function synthesizeWithYandex(text: string, voice: string, speed: number):
   };
 }
 
-// --- z-ai-web-dev-sdk fallback synthesis ---
+// --- z-ai-web-dev-sdk fallback synthesis (last resort) ---
 async function synthesizeWithZAI(text: string, voice: string, speed: number): Promise<{ buffer: Buffer; contentType: string }> {
   const zaiVoice = resolveZaiVoice(voice);
   const zaiSpeed = Math.max(0.5, Math.min(2.0, speed)); // clamp to z-ai's 0.5-2.0 range
@@ -162,14 +162,73 @@ async function synthesizeWithZAI(text: string, voice: string, speed: number): Pr
   };
 }
 
+// --- Google Translate TTS synthesis (FREE, no API key, native Russian) ---
+// Endpoint: https://translate.google.com/translate_tts
+// Params: ie=UTF-8, q=TEXT, tl=ru, client=tw-ob
+// Returns: MP3 (64kbps, 24kHz, mono)
+// Limit: ~200 chars per request. We split longer texts into chunks and concatenate.
+// Note: This is an unofficial endpoint. Quality is the same as Google Translate's "Listen" button.
+function splitTextIntoChunks(text: string, maxLen = 200): string[] {
+  if (text.length <= maxLen) return [text];
+  // Split by sentence enders first
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  const chunks: string[] = [];
+  let current = "";
+  for (const s of sentences) {
+    if (s.length > maxLen) {
+      // Hard-split very long sentences by commas or spaces
+      if (current) { chunks.push(current.trim()); current = ""; }
+      const parts = s.match(new RegExp(`[^\\s.]{1,${maxLen}}(\\s+|$)`, "g")) ?? [s];
+      for (const p of parts) {
+        if ((current + p).length > maxLen) {
+          if (current) chunks.push(current.trim());
+          current = p;
+        } else {
+          current += p;
+        }
+      }
+    } else if ((current + " " + s).trim().length > maxLen) {
+      if (current) chunks.push(current.trim());
+      current = s;
+    } else {
+      current = (current + " " + s).trim();
+    }
+  }
+  if (current) chunks.push(current.trim());
+  return chunks.filter(Boolean);
+}
+
+async function synthesizeWithGoogle(text: string): Promise<{ buffer: Buffer; contentType: string }> {
+  const chunks = splitTextIntoChunks(text, 200);
+  const buffers: Buffer[] = [];
+  for (const chunk of chunks) {
+    const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(chunk)}&tl=ru&client=tw-ob`;
+    const res = await fetch(url, {
+      headers: {
+        // Google blocks requests without a user agent
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Referer": "https://translate.google.com/",
+      },
+    });
+    if (!res.ok) {
+      throw new Error(`Google TTS error ${res.status} for chunk: ${chunk.slice(0, 50)}...`);
+    }
+    const ab = await res.arrayBuffer();
+    buffers.push(Buffer.from(new Uint8Array(ab)));
+  }
+  // Concatenate MP3 buffers (MP3 frames can be safely concatenated)
+  const combined = Buffer.concat(buffers);
+  return { buffer: combined, contentType: "audio/mp3" };
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const text = (body?.text ?? "").toString().trim();
     // Default voice depends on provider availability:
     // - If Yandex is configured: default to "olga" (Russian native standard)
-    // - Else: default to "xiaochen" (legacy Chinese voice)
-    const defaultVoice = YANDEX_AVAILABLE ? "olga" : "xiaochen";
+    // - Else: default to "google" (Google Translate TTS — free, no API key)
+    const defaultVoice = YANDEX_AVAILABLE ? "olga" : "google";
     const voice = (body?.voice ?? defaultVoice).toString().trim();
     const speed = Number(body?.speed ?? 1.0);
 
@@ -178,7 +237,7 @@ export async function POST(req: NextRequest) {
     }
     if (text.length > 5000) {
       return NextResponse.json(
-        { error: "Text exceeds 5000 chars max (Yandex limit)" },
+        { error: "Text exceeds 5000 chars max" },
         { status: 400 }
       );
     }
@@ -189,12 +248,21 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // If voice requested is a Yandex voice but Yandex is not configured, fall back
-    const useYandex = YANDEX_AVAILABLE && (YANDEX_VOICES.has(voice) || LEGACY_TO_YANDEX[voice]);
-    const provider = useYandex ? "yandex" : "zai";
+    // Provider priority:
+    //   1. Yandex SpeechKit (if credentials configured AND voice is a Yandex voice)
+    //   2. Google Translate TTS (always available, free, no API key, native Russian)
+    //   3. z-ai-web-dev-sdk (last resort if Google fails — Chinese voices)
+    const isYandexVoice = YANDEX_VOICES.has(voice) || LEGACY_TO_YANDEX[voice];
+    const useYandex = YANDEX_AVAILABLE && isYandexVoice;
+    // We try Google first when no Yandex — fall back to z-ai only if Google throws
+    let provider: "yandex" | "google" | "zai";
+    let result: { buffer: Buffer; contentType: string };
 
-    const cacheKey = `${provider}|${text}|${voice}|${speed}`;
-    const cached = audioCache.get(cacheKey);
+    const cacheKey = `${"__"}|${text}|${voice}|${speed}`;
+    // Provider-aware cache key
+    const preferredProvider = useYandex ? "yandex" : "google";
+    const fullCacheKey = `${preferredProvider}|${text}|${voice}|${speed}`;
+    const cached = audioCache.get(fullCacheKey);
     if (cached) {
       return new NextResponse(new Uint8Array(cached.buffer), {
         status: 200,
@@ -202,21 +270,38 @@ export async function POST(req: NextRequest) {
           "Content-Type": cached.contentType,
           "Content-Length": cached.buffer.length.toString(),
           "Cache-Control": "public, max-age=86400, immutable",
-          "X-TTS-Provider": provider,
+          "X-TTS-Provider": preferredProvider,
         },
       });
     }
 
-    const result = useYandex
-      ? await synthesizeWithYandex(text, voice, speed)
-      : await synthesizeWithZAI(text, voice, speed);
+    if (useYandex) {
+      try {
+        result = await synthesizeWithYandex(text, voice, speed);
+        provider = "yandex";
+      } catch (e) {
+        console.warn("Yandex failed, falling back to Google:", e);
+        result = await synthesizeWithGoogle(text);
+        provider = "google";
+      }
+    } else {
+      try {
+        result = await synthesizeWithGoogle(text);
+        provider = "google";
+      } catch (e) {
+        console.warn("Google failed, falling back to z-ai:", e);
+        result = await synthesizeWithZAI(text, voice, speed);
+        provider = "zai";
+      }
+    }
 
     // Cache (evict oldest if full)
+    const cacheProviderKey = `${provider}|${text}|${voice}|${speed}`;
     if (audioCache.size >= MAX_CACHE_ENTRIES) {
       const firstKey = audioCache.keys().next().value;
       if (firstKey) audioCache.delete(firstKey);
     }
-    audioCache.set(cacheKey, result);
+    audioCache.set(cacheProviderKey, result);
 
     return new NextResponse(new Uint8Array(result.buffer), {
       status: 200,
@@ -241,11 +326,11 @@ export async function POST(req: NextRequest) {
 // GET endpoint to check provider status (used by UI to show which TTS is active)
 export async function GET() {
   return NextResponse.json({
-    provider: YANDEX_AVAILABLE ? "yandex" : "zai-fallback",
+    provider: YANDEX_AVAILABLE ? "yandex" : "google",
     yandexConfigured: YANDEX_AVAILABLE,
     availableVoices: YANDEX_AVAILABLE
       ? Array.from(YANDEX_VOICES)
-      : ["xiaochen", "tongtong", "chuichui", "jam", "kazi", "douji", "luodo"],
-    defaultVoice: YANDEX_AVAILABLE ? "olga" : "xiaochen",
+      : ["google"],  // Google Translate TTS only has one Russian voice
+    defaultVoice: YANDEX_AVAILABLE ? "olga" : "google",
   });
 }

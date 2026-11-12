@@ -47,7 +47,7 @@ const YANDEX_VOICES: VoiceOption[] = [
   { id: "filipp",  nameRu: "Филипп",  nameEs: "Filipp",  gender: "M", tier: "premium",  descEs: "Masculino · PREMIUM · máxima calidad (más costoso)" },
 ];
 
-// Voces chinas (fallback)
+// Voces chinas (fallback último recurso)
 const ZAI_VOICES: VoiceOption[] = [
   { id: "xiaochen", nameRu: "小辰",   nameEs: "Xiaochen", gender: "F", tier: "standard", descEs: "Femenina china (fallback)" },
   { id: "tongtong", nameRu: "彤彤",   nameEs: "Tongtong", gender: "F", tier: "standard", descEs: "Femenina china · cálida (fallback)" },
@@ -55,11 +55,16 @@ const ZAI_VOICES: VoiceOption[] = [
   { id: "jam",      nameRu: "Jam",    nameEs: "Jam",      gender: "M", tier: "standard", descEs: "Masculino inglés británico (fallback)" },
 ];
 
+// Google Translate TTS (single voice, free, no API key)
+const GOOGLE_VOICES: VoiceOption[] = [
+  { id: "google", nameRu: "Google", nameEs: "Google Translate", gender: "F", tier: "standard", descEs: "Ruso nativo · gratis · sin API key · recomendada" },
+];
+
 export function VoiceSelector() {
   const { ttsVoice, setTtsVoice, ttsSpeed, setTtsSpeed } = useSrs();
   const { play } = useTTS();
   const [open, setOpen] = useState(false);
-  const [provider, setProvider] = useState<"yandex" | "zai-fallback">("yandex");
+  const [provider, setProvider] = useState<"yandex" | "google" | "zai-fallback">("google");
   const [checking, setChecking] = useState(true);
 
   // Check which TTS provider is active
@@ -67,15 +72,27 @@ export function VoiceSelector() {
     fetch("/api/tts", { method: "GET" })
       .then((r) => r.json())
       .then((data) => {
-        if (data?.provider) setProvider(data.provider);
+        if (data?.provider) {
+          setProvider(data.provider);
+          // If provider is Google and the current ttsVoice isn't "google",
+          // auto-switch to "google" (the only Google voice available)
+          if (data.provider === "google" && ttsVoice !== "google") {
+            setTtsVoice("google");
+          }
+        }
       })
       .catch(() => {})
       .finally(() => setChecking(false));
-  }, []);
+  }, [ttsVoice, setTtsVoice]);
 
-  const voices = provider === "yandex" ? YANDEX_VOICES : ZAI_VOICES;
+  // Pick voice list based on provider
+  const voices =
+    provider === "yandex" ? YANDEX_VOICES :
+    provider === "google" ? GOOGLE_VOICES :
+    ZAI_VOICES;
   const currentVoice = voices.find((v) => v.id === ttsVoice) ?? voices[0];
   const yandexActive = provider === "yandex";
+  const googleActive = provider === "google";
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -100,20 +117,24 @@ export function VoiceSelector() {
             <span className="text-zinc-500 uppercase tracking-label">TTS Provider</span>
             {checking ? (
               <span className="text-zinc-500">...</span>
-            ) : yandexActive ? (
+            ) : googleActive ? (
               <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-[9px] px-1.5 py-0">
-                Yandex · {yandexActive ? "Ruso nativo" : "fallback"}
+                Google · Ruso nativo · Gratis
+              </Badge>
+            ) : yandexActive ? (
+              <Badge variant="outline" className="border-violet-500/30 bg-violet-500/10 text-violet-300 text-[9px] px-1.5 py-0">
+                Yandex · Premium
               </Badge>
             ) : (
               <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-300 text-[9px] px-1.5 py-0">
-                Fallback · sin credenciales Yandex
+                Fallback chino
               </Badge>
             )}
           </div>
 
-          {!yandexActive && !checking && (
+          {!yandexActive && !googleActive && !checking && (
             <div className="rounded-md bg-amber-500/[0.06] border border-amber-500/20 p-2 text-[10px] text-amber-200/80 leading-relaxed">
-              Para activar voces rusas nativas (Ольга, Захар...), configura <code className="text-amber-300">YANDEX_FOLDER_ID</code> y <code className="text-amber-300">YANDEX_API_KEY</code> en <code className="text-amber-300">.env.local</code>.
+              Sin conexión a Google. Para activar voces rusas premium adicionales, configura <code className="text-amber-300">YANDEX_FOLDER_ID</code> y <code className="text-amber-300">YANDEX_API_KEY</code> en <code className="text-amber-300">.env.local</code>.
             </div>
           )}
 
@@ -171,29 +192,36 @@ export function VoiceSelector() {
             ))}
           </div>
 
-          {/* Speed slider */}
-          <div className="pt-2 border-t border-white/[0.06]">
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] text-zinc-500 uppercase tracking-label">
-                Velocidad
-              </span>
-              <span className="text-xs font-semibold text-amber-300 font-mono">{ttsSpeed.toFixed(2)}×</span>
+          {/* Speed slider (note: Google TTS doesn't support speed control) */}
+          {provider !== "google" && (
+            <div className="pt-2 border-t border-white/[0.06]">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-[10px] text-zinc-500 uppercase tracking-label">
+                  Velocidad
+                </span>
+                <span className="text-xs font-semibold text-amber-300 font-mono">{ttsSpeed.toFixed(2)}×</span>
+              </div>
+              <input
+                type="range"
+                min={0.5}
+                max={1.5}
+                step={0.05}
+                value={ttsSpeed}
+                onChange={(e) => setTtsSpeed(Number(e.target.value))}
+                className="w-full h-1.5 rounded-full bg-white/[0.06] appearance-none cursor-pointer accent-amber-500"
+              />
+              <div className="flex justify-between text-[9px] text-zinc-600 mt-0.5">
+                <span>0.5× lento</span>
+                <span>1.0× normal</span>
+                <span>1.5× rápido</span>
+              </div>
             </div>
-            <input
-              type="range"
-              min={0.5}
-              max={1.5}
-              step={0.05}
-              value={ttsSpeed}
-              onChange={(e) => setTtsSpeed(Number(e.target.value))}
-              className="w-full h-1.5 rounded-full bg-white/[0.06] appearance-none cursor-pointer accent-amber-500"
-            />
-            <div className="flex justify-between text-[9px] text-zinc-600 mt-0.5">
-              <span>0.5× lento</span>
-              <span>1.0× normal</span>
-              <span>1.5× rápido</span>
+          )}
+          {provider === "google" && (
+            <div className="pt-2 border-t border-white/[0.06] text-[10px] text-zinc-500 italic">
+              ℹ️ Google Translate TTS no soporta control de velocidad. Audio a velocidad natural.
             </div>
-          </div>
+          )}
         </div>
       </PopoverContent>
     </Popover>

@@ -56,7 +56,7 @@ interface SrsState {
   inputMode: "options" | "typing";
   // errores registrados
   mistakes: Mistake[];
-  // voz TTS seleccionada por el usuario (default "olga" = Yandex Ольга Russian)
+  // voz TTS seleccionada por el usuario (default "google" — Google Translate TTS, free)
   ttsVoice: string;
   // velocidad TTS seleccionada por el usuario (default 0.9 — lento para aprendizaje)
   ttsSpeed: number;
@@ -140,7 +140,7 @@ export const useSrs = create<SrsState>()(
       inputMode: "options",
       mistakes: [],
       lessonProgress: {},
-      ttsVoice: "olga",
+      ttsVoice: "google",
       ttsSpeed: 0.9,
 
       reviewCard: (id, answer) => {
@@ -373,7 +373,7 @@ export const useSrs = create<SrsState>()(
             lessonProgress: data.lessonProgress ?? {},
             showTranslations: data.showTranslations ?? false,
             inputMode: data.inputMode ?? "options",
-            ttsVoice: data.ttsVoice ?? "olga",
+            ttsVoice: data.ttsVoice ?? "google",
             ttsSpeed: data.ttsSpeed ?? 0.9,
           });
           return true;
@@ -395,7 +395,7 @@ export const useSrs = create<SrsState>()(
           gameRecords: {},
           mistakes: [],
           lessonProgress: {},
-          ttsVoice: "olga",
+          ttsVoice: "google",
           ttsSpeed: 0.9,
         });
       },
