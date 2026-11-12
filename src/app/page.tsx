@@ -26,7 +26,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useSrs } from "@/lib/store";
-import { CASES } from "@/lib/russian-data";
+import { CASES, FLASHCARDS, VOCAB } from "@/lib/russian-data";
+import { CURRICULUM_MODULES } from "@/lib/curriculum-data";
+import { LEARNING_STAGES } from "@/lib/learning-path-data";
 import { useTheme } from "next-themes";
 import { useHydratedStore } from "@/hooks/use-hydrated-store";
 import { useLang, UI, t } from "@/lib/i18n";
@@ -115,7 +117,7 @@ export default function RusoApp() {
   const [selectedStageId, setSelectedStageId] = useState<number>(1);
   const [selectedLessonId, setSelectedLessonId] = useState<string>("a1-l1");
   const hydrated = useHydratedStore();
-  const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, exportProgress, importProgress } = useSrs();
+  const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, exportProgress, importProgress, lessonProgress, memoryGameProgress, spellingStats, cards } = useSrs();
   const { theme, setTheme } = useTheme();
   const { lang, toggle } = useLang();
 
@@ -268,145 +270,198 @@ export default function RusoApp() {
         {/* Sidebar */}
         <aside className="lg:w-72 lg:shrink-0 border-b lg:border-b-0 lg:border-r border-white/[0.06] glass">
           <nav className="lg:sticky lg:top-16 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto p-3 space-y-1">
-            <NavButton
-              active={view === "curriculum"}
-              onClick={() => goTo("curriculum")}
-              icon={Home}
-              label={lang === "es" ? "Ruta TRKI" : "TRKI Path"}
-            />
+            {(() => {
+              // Compute progress percentages for each main category
+              // 1. Curriculum: % of lessons passed (out of total lessons across all modules)
+              const totalLessons = CURRICULUM_MODULES.reduce((acc, m) => acc + m.lessons.length, 0);
+              const passedLessons = hydrated
+                ? Object.values(lessonProgress).filter((p) => p.passed).length
+                : 0;
+              const curriculumPct = totalLessons > 0 ? Math.round((passedLessons / totalLessons) * 100) : 0;
 
-            <Accordion type="multiple" defaultValue={["theory-acc"]}>
-              <AccordionItem value="theory-acc" className="border-0">
-                <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-white/[0.05] hover:no-underline data-[state=open]:bg-white/[0.05] text-zinc-300 hover:text-amber-300">
-                  <span className="flex items-center gap-2">
-                    <BookOpen className="h-4 w-4" /> {t("navTheory", lang)}
-                  </span>
-                </AccordionTrigger>
-                <AccordionContent className="pb-1">
-                  <div className="space-y-0.5 pl-1">
-                    {theoryItems.map((tItem) => {
-                      const active =
-                        view === tItem.id &&
-                        (tItem.id !== "theory" || tItem.caseId === selectedCaseId);
-                      return (
-                        <button
-                          key={tItem.label}
-                          onClick={() => goTo(tItem.id, tItem.caseId)}
-                          className={cn(
-                            "w-full text-left rounded-md px-3 py-1.5 text-sm transition-all",
-                            active
-                              ? "bg-amber-500/[0.1] text-amber-300 font-medium border border-amber-500/20"
-                              : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200 border border-transparent"
-                          )}
-                        >
-                          {tItem.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
+              // 2. Learning Path (memory game): % of stages completed (done=true) out of 15
+              const totalStages = LEARNING_STAGES.length;
+              const completedStages = hydrated
+                ? Object.values(memoryGameProgress).filter((p) => p.done).length
+                : 0;
+              const learningPathPct = totalStages > 0 ? Math.round((completedStages / totalStages) * 100) : 0;
 
-            <NavButton
-              active={view === "aspects"}
-              onClick={() => goTo("aspects")}
-              icon={Sparkles}
-              label={t("navAspects", lang)}
-            />
+              // 3. Flashcards: % of cards reviewed at least once (reps > 0) out of total FLASHCARDS
+              const totalCards = FLASHCARDS.length;
+              const reviewedCards = hydrated
+                ? Object.values(cards).filter((c) => c.reps > 0).length
+                : 0;
+              const flashcardsPct = totalCards > 0 ? Math.round((reviewedCards / totalCards) * 100) : 0;
 
-            <NavButton
-              active={view === "grammar"}
-              onClick={() => goTo("grammar")}
-              icon={BookText}
-              label={t("navGrammar", lang)}
-            />
+              // 4. Spelling: % of unique vocab words practiced out of 135
+              const totalVocab = VOCAB.length;
+              const practicedWords = hydrated ? spellingStats.practicedWordIds.length : 0;
+              const spellingPct = totalVocab > 0 ? Math.round((practicedWords / totalVocab) * 100) : 0;
 
-            <NavButton
-              active={view === "grammar-exam"}
-              onClick={() => goTo("grammar-exam")}
-              icon={Trophy}
-              label={t("navGrammarExam", lang)}
-              badge={"TRKI"}
-            />
+              return (
+                <>
+                  <NavButton
+                    active={view === "curriculum"}
+                    onClick={() => goTo("curriculum")}
+                    icon={Home}
+                    label={lang === "es" ? "Ruta TRKI" : "TRKI Path"}
+                    progress={curriculumPct}
+                  />
 
-            <NavButton
-              active={view === "learning-path" || view === "memory-game"}
-              onClick={() => goTo("learning-path")}
-              icon={GraduationCap}
-              label={t("navLearningPath", lang)}
-              badge={"450"}
-            />
+                  <Accordion type="multiple" defaultValue={["theory-acc"]}>
+                    <AccordionItem value="theory-acc" className="border-0">
+                      <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-white/[0.05] hover:no-underline data-[state=open]:bg-white/[0.05] text-zinc-300 hover:text-amber-300">
+                        <span className="flex items-center gap-2">
+                          <BookOpen className="h-4 w-4" /> {t("navTheory", lang)}
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-1">
+                        <div className="space-y-0.5 pl-1">
+                          {theoryItems.map((tItem) => {
+                            const active =
+                              view === tItem.id &&
+                              (tItem.id !== "theory" || tItem.caseId === selectedCaseId);
+                            return (
+                              <button
+                                key={tItem.label}
+                                onClick={() => goTo(tItem.id, tItem.caseId)}
+                                className={cn(
+                                  "w-full text-left rounded-md px-3 py-1.5 text-sm transition-all",
+                                  active
+                                    ? "bg-amber-500/[0.1] text-amber-300 font-medium border border-amber-500/20"
+                                    : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200 border border-transparent"
+                                )}
+                              >
+                                {tItem.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
 
-            <NavButton
-              active={view === "flashcards"}
-              onClick={() => goTo("flashcards")}
-              icon={Layers}
-              label={t("navFlashcards", lang)}
-              badge={t("recommended", lang)}
-            />
+                  <NavButton
+                    active={view === "aspects"}
+                    onClick={() => goTo("aspects")}
+                    icon={Sparkles}
+                    label={t("navAspects", lang)}
+                  />
 
-            <Accordion type="multiple" defaultValue={["games-acc"]}>
-              <AccordionItem value="games-acc" className="border-0">
-                <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-white/[0.05] hover:no-underline data-[state=open]:bg-white/[0.05] text-zinc-300 hover:text-amber-300">
-                  <span className="flex items-center gap-2">
-                    <Gamepad2 className="h-4 w-4" /> {t("navGames", lang)}
-                  </span>
-                </AccordionTrigger>
-                <AccordionContent className="pb-1">
-                  <div className="space-y-0.5 pl-1">
-                    {GAME_ITEMS.map((g) => {
-                      const record = hydrated ? gameRecords[g.id.replace("game-", "")] : undefined;
-                      const gameMax = g.id === "game-spelling" ? 20 : g.id === "game-match" ? 15 : g.id === "game-order" ? 10 : 10;
-                      const pct = record && record.best > 0 ? Math.min(100, (record.best / gameMax) * 100) : 0;
-                      return (
-                        <button
-                          key={g.id}
-                          onClick={() => goTo(g.id)}
-                          className={cn(
-                            "w-full flex items-center gap-2 text-left rounded-md px-3 py-1.5 text-sm transition-all border",
-                            view === g.id
-                              ? "bg-amber-500/[0.1] text-amber-300 font-medium border-amber-500/20"
-                              : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200 border-transparent"
-                          )}
-                        >
-                          <g.icon className="h-3.5 w-3.5" />
-                          <span className="flex-1">{t(g.labelKey, lang)}</span>
-                          {record && record.best > 0 && (
-                            <span className="text-xs text-amber-400/80">
-                              ★{record.best}
-                            </span>
-                          )}
-                          {pct > 0 && <ProgressCircle percentage={pct} size={20} />}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
+                  <NavButton
+                    active={view === "grammar"}
+                    onClick={() => goTo("grammar")}
+                    icon={BookText}
+                    label={t("navGrammar", lang)}
+                  />
 
-            <NavButton
-              active={view === "reading"}
-              onClick={() => goTo("reading")}
-              icon={BookText}
-              label={t("navReading", lang)}
-            />
+                  <NavButton
+                    active={view === "grammar-exam"}
+                    onClick={() => goTo("grammar-exam")}
+                    icon={Trophy}
+                    label={t("navGrammarExam", lang)}
+                    badge={"TRKI"}
+                  />
 
-            <NavButton
-              active={view === "exercises"}
-              onClick={() => goTo("exercises")}
-              icon={FileText}
-              label={t("navExercises", lang)}
-            />
+                  <NavButton
+                    active={view === "learning-path" || view === "memory-game"}
+                    onClick={() => goTo("learning-path")}
+                    icon={GraduationCap}
+                    label={t("navLearningPath", lang)}
+                    badge={"450"}
+                    progress={learningPathPct}
+                  />
 
-            <NavButton
-              active={view === "mistakes"}
-              onClick={() => goTo("mistakes")}
-              icon={AlertCircle}
-              label={t("navMistakes", lang)}
-              badge={pendingMistakes > 0 ? `${pendingMistakes}` : undefined}
-            />
+                  <NavButton
+                    active={view === "flashcards"}
+                    onClick={() => goTo("flashcards")}
+                    icon={Layers}
+                    label={t("navFlashcards", lang)}
+                    badge={t("recommended", lang)}
+                    progress={flashcardsPct}
+                  />
+
+                  <Accordion type="multiple" defaultValue={["games-acc"]}>
+                    <AccordionItem value="games-acc" className="border-0">
+                      <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-white/[0.05] hover:no-underline data-[state=open]:bg-white/[0.05] text-zinc-300 hover:text-amber-300">
+                        <span className="flex items-center gap-2">
+                          <Gamepad2 className="h-4 w-4" /> {t("navGames", lang)}
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-1">
+                        <div className="space-y-0.5 pl-1">
+                          {GAME_ITEMS.map((g) => {
+                            const record = hydrated ? gameRecords[g.id.replace("game-", "")] : undefined;
+                            // Fix: gameMax must match the ACTUAL question count per game
+                            // - spelling: use vocab coverage % (special) — 135 words total
+                            // - match: 15 (PER_ROUND=5 × ROUNDS=3)
+                            // - order: 45 (ORDERING_SENTENCES.length)
+                            // - vocab, conjug, fill, case, question, question-form, aspect: 10 each
+                            // - grammar (in this list as "game-spelling" etc): handled per-id
+                            const gameMax =
+                              g.id === "game-spelling" ? 20 :
+                              g.id === "game-match" ? 15 :
+                              g.id === "game-order" ? 45 :  // was incorrectly 10!
+                              10;
+                            // For spelling: show vocab coverage % (X/135) instead of session score
+                            // This is the REAL progress indicator the user wants
+                            const pct =
+                              g.id === "game-spelling"
+                                ? spellingPct
+                                : record && record.best > 0
+                                  ? Math.min(100, (record.best / gameMax) * 100)
+                                  : 0;
+                            return (
+                              <button
+                                key={g.id}
+                                onClick={() => goTo(g.id)}
+                                className={cn(
+                                  "w-full flex items-center gap-2 text-left rounded-md px-3 py-1.5 text-sm transition-all border",
+                                  view === g.id
+                                    ? "bg-amber-500/[0.1] text-amber-300 font-medium border-amber-500/20"
+                                    : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200 border-transparent"
+                                )}
+                              >
+                                <g.icon className="h-3.5 w-3.5" />
+                                <span className="flex-1">{t(g.labelKey, lang)}</span>
+                                {record && record.best > 0 && g.id !== "game-spelling" && (
+                                  <span className="text-xs text-amber-400/80">
+                                    ★{record.best}
+                                  </span>
+                                )}
+                                {pct > 0 && <ProgressCircle percentage={pct} size={20} />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
+
+                  <NavButton
+                    active={view === "reading"}
+                    onClick={() => goTo("reading")}
+                    icon={BookText}
+                    label={t("navReading", lang)}
+                  />
+
+                  <NavButton
+                    active={view === "exercises"}
+                    onClick={() => goTo("exercises")}
+                    icon={FileText}
+                    label={t("navExercises", lang)}
+                  />
+
+                  <NavButton
+                    active={view === "mistakes"}
+                    onClick={() => goTo("mistakes")}
+                    icon={AlertCircle}
+                    label={t("navMistakes", lang)}
+                    badge={pendingMistakes > 0 ? `${pendingMistakes}` : undefined}
+                  />
+                </>
+              );
+            })()}
 
             <div className="pt-3 mt-3 border-t border-white/[0.06]">
               <button
@@ -431,7 +486,7 @@ export default function RusoApp() {
                 <RotateCcw className="h-3.5 w-3.5" /> {t("resetProgress", lang)}
               </button>
             </div>
-          </nav>
+            </nav>
         </aside>
 
         {/* Main */}
@@ -487,12 +542,14 @@ function NavButton({
   icon: Icon,
   label,
   badge,
+  progress,
 }: {
   active: boolean;
   onClick: () => void;
   icon: React.ElementType;
   label: string;
   badge?: string;
+  progress?: number;  // 0-100, shows a ProgressCircle if provided and > 0
 }) {
   return (
     <button
@@ -507,6 +564,9 @@ function NavButton({
       {active && <span className="nav-active-bar" />}
       <Icon className={cn("h-4 w-4 transition-colors", active && "text-amber-400")} />
       <span className="flex-1 text-left">{label}</span>
+      {progress !== undefined && progress > 0 && (
+        <ProgressCircle percentage={progress} size={20} />
+      )}
       {badge && (
         <Badge variant="secondary" className={cn("text-[10px] px-1.5 py-0 border", active ? "bg-amber-500/20 text-amber-300 border-amber-500/30" : "bg-white/[0.06] text-zinc-400 border-white/10")}>
           {badge}
