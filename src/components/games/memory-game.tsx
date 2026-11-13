@@ -137,7 +137,7 @@ function POSLegend({ lang }: { lang: "es" | "en" }) {
 
 export function MemoryGame({ stageId, onExit }: Props) {
   const { lang } = useLang();
-  const { recordGame, memoryGameProgress, saveMemoryGameProgress, clearMemoryGameProgress } = useSrs();
+  const { recordGame, memoryGameProgress, saveMemoryGameProgress, clearMemoryGameProgress, recordMistake } = useSrs();
   const { play, loading: ttsLoading } = useTTS();
 
   const stage: LearningStage | undefined = useMemo(
@@ -230,7 +230,25 @@ export function MemoryGame({ stageId, onExit }: Props) {
     const correct = normalize(userInput) === normalize(currentPhrase.ru);
     setFeedback(correct ? "correct" : "incorrect");
     setAttempts((a) => a + 1);
-    if (correct) setScore((s) => s + 1);
+    if (correct) {
+      setScore((s) => s + 1);
+    } else {
+      // Record the spelling/writing mistake to "Mis errores"
+      // so the user can practice it later with active recall.
+      // Includes the phase context (which step of the fading cycle they were on)
+      // and the stage theme for reference.
+      const phaseLabel = PHASE_META[currentPhase as Exclude<Phase, "intro" | "phrase-done" | "results">];
+      recordMistake({
+        gameId: "memory-game",
+        questionRu: currentPhrase.ru,
+        questionLang: lang === "es" ? currentPhrase.es : currentPhrase.en,
+        userAnswer: userInput.trim(),
+        correctAnswer: currentPhrase.ru,
+        explanation: lang === "es"
+          ? `Etapa ${stage?.themeEs ?? ""} · Fase: ${phaseLabel?.labelEs ?? ""}. Traducción: ${currentPhrase.es}`
+          : `Stage ${stage?.themeEn ?? ""} · Phase: ${phaseLabel?.labelEn ?? ""}. Translation: ${currentPhrase.en}`,
+      });
+    }
   };
 
   const nextStep = () => {
