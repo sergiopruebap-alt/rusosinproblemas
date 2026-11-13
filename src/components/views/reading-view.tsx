@@ -82,13 +82,23 @@ export function ReadingView() {
       <Card className="overflow-hidden glass-elevated border-white/[0.08] glow-soft">
         <CardHeader>
           <div className="flex items-start justify-between gap-3 flex-wrap">
-            <div>
+            <div className="min-w-0 flex-1">
               <CardTitle className="font-serif text-xl text-zinc-100">{text.title}</CardTitle>
               <CardDescription className="mt-1">{text.level}</CardDescription>
             </div>
-            <Badge variant="outline" className="border-amber-500/30 bg-amber-500/15 text-amber-300">
-              <BookOpen className="h-3 w-3 mr-1" /> {t("readingBadge", lang)}
-            </Badge>
+            <div className="flex items-center gap-2 flex-wrap">
+              {/* Full audio button — plays the entire text at once */}
+              <PlayButton
+                text={ruSentences.join(" ")}
+                size="sm"
+                variant="pill"
+                labelEs="Escuchar lectura completa"
+                labelEn="Play full audio"
+              />
+              <Badge variant="outline" className="border-amber-500/30 bg-amber-500/15 text-amber-300">
+                <BookOpen className="h-3 w-3 mr-1" /> {t("readingBadge", lang)}
+              </Badge>
+            </div>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
