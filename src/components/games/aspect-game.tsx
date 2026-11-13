@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles, ArrowRight, BookOpen, CheckCircle2, XCircle } from "lucide-react";
+import { Sparkles, ArrowRight, BookOpen, CheckCircle2, XCircle, Keyboard } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ASPECT_PAIRS, AspectPair } from "@/lib/russian-data";
 import { GameShell, GameResults, shuffle } from "./_shared";
 import { PlayButton } from "@/components/shared/play-button";
+import { CyrillicKeyboard } from "@/components/shared/cyrillic-keyboard";
 import { useSrs } from "@/lib/store";
 import { useLang, t } from "@/lib/i18n";
 import { pickAspect } from "@/lib/i18n-data";
@@ -17,6 +18,8 @@ interface Question {
   askSv: boolean; // true: muestra НСВ, pide СВ; false: muestra СВ, pide НСВ
   options: string[];
   correct: string;
+  forceTyping: boolean;  // smart: 2+ correct in aspect game → typing mode
+  correctCount: number;  // times this pair has been answered correctly
 }
 
 const TOTAL = 10;
@@ -32,7 +35,7 @@ function levelColor(level?: string): string {
   }
 }
 
-function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record<string, number> }): Question[] {
+function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record<string, number>; itemCorrect: Record<string, number> }): Question[] {
   const sortedPairs = shuffle(ASPECT_PAIRS).sort((a, b) => {
     const aSeen = stats.practicedItemIds.includes(a.nsv);
     const bSeen = stats.practicedItemIds.includes(b.nsv);
@@ -53,6 +56,11 @@ function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record
     used.add(key);
     const correct = askSv ? pair.sv : pair.nsv;
 
+    // Smart difficulty: 2+ correct answers → force typing mode (production)
+    // 0-1 correct: options mode (recognition)
+    const correctCount = stats.itemCorrect[pair.nsv] ?? 0;
+    const forceTyping = correctCount >= 2;
+
     const pool = ASPECT_PAIRS.filter((p) => p !== pair);
     const distractores = shuffle(
       pool.map((p) => (askSv ? p.sv : p.nsv))
@@ -63,6 +71,8 @@ function makeQuestions(stats: { practicedItemIds: string[]; itemAttempts: Record
       askSv,
       options: shuffle([correct, ...distractores]),
       correct,
+      forceTyping,
+      correctCount,
     });
   }
   return qs;
@@ -95,6 +105,8 @@ export function AspectGame() {
   const [questions, setQuestions] = useState<Question[]>(() => makeQuestions(aspectStats));
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
+  const [typedAnswer, setTypedAnswer] = useState("");
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
@@ -102,6 +114,8 @@ export function AspectGame() {
     setQuestions(makeQuestions(aspectStats));
     setIdx(0);
     setSelected(null);
+    setTypedAnswer("");
+    setKeyboardOpen(false);
     setScore(0);
     setFinished(false);
   };
@@ -114,12 +128,32 @@ export function AspectGame() {
     const isCorrect = opt === q.correct;
     if (isCorrect) setScore((s) => s + 1);
     else {
-      // Record mistake so it appears in "Mis errores"
       recordMistake({
         gameId: "aspect",
         questionRu: `${q.askSv ? q.pair.nsv : q.pair.sv} → ${q.askSv ? "СВ" : "НСВ"}?`,
         questionLang: `${pickedAspect.translation} → ${q.askSv ? "СВ" : "НСВ"}`,
         userAnswer: opt,
+        correctAnswer: q.correct,
+        explanation: `«${q.pair.nsv}» (НСВ) ↔ «${q.pair.sv}» (СВ) — ${pickedAspect.translation}. ${lang === "es" ? "НСВ = proceso · СВ = resultado" : "НСВ = process · СВ = result"}.`,
+      });
+    }
+    recordGameAttempt("aspect", q.pair.nsv, isCorrect);
+  };
+
+  const submitTyped = () => {
+    if (selected || !typedAnswer.trim()) return;
+    const ans = typedAnswer.trim();
+    setSelected(ans);
+    const q = questions[idx];
+    const pickedAspect = pickAspect(q.pair, lang);
+    const isCorrect = ans.toLowerCase() === q.correct.toLowerCase();
+    if (isCorrect) setScore((s) => s + 1);
+    else {
+      recordMistake({
+        gameId: "aspect",
+        questionRu: `${q.askSv ? q.pair.nsv : q.pair.sv} → ${q.askSv ? "СВ" : "НСВ"}?`,
+        questionLang: `${pickedAspect.translation} → ${q.askSv ? "СВ" : "НСВ"}`,
+        userAnswer: ans,
         correctAnswer: q.correct,
         explanation: `«${q.pair.nsv}» (НСВ) ↔ «${q.pair.sv}» (СВ) — ${pickedAspect.translation}. ${lang === "es" ? "НСВ = proceso · СВ = resultado" : "НСВ = process · СВ = result"}.`,
       });
@@ -134,6 +168,8 @@ export function AspectGame() {
     } else {
       setIdx((i) => i + 1);
       setSelected(null);
+      setTypedAnswer("");
+      setKeyboardOpen(false);
     }
   };
 
@@ -164,8 +200,9 @@ export function AspectGame() {
   const askedAspect = q.askSv ? "СВ" : "НСВ";
   const shownAspect = q.askSv ? "НСВ" : "СВ";
   const pickedAspect = pickAspect(q.pair, lang);
+  // Case-insensitive status check (works for both options and typing modes)
   const status =
-    selected === null ? null : selected === q.correct ? "correct" : "incorrect";
+    selected === null ? null : selected.toLowerCase() === q.correct.toLowerCase() ? "correct" : "incorrect";
   const isCorrect = status === "correct";
 
   return (
@@ -234,28 +271,104 @@ export function AspectGame() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          {q.options.map((opt) => {
-            const isCorrectOpt = opt === q.correct;
-            const isPicked = opt === selected;
-            return (
-              <button
-                key={opt}
-                onClick={() => submit(opt)}
-                disabled={!!selected}
-                className={cn(
-                  "rounded-md border-2 px-4 py-3 font-serif text-lg transition-all",
-                  !selected && "border-white/[0.08] hover:border-amber-500/40 hover:bg-amber-500/[0.08] text-zinc-100",
-                  selected && isCorrectOpt && "border-emerald-500/50 bg-emerald-500/10 text-emerald-300",
-                  selected && isPicked && !isCorrectOpt && "border-rose-500/50 bg-rose-500/10 text-rose-300",
-                  selected && !isCorrectOpt && !isPicked && "border-white/[0.08] opacity-50"
-                )}
+        {/* Smart difficulty badge + progress dots */}
+        {!selected && (
+          <div className="flex justify-end items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-1 text-[10px] text-zinc-500">
+              <span className="uppercase tracking-label">
+                {lang === "es" ? "Aciertos:" : "Correct:"}
+              </span>
+              {[0, 1, 2, 3].map((i) => (
+                <span
+                  key={i}
+                  className={cn(
+                    "h-1.5 w-1.5 rounded-full",
+                    i < q.correctCount ? "bg-emerald-400" : "bg-zinc-700"
+                  )}
+                />
+              ))}
+              <span className="ml-1 font-mono">{q.correctCount}/4</span>
+            </div>
+            {q.forceTyping ? (
+              <Badge className="bg-violet-500/15 text-violet-300 border-0 text-xs">
+                {lang === "es" ? "Escritura" : "Typing"}
+              </Badge>
+            ) : (
+              <Badge className="bg-sky-500/15 text-sky-300 border-0 text-xs">
+                {lang === "es" ? "Reconocimiento" : "Recognition"}
+              </Badge>
+            )}
+          </div>
+        )}
+
+        {/* Options mode (when NOT forceTyping) */}
+        {!q.forceTyping && (
+          <div className="grid grid-cols-2 gap-2">
+            {q.options.map((opt) => {
+              const isCorrectOpt = opt === q.correct;
+              const isPicked = opt === selected;
+              return (
+                <button
+                  key={opt}
+                  onClick={() => submit(opt)}
+                  disabled={!!selected}
+                  className={cn(
+                    "rounded-md border-2 px-4 py-3 font-serif text-lg transition-all",
+                    !selected && "border-white/[0.08] hover:border-amber-500/40 hover:bg-amber-500/[0.08] text-zinc-100",
+                    selected && isCorrectOpt && "border-emerald-500/50 bg-emerald-500/10 text-emerald-300",
+                    selected && isPicked && !isCorrectOpt && "border-rose-500/50 bg-rose-500/10 text-rose-300",
+                    selected && !isCorrectOpt && !isPicked && "border-white/[0.08] opacity-50"
+                  )}
+                >
+                  {opt}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Typing mode (when forceTyping = 2+ correct answers) */}
+        {q.forceTyping && !selected && (
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={typedAnswer}
+                onChange={(e) => setTypedAnswer(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter" && typedAnswer.trim()) submitTyped(); }}
+                placeholder={lang === "es" ? "Escribe la pareja aspectual…" : "Type the aspectual partner…"}
+                className="flex-1 rounded-lg glass border-white/[0.08] px-3 py-2.5 font-serif text-base text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-amber-500/40 focus:ring-2 focus:ring-amber-500/15"
+                autoFocus
+              />
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setKeyboardOpen((v) => !v)}
+                className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:text-amber-300 hover:border-amber-500/30"
               >
-                {opt}
-              </button>
-            );
-          })}
-        </div>
+                <Keyboard className="h-4 w-4" />
+              </Button>
+            </div>
+            {keyboardOpen && (
+              <CyrillicKeyboard
+                onInput={(ch) => setTypedAnswer((v) => v + ch)}
+                onBackspace={() => setTypedAnswer((v) => v.slice(0, -1))}
+                onEnter={() => typedAnswer.trim() && submitTyped()}
+                onClose={() => setKeyboardOpen(false)}
+              />
+            )}
+            <div className="flex justify-end">
+              <Button
+                onClick={submitTyped}
+                disabled={!typedAnswer.trim()}
+                className="btn-amber border-transparent hover:btn-amber disabled:opacity-40"
+              >
+                {t("check", lang)} <ArrowRight className="h-3.5 w-3.5 ml-1" />
+              </Button>
+            </div>
+          </div>
+        )}
 
         {/* CUSTOM FEEDBACK — shows the correct answer with audio,
             BOTH НСВ/СВ examples (so user sees how each is used),
