@@ -258,9 +258,10 @@ export default function RusoApp() {
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               aria-label={t("switchTheme", lang)}
               className="text-zinc-400 hover:text-amber-300 hover:bg-white/[0.06]"
+              suppressHydrationWarning
             >
-              <Sun className="h-4 w-4" />
-              <Moon className="h-4 w-4 hidden" />
+              <Sun className={cn("h-4 w-4", theme === "dark" ? "hidden" : "block")} />
+              <Moon className={cn("h-4 w-4", theme === "dark" ? "block" : "hidden")} />
             </Button>
           </div>
         </div>
