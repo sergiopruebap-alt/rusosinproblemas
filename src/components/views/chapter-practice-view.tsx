@@ -241,12 +241,13 @@ function FeedbackBar({ correct, explanation, correctText, onDone, es }: {
   );
 }
 
-function Options({ choices, answered, onPick }: {
-  choices: { label: string; _correct: boolean }[]; answered: boolean; onPick: (i: number) => void;
+function Options({ choices, answered, onPick, glosses }: {
+  choices: { label: string; _correct: boolean }[]; answered: boolean; onPick: (i: number) => void; glosses?: string[];
 }) {
   return (
     <div className="grid gap-2">
       {choices.map((c, i) => {
+        const g = glosses?.[i];
         return (
           <button key={i} disabled={answered} onClick={() => onPick(i)}
             className={cn(
@@ -256,6 +257,7 @@ function Options({ choices, answered, onPick }: {
               answered && !c._correct && "border-white/[0.06] bg-white/[0.02] text-zinc-500",
             )}>
             {c.label}
+            {answered && g && <span className="block text-[11px] text-zinc-500 italic font-sans mt-1">{g}</span>}
           </button>
         );
       })}
@@ -297,11 +299,18 @@ export function ExerciseCard({ item, lang, onDone }: { item: AnyItem; lang: "es"
 
   if (item.kind === "listening") {
     const d: ListeningTask = item.data;
+    const isTF = d.kind === "true-false";
     return (
       <ChoiceShell es={es} answered={answered} correct={correct} explanation={d.explanation} correctText={d.audioText} onDone={() => onDone(correct)}>
         <p className="text-sm text-zinc-300 mb-2">{d.questionEs}</p>
-        <div className="mb-3"><PlayButton text={d.audioText} labelEs="Escuchar" labelEn="Listen" /></div>
-        {choices && <Options choices={choices} answered={answered} onPick={(i) => finish(choices[i]._correct)} />}
+        {isTF && d.claimEs && (
+          <div className="mb-3 rounded-md bg-amber-500/[0.07] border border-amber-500/25 px-3 py-2">
+            <p className="text-[10px] uppercase tracking-wide text-amber-300/80 mb-0.5">{es ? "Afirmación a juzgar contra el audio" : "Claim to judge against the audio"}</p>
+            <p className="font-serif text-base text-zinc-100 leading-snug">{d.claimEs}</p>
+          </div>
+        )}
+        <div className="mb-3"><PlayButton text={d.audioText} variant="pill" labelEs={es ? "Escuchar" : "Listen"} labelEn="Listen" autoPlay /></div>
+        {choices && <Options choices={choices} answered={answered} onPick={(i) => finish(choices[i]._correct)} glosses={d.optionsEs} />}
       </ChoiceShell>
     );
   }
@@ -310,8 +319,8 @@ export function ExerciseCard({ item, lang, onDone }: { item: AnyItem; lang: "es"
     const d: PictureTask = item.data;
     return (
       <ChoiceShell es={es} answered={answered} correct={correct} explanation={`«${d.targetRu}» = ${d.targetEs}`} correctText={d.targetRu} onDone={() => onDone(correct)}>
-        <p className="text-sm text-zinc-300 mb-2">{es ? "Señala la imagen que oyes:" : "Point to the image you hear:"}</p>
-        <div className="mb-3"><PlayButton text={d.audioText} labelEs="Escuchar palabra" labelEn="Hear word" /></div>
+        <p className="text-sm text-zinc-300 mb-2">{es ? "Señala la imagen que oyes (la palabra se revela al responder):" : "Point to the image you hear (the word is revealed after answering):"}</p>
+        <div className="mb-3"><PlayButton text={d.audioText} variant="pill" labelEs={es ? "Escuchar palabra" : "Hear word"} labelEn="Hear word" autoPlay /></div>
         <div className="grid grid-cols-2 gap-2">
           {choices?.map((c: any, i: number) => (
             <button key={i} disabled={answered} onClick={() => { setPickedIdx(i); finish(c._correct); }}
@@ -323,7 +332,7 @@ export function ExerciseCard({ item, lang, onDone }: { item: AnyItem; lang: "es"
                 answered && !c._correct && pickedIdx !== i && "border-white/[0.06] bg-white/[0.02] opacity-60",
               )}>
               <div className="text-4xl">{c.emoji}</div>
-              <div className="text-xs text-zinc-400 mt-1 font-serif">{c.wordRu}</div>
+              {answered && <div className="text-xs text-zinc-400 mt-1 font-serif">{c.wordRu}</div>}
             </button>
           ))}
         </div>
@@ -333,12 +342,35 @@ export function ExerciseCard({ item, lang, onDone }: { item: AnyItem; lang: "es"
 
   if (item.kind === "dialogue") {
     const d: DialogueTask = item.data;
+    const isCI = d.kind === "correct-incorrect";
+    const isTF = d.kind === "translation-tf";
+    const judgment = isCI
+      ? (es ? "¿Es gramaticalmente correcta esta frase?" : "Is this sentence grammatically correct?")
+      : isTF
+        ? (es ? "¿La traducción propuesta es fiel al ruso?" : "Is the proposed translation faithful to the Russian?")
+        : null;
     return (
       <ChoiceShell es={es} answered={answered} correct={correct} explanation={d.explanation} correctText={d.promptRu} onDone={() => onDone(correct)}>
-        <p className="text-[11px] text-amber-300/80 italic mb-1">{d.contextEs}</p>
-        <p className="font-serif text-lg text-zinc-100 leading-relaxed mb-1">{d.promptRu}</p>
-        {d.promptEs && <p className="text-xs text-zinc-500 italic mb-2">{d.promptEs}</p>}
-        {choices && <Options choices={choices} answered={answered} onPick={(i) => finish(choices[i]._correct)} />}
+        {judgment ? (
+          <>
+            <p className="text-sm text-amber-300/90 font-medium mb-1.5">{judgment}</p>
+            <div className="mb-2 rounded-md bg-amber-500/[0.06] border border-amber-500/20 px-3 py-2">
+              <p className="text-[10px] uppercase tracking-wide text-amber-300/70 mb-0.5">{es ? "Frase en ruso (referencia)" : "Russian sentence (reference)"}</p>
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-serif text-lg text-zinc-100 leading-relaxed">{d.promptRu}</p>
+                <PlayButton text={d.promptRu} size="sm" variant="icon" labelEs="Escuchar" labelEn="Listen" autoPlay />
+              </div>
+              {d.promptEs && <p className="text-xs text-zinc-400 italic mt-1">{d.promptEs}</p>}
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="text-[11px] text-amber-300/80 italic mb-1">{d.contextEs}</p>
+            <p className="font-serif text-lg text-zinc-100 leading-relaxed mb-1">{d.promptRu}</p>
+            {d.promptEs && <p className="text-xs text-zinc-500 italic mb-2">{d.promptEs}</p>}
+          </>
+        )}
+        {choices && <Options choices={choices} answered={answered} onPick={(i) => finish(choices[i]._correct)} glosses={d.optionsEs} />}
       </ChoiceShell>
     );
   }
@@ -353,7 +385,7 @@ export function ExerciseCard({ item, lang, onDone }: { item: AnyItem; lang: "es"
           <p className="font-serif text-lg text-zinc-100 leading-relaxed">
             {parts.map((p, i) => (<span key={i}>{p}{i < parts.length - 1 && <span className="inline-block mx-1 px-2 py-0.5 rounded bg-amber-500/15 border border-dashed border-amber-500/40 text-amber-400 align-middle">?</span>}</span>))}
           </p>
-          <PlayButton text={d.audioText} size="sm" variant="icon" labelEs="Escuchar" labelEn="Listen" />
+          <PlayButton text={d.audioText} size="sm" variant="icon" labelEs="Escuchar" labelEn="Listen" autoPlay />
         </div>
         <p className="text-xs text-zinc-500 italic mb-2">{d.sentenceEs}</p>
         {choices && <Options choices={choices} answered={answered} onPick={(i) => finish(choices[i]._correct)} />}
@@ -371,7 +403,7 @@ export function ExerciseCard({ item, lang, onDone }: { item: AnyItem; lang: "es"
 // ---------- Lectura ----------
 function ReadingItem({ item, lang, onDone }: { item: ReadingCompText; lang: "es" | "en"; onDone: (c: boolean) => void }) {
   const es = lang === "es";
-  const [showEs, setShowEs] = useState(false);
+  const [subs, setSubs] = useState(false);
   const [picked, setPicked] = useState<(number | null)[]>(item.questions.map(() => null));
   const ruParas = item.textRu.split("||").map((s) => s.trim()).filter(Boolean);
   const esParas = item.textEs.split("||").map((s) => s.trim()).filter(Boolean);
@@ -381,39 +413,66 @@ function ReadingItem({ item, lang, onDone }: { item: ReadingCompText; lang: "es"
 
   return (
     <div className="rounded-lg glass border-white/[0.08] p-4 space-y-3">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <h3 className="font-bold text-zinc-100">{item.title}</h3>
-        <Button size="sm" variant="ghost" onClick={() => setShowEs(!showEs)} className="text-xs text-zinc-400">
-          {showEs ? "Рус" : "Esp"}
-        </Button>
+        <button
+          type="button"
+          onClick={() => setSubs(!subs)}
+          className={cn(
+            "text-[11px] px-2 py-1 rounded-md border transition-colors",
+            subs ? "bg-amber-500/15 border-amber-500/40 text-amber-200" : "bg-white/[0.03] border-white/[0.1] text-zinc-400 hover:text-zinc-200",
+          )}
+          title={es ? "Mostrar/ocultar traducción al español" : "Toggle Spanish subtitles"}
+        >
+          {es ? "Subtítulos" : "Subtitles"}: {subs ? "ON" : "OFF"}
+        </button>
       </div>
-      <div className="space-y-1.5">
-        {(showEs ? esParas : ruParas).map((p, i) => (<p key={i} className="font-serif text-sm text-zinc-300 leading-relaxed">{p}</p>))}
-      </div>
-      <div className="space-y-3 pt-1">
-        {item.questions.map((q, qi) => (
-          <div key={qi}>
-            <p className="text-sm text-zinc-200 mb-1.5">{qi + 1}. {q.qEs}</p>
-            <div className="grid gap-1.5">
-              {q.options.map((opt, oi) => {
-                const isPicked = picked[qi] === oi;
-                const show = revealed;
-                return (
-                  <button key={oi} disabled={revealed} onClick={() => setPicked((p) => p.map((x, i) => i === qi ? oi : x))}
-                    className={cn(
-                      "text-left rounded-md px-3 py-1.5 border text-sm font-serif",
-                      !show && isPicked && "border-amber-500/40 bg-amber-500/10 text-amber-100",
-                      !show && !isPicked && "border-white/[0.08] bg-white/[0.02] text-zinc-300 hover:bg-white/[0.04]",
-                      show && oi === q.answer && "border-emerald-500/40 bg-emerald-500/10 text-emerald-200",
-                      show && isPicked && oi !== q.answer && "border-rose-500/40 bg-rose-500/10 text-rose-200",
-                      show && !isPicked && oi !== q.answer && "border-white/[0.06] text-zinc-500",
-                    )}>{opt}</button>
-                );
-              })}
-            </div>
-            {revealed && <p className="text-[11px] text-zinc-400 mt-1">{q.explanationEs}</p>}
+
+      {/* Texto: ruso siempre; español solo con subtítulos */}
+      <div className="space-y-2">
+        {ruParas.map((p, i) => (
+          <div key={i}>
+            <p className="font-serif text-sm text-zinc-200 leading-relaxed">{p}</p>
+            {subs && esParas[i] && <p className="text-xs text-zinc-500 italic leading-relaxed mt-0.5">{esParas[i]}</p>}
           </div>
         ))}
+      </div>
+
+      {/* Preguntas y opciones: ruso primario; español con subtítulos */}
+      <div className="space-y-3 pt-1">
+        {item.questions.map((q, qi) => {
+          const hasRu = !!q.optionsRu && q.optionsRu.length === q.options.length;
+          const qPrimary = (hasRu && q.qRu) ? q.qRu : q.qEs;
+          return (
+            <div key={qi}>
+              <p className="text-sm text-zinc-200 mb-1.5">{qi + 1}. {qPrimary}</p>
+              {subs && hasRu && <p className="text-[11px] text-zinc-500 italic -mt-1 mb-1">{q.qEs}</p>}
+              <div className="grid gap-1.5">
+                {q.options.map((opt, oi) => {
+                  const isPicked = picked[qi] === oi;
+                  const show = revealed;
+                  const primary = hasRu ? (q.optionsRu![oi] ?? opt) : opt;
+                  const gloss = hasRu ? opt : undefined; // español bajo la opción rusa
+                  return (
+                    <button key={oi} disabled={revealed} onClick={() => setPicked((p) => p.map((x, i) => i === qi ? oi : x))}
+                      className={cn(
+                        "text-left rounded-md px-3 py-1.5 border text-sm font-serif",
+                        !show && isPicked && "border-amber-500/40 bg-amber-500/10 text-amber-100",
+                        !show && !isPicked && "border-white/[0.08] bg-white/[0.02] text-zinc-300 hover:bg-white/[0.04]",
+                        show && oi === q.answer && "border-emerald-500/40 bg-emerald-500/10 text-emerald-200",
+                        show && isPicked && oi !== q.answer && "border-rose-500/40 bg-rose-500/10 text-rose-200",
+                        show && !isPicked && oi !== q.answer && "border-white/[0.06] text-zinc-500",
+                      )}>
+                      {primary}
+                      {(subs || show) && gloss && <span className="block text-[11px] text-zinc-500 italic font-sans mt-0.5">{gloss}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+              {revealed && <p className="text-[11px] text-zinc-400 mt-1">{q.explanationEs}</p>}
+            </div>
+          );
+        })}
       </div>
       {!revealed ? (
         <Button size="sm" disabled={!allAnswered} onClick={() => setRevealed(true)} className="w-full bg-white/[0.06] hover:bg-white/[0.1] text-zinc-100">
@@ -445,7 +504,7 @@ function NarrateItem({ item, lang, onDone }: { item: NarrateTask; lang: "es" | "
           <p className="font-serif text-base text-zinc-100 leading-relaxed">{d.sourceRu}</p>
           <p className="text-xs text-zinc-500 italic mt-0.5">{d.sourceEs}</p>
         </div>
-        <PlayButton text={d.sourceRu} size="sm" variant="icon" labelEs="Escuchar" labelEn="Listen" />
+        <PlayButton text={d.sourceRu} size="sm" variant="icon" labelEs="Escuchar" labelEn="Listen" autoPlay />
       </div>
 
       {/* zona de construcción */}
@@ -502,7 +561,7 @@ function WriteItem({ item, lang, onDone }: { item: WriteTask; lang: "es" | "en";
       <p className="text-sm text-zinc-200">{d.promptEs}</p>
       <div className="flex items-center gap-2">
         <p className="font-serif text-base text-zinc-100">{d.sourceRu}</p>
-        <PlayButton text={d.sourceRu} size="sm" variant="icon" labelEs="Escuchar" labelEn="Listen" />
+        <PlayButton text={d.sourceRu} size="sm" variant="icon" labelEs="Escuchar" labelEn="Listen" autoPlay />
       </div>
       <p className="text-xs text-zinc-500 italic">{d.sourceEs}</p>
       <input

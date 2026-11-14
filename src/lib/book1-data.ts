@@ -39,6 +39,8 @@ export interface ListeningTask {
   options: string[];      // opciones de respuesta
   answer: number;         // índice correcto
   explanation: string;    // por qué (en español)
+  claimEs?: string;       // afirmación a juzgar (true-false): referencia contextual explícita
+  optionsEs?: string[];   // traducción/glosa de cada opción (se revela al responder)
 }
 
 export const LISTENING_TASKS: ListeningTask[] = [
@@ -166,8 +168,10 @@ export const LISTENING_TASKS: ListeningTask[] = [
 
 // ---------- 2. COMPRENSIÓN LECTORA (Ответьте на вопросы) ----------
 export interface ReadingCompQuestion {
-  qEs: string;        // pregunta en español
-  options: string[];  // opciones en español
+  qEs: string;        // pregunta en español (subtítulo)
+  options: string[];  // opciones en español (subtítulo)
+  qRu?: string;       // pregunta en ruso (primario)
+  optionsRu?: string[]; // opciones en ruso (primario)
   answer: number;
   explanationEs: string;
 }
@@ -821,6 +825,7 @@ export interface DialogueTask {
   options: string[];
   answer: number;
   explanation: string;
+  optionsEs?: string[]; // glosa/traducción de cada opción (se revela al responder)
 }
 
 export const DIALOGUE_TASKS: DialogueTask[] = [

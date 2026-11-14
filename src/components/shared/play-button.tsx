@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Volume2, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTTS } from "@/hooks/use-tts";
@@ -26,6 +26,7 @@ interface PlayButtonProps {
   className?: string;
   labelEs?: string;
   labelEn?: string;
+  autoPlay?: boolean;   // reproduce automáticamente al montar / al cambiar el texto
 }
 
 export function PlayButton({
@@ -35,9 +36,26 @@ export function PlayButton({
   className,
   labelEs,
   labelEn,
+  autoPlay = false,
 }: PlayButtonProps) {
   const { play, loading, error } = useTTS();
   const [pressed, setPressed] = useState(false);
+  // Evita disparar autoPlay más de una vez por (texto) y no compite con un clic manual.
+  const autoPlayedRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!autoPlay || !text?.trim()) return;
+    if (autoPlayedRef.current === text) return;
+    autoPlayedRef.current = text;
+    let cancelled = false;
+    (async () => {
+      setPressed(true);
+      await play(text);
+      if (!cancelled) setTimeout(() => setPressed(false), 600);
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlay, text]);
 
   if (!text?.trim()) return null;
 
