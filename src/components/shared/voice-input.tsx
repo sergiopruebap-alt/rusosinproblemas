@@ -47,10 +47,20 @@ function normalize(s: string): string {
     .trim();
 }
 
-// Adaptive countdown: ~150ms per char + 2s base, clamped to [3, 15].
+// Native Russian speaking speed: ~13-15 chars/sec for continuous speech.
+// We use 0.08 sec/char (tight — forces native pace) + 1.5s reaction buffer.
+// This challenges the learner to speak at Russian-native rhythm, not learner pace.
+// Clamped to [3, 15] seconds.
+//
+// Examples:
+//   "Здравствуйте!" (12 chars) → 3 seg  (single word, tight)
+//   20-char phrase            → 4 seg
+//   40-char phrase            → 5 seg
+//   60-char phrase            → 7 seg
+//   80-char phrase            → 8 seg
 function durationFor(target: string): number {
   const len = target.trim().length;
-  return Math.min(15, Math.max(3, Math.ceil(len * 0.15) + 2));
+  return Math.min(15, Math.max(3, Math.ceil(len * 0.08) + 2));
 }
 
 interface VoiceInputProps {

@@ -18,8 +18,9 @@ import { cn } from "@/lib/utils";
 interface Question {
   word: VocabWord;
   options: string[];     // for options mode — guaranteed unique by construction
-  forceTyping: boolean;  // smart: 2+ correct in spelling game → typing mode
-  hideLetterHints: boolean; // smart: 4+ correct → no letter hints (mastery)
+  forceTyping: boolean;  // smart: 2-3 correct → typing mode (production written)
+  forceVoice: boolean;   // smart: 4+ correct → voice mode (production oral, native speaking)
+  hideLetterHints: boolean; // legacy: kept for compatibility (unused when forceVoice)
   correctCount: number;  // times this word has been answered correctly in spelling game
 }
 
@@ -56,11 +57,14 @@ function makeQuestions(
       // SMART DIFFICULTY based on spelling-game-specific correct count
       // (not flashcard reps which are a separate system).
       //   0-1 correct: options mode (recognition)
-      //   2-3 correct: typing mode WITH letter hints (production with help)
-      //   4+  correct: typing mode WITHOUT letter hints (full mastery)
+      //   2-3 correct: typing mode WITH letter hints (production written, with help)
+      //   4+  correct: VOICE mode (production oral — speak like a native Russian)
+      //                This is the ultimate mastery level: the user must SAY the word
+      //                at native speed, with the adaptive countdown forcing native rhythm.
       const correctCount = wordCorrect[w.id] ?? 0;
-      const forceTyping = correctCount >= 2;
-      const hideLetterHints = correctCount >= 4;
+      const forceTyping = correctCount >= 2 && correctCount < 4;
+      const forceVoice = correctCount >= 4;
+      const hideLetterHints = false; // legacy field, unused when forceVoice takes over
 
       // Distractors: dedupe by nominative AND exclude the target word's nominative.
       // Previously: VOCAB had duplicate nominatives → repeated options bug.
@@ -81,6 +85,7 @@ function makeQuestions(
         word: w,
         options,
         forceTyping,
+        forceVoice,
         hideLetterHints,
         correctCount,  // expose for UI badge
       };
@@ -130,12 +135,15 @@ export function SpellingGame() {
   const q = questions[idx];
   const target = q?.word.nominative ?? "";
 
-  // Smart difficulty: forceTyping means production mode (typing OR voice).
-  // If the user picked "options" but forceTyping is on, override to "typing".
-  // Voice is always allowed since it's also a production mode.
-  const effectiveMode: "options" | "typing" | "voice" = q?.forceTyping
-    ? (inputMode === "voice" ? "voice" : "typing")
-    : inputMode;
+  // Smart difficulty progression:
+  //   forceVoice (4+ correct) → always voice (ultimate mastery: speak like a native)
+  //   forceTyping (2-3 correct) → typing or voice (user choice, both are production)
+  //   neither (0-1 correct) → user's chosen inputMode (options/typing/voice)
+  const effectiveMode: "options" | "typing" | "voice" = q?.forceVoice
+    ? "voice"
+    : q?.forceTyping
+      ? (inputMode === "voice" ? "voice" : "typing")
+      : inputMode;
 
   // Auto-play audio of the Russian word when answered CORRECTLY
   // (so the user hears the word they just wrote/spoke → reinforces listening recognition)
@@ -355,9 +363,10 @@ export function SpellingGame() {
         </div>
 
         {/* Mode toggle inside the game.
+            Hidden when forceVoice (4+ correct → voice is the mastery level, no choice).
             Options/Typing only when not forceTyping (smart difficulty forces production).
-            Voice is always available — it's a production mode like typing. */}
-        {!submitted && (
+            Voice button always available when not forceVoice. */}
+        {!submitted && !q.forceVoice && (
           <div className="flex justify-end gap-1">
             {!q.forceTyping && (
               <button
@@ -424,18 +433,16 @@ export function SpellingGame() {
               ))}
               <span className="ml-1 font-mono">{q.correctCount}/4</span>
             </div>
-            {/* Mode badge */}
-            {q.forceTyping ? (
-              <Badge className={cn(
-                "border-0 text-xs",
-                q.hideLetterHints
-                  ? "bg-fuchsia-500/15 text-fuchsia-300"
-                  : "bg-violet-500/15 text-violet-300"
-              )}>
+            {/* Mode badge — shows the current smart-difficulty level */}
+            {q.forceVoice ? (
+              <Badge className="bg-rose-500/15 text-rose-300 border-0 text-xs">
+                <Mic className="h-3 w-3 mr-1" />
+                {lang === "es" ? "Maestría (voz nativa)" : "Mastery (native voice)"}
+              </Badge>
+            ) : q.forceTyping ? (
+              <Badge className="bg-violet-500/15 text-violet-300 border-0 text-xs">
                 <PencilLine className="h-3 w-3 mr-1" />
-                {q.hideLetterHints
-                  ? (lang === "es" ? "Maestría (escritura sin pistas)" : "Mastery (no hints)")
-                  : (lang === "es" ? "Escritura (con pistas)" : "Typing (with hints)")}
+                {lang === "es" ? "Escritura (con pistas)" : "Typing (with hints)"}
               </Badge>
             ) : (
               <Badge className="bg-sky-500/15 text-sky-300 border-0 text-xs">
