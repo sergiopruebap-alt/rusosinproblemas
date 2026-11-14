@@ -103,6 +103,13 @@ export const UI = {
   gameQuestion: { es: "¿A qué pregunta?", en: "Which question?" },
   gameQuestionForm: { es: "Formar Preguntas", en: "Form Questions" },
   gameMatch: { es: "Relacionar palabras", en: "Match words" },
+  gameListening: { es: "Escucha y responde", en: "Listen and answer" },
+  gameReadingComp: { es: "Comprensión lectora", en: "Reading comprehension" },
+  gameNarrate: { es: "Narrar y contar", en: "Retell" },
+  gameWrite: { es: "Escribir", en: "Write" },
+  gameDescribe: { es: "Describir", en: "Describe" },
+  gameDialogue: { es: "Diálogos", en: "Dialogues" },
+  gamePicture: { es: "Señalar imágenes", en: "Picture match" },
 
   // Home
   heroBadge: { es: "Aprende ruso jugando", en: "Learn Russian by playing" },

@@ -11,6 +11,12 @@ import {
   Brain,
   Sparkles,
   TrendingUp,
+  Headphones,
+  MessageSquareQuote,
+  PenLine,
+  Image as ImageIcon,
+  MessagesSquare,
+  MousePointerClick,
 } from "lucide-react";
 import {
   Card,
@@ -41,7 +47,14 @@ type ViewId =
   | "game-case"
   | "game-question"
   | "game-match"
-  | "game-aspect";
+  | "game-aspect"
+  | "game-listening"
+  | "game-reading-comp"
+  | "game-narrate"
+  | "game-write"
+  | "game-describe"
+  | "game-dialogue"
+  | "game-picture";
 
 interface Props {
   onNavigate: (v: ViewId, caseId?: string) => void;
@@ -196,6 +209,13 @@ export function HomeView({ onNavigate }: Props) {
           <GameTile id="game-case" label={t("gameCase", lang)} desc={lang === "es" ? "Identifica el caso gramatical" : "Identify the grammatical case"} icon={Brain} onNavigate={onNavigate} />
           <GameTile id="game-question" label={t("gameQuestion", lang)} desc={lang === "es" ? "¿Кто? ¿Что? ¿Кому? …" : "Кто? Что? Кому? …"} icon={Trophy} onNavigate={onNavigate} />
           <GameTile id="game-match" label={t("gameMatch", lang)} desc={lang === "es" ? "Empareja ruso y español" : "Match Russian and English"} icon={Layers} onNavigate={onNavigate} />
+          <GameTile id="game-listening" label={t("gameListening", lang)} desc={lang === "es" ? "Прослушайте — escucha y responde" : "Listen and answer"} icon={Headphones} onNavigate={onNavigate} />
+          <GameTile id="game-reading-comp" label={t("gameReadingComp", lang)} desc={lang === "es" ? "Ответьте — lee y responde" : "Read and answer"} icon={BookText} onNavigate={onNavigate} />
+          <GameTile id="game-narrate" label={t("gameNarrate", lang)} desc={lang === "es" ? "Расскажите — parafrasea (anti-trampa)" : "Retell with paraphrase"} icon={MessageSquareQuote} onNavigate={onNavigate} />
+          <GameTile id="game-write" label={t("gameWrite", lang)} desc={lang === "es" ? "Напишите — transforma la frase" : "Transform the sentence"} icon={PenLine} onNavigate={onNavigate} />
+          <GameTile id="game-describe" label={t("gameDescribe", lang)} desc={lang === "es" ? "Опишите — describe paso a paso" : "Describe step by step"} icon={ImageIcon} onNavigate={onNavigate} />
+          <GameTile id="game-dialogue" label={t("gameDialogue", lang)} desc={lang === "es" ? "Договорите — completa y juzga" : "Complete and judge"} icon={MessagesSquare} onNavigate={onNavigate} />
+          <GameTile id="game-picture" label={t("gamePicture", lang)} desc={lang === "es" ? "Покажите — señala la imagen" : "Point to the picture"} icon={MousePointerClick} onNavigate={onNavigate} />
         </div>
       </section>
 

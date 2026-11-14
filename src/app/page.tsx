@@ -22,11 +22,18 @@ import {
   FileText,
   Download,
   Upload,
+  Headphones,
+  MessageSquareQuote,
+  PenLine,
+  Image as ImageIcon,
+  MessagesSquare,
+  MousePointerClick,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useSrs } from "@/lib/store";
 import { CASES, FLASHCARDS, VOCAB, CONJUGATIONS, FILL_BLANKS, SENTENCES, ASPECT_PAIRS, ORDERING_SENTENCES } from "@/lib/russian-data";
+import { LISTENING_TASKS, READING_COMP_TEXTS, NARRATE_TASKS, WRITE_TASKS, DESCRIBE_TASKS, DIALOGUE_TASKS, PICTURE_TASKS } from "@/lib/book1-data";
 import { CURRICULUM_MODULES } from "@/lib/curriculum-data";
 import { LEARNING_STAGES } from "@/lib/learning-path-data";
 import { useTheme } from "next-themes";
@@ -59,6 +66,13 @@ import { AspectGame } from "@/components/games/aspect-game";
 import { SpellingGame } from "@/components/games/spelling-game";
 import { GrammarGame } from "@/components/games/grammar-game";
 import { MemoryGame } from "@/components/games/memory-game";
+import { ListeningGame } from "@/components/games/listening-game";
+import { ReadingCompGame } from "@/components/games/reading-comp-game";
+import { NarrateGame } from "@/components/games/narrate-game";
+import { WriteGame } from "@/components/games/write-game";
+import { DescribeGame } from "@/components/games/describe-game";
+import { DialogueGame } from "@/components/games/dialogue-game";
+import { PictureGame } from "@/components/games/picture-game";
 import { LearningPathView } from "@/components/views/learning-path-view";
 import { CurriculumView } from "@/components/views/curriculum-view";
 import { LessonView } from "@/components/views/lesson-view";
@@ -90,7 +104,14 @@ type ViewId =
   | "game-question-form"
   | "game-match"
   | "game-aspect"
-  | "game-spelling";
+  | "game-spelling"
+  | "game-listening"
+  | "game-reading-comp"
+  | "game-narrate"
+  | "game-write"
+  | "game-describe"
+  | "game-dialogue"
+  | "game-picture";
 
 interface NavItem {
   id: ViewId;
@@ -109,6 +130,13 @@ const GAME_ITEMS: NavItem[] = [
   { id: "game-question", labelKey: "gameQuestion", icon: Trophy },
   { id: "game-question-form", labelKey: "gameQuestionForm", icon: Trophy },
   { id: "game-match", labelKey: "gameMatch", icon: Layers },
+  { id: "game-listening", labelKey: "gameListening", icon: Headphones },
+  { id: "game-reading-comp", labelKey: "gameReadingComp", icon: BookText },
+  { id: "game-narrate", labelKey: "gameNarrate", icon: MessageSquareQuote },
+  { id: "game-write", labelKey: "gameWrite", icon: PenLine },
+  { id: "game-describe", labelKey: "gameDescribe", icon: ImageIcon },
+  { id: "game-dialogue", labelKey: "gameDialogue", icon: MessagesSquare },
+  { id: "game-picture", labelKey: "gamePicture", icon: MousePointerClick },
 ];
 
 export default function RusoApp() {
@@ -405,6 +433,13 @@ export default function RusoApp() {
                               "game-aspect": ASPECT_PAIRS.length,       // 160
                               "game-match": 15,                         // PER_ROUND * ROUNDS
                               "game-question-form": 30,                 // question formation count
+                              "game-listening": LISTENING_TASKS.length,          // 12
+                              "game-reading-comp": READING_COMP_TEXTS.reduce((n, t) => n + t.questions.length, 0), // 18
+                              "game-narrate": NARRATE_TASKS.length,              // 8
+                              "game-write": WRITE_TASKS.length,                  // 10
+                              "game-describe": DESCRIBE_TASKS.reduce((n, t) => n + t.steps.length, 0), // 18
+                              "game-dialogue": DIALOGUE_TASKS.length,            // 12
+                              "game-picture": PICTURE_TASKS.length,              // 10
                             };
                             const gameId = g.id.replace("game-", "");
                             const totalItems = GAME_TOTALS[g.id] ?? 10;
@@ -528,6 +563,13 @@ export default function RusoApp() {
           {view === "game-match" && <MatchGame />}
           {view === "game-aspect" && <AspectGame />}
           {view === "game-spelling" && <SpellingGame />}
+          {view === "game-listening" && <ListeningGame />}
+          {view === "game-reading-comp" && <ReadingCompGame />}
+          {view === "game-narrate" && <NarrateGame />}
+          {view === "game-write" && <WriteGame />}
+          {view === "game-describe" && <DescribeGame />}
+          {view === "game-dialogue" && <DialogueGame />}
+          {view === "game-picture" && <PictureGame />}
           {view === "mistakes" && <MistakesView />}
           {view === "exercises" && <ExercisesView />}
         </main>
