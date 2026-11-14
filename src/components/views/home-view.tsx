@@ -60,7 +60,8 @@ type ViewId =
   | "game-picture"
   | "game-motion"
   | "game-aspect-context"
-  | "game-reflexive";
+  | "game-reflexive"
+  | "chapter-practice";
 
 interface Props {
   onNavigate: (v: ViewId, caseId?: string) => void;
@@ -205,6 +206,30 @@ export function HomeView({ onNavigate }: Props) {
             </h2>
             <p className="text-sm text-zinc-400 mt-1">{t("gamesDesc", lang)}</p>
           </div>
+        </div>
+        {/* Recorrido secuencial del Libro 2 —Featured */}
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={() => onNavigate("chapter-practice")}
+          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onNavigate("chapter-practice"); } }}
+          className="group w-full mt-3 mb-1 rounded-xl p-4 border border-amber-500/25 bg-gradient-to-br from-amber-500/[0.12] to-amber-500/[0.03] hover:from-amber-500/[0.18] hover:to-amber-500/[0.05] transition-all text-left flex items-center gap-4 cursor-pointer"
+        >
+          <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-amber-500/20 flex items-center justify-center">
+            <BookOpen className="w-6 h-6 text-amber-300" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="font-bold text-zinc-100">{lang === "es" ? "Recorrido del Libro 2 — capítulo a capítulo" : "Book 2 walkthrough — chapter by chapter"}</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">A2 · secuencial</span>
+            </div>
+            <p className="text-xs text-zinc-400 mt-0.5">
+              {lang === "es"
+                ? "Cada Урок desarrolla sus ejercicios en etapas que se complementan: escucha → lee → reconoce → gramática → produce."
+                : "Each lesson unfolds its exercises in complementary stages: listen → read → recognize → grammar → produce."}
+            </p>
+          </div>
+          <ArrowRight className="w-5 h-5 text-amber-300 group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <GameTile id="game-aspect" label={t("gameAspect", lang)} desc={lang === "es" ? "Identifica la pareja aspectual del verbo" : "Identify the verb's aspectual partner"} icon={Sparkles} onNavigate={onNavigate} />

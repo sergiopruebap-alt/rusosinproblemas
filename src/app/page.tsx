@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   BookOpen,
+  Route,
   Layers,
   Gamepad2,
   BookText,
@@ -82,6 +83,7 @@ import { LearningPathView } from "@/components/views/learning-path-view";
 import { CurriculumView } from "@/components/views/curriculum-view";
 import { LessonView } from "@/components/views/lesson-view";
 import { MistakesView } from "@/components/views/mistakes-view";
+import { ChapterPracticeView } from "@/components/views/chapter-practice-view";
 import { ExercisesView } from "@/components/views/exercises-view";
 import { ProgressCircle } from "@/components/shared/progress-circle";
 import { VoiceSelector } from "@/components/shared/voice-selector";
@@ -119,7 +121,8 @@ type ViewId =
   | "game-picture"
   | "game-motion"
   | "game-aspect-context"
-  | "game-reflexive";
+  | "game-reflexive"
+  | "chapter-practice";
 
 interface NavItem {
   id: ViewId;
@@ -346,6 +349,13 @@ export default function RusoApp() {
                     icon={Home}
                     label={lang === "es" ? "Ruta TRKI" : "TRKI Path"}
                     progress={curriculumPct}
+                  />
+
+                  <NavButton
+                    active={view === "chapter-practice"}
+                    onClick={() => goTo("chapter-practice")}
+                    icon={Route}
+                    label={lang === "es" ? "Recorrido Libro 2" : "Book 2 Path"}
                   />
 
                   <Accordion type="multiple" defaultValue={["theory-acc"]}>
@@ -605,6 +615,7 @@ export default function RusoApp() {
               descEn="Conjugate -ся verbs (Book 2)"
               icon={RefreshCw} data={REFLEXIVE_TASKS} />
           )}
+          {view === "chapter-practice" && <ChapterPracticeView />}
           {view === "mistakes" && <MistakesView />}
           {view === "exercises" && <ExercisesView />}
         </main>
