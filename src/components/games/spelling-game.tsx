@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { PencilLine, Eye, Lightbulb, Volume2, Loader2, CheckCircle2, XCircle, ArrowRight, RotateCcw } from "lucide-react";
+import { PencilLine, Eye, Lightbulb, Volume2, Loader2, CheckCircle2, XCircle, ArrowRight, RotateCcw, Mic } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { VOCAB, VocabWord } from "@/lib/russian-data";
@@ -10,6 +10,7 @@ import { useSrs } from "@/lib/store";
 import { useLang, t } from "@/lib/i18n";
 import { pickVocab, categoryLabel, genderLabel } from "@/lib/i18n-data";
 import { CyrillicKeyboard } from "@/components/shared/cyrillic-keyboard";
+import { VoiceInput } from "@/components/shared/voice-input";
 import { PlayButton } from "@/components/shared/play-button";
 import { useTTS } from "@/hooks/use-tts";
 import { cn } from "@/lib/utils";
@@ -110,6 +111,8 @@ export function SpellingGame() {
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
   const [autoPlayedAudio, setAutoPlayedAudio] = useState(false);
+  // Voice mode result: { transcript, isCorrect } when user speaks instead of typing
+  const [voiceResult, setVoiceResult] = useState<{ transcript: string; isCorrect: boolean } | null>(null);
 
   const restart = () => {
     setQuestions(makeQuestions(cards, spellingStats.practicedWordIds, spellingStats.wordAttempts, spellingStats.wordCorrect));
@@ -121,25 +124,55 @@ export function SpellingGame() {
     setFinished(false);
     setSelected(null);
     setAutoPlayedAudio(false);
+    setVoiceResult(null);
   };
 
   const q = questions[idx];
   const target = q?.word.nominative ?? "";
 
-  const effectiveMode: "options" | "typing" = q?.forceTyping ? "typing" : inputMode;
+  // Smart difficulty: forceTyping means production mode (typing OR voice).
+  // If the user picked "options" but forceTyping is on, override to "typing".
+  // Voice is always allowed since it's also a production mode.
+  const effectiveMode: "options" | "typing" | "voice" = q?.forceTyping
+    ? (inputMode === "voice" ? "voice" : "typing")
+    : inputMode;
 
   // Auto-play audio of the Russian word when answered CORRECTLY
-  // (so the user hears the word they just wrote → reinforces listening recognition)
+  // (so the user hears the word they just wrote/spoke → reinforces listening recognition)
   useEffect(() => {
     if (!submitted || !q || autoPlayedAudio) return;
-    const isCorrectNow = effectiveMode === "typing"
-      ? input.trim().toLowerCase() === target.toLowerCase()
-      : selected === target;
+    const isCorrectNow =
+      effectiveMode === "typing"
+        ? input.trim().toLowerCase() === target.toLowerCase()
+        : effectiveMode === "voice"
+          ? voiceResult?.isCorrect === true
+          : selected === target;
     if (isCorrectNow) {
       setAutoPlayedAudio(true);
       play(target);
     }
-  }, [submitted, q, autoPlayedAudio, effectiveMode, input, selected, target, play]);
+  }, [submitted, q, autoPlayedAudio, effectiveMode, input, selected, voiceResult, target, play]);
+
+  // Voice mode: called by VoiceInput when recognition finishes.
+  // Records the attempt + mistake (if wrong), same as typing.
+  const submitVoice = (transcript: string, isCorrect: boolean) => {
+    if (submitted || !q) return;
+    setVoiceResult({ transcript, isCorrect });
+    setSubmitted(true);
+    if (isCorrect) {
+      setScore((s) => s + 1);
+    } else {
+      recordMistake({
+        gameId: "spelling",
+        questionRu: target,
+        questionLang: pickVocab(q.word, lang),
+        userAnswer: `🎤 ${transcript}`,
+        correctAnswer: target,
+        explanation: `${pickVocab(q.word, lang)} — ${genderLabel(q.word.gender, lang)} · ${categoryLabel(q.word.category, lang)} · ${lang === "es" ? "Modo voz" : "Voice mode"}`,
+      });
+    }
+    recordSpellingAttempt(q.word.id, isCorrect);
+  };
 
   const submitTyped = () => {
     if (submitted || !input.trim()) return;
@@ -195,6 +228,7 @@ export function SpellingGame() {
       setRevealed([]);
       setSelected(null);
       setAutoPlayedAudio(false);
+      setVoiceResult(null);
     }
   };
 
@@ -286,7 +320,9 @@ export function SpellingGame() {
   const isCorrect = submitted && (
     effectiveMode === "typing"
       ? input.trim().toLowerCase() === target.toLowerCase()
-      : selected === target
+      : effectiveMode === "voice"
+        ? voiceResult?.isCorrect === true
+        : selected === target
   );
 
   return (
@@ -318,30 +354,48 @@ export function SpellingGame() {
           <span className="text-zinc-500">{coveragePct}%</span>
         </div>
 
-        {/* Mode toggle inside the game (only if not forceTyping) */}
-        {!submitted && !q.forceTyping && (
+        {/* Mode toggle inside the game.
+            Options/Typing only when not forceTyping (smart difficulty forces production).
+            Voice is always available — it's a production mode like typing. */}
+        {!submitted && (
           <div className="flex justify-end gap-1">
+            {!q.forceTyping && (
+              <button
+                onClick={() => setInputMode("options")}
+                className={cn(
+                  "rounded-full px-3 py-1 text-xs font-medium transition-all border",
+                  inputMode === "options"
+                    ? "bg-amber-500 text-zinc-900 border-amber-500"
+                    : "bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:border-amber-500/40 hover:text-zinc-100"
+                )}
+              >
+                {t("inputModeOptions", lang)}
+              </button>
+            )}
+            {!q.forceTyping && (
+              <button
+                onClick={() => setInputMode("typing")}
+                className={cn(
+                  "rounded-full px-3 py-1 text-xs font-medium transition-all border",
+                  inputMode === "typing"
+                    ? "bg-amber-500 text-zinc-900 border-amber-500"
+                    : "bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:border-amber-500/40 hover:text-zinc-100"
+                )}
+              >
+                {t("inputModeTyping", lang)}
+              </button>
+            )}
             <button
-              onClick={() => setInputMode("options")}
+              onClick={() => setInputMode("voice")}
               className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-all border",
-                inputMode === "options"
+                "rounded-full px-3 py-1 text-xs font-medium transition-all border inline-flex items-center gap-1",
+                inputMode === "voice"
                   ? "bg-amber-500 text-zinc-900 border-amber-500"
                   : "bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:border-amber-500/40 hover:text-zinc-100"
               )}
             >
-              {t("inputModeOptions", lang)}
-            </button>
-            <button
-              onClick={() => setInputMode("typing")}
-              className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-all border",
-                inputMode === "typing"
-                  ? "bg-amber-500 text-zinc-900 border-amber-500"
-                  : "bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:border-amber-500/40 hover:text-zinc-100"
-              )}
-            >
-              {t("inputModeTyping", lang)}
+              <Mic className="h-3 w-3" />
+              {t("inputModeVoice", lang)}
             </button>
           </div>
         )}
@@ -403,7 +457,11 @@ export function SpellingGame() {
             {/* La traducción (prompt) SIEMPRE visible */}
             <div className="text-lg text-zinc-300 italic mb-2">«{pickVocab(q.word, lang)}»</div>
             <div className="text-xs text-zinc-500 mb-3">
-              {effectiveMode === "typing" ? t("typeWord", lang) : (lang === "es" ? "Elige la palabra correcta" : "Choose the correct word")}
+              {effectiveMode === "typing"
+                ? t("typeWord", lang)
+                : effectiveMode === "voice"
+                  ? (lang === "es" ? "Pulsa el micrófono y di la palabra en ruso" : "Press the mic and say the word in Russian")
+                  : (lang === "es" ? "Elige la palabra correcta" : "Choose the correct word")}
             </div>
 
             {/* Letter hint display (typing mode only, NOT in mastered mode) */}
@@ -469,6 +527,17 @@ export function SpellingGame() {
                     </button>
                   );
                 })}
+              </div>
+            )}
+
+            {/* Voice mode — microphone with adaptive countdown */}
+            {effectiveMode === "voice" && !submitted && (
+              <div className="py-2">
+                <VoiceInput
+                  target={target}
+                  onResult={submitVoice}
+                  resetKey={`${q.word.id}-${idx}`}
+                />
               </div>
             )}
           </div>

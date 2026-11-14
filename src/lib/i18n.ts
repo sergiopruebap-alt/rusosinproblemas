@@ -50,6 +50,18 @@ export const UI = {
   reviewed: { es: "repasadas", en: "reviewed" },
   switchTheme: { es: "Cambiar tema", en: "Toggle theme" },
 
+  // Voice input (Fase 1 — speech recognition)
+  voiceMode: { es: "Voz", en: "Voice" },
+  voiceSpeak: { es: "Hablar", en: "Speak" },
+  voiceListening: { es: "Escuchando…", en: "Listening…" },
+  voiceReady: { es: "Listo", en: "Ready" },
+  voiceSaid: { es: "Dijiste:", en: "You said:" },
+  voiceTryAgain: { es: "Repetir", en: "Try again" },
+  voiceNoMatch: { es: "No te escuché. Intenta de nuevo.", en: "I didn't hear you. Try again." },
+  voiceNotSupported: { es: "Tu navegador no soporta voz. Usa Chrome o Edge.", en: "Your browser doesn't support voice. Use Chrome or Edge." },
+  voiceCountdown: { es: "seg", en: "sec" },
+  voiceHint: { es: "Pulsa y di la frase en ruso", en: "Press and say the phrase in Russian" },
+
   // Sidebar
   navHome: { es: "Inicio", en: "Home" },
   navTheory: { es: "Teoría", en: "Theory" },
@@ -575,6 +587,7 @@ export const UI = {
   toggleInputMode: { es: "Modo", en: "Mode" },
   inputModeOptions: { es: "Opciones", en: "Options" },
   inputModeTyping: { es: "Escritura", en: "Typing" },
+  inputModeVoice: { es: "Voz", en: "Voice" },
   typeAnswer: { es: "Escribe tu respuesta…", en: "Type your answer…" },
   typingChallenge: { es: "Desafío de escritura", en: "Typing challenge" },
   typeTheWord: { es: "Escribe la palabra en ruso:", en: "Type the word in Russian:" },

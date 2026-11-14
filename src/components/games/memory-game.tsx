@@ -16,12 +16,14 @@ import {
   ListTree,
   RotateCcw,
   HelpCircle,
+  Mic,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { CyrillicKeyboard } from "@/components/shared/cyrillic-keyboard";
+import { VoiceInput } from "@/components/shared/voice-input";
 import { useSrs } from "@/lib/store";
 import { useLang, t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -156,6 +158,9 @@ export function MemoryGame({ stageId, onExit }: Props) {
   const [score, setScore] = useState(savedProgress?.score ?? 0);
   const [attempts, setAttempts] = useState(savedProgress?.attempts ?? 0);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
+  // Voice mode: user speaks the phrase instead of typing it.
+  // Available in all typing phases (copy-blurred, copy-faded, produce, dictation).
+  const [useVoice, setUseVoice] = useState(false);
   const [showTranslation, setShowTranslation] = useState(true);
   const [done, setDone] = useState(savedProgress?.done ?? false);
 
@@ -247,6 +252,31 @@ export function MemoryGame({ stageId, onExit }: Props) {
         explanation: lang === "es"
           ? `Etapa ${stage?.themeEs ?? ""} · Fase: ${phaseLabel?.labelEs ?? ""}. Traducción: ${currentPhrase.es}`
           : `Stage ${stage?.themeEn ?? ""} · Phase: ${phaseLabel?.labelEn ?? ""}. Translation: ${currentPhrase.en}`,
+      });
+    }
+  };
+
+  // Voice mode: called by VoiceInput when recognition finishes.
+  // Mirrors checkAnswer but uses the spoken transcript instead of userInput.
+  const submitVoice = (transcript: string, isCorrect: boolean) => {
+    if (feedback) return;
+    setFeedback(isCorrect ? "correct" : "incorrect");
+    setAttempts((a) => a + 1);
+    if (isCorrect) {
+      setScore((s) => s + 1);
+    } else {
+      // Record the oral mistake to "Mis errores" with the transcript
+      // so the user can practice it later with active recall.
+      const phaseLabel = PHASE_META[currentPhase as Exclude<Phase, "intro" | "phrase-done" | "results">];
+      recordMistake({
+        gameId: "memory-game",
+        questionRu: currentPhrase.ru,
+        questionLang: lang === "es" ? currentPhrase.es : currentPhrase.en,
+        userAnswer: `🎤 ${transcript}`,
+        correctAnswer: currentPhrase.ru,
+        explanation: lang === "es"
+          ? `Etapa ${stage?.themeEs ?? ""} · Fase: ${phaseLabel?.labelEs ?? ""} · Modo voz. Traducción: ${currentPhrase.es}`
+          : `Stage ${stage?.themeEn ?? ""} · Phase: ${phaseLabel?.labelEn ?? ""} · Voice mode. Translation: ${currentPhrase.en}`,
       });
     }
   };
@@ -498,42 +528,83 @@ export function MemoryGame({ stageId, onExit }: Props) {
                 </div>
               )}
 
-              {/* Input + cyrillic keyboard */}
+              {/* Input + cyrillic keyboard OR voice input */}
               <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={userInput}
-                    onChange={(e) => setUserInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        if (!feedback) checkAnswer();
-                        else nextStep();
-                      }
-                    }}
-                    disabled={!!feedback}
-                    autoFocus
-                    placeholder={lang === "es" ? "Escribe la frase en ruso…" : "Type the phrase in Russian…"}
-                    className="flex-1 rounded-lg glass border-white/[0.08] px-3 py-2.5 font-serif text-base text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-amber-500/40 focus:ring-2 focus:ring-amber-500/15 disabled:opacity-70"
+                {/* Mode toggle: typing / voice — small pill buttons */}
+                {!feedback && (
+                  <div className="flex justify-end gap-1">
+                    <button
+                      onClick={() => setUseVoice(false)}
+                      className={cn(
+                        "rounded-full px-2.5 py-0.5 text-[10px] font-medium transition-all border inline-flex items-center gap-1",
+                        !useVoice
+                          ? "bg-amber-500 text-zinc-900 border-amber-500"
+                          : "bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:border-amber-500/40 hover:text-zinc-100"
+                      )}
+                    >
+                      <BookOpen className="h-2.5 w-2.5" />
+                      {lang === "es" ? "Escribir" : "Type"}
+                    </button>
+                    <button
+                      onClick={() => setUseVoice(true)}
+                      className={cn(
+                        "rounded-full px-2.5 py-0.5 text-[10px] font-medium transition-all border inline-flex items-center gap-1",
+                        useVoice
+                          ? "bg-amber-500 text-zinc-900 border-amber-500"
+                          : "bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:border-amber-500/40 hover:text-zinc-100"
+                      )}
+                    >
+                      <Mic className="h-2.5 w-2.5" />
+                      {lang === "es" ? "Hablar" : "Speak"}
+                    </button>
+                  </div>
+                )}
+
+                {/* Voice mode: microphone with adaptive countdown */}
+                {useVoice && !feedback ? (
+                  <VoiceInput
+                    target={currentPhrase.ru}
+                    onResult={submitVoice}
+                    resetKey={`${currentPhrase.ru}-${phaseIdx}-${phraseIdx}`}
                   />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setKeyboardOpen((v) => !v)}
-                    disabled={!!feedback}
-                    className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:text-amber-300 hover:border-amber-500/30"
-                  >
-                    <BookOpen className="h-4 w-4" />
-                  </Button>
-                </div>
-                {keyboardOpen && !feedback && (
-                  <CyrillicKeyboard
-                    onInput={(ch) => setUserInput((v) => v + ch)}
-                    onBackspace={() => setUserInput((v) => v.slice(0, -1))}
-                    onEnter={() => feedback ? nextStep() : checkAnswer()}
-                    onClose={() => setKeyboardOpen(false)}
-                  />
+                ) : (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={userInput}
+                        onChange={(e) => setUserInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            if (!feedback) checkAnswer();
+                            else nextStep();
+                          }
+                        }}
+                        disabled={!!feedback}
+                        autoFocus
+                        placeholder={lang === "es" ? "Escribe la frase en ruso…" : "Type the phrase in Russian…"}
+                        className="flex-1 rounded-lg glass border-white/[0.08] px-3 py-2.5 font-serif text-base text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-amber-500/40 focus:ring-2 focus:ring-amber-500/15 disabled:opacity-70"
+                      />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setKeyboardOpen((v) => !v)}
+                        disabled={!!feedback}
+                        className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:text-amber-300 hover:border-amber-500/30"
+                      >
+                        <BookOpen className="h-4 w-4" />
+                      </Button>
+                    </div>
+                    {keyboardOpen && !feedback && (
+                      <CyrillicKeyboard
+                        onInput={(ch) => setUserInput((v) => v + ch)}
+                        onBackspace={() => setUserInput((v) => v.slice(0, -1))}
+                        onEnter={() => feedback ? nextStep() : checkAnswer()}
+                        onClose={() => setKeyboardOpen(false)}
+                      />
+                    )}
+                  </>
                 )}
               </div>
 
@@ -578,8 +649,8 @@ export function MemoryGame({ stageId, onExit }: Props) {
                 </div>
               )}
 
-              {/* Check button (if not answered yet) */}
-              {!feedback && (
+              {/* Check button (if not answered yet) — hidden in voice mode (auto-submit) */}
+              {!feedback && !useVoice && (
                 <div className="flex justify-end">
                   <Button
                     onClick={checkAnswer}

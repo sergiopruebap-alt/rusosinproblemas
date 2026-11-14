@@ -52,8 +52,8 @@ interface SrsState {
   gameRecords: Record<string, { best: number; plays: number }>;
   // toggle de traducciones (default OFF = false = subtítulos apagados)
   showTranslations: boolean;
-  // modo de entrada: "options" (selección múltiple) o "typing" (escribir)
-  inputMode: "options" | "typing";
+  // modo de entrada: "options" (selección múltiple), "typing" (escribir) o "voice" (hablar)
+  inputMode: "options" | "typing" | "voice";
   // errores registrados
   mistakes: Mistake[];
   // voz TTS seleccionada por el usuario (default "google" — Google Translate TTS, free)
@@ -123,7 +123,7 @@ interface SrsState {
   setShowTranslations: (v: boolean) => void;
   // modo de entrada
   toggleInputMode: () => void;
-  setInputMode: (v: "options" | "typing") => void;
+  setInputMode: (v: "options" | "typing" | "voice") => void;
   // TTS voz y velocidad
   setTtsVoice: (v: string) => void;
   setTtsSpeed: (s: number) => void;
@@ -294,7 +294,9 @@ export const useSrs = create<SrsState>()(
       toggleTranslations: () => set((s) => ({ showTranslations: !s.showTranslations })),
       setShowTranslations: (v) => set({ showTranslations: v }),
       // modo de entrada
-      toggleInputMode: () => set((s) => ({ inputMode: s.inputMode === "options" ? "typing" : "options" })),
+      toggleInputMode: () => set((s) => ({
+        inputMode: s.inputMode === "options" ? "typing" : s.inputMode === "typing" ? "voice" : "options",
+      })),
       setInputMode: (v) => set({ inputMode: v }),
       // TTS settings
       setTtsVoice: (v) => set({ ttsVoice: v }),
