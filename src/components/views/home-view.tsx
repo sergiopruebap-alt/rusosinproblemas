@@ -17,6 +17,9 @@ import {
   Image as ImageIcon,
   MessagesSquare,
   MousePointerClick,
+  Footprints,
+  Repeat,
+  RefreshCw,
 } from "lucide-react";
 import {
   Card,
@@ -54,7 +57,10 @@ type ViewId =
   | "game-write"
   | "game-describe"
   | "game-dialogue"
-  | "game-picture";
+  | "game-picture"
+  | "game-motion"
+  | "game-aspect-context"
+  | "game-reflexive";
 
 interface Props {
   onNavigate: (v: ViewId, caseId?: string) => void;
@@ -216,6 +222,9 @@ export function HomeView({ onNavigate }: Props) {
           <GameTile id="game-describe" label={t("gameDescribe", lang)} desc={lang === "es" ? "Опишите — describe paso a paso" : "Describe step by step"} icon={ImageIcon} onNavigate={onNavigate} />
           <GameTile id="game-dialogue" label={t("gameDialogue", lang)} desc={lang === "es" ? "Договорите — completa y juzga" : "Complete and judge"} icon={MessagesSquare} onNavigate={onNavigate} />
           <GameTile id="game-picture" label={t("gamePicture", lang)} desc={lang === "es" ? "Покажите — señala la imagen" : "Point to the picture"} icon={MousePointerClick} onNavigate={onNavigate} />
+          <GameTile id="game-motion" label={t("gameMotion", lang)} desc={lang === "es" ? "идти/ехать vs ходить/ездить (Libro 2)" : "Motion verbs (Book 2)"} icon={Footprints} onNavigate={onNavigate} />
+          <GameTile id="game-aspect-context" label={t("gameAspectContext", lang)} desc={lang === "es" ? "НСВ/СВ según contexto (Libro 2)" : "Aspect in context (Book 2)"} icon={Repeat} onNavigate={onNavigate} />
+          <GameTile id="game-reflexive" label={t("gameReflexive", lang)} desc={lang === "es" ? "Verbos en -ся (Libro 2)" : "Reflexive verbs (Book 2)"} icon={RefreshCw} onNavigate={onNavigate} />
         </div>
       </section>
 

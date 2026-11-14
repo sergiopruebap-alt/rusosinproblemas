@@ -4,7 +4,8 @@ import { useState } from "react";
 import { BookText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { READING_COMP_TEXTS, ReadingCompText } from "@/lib/book1-data";
+import type { ReadingCompText } from "@/lib/book1-data";
+import { ALL_READING_COMP as READING_COMP_TEXTS } from "@/lib/combined-exercises";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
 import { useLang } from "@/lib/i18n";
@@ -108,7 +109,7 @@ export function ReadingCompGame() {
               <BookText className="h-4 w-4" /> {item.text.title}
             </h3>
             <div className="flex items-center gap-2">
-              <Badge variant="outline" className="bg-amber-500/10 text-amber-300 border-amber-500/30 text-[10px]">Урок {item.text.lesson}</Badge>
+              <Badge variant="outline" className="bg-amber-500/10 text-amber-300 border-amber-500/30 text-[10px]">Книга {item.text.book ?? 1} · Урок {item.text.lesson}</Badge>
               <PlayButton text={item.text.textRu.split("||").join(" ")} size="sm" variant="icon"
                 labelEs="Escuchar texto" labelEn="Listen to text" />
             </div>

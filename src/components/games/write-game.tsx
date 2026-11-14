@@ -4,7 +4,8 @@ import { useState, useRef } from "react";
 import { PenLine, Delete } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { WRITE_TASKS, WriteTask, WriteTransform } from "@/lib/book1-data";
+import type { WriteTask, WriteTransform } from "@/lib/book1-data";
+import { ALL_WRITE as WRITE_TASKS } from "@/lib/combined-exercises";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
 import { useLang } from "@/lib/i18n";
@@ -142,7 +143,7 @@ export function WriteGame() {
               {lang === "es" ? "Frase original" : "Source sentence"}
             </div>
             <Badge variant="outline" className="bg-amber-500/10 text-amber-300 border-amber-500/30 text-[10px]">
-              Урок {current.lesson} · {lang === "es" ? tl.es : tl.en}
+              Урок {current.lesson} · {lang === "es" ? tl.es : tl.en} · Книга {current.book ?? 1}
             </Badge>
           </div>
           <div className="flex items-start justify-between gap-2">

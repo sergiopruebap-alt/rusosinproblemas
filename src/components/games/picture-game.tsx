@@ -4,7 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import { MousePointerClick } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { PICTURE_TASKS, PictureTask } from "@/lib/book1-data";
+import type { PictureTask } from "@/lib/book1-data";
+import { ALL_PICTURE as PICTURE_TASKS } from "@/lib/combined-exercises";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
 import { useLang } from "@/lib/i18n";
@@ -131,7 +132,7 @@ export function PictureGame() {
             <MousePointerClick className="h-4 w-4 mr-1" />
             {lang === "es" ? "Reproducir de nuevo" : "Play again"}
           </Button>
-          <Badge variant="outline" className="bg-white/[0.04] border-white/10 text-zinc-400 text-[10px]">Урок {current.lesson}</Badge>
+          <Badge variant="outline" className="bg-white/[0.04] border-white/10 text-zinc-400 text-[10px]">Книга {current.book ?? 1} · Урок {current.lesson}</Badge>
         </div>
 
         {/* Cuadrícula de imágenes */}

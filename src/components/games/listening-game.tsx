@@ -4,7 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import { Headphones } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { LISTENING_TASKS, ListeningTask, ListeningKind } from "@/lib/book1-data";
+import type { ListeningTask, ListeningKind } from "@/lib/book1-data";
+import { ALL_LISTENING as LISTENING_TASKS } from "@/lib/combined-exercises";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
 import { useLang } from "@/lib/i18n";
@@ -140,7 +141,7 @@ export function ListeningGame() {
             {lang === "es" ? "Reproducir de nuevo" : "Play again"}
           </Button>
           <Badge variant="outline" className="bg-white/[0.04] border-white/10 text-zinc-400 text-[10px]">
-            Урок {current.lesson} · {lang === "es" ? kl.es : kl.en}
+            Урок {current.lesson} · {lang === "es" ? kl.es : kl.en} · Книга {current.book ?? 1}
           </Badge>
         </div>
 

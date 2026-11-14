@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { MessageSquareQuote } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { NARRATE_TASKS, NarrateTask } from "@/lib/book1-data";
+import type { NarrateTask } from "@/lib/book1-data";
+import { ALL_NARRATE as NARRATE_TASKS } from "@/lib/combined-exercises";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
 import { useLang } from "@/lib/i18n";

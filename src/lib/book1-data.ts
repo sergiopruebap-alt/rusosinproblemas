@@ -32,6 +32,7 @@ export type ListeningKind =
 export interface ListeningTask {
   id: string;
   lesson: number;
+  book?: number;          // 1 = Libro 1 (элементарный), 2 = Libro 2 (базовый)
   audioText: string;      // texto ruso que reproduce el TTS
   questionEs: string;     // instrucción en español
   kind: ListeningKind;
@@ -174,6 +175,7 @@ export interface ReadingCompQuestion {
 export interface ReadingCompText {
   id: string;
   lesson: number;
+  book?: number;
   title: string;
   textRu: string;     // oraciones separadas por ||
   textEs: string;
@@ -364,6 +366,7 @@ export const READING_COMP_TEXTS: ReadingCompText[] = [
 export interface NarrateTask {
   id: string;
   lesson: number;
+  book?: number;
   sourceRu: string;      // texto original a leer
   sourceEs: string;
   // Paráfrasis: mismo sentido, palabras distintas. Orden correcto:
@@ -468,6 +471,7 @@ export type WriteTransform =
 export interface WriteTask {
   id: string;
   lesson: number;
+  book?: number;
   transform: WriteTransform;
   promptEs: string;    // instrucción para el usuario
   sourceRu: string;    // frase original
@@ -614,6 +618,7 @@ export interface DescribeStep {
 export interface DescribeTask {
   id: string;
   lesson: number;
+  book?: number;
   sceneEmoji: string;       // composición visual
   sceneLabelRu: string;     // palabra general (fase 1)
   sceneLabelEs: string;
@@ -808,6 +813,7 @@ export type DialogueKind =
 export interface DialogueTask {
   id: string;
   lesson: number;
+  book?: number;
   kind: DialogueKind;
   contextEs: string;    // contexto (qué se entrena)
   promptRu: string;     // la línea con hueco (___) o la oración a juzgar
@@ -957,6 +963,7 @@ export interface PictureOption {
 export interface PictureTask {
   id: string;
   lesson: number;
+  book?: number;
   targetRu: string;     // palabra a identificar
   targetEs: string;
   correct: PictureOption;

@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Image as ImageIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { DESCRIBE_TASKS, DescribeTask } from "@/lib/book1-data";
+import type { DescribeTask } from "@/lib/book1-data";
+import { ALL_DESCRIBE as DESCRIBE_TASKS } from "@/lib/combined-exercises";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
 import { useLang } from "@/lib/i18n";
@@ -107,7 +108,7 @@ export function DescribeGame() {
         {/* Escena visual */}
         <div className="rounded-lg glass border-white/[0.08] p-5 flex flex-col items-center gap-2 text-center">
           <div className="text-6xl leading-none select-none">{task.sceneEmoji}</div>
-          <Badge variant="outline" className="bg-white/[0.04] border-white/10 text-zinc-400 text-[10px]">Урок {task.lesson}</Badge>
+          <Badge variant="outline" className="bg-white/[0.04] border-white/10 text-zinc-400 text-[10px]">Книга {task.book ?? 1} · Урок {task.lesson}</Badge>
         </div>
 
         {/* Construcción progresiva: lo que ya se ha formado */}

@@ -28,6 +28,9 @@ import {
   Image as ImageIcon,
   MessagesSquare,
   MousePointerClick,
+  Footprints,
+  Repeat,
+  RefreshCw,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -73,6 +76,8 @@ import { WriteGame } from "@/components/games/write-game";
 import { DescribeGame } from "@/components/games/describe-game";
 import { DialogueGame } from "@/components/games/dialogue-game";
 import { PictureGame } from "@/components/games/picture-game";
+import { GrammarChoiceGame } from "@/components/games/grammar-choice-game";
+import { MOTION_TASKS, ASPECT_TASKS, REFLEXIVE_TASKS } from "@/lib/book2-grammar-data";
 import { LearningPathView } from "@/components/views/learning-path-view";
 import { CurriculumView } from "@/components/views/curriculum-view";
 import { LessonView } from "@/components/views/lesson-view";
@@ -111,7 +116,10 @@ type ViewId =
   | "game-write"
   | "game-describe"
   | "game-dialogue"
-  | "game-picture";
+  | "game-picture"
+  | "game-motion"
+  | "game-aspect-context"
+  | "game-reflexive";
 
 interface NavItem {
   id: ViewId;
@@ -137,6 +145,9 @@ const GAME_ITEMS: NavItem[] = [
   { id: "game-describe", labelKey: "gameDescribe", icon: ImageIcon },
   { id: "game-dialogue", labelKey: "gameDialogue", icon: MessagesSquare },
   { id: "game-picture", labelKey: "gamePicture", icon: MousePointerClick },
+  { id: "game-motion", labelKey: "gameMotion", icon: Footprints },
+  { id: "game-aspect-context", labelKey: "gameAspectContext", icon: Repeat },
+  { id: "game-reflexive", labelKey: "gameReflexive", icon: RefreshCw },
 ];
 
 export default function RusoApp() {
@@ -440,6 +451,9 @@ export default function RusoApp() {
                               "game-describe": DESCRIBE_TASKS.reduce((n, t) => n + t.steps.length, 0), // 18
                               "game-dialogue": DIALOGUE_TASKS.length,            // 12
                               "game-picture": PICTURE_TASKS.length,              // 10
+                              "game-motion": MOTION_TASKS.length,                // 12 (Libro 2 A2)
+                              "game-aspect-context": ASPECT_TASKS.length,        // 12 (Libro 2 A2)
+                              "game-reflexive": REFLEXIVE_TASKS.length,          // 12 (Libro 2 A2)
                             };
                             const gameId = g.id.replace("game-", "");
                             const totalItems = GAME_TOTALS[g.id] ?? 10;
@@ -570,6 +584,27 @@ export default function RusoApp() {
           {view === "game-describe" && <DescribeGame />}
           {view === "game-dialogue" && <DialogueGame />}
           {view === "game-picture" && <PictureGame />}
+          {view === "game-motion" && (
+            <GrammarChoiceGame gameId="motion"
+              titleEs="Verbos de movimiento" titleEn="Motion verbs"
+              descEs="идти/ехать vs ходить/ездить — unidireccional vs multidireccional (Libro 2)"
+              descEn="Unidirectional vs multidirectional (Book 2)"
+              icon={Footprints} data={MOTION_TASKS} />
+          )}
+          {view === "game-aspect-context" && (
+            <GrammarChoiceGame gameId="aspect-context"
+              titleEs="Aspecto НСВ/СВ en contexto" titleEn="Aspect in context"
+              descEs="Elige el aspecto correcto según la situación (Libro 2)"
+              descEn="Pick the right aspect for the situation (Book 2)"
+              icon={Repeat} data={ASPECT_TASKS} />
+          )}
+          {view === "game-reflexive" && (
+            <GrammarChoiceGame gameId="reflexive"
+              titleEs="Verbos reflexivos (-ся/-сь)" titleEn="Reflexive verbs"
+              descEs="Conjuga los verbos en -ся (Libro 2)"
+              descEn="Conjugate -ся verbs (Book 2)"
+              icon={RefreshCw} data={REFLEXIVE_TASKS} />
+          )}
           {view === "mistakes" && <MistakesView />}
           {view === "exercises" && <ExercisesView />}
         </main>

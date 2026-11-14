@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { MessagesSquare } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { DIALOGUE_TASKS, DialogueTask, DialogueKind } from "@/lib/book1-data";
+import type { DialogueTask, DialogueKind } from "@/lib/book1-data";
+import { ALL_DIALOGUE as DIALOGUE_TASKS } from "@/lib/combined-exercises";
 import { GameShell, GameResults, AnswerFeedback, shuffle } from "./_shared";
 import { useSrs } from "@/lib/store";
 import { useLang } from "@/lib/i18n";
@@ -102,7 +103,7 @@ export function DialogueGame() {
         {/* Contexto */}
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <Badge variant="outline" className="bg-amber-500/10 text-amber-300 border-amber-500/30 text-[10px]">
-            Урок {current.lesson} · {lang === "es" ? kl.es : kl.en}
+            Урок {current.lesson} · {lang === "es" ? kl.es : kl.en} · Книга {current.book ?? 1}
           </Badge>
           <span className="text-xs text-zinc-500 italic">{current.contextEs}</span>
         </div>

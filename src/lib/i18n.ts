@@ -110,6 +110,9 @@ export const UI = {
   gameDescribe: { es: "Describir", en: "Describe" },
   gameDialogue: { es: "Diálogos", en: "Dialogues" },
   gamePicture: { es: "Señalar imágenes", en: "Picture match" },
+  gameMotion: { es: "Verbos de movimiento", en: "Motion verbs" },
+  gameAspectContext: { es: "Aspecto НСВ/СВ", en: "Aspect НСВ/СВ" },
+  gameReflexive: { es: "Verbos reflexivos", en: "Reflexive verbs" },
 
   // Home
   heroBadge: { es: "Aprende ruso jugando", en: "Learn Russian by playing" },
