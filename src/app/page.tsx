@@ -402,7 +402,7 @@ export default function RusoApp() {
                               "game-order": ORDERING_SENTENCES.length,  // 45
                               "game-case": SENTENCES.length,            // 90
                               "game-question": SENTENCES.length,        // 90
-                              "game-aspect": ASPECT_PAIRS.length,       // 71
+                              "game-aspect": ASPECT_PAIRS.length,       // 160
                               "game-match": 15,                         // PER_ROUND * ROUNDS
                               "game-question-form": 30,                 // question formation count
                             };

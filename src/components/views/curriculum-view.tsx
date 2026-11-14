@@ -278,6 +278,14 @@ function ModuleSection({
             <CardDescription className="text-sm mt-1">
               {lang === "es" ? module.descriptionEs : module.descriptionEn}
             </CardDescription>
+            {module.book && (
+              <p className="text-[10px] text-zinc-500 mt-1.5 font-serif italic">
+                📕 {module.book.titleRu}
+                {module.book.pages ? ` · ${module.book.pages} ${lang === "es" ? "págs." : "pp."}` : ""}
+                {module.book.year ? ` · ${module.book.year}` : ""}
+                {module.book.authors ? ` · ${module.book.authors}` : ""}
+              </p>
+            )}
           </div>
           <div className="text-right shrink-0">
             <div className={cn("text-2xl font-bold font-serif", accent.text)}>{modPct}%</div>

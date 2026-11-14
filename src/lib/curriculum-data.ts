@@ -79,6 +79,21 @@ export interface Module {
   accent: string;         // tailwind color base
   level: ExamLevel | "MIX";
   lessons: Lesson[];
+  // Textbook metadata — makes the book→lesson structure explicit.
+  // Each module maps to a volume of "Дорога в Россию" so the user sees
+  // which book they are working through.
+  book?: BookInfo;
+}
+
+export interface BookInfo {
+  titleRu: string;        // "Дорога в Россию 1"
+  titleEs: string;        // "Camino a Rusia 1"
+  authors: string;        // "В.Е. Антонова, М.М. Нахабина, М.В. Сафронова, А.А. Толстых"
+  publisher: string;      // "Златуст / ЦМО МГУ"
+  level: string;          // "A1", "A2", "B1"
+  isbn?: string;          // ISBN del libro
+  pages?: number;         // número de páginas
+  year?: number;          // año de edición
 }
 
 // ============================================================
@@ -89,14 +104,24 @@ export const CURRICULUM_MODULES: Module[] = [
   // ============== MÓDULO A1 — ELEMENTAL ==============
   {
     id: "a1",
-    titleEs: "Ruso elemental A1",
-    titleEn: "Elementary Russian A1",
-    titleRu: "Начальный уровень А1",
+    titleEs: "Дорога в Россию 1 — Básico",
+    titleEn: "Road to Russia 1 — Basic",
+    titleRu: "Дорога в Россию 1 (базовый уровень)",
     descriptionEs: "Alfabeto, saludos, caso nominativo, conjugación verbal básica y primeras frases. Equivalente a Дорога в Россию 1 (lecciones 1-5).",
     descriptionEn: "Alphabet, greetings, nominative case, basic verb conjugation and first phrases. Equivalent to Дорога в Россию 1 (lessons 1-5).",
     icon: "Sparkles",
     accent: "amber",
     level: "A2",
+    book: {
+      titleRu: "Дорога в Россию 1",
+      titleEs: "Camino a Rusia 1",
+      authors: "В.Е. Антонова, М.М. Нахабина, А.А. Толстых",
+      publisher: "Златуст",
+      level: "A1",
+      isbn: "9785907123373",
+      pages: 256,
+      year: 2009,
+    },
     lessons: [
       {
         id: "a1-l1",
@@ -269,14 +294,24 @@ export const CURRICULUM_MODULES: Module[] = [
   // ============== MÓDULO A2 — BÁSICO ==============
   {
     id: "a2",
-    titleEs: "Ruso básico A2",
-    titleEn: "Basic Russian A2",
-    titleRu: "Базовый уровень А2",
+    titleEs: "Дорога в Россию 2 — Intermedio",
+    titleEn: "Road to Russia 2 — Intermediate",
+    titleRu: "Дорога в Россию 2 (базовый уровень)",
     descriptionEs: "Los 5 casos restantes (preposicional, acusativo, dativo, genitivo, instrumental), verbos reflexivos y verbos de movimiento básicos. Дорога в Россию 1 final + Дорога в Россию 2 inicio.",
     descriptionEn: "The 5 remaining cases (prepositional, accusative, dative, genitive, instrumental), reflexive verbs and basic motion verbs. Дорога в Россию 1 final + Дорога в Россию 2 start.",
     icon: "GraduationCap",
     accent: "emerald",
     level: "A2",
+    book: {
+      titleRu: "Дорога в Россию 2",
+      titleEs: "Camino a Rusia 2",
+      authors: "В.Е. Антонова, М.М. Нахабина, М.В. Сафронова, А.А. Толстых",
+      publisher: "Златуст / ЦМО МГУ",
+      level: "A2",
+      isbn: "9785865473503",
+      pages: 343,
+      year: 2009,
+    },
     lessons: [
       {
         id: "a2-l1",
@@ -463,14 +498,23 @@ export const CURRICULUM_MODULES: Module[] = [
   // ============== MÓDULO B1 — INTERMEDIO ==============
   {
     id: "b1",
-    titleEs: "Ruso intermedio B1",
-    titleEn: "Intermediate Russian B1",
-    titleRu: "Средний уровень В1",
-    descriptionEs: "Aspectos НСВ/СВ, verbos de movimiento con prefijos, oraciones complejas, participios, gerundios y modo condicional. Дорога в Россию 2 principal.",
-    descriptionEn: "Aspects НСВ/СВ, prefixed motion verbs, complex sentences, participles, gerunds and conditional mood. Дорога в Россию 2 main.",
+    titleEs: "Дорога в Россию 3 — Avanzado",
+    titleEn: "Road to Russia 3 — Advanced",
+    titleRu: "Дорога в Россию 3 (средний уровень)",
+    descriptionEs: "Aspectos НСВ/СВ, verbos de movimiento con prefijos, oraciones complejas, participios, gerundios y modo condicional. Дорога в Россию 3.",
+    descriptionEn: "Aspects НСВ/СВ, prefixed motion verbs, complex sentences, participles, gerunds and conditional mood. Дорога в Россию 3.",
     icon: "Briefcase",
     accent: "sky",
     level: "B1",
+    book: {
+      titleRu: "Дорога в Россию 3",
+      titleEs: "Camino a Rusia 3",
+      authors: "В.Е. Антонова, М.М. Нахабина, М.В. Сафронова, А.А. Толстых",
+      publisher: "Златуст / ЦМО МГУ",
+      level: "B1",
+      pages: 182,
+      year: 2012,
+    },
     lessons: [
       {
         id: "b1-l1",
@@ -640,14 +684,22 @@ export const CURRICULUM_MODULES: Module[] = [
   // ============== MÓDULO B2 — INTERMEDIO-ALTO ==============
   {
     id: "b2",
-    titleEs: "Ruso intermedio-alto B2",
-    titleEn: "Upper-intermediate Russian B2",
-    titleRu: "Выше среднего В2",
-    descriptionEs: "Formación de palabras, conjunciones compuestas formales, registro culto, ruso de negocios. Дорога в Россию 2 final + preparación TRKI-II.",
-    descriptionEn: "Word formation, compound formal conjunctions, formal register, business Russian. Дорога в Россию 2 final + TRKI-II preparation.",
+    titleEs: "Ruso avanzado B2 + TRKI-II",
+    titleEn: "Advanced Russian B2 + TRKI-II",
+    titleRu: "Продвинутый уровень В2",
+    descriptionEs: "Formación de palabras, conjunciones compuestas formales, registro culto, ruso de negocios. Дорога в Россию 3 final + preparación TRKI-II.",
+    descriptionEn: "Word formation, compound formal conjunctions, formal register, business Russian. Дорога в Россию 3 final + TRKI-II preparation.",
     icon: "Award",
     accent: "violet",
     level: "B2",
+    book: {
+      titleRu: "Дорога в Россию 3 (final) + TRKI-II",
+      titleEs: "Camino a Rusia 3 (final) + TRKI-II",
+      authors: "В.Е. Антонова и др. / Минобрнауки РФ",
+      publisher: "Златуст / ЦМО МГУ",
+      level: "B2",
+      year: 2012,
+    },
     lessons: [
       {
         id: "b2-l1",
