@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import {
   BookOpen, ArrowRight, ArrowLeft, CheckCircle2, Lock, Headphones,
-  GraduationCap, Sparkles,
+  GraduationCap, Sparkles, Trophy,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +16,10 @@ import { PlayButton } from "@/components/shared/play-button";
 import type {
   ListeningTask, ReadingCompText, NarrateTask, WriteTask,
   DescribeTask, DialogueTask, PictureTask,
+} from "@/lib/book1-data";
+import {
+  LISTENING_TASKS, READING_COMP_TEXTS, NARRATE_TASKS, WRITE_TASKS,
+  DESCRIBE_TASKS, DIALOGUE_TASKS, PICTURE_TASKS,
 } from "@/lib/book1-data";
 import type { GrammarChoiceTask } from "@/lib/book2-grammar-data";
 import {
@@ -42,17 +46,25 @@ function shuffleArr<T>(a: T[]): T[] {
 // ---------- Etapas por capítulo ----------
 function buildStages(ch: BookChapter): Stage[] {
   const L = ch.lesson;
+  const b1 = ch.book === 1;
   const stages: Stage[] = [];
   const push = (id: string, labelEs: string, icon: any, items: AnyItem[]) => {
     if (items.length) stages.push({ id, labelEs, icon, items });
   };
+  const listening = b1 ? LISTENING_TASKS : LISTENING_TASKS_B2;
+  const reading = b1 ? READING_COMP_TEXTS : READING_COMP_TEXTS_B2;
+  const picture = b1 ? PICTURE_TASKS : PICTURE_TASKS_B2;
+  const dialogue = b1 ? DIALOGUE_TASKS : DIALOGUE_TASKS_B2;
+  const narrate = b1 ? NARRATE_TASKS : NARRATE_TASKS_B2;
+  const write = b1 ? WRITE_TASKS : WRITE_TASKS_B2;
+  const describe = b1 ? DESCRIBE_TASKS : DESCRIBE_TASKS_B2;
   push("listen", "Escucha y discrimina", Headphones,
-    LISTENING_TASKS_B2.filter((x) => x.lesson === L).map((d) => ({ kind: "listening", data: d })));
+    listening.filter((x) => x.lesson === L).map((d) => ({ kind: "listening", data: d })));
   push("read", "Lee y comprende", BookOpen,
-    READING_COMP_TEXTS_B2.filter((x) => x.lesson === L).map((d) => ({ kind: "reading", data: d })));
+    reading.filter((x) => x.lesson === L).map((d) => ({ kind: "reading", data: d })));
   push("recog", "Reconoce", Sparkles, [
-    ...PICTURE_TASKS_B2.filter((x) => x.lesson === L).map((d) => ({ kind: "picture" as const, data: d })),
-    ...DIALOGUE_TASKS_B2.filter((x) => x.lesson === L).map((d) => ({ kind: "dialogue" as const, data: d })),
+    ...picture.filter((x) => x.lesson === L).map((d) => ({ kind: "picture" as const, data: d })),
+    ...dialogue.filter((x) => x.lesson === L).map((d) => ({ kind: "dialogue" as const, data: d })),
   ]);
   if (ch.drill) {
     const arr = ch.drill === "motion" ? MOTION_TASKS : ch.drill === "aspect" ? ASPECT_TASKS : REFLEXIVE_TASKS;
@@ -60,25 +72,35 @@ function buildStages(ch: BookChapter): Stage[] {
       arr.filter((x) => x.lesson === L).map((d) => ({ kind: ch.drill as ItemKind, data: d })));
   }
   push("produce", "Produce", BookOpen, [
-    ...NARRATE_TASKS_B2.filter((x) => x.lesson === L).map((d) => ({ kind: "narrate" as const, data: d })),
-    ...WRITE_TASKS_B2.filter((x) => x.lesson === L).map((d) => ({ kind: "write" as const, data: d })),
-    ...DESCRIBE_TASKS_B2.filter((x) => x.lesson === L).map((d) => ({ kind: "describe" as const, data: d })),
+    ...narrate.filter((x) => x.lesson === L).map((d) => ({ kind: "narrate" as const, data: d })),
+    ...write.filter((x) => x.lesson === L).map((d) => ({ kind: "write" as const, data: d })),
+    ...describe.filter((x) => x.lesson === L).map((d) => ({ kind: "describe" as const, data: d })),
   ]);
   return stages;
 }
 
-// ---------- Persistencia ----------
-function useProgress() {
-  const [done, setDone] = useState<Set<number>>(new Set());
+// ---------- Persistencia (namespacedada por `${book}-${lesson}`) ----------
+export function useProgress() {
+  const [done, setDone] = useState<Set<string>>(new Set());
   useEffect(() => {
-    try { const raw = localStorage.getItem("ru-chapter-progress-v1"); if (raw) setDone(new Set(JSON.parse(raw))); } catch {}
+    try {
+      const raw = localStorage.getItem("ru-doroga-progress-v2");
+      if (raw) setDone(new Set(JSON.parse(raw)));
+      else {
+        // migrar v1 (números de lesson del Libro 2) -> "2-${n}"
+        const old = localStorage.getItem("ru-chapter-progress-v1");
+        if (old) setDone(new Set((JSON.parse(old) as number[]).map((n) => `2-${n}`)));
+      }
+    } catch {}
   }, []);
-  const markDone = (lesson: number) =>
+  const markDone = (book: number, lesson: number) => {
+    const key = `${book}-${lesson}`;
     setDone((prev) => {
-      const next = new Set(prev); next.add(lesson);
-      try { localStorage.setItem("ru-chapter-progress-v1", JSON.stringify([...next])); } catch {}
+      const next = new Set(prev); next.add(key);
+      try { localStorage.setItem("ru-doroga-progress-v2", JSON.stringify([...next])); } catch {}
       return next;
     });
+  };
   return { done, markDone };
 }
 
@@ -93,7 +115,7 @@ export function ChapterPracticeView() {
 
   if (active) {
     return (
-      <ChapterRunner chapter={active} onExit={() => setActive(null)} onComplete={() => markDone(active.lesson)} lang={lang} />
+      <ChapterRunner chapter={active} onExit={() => setActive(null)} onComplete={() => markDone(active.book, active.lesson)} lang={lang} />
     );
   }
 
@@ -112,8 +134,8 @@ export function ChapterPracticeView() {
 
       <div className="space-y-3">
         {BOOK2_CHAPTERS.map((ch, i) => {
-          const prevDone = i === 0 || done.has(BOOK2_CHAPTERS[i - 1].lesson);
-          const isDone = done.has(ch.lesson);
+          const prevDone = i === 0 || done.has(`${BOOK2_CHAPTERS[i - 1].book}-${BOOK2_CHAPTERS[i - 1].lesson}`);
+          const isDone = done.has(`${ch.book}-${ch.lesson}`);
           const locked = !prevDone && !isDone;
           return (
             <Card key={ch.lesson} className={cn("border-white/[0.08] bg-white/[0.02]", locked && "opacity-50")}>
@@ -152,12 +174,13 @@ export function ChapterPracticeView() {
 // ============================================================
 //  Runner del capítulo: etapas secuenciales
 // ============================================================
-function ChapterRunner({ chapter, onExit, onComplete, lang }: {
+export function ChapterRunner({ chapter, onExit, onComplete, lang }: {
   chapter: BookChapter; onExit: () => void; onComplete: () => void; lang: "es" | "en";
 }) {
   const stages = useMemo(() => buildStages(chapter), [chapter]);
   const [stageIdx, setStageIdx] = useState(0);
   const [itemIdx, setItemIdx] = useState(0);
+  const [finished, setFinished] = useState(false);
   const es = lang === "es";
   const stage = stages[stageIdx];
   const item = stage?.items[itemIdx];
@@ -171,9 +194,33 @@ function ChapterRunner({ chapter, onExit, onComplete, lang }: {
     } else if (stageIdx + 1 < stages.length) {
       setStageIdx(stageIdx + 1); setItemIdx(0);
     } else {
-      onComplete();
+      setFinished(true);
     }
   };
+
+  if (finished) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-5 space-y-4">
+        <Button variant="ghost" size="sm" onClick={onExit} className="text-zinc-400 hover:text-zinc-200">
+          <ArrowLeft className="w-4 h-4 mr-1" /> {es ? "Capítulos" : "Chapters"}
+        </Button>
+        <Card className="border-amber-500/25 bg-gradient-to-br from-amber-500/[0.08] to-amber-500/[0.02]">
+          <CardContent className="p-8 text-center space-y-3">
+            <Trophy className="w-12 h-12 mx-auto text-amber-300" />
+            <h2 className="text-xl font-bold text-zinc-100">{es ? "¡Урок completado!" : "Lesson complete!"}</h2>
+            <p className="text-sm text-zinc-400 font-serif">
+              {es
+                ? `Has desarrollado todas las etapas del Урок ${chapter.lesson} del Книга ${chapter.book}. El siguiente урок queda desbloqueado.`
+                : `You completed all stages of lesson ${chapter.lesson} (book ${chapter.book}). The next lesson is now unlocked.`}
+            </p>
+            <Button onClick={onComplete} className="bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border-amber-500/30">
+              {es ? "Volver a los capítulos" : "Back to chapters"} <ArrowRight className="w-4 h-4 ml-1" />
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   if (!stage || !item) return null;
   const StageIcon = stage.icon;

@@ -7,7 +7,6 @@ import {
   Layers,
   Gamepad2,
   BookText,
-  Home,
   Sparkles,
   Trophy,
   RotateCcw,
@@ -38,7 +37,6 @@ import { Badge } from "@/components/ui/badge";
 import { useSrs } from "@/lib/store";
 import { CASES, FLASHCARDS, VOCAB, CONJUGATIONS, FILL_BLANKS, SENTENCES, ASPECT_PAIRS, ORDERING_SENTENCES } from "@/lib/russian-data";
 import { LISTENING_TASKS, READING_COMP_TEXTS, NARRATE_TASKS, WRITE_TASKS, DESCRIBE_TASKS, DIALOGUE_TASKS, PICTURE_TASKS } from "@/lib/book1-data";
-import { CURRICULUM_MODULES } from "@/lib/curriculum-data";
 import { LEARNING_STAGES } from "@/lib/learning-path-data";
 import { useTheme } from "next-themes";
 import { useHydratedStore } from "@/hooks/use-hydrated-store";
@@ -84,6 +82,7 @@ import { CurriculumView } from "@/components/views/curriculum-view";
 import { LessonView } from "@/components/views/lesson-view";
 import { MistakesView } from "@/components/views/mistakes-view";
 import { ChapterPracticeView } from "@/components/views/chapter-practice-view";
+import { DorogaPathView } from "@/components/views/doroga-path-view";
 import { ExercisesView } from "@/components/views/exercises-view";
 import { ProgressCircle } from "@/components/shared/progress-circle";
 import { VoiceSelector } from "@/components/shared/voice-selector";
@@ -122,7 +121,8 @@ type ViewId =
   | "game-motion"
   | "game-aspect-context"
   | "game-reflexive"
-  | "chapter-practice";
+  | "chapter-practice"
+  | "doroga";
 
 interface NavItem {
   id: ViewId;
@@ -154,12 +154,12 @@ const GAME_ITEMS: NavItem[] = [
 ];
 
 export default function RusoApp() {
-  const [view, setView] = useState<ViewId>("curriculum");
+  const [view, setView] = useState<ViewId>("doroga");
   const [selectedCaseId, setSelectedCaseId] = useState<string>(CASES[0].id);
   const [selectedStageId, setSelectedStageId] = useState<number>(1);
   const [selectedLessonId, setSelectedLessonId] = useState<string>("a1-l1");
   const hydrated = useHydratedStore();
-  const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, exportProgress, importProgress, lessonProgress, memoryGameProgress, spellingStats, cards, gameStats } = useSrs();
+  const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, exportProgress, importProgress, memoryGameProgress, spellingStats, cards, gameStats } = useSrs();
   const { theme, setTheme } = useTheme();
   const { lang, toggle } = useLang();
 
@@ -315,13 +315,6 @@ export default function RusoApp() {
           <nav className="lg:sticky lg:top-16 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto p-3 space-y-1">
             {(() => {
               // Compute progress percentages for each main category
-              // 1. Curriculum: % of lessons passed (out of total lessons across all modules)
-              const totalLessons = CURRICULUM_MODULES.reduce((acc, m) => acc + m.lessons.length, 0);
-              const passedLessons = hydrated
-                ? Object.values(lessonProgress).filter((p) => p.passed).length
-                : 0;
-              const curriculumPct = totalLessons > 0 ? Math.round((passedLessons / totalLessons) * 100) : 0;
-
               // 2. Learning Path (memory game): % of stages completed (done=true) out of 15
               const totalStages = LEARNING_STAGES.length;
               const completedStages = hydrated
@@ -344,18 +337,10 @@ export default function RusoApp() {
               return (
                 <>
                   <NavButton
-                    active={view === "curriculum"}
-                    onClick={() => goTo("curriculum")}
-                    icon={Home}
-                    label={lang === "es" ? "Ruta TRKI" : "TRKI Path"}
-                    progress={curriculumPct}
-                  />
-
-                  <NavButton
-                    active={view === "chapter-practice"}
-                    onClick={() => goTo("chapter-practice")}
+                    active={view === "doroga"}
+                    onClick={() => goTo("doroga")}
                     icon={Route}
-                    label={lang === "es" ? "Recorrido Libro 2" : "Book 2 Path"}
+                    label="Дорога в Россию"
                   />
 
                   <Accordion type="multiple" defaultValue={["theory-acc"]}>
@@ -558,6 +543,7 @@ export default function RusoApp() {
         {/* Main */}
         <main className="flex-1 min-w-0 px-4 py-6 lg:px-8 lg:py-8 max-w-5xl mx-auto w-full animate-fade-in">
           {view === "home" && <HomeView onNavigate={goTo} />}
+          {view === "doroga" && <DorogaPathView />}
           {view === "curriculum" && <CurriculumView onLaunchLesson={goToLesson} />}
           {view === "lesson" && (
             <LessonView
