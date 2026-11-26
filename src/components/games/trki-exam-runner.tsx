@@ -35,6 +35,7 @@ import {
   Volume2,
 } from "lucide-react";
 import { useTTS } from "@/hooks/use-tts";
+import { VoiceInput } from "@/components/shared/voice-input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -294,6 +295,15 @@ export function TrkiExamRunner() {
     if (trkiExamSession && trkiExamSession.mode === "simulacro") setHasResume(true);
   }, []);
 
+  // ----- ПИСЬМО: estado del workspace (borrador + revelar modelo) -----
+  const [writingDraft, setWritingDraft] = useState("");
+  const [showModel, setShowModel] = useState(false);
+  // Reset al cambiar de pregunta (borrador + modelo revelado).
+  useEffect(() => {
+    setWritingDraft("");
+    setShowModel(false);
+  }, [q?.id]);
+
   // ----- ПЕРСИСТЕНЦИЯ (solo Симулакро) -----
   // Тренировка NO autoguarda: los bloques de 20 son cortos y se completan
   // en una sentada; al salir y volver, el bloque se reinicia (intención del
@@ -535,6 +545,70 @@ export function TrkiExamRunner() {
     if (!q) return;
     if (mode === "training" && trainingFeedback) return;
     setAnswers((a) => ({ ...a, [q.id]: opt }));
+  }
+
+  // ПИСЬМО — autoevaluación: el usuario compara su texto con el modelo
+  // (образец) y marca si lo logró. "Bien" → answers[q.id] = q.answer
+  // (→ scoring lo cuenta correcto); "Mal" → su texto (→ incorrecto).
+  // Reusa el scoring sin tocar totalScore/checkTraining.
+  function markWriting(correct: boolean) {
+    if (!q) return;
+    if (mode === "training" && trainingFeedback) return;
+    const val = correct ? q.answer : (writingDraft || "__no__");
+    setAnswers((a) => ({ ...a, [q.id]: val }));
+    if (mode !== "training") return;
+    setTrainingFeedback(correct ? "correct" : "incorrect");
+    if (correct) {
+      setCorrectCount((c) => c + 1);
+      setStreak((s) => {
+        const ns = s + 1;
+        setBestStreak((b) => Math.max(b, ns));
+        return ns;
+      });
+    } else {
+      setWrongCount((c) => c + 1);
+      setStreak(0);
+      recordMistake({
+        gameId: "grammar-exam",
+        questionRu: q.context,
+        questionLang: lang === "es" ? q.contextEs : q.contextEn,
+        userAnswer: writingDraft,
+        correctAnswer: q.answer,
+        explanation: lang === "es" ? q.explanation : q.explanationEn,
+        caseId: "trki-" + level.toLowerCase(),
+      });
+    }
+  }
+
+  // ГОВОРЕНИЕ — VoiceInput transcribe y compara con q.answer (frase
+  // objetivo). onResult(transcript, isCorrect) → marca como selectOption.
+  function onVoiceResult(transcript: string, isCorrect: boolean) {
+    if (!q) return;
+    if (mode === "training" && trainingFeedback) return;
+    const val = isCorrect ? q.answer : transcript;
+    setAnswers((a) => ({ ...a, [q.id]: val }));
+    if (mode !== "training") return;
+    setTrainingFeedback(isCorrect ? "correct" : "incorrect");
+    if (isCorrect) {
+      setCorrectCount((c) => c + 1);
+      setStreak((s) => {
+        const ns = s + 1;
+        setBestStreak((b) => Math.max(b, ns));
+        return ns;
+      });
+    } else {
+      setWrongCount((c) => c + 1);
+      setStreak(0);
+      recordMistake({
+        gameId: "grammar-exam",
+        questionRu: q.context,
+        questionLang: lang === "es" ? q.contextEs : q.contextEn,
+        userAnswer: transcript,
+        correctAnswer: q.answer,
+        explanation: lang === "es" ? q.explanation : q.explanationEn,
+        caseId: "trki-" + level.toLowerCase(),
+      });
+    }
   }
 
   function checkTraining() {
@@ -946,45 +1020,121 @@ export function TrkiExamRunner() {
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {q.shuffledOptions.map((opt, i) => {
-                const isSel = sel === opt;
-                const isCorrect = mode === "training" && trainingFeedback && opt === q.answer;
-                const isWrongSel = mode === "training" && trainingFeedback === "incorrect" && isSel && !isCorrect;
-                const label = CYR_LABELS[i] ?? String(i + 1);
-                return (
-                  <button
-                    key={i}
-                    disabled={mode === "training" && !!trainingFeedback}
-                    onClick={() => selectOption(opt)}
-                    className={cn(
-                      "flex items-center gap-2 rounded-lg glass border px-3 py-2.5 text-left transition-all",
-                      "disabled:cursor-default",
-                      isCorrect
-                        ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-100"
-                        : isWrongSel
-                        ? "border-rose-500/50 bg-rose-500/15 text-rose-100"
-                        : isSel
-                        ? "border-amber-500/40 bg-amber-500/15 text-amber-100"
-                        : "border-white/[0.08] hover:border-amber-500/30 hover:bg-white/[0.06] text-zinc-100"
+            {q.taskType === "writing" ? (
+              <div className="space-y-3">
+                <textarea
+                  value={writingDraft}
+                  onChange={(e) => setWritingDraft(e.target.value)}
+                  disabled={!!trainingFeedback}
+                  placeholder={lang === "es" ? "Escribe aquí tu respuesta en ruso…" : "Write your answer in Russian here…"}
+                  className="w-full min-h-[140px] rounded-lg glass-strong border border-white/[0.08] p-3 font-serif text-base text-zinc-100 leading-relaxed resize-y focus:outline-none focus:border-amber-500/40 disabled:opacity-70"
+                />
+                <div className="text-[11px] text-zinc-500">
+                  {lang === "es" ? "Palabras" : "Words"}: {writingDraft.trim() ? writingDraft.trim().split(/\s+/).length : 0}
+                </div>
+                {!trainingFeedback && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button variant="outline" size="sm" onClick={() => setShowModel((v) => !v)}
+                      className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:text-sky-300 hover:border-sky-500/30">
+                      {showModel ? (lang === "es" ? "Ocultar образец" : "Hide model") : (lang === "es" ? "Ver образец" : "Show model")}
+                    </Button>
+                    {showModel && (
+                      <>
+                        <Button size="sm" onClick={() => markWriting(true)} disabled={!writingDraft.trim()}
+                          className="btn-amber border-transparent hover:btn-amber disabled:opacity-40 disabled:cursor-not-allowed">
+                          <CheckCircle2 className="h-3.5 w-3.5 mr-1" /> {lang === "es" ? "Sí, lo logré" : "Yes, I did it"}
+                        </Button>
+                        <Button variant="outline" size="sm" onClick={() => markWriting(false)} disabled={!writingDraft.trim()}
+                          className="bg-rose-500/10 border-rose-500/30 text-rose-200 hover:bg-rose-500/20 disabled:opacity-40 disabled:cursor-not-allowed">
+                          <XCircle className="h-3.5 w-3.5 mr-1" /> {lang === "es" ? "No, repetiré" : "No, I'll retry"}
+                        </Button>
+                      </>
                     )}
-                  >
-                    <span className={cn(
-                      "flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold border",
-                      isCorrect ? "bg-emerald-500/30 border-emerald-500/40 text-emerald-200"
-                      : isWrongSel ? "bg-rose-500/30 border-rose-500/40 text-rose-200"
-                      : isSel ? "bg-amber-500/30 border-amber-500/40 text-amber-200"
-                      : "bg-white/[0.05] border-white/[0.08] text-zinc-400"
-                    )}>
-                      {label}
-                    </span>
-                    <span className="font-serif text-base flex-1">{opt}</span>
-                    {isCorrect && <CheckCircle2 className="h-4 w-4 text-emerald-400" />}
-                    {isWrongSel && <XCircle className="h-4 w-4 text-rose-400" />}
-                  </button>
-                );
-              })}
-            </div>
+                  </div>
+                )}
+                {showModel && (
+                  <div className="rounded-lg glass border border-sky-500/20 p-3 space-y-2">
+                    <div className="text-[10px] uppercase tracking-label text-sky-300/80">
+                      {lang === "es" ? "Образец · Respuesta modelo" : "Model answer"}
+                    </div>
+                    <div className="font-serif text-[15px] text-zinc-100 leading-relaxed whitespace-pre-line">
+                      {q.answer}
+                    </div>
+                    {q.checklist && q.checklist.length > 0 && (
+                      <div className="pt-2 border-t border-white/[0.06]">
+                        <div className="text-[10px] uppercase tracking-label text-zinc-500 mb-1">
+                          {lang === "es" ? "Criterios de autoevaluación" : "Self-assessment criteria"}
+                        </div>
+                        <ul className="space-y-0.5">
+                          {q.checklist.map((c, i) => (
+                            <li key={i} className="text-xs text-zinc-300 flex items-start gap-1.5">
+                              <span className="text-sky-400 mt-0.5">•</span>
+                              {lang === "es" ? c.es : c.en}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            ) : q.taskType === "speaking" ? (
+              <div className="space-y-3">
+                {q.part === 1 && (
+                  <div className="rounded-lg glass-strong border border-white/[0.06] p-4">
+                    <div className="font-serif text-lg text-zinc-100 leading-relaxed text-center">
+                      {q.answer}
+                    </div>
+                  </div>
+                )}
+                <div className="rounded-lg glass-strong border border-amber-500/15 p-4 flex flex-col items-center gap-2">
+                  <div className="text-[10px] uppercase tracking-label text-amber-300/80">
+                    {lang === "es" ? "Говорите en voz alta" : "Speak aloud"}
+                  </div>
+                  <VoiceInput target={q.answer} onResult={onVoiceResult} resetKey={q.id} />
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {q.shuffledOptions.map((opt, i) => {
+                  const isSel = sel === opt;
+                  const isCorrect = mode === "training" && trainingFeedback && opt === q.answer;
+                  const isWrongSel = mode === "training" && trainingFeedback === "incorrect" && isSel && !isCorrect;
+                  const label = CYR_LABELS[i] ?? String(i + 1);
+                  return (
+                    <button
+                      key={i}
+                      disabled={mode === "training" && !!trainingFeedback}
+                      onClick={() => selectOption(opt)}
+                      className={cn(
+                        "flex items-center gap-2 rounded-lg glass border px-3 py-2.5 text-left transition-all",
+                        "disabled:cursor-default",
+                        isCorrect
+                          ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-100"
+                          : isWrongSel
+                          ? "border-rose-500/50 bg-rose-500/15 text-rose-100"
+                          : isSel
+                          ? "border-amber-500/40 bg-amber-500/15 text-amber-100"
+                          : "border-white/[0.08] hover:border-amber-500/30 hover:bg-white/[0.06] text-zinc-100"
+                      )}
+                    >
+                      <span className={cn(
+                        "flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold border",
+                        isCorrect ? "bg-emerald-500/30 border-emerald-500/40 text-emerald-200"
+                        : isWrongSel ? "bg-rose-500/30 border-rose-500/40 text-rose-200"
+                        : isSel ? "bg-amber-500/30 border-amber-500/40 text-amber-200"
+                        : "bg-white/[0.05] border-white/[0.08] text-zinc-400"
+                      )}>
+                        {label}
+                      </span>
+                      <span className="font-serif text-base flex-1">{opt}</span>
+                      {isCorrect && <CheckCircle2 className="h-4 w-4 text-emerald-400" />}
+                      {isWrongSel && <XCircle className="h-4 w-4 text-rose-400" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             {mode === "training" && trainingFeedback && (
               <div className={cn(
@@ -1082,6 +1232,10 @@ export function TrkiExamRunner() {
                       {isLastQ ? (lang === "es" ? "Результаты" : "Results") : t("continue", lang)}
                       <ArrowRight className="h-3.5 w-3.5 ml-1" />
                     </Button>
+                  ) : q.taskType === "writing" || q.taskType === "speaking" ? (
+                    <span className="text-[11px] text-zinc-500 italic">
+                      {lang === "es" ? "Marca tu respuesta arriba ↑" : "Mark your answer above ↑"}
+                    </span>
                   ) : (
                     <Button onClick={checkTraining} disabled={!sel}
                       className="btn-amber border-transparent hover:btn-amber disabled:opacity-40 disabled:cursor-not-allowed">

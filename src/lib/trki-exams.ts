@@ -14,6 +14,8 @@ import { A1_REAL_V2_POOL } from "@/lib/trki-a1-bank-v2";
 import { A1_SPUTNIK_POOL } from "@/lib/trki-a1-bank-sputnik";
 import { A1_READING_POOL } from "@/lib/trki-a1-reading-bank";
 import { A1_LISTENING_POOL } from "@/lib/trki-a1-listening-bank";
+import { A1_WRITING_POOL } from "@/lib/trki-a1-writing-bank";
+import { A1_SPEAKING_POOL } from "@/lib/trki-a1-speaking-bank";
 
 export type TrkiLevel = "A1" | "A2" | "B1" | "B2";
 export type TrkiSubtestId = "grammar" | "reading" | "listening" | "writing" | "speaking";
@@ -45,6 +47,14 @@ export interface TrkiQuestion {
   // no mostrarse como texto durante el test. La transcripción
   // (passage) se muestra solo en revisión / resultados.
   audio?: boolean;
+  // ---- SUBTEST «Письмо» / «Говорение» (producción libre) ----
+  // `taskType` distingue selección múltiple ("mc", default) de
+  // producción. Para "writing": `answer` = respuesta modelo (образец)
+  // y `checklist` = criterios de autoevaluación (sin LLM de corrección).
+  // Para "speaking": `answer` = frase objetivo que el usuario debe
+  // decir; la gradúa VoiceInput (Web Speech API, ru-RU) por similitud.
+  taskType?: "mc" | "writing" | "speaking";
+  checklist?: { es: string; en: string }[];
 }
 
 // ============================================================
@@ -1014,6 +1024,80 @@ const A1_LISTENING_SUBTEST: TrkiSubtest = {
   simulacroCount: 30,
 };
 
+// ============================================================
+//  СУБТЕСТ «ПИСЬМО» (Expresión escrita) — ТРКИ ТЭУ/А1
+//  2 части · 10 заданий · 30 минут · producción libre (no А/Б/В).
+//  Banco: trki-a1-writing-bank.ts (10 tareas originales A1).
+//  Часть 1: анкета (datos personales); Часть 2: текст corto.
+//  Sin LLM de corrección: el usuario escribe, revela la respuesta
+//  modelo (образец) y se autoevalúa con el checklist.
+// ============================================================
+const A1_WRITING_SUBTEST: TrkiSubtest = {
+  id: "writing",
+  title: "Письмо",
+  titleEs: "Expresión escrita",
+  titleEn: "Writing",
+  descEs:
+    "Субтест oficial del ТРКИ ТЭУ/A1 (СПбГУ). 2 части, 30 минут. Producción libre (no А/Б/В). Часть 1: анкета (datos personales); Часть 2: текст corto (5–7 frases). El usuario escribe su respuesta, revela la respuesta modelo (образец) y se autoevalúa con el checklist de criterios. Симулакро: 6 tareas en 30 min; Тренировка recorre las 10.",
+  descEn:
+    "Official TRKI TEU/A1 subtest (SPbSU). 2 parts, 30 minutes. Free production (not А/Б/В). Part 1: form (personal data); Part 2: short text (5–7 sentences). The user writes their answer, reveals the model answer (образец) and self-assesses with the criteria checklist. Simulacro: 6 tasks in 30 min; Training runs all 10.",
+  timeLimitMin: 30,
+  passingPct: 66,
+  parts: [
+    {
+      instruction: "Заполните анкету. Напишите ответы на вопросы.",
+      instructionEs: "Rellena el formulario. Escribe las respuestas.",
+      instructionEn: "Fill in the form. Write your answers.",
+      questions: A1_WRITING_POOL.filter((q) => q.part === 1),
+    },
+    {
+      instruction: "Напишите небольшой текст (5–7 предложений) на заданную тему.",
+      instructionEs: "Escribe un texto corto (5–7 frases) sobre el tema propuesto.",
+      instructionEn: "Write a short text (5–7 sentences) on the given topic.",
+      questions: A1_WRITING_POOL.filter((q) => q.part === 2),
+    },
+  ],
+  pool: A1_WRITING_POOL,
+  simulacroCount: 6,
+};
+
+// ============================================================
+//  СУБТЕСТ «ГОВОРЕНИЕ» (Expresión oral) — ТРКИ ТЭУ/А1
+//  2 части · 12 заданий · 15 минут · producción oral.
+//  Banco: trki-a1-speaking-bank.ts (12 tareas originales A1).
+//  Часть 1: чтение вслух; Часть 2: ответьте на вопрос.
+//  `answer` = frase objetivo; la gradúa VoiceInput (Web Speech
+//  API, ru-RU) comparando la transcripción con la frase objetivo.
+// ============================================================
+const A1_SPEAKING_SUBTEST: TrkiSubtest = {
+  id: "speaking",
+  title: "Говорение",
+  titleEs: "Expresión oral",
+  titleEn: "Speaking",
+  descEs:
+    "Субтест oficial del ТРКИ ТЭУ/A1 (СПбГУ). 2 части, 15 минут. Producción oral. Часть 1: чтение вслух (leer en voz alta); Часть 2: ответьте (responder). El usuario dice la frase objetivo en voz alta; VoiceInput (Web Speech API, ru-RU) transcribe y compara con el modelo → auto-evaluación. Симулакро: 8 tareas en 15 min; Тренировка recorre las 12.",
+  descEn:
+    "Official TRKI TEU/A1 subtest (SPbSU). 2 parts, 15 minutes. Oral production. Part 1: read aloud; Part 2: answer. The user says the target phrase aloud; VoiceInput (Web Speech API, ru-RU) transcribes and compares with the model → auto-grading. Simulacro: 8 tasks in 15 min; Training runs all 12.",
+  timeLimitMin: 15,
+  passingPct: 66,
+  parts: [
+    {
+      instruction: "Прочитайте вслух следующие фразы.",
+      instructionEs: "Lee en voz alta las siguientes frases.",
+      instructionEn: "Read the following phrases aloud.",
+      questions: A1_SPEAKING_POOL.filter((q) => q.part === 1),
+    },
+    {
+      instruction: "Ответьте на вопросы устно.",
+      instructionEs: "Responde a las preguntas en voz alta.",
+      instructionEn: "Answer the questions aloud.",
+      questions: A1_SPEAKING_POOL.filter((q) => q.part === 2),
+    },
+  ],
+  pool: A1_SPEAKING_POOL,
+  simulacroCount: 8,
+};
+
 
 // Случайная выборка n вопросов из пула (без повторов), порядок перемешан.
 export function samplePool(pool: TrkiQuestion[], n: number): TrkiQuestion[] {
@@ -1099,16 +1183,16 @@ export const TRKI_LEVELS: TrkiLevelInfo[] = [
     titleEs: "A1 · ТЭУ — Elemental",
     titleEn: "A1 · TEU — Elementary",
     descEs:
-      "Nivel elemental del ТРКИ. Certificado ТЭУ/А1 (válido 5 años). 5 субтестов: Лексика.Грамматика, Чтение, Аудирование, Письмо, Говорение. Disponibles: Лексика.Грамматика (Вариант 1), Чтение (Вариант 1) y Аудирование (Вариант 1).",
+      "Nivel elemental del ТРКИ. Certificado ТЭУ/А1 (válido 5 años). 5 субтестов: Лексика.Грамматика, Чтение, Аудирование, Письмо, Говорение. Disponibles: los 5 субтестов (Вариант 1). Письмо se autoevalúa contra el modelo; Говорение se auto-gradúa con Web Speech API.",
     descEn:
-      "Elementary TRKI level. TEU/A1 certificate (valid 5 years). 5 subtests: Vocabulary.Grammar, Reading, Listening, Writing, Speaking. Available: Vocabulary.Grammar (Variant 1), Reading (Variant 1) and Listening (Variant 1).",
+      "Elementary TRKI level. TEU/A1 certificate (valid 5 years). 5 subtests: Vocabulary.Grammar, Reading, Listening, Writing, Speaking. Available: all 5 subtests (Variant 1). Writing is self-assessed against the model; Speaking is auto-graded with the Web Speech API.",
     available: true,
     variants: [
       {
         variant: 1,
         labelEs: "Вариант 1",
         labelEn: "Variant 1",
-        subtests: [A1_GRAMMAR_SUBTEST, A1_READING_SUBTEST, A1_LISTENING_SUBTEST],
+        subtests: [A1_GRAMMAR_SUBTEST, A1_READING_SUBTEST, A1_LISTENING_SUBTEST, A1_WRITING_SUBTEST, A1_SPEAKING_SUBTEST],
       },
     ],
   },
