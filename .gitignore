@@ -63,3 +63,6 @@ __pycache__/
 scripts/tmp/
 scripts/trki-pdf/
 scripts/extracted/
+
+# Entregas / capturas del agente (outputs, no código fuente)
+/download/
