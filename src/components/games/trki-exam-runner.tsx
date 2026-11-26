@@ -30,8 +30,11 @@ import {
   Megaphone,
   Lightbulb,
   FileText,
+  Headphones,
   RotateCcw,
+  Volume2,
 } from "lucide-react";
+import { useTTS } from "@/hooks/use-tts";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -87,6 +90,8 @@ const TOPIC_ICONS: Record<string, React.ComponentType<{ className?: string }>> =
   Megaphone,
   Lightbulb,
   FileText,
+  "Headphones": Headphones,
+  "Volume2": Volume2,
 };
 
 function TopicBadge({ topic, lang }: { topic: TrkiTopic; lang: "es" | "en" }) {
@@ -156,6 +161,89 @@ function renderContext(sentence: string) {
   }
   if (last < sentence.length) parts.push(<span key={key++}>{sentence.slice(last)}</span>);
   return <>{parts}</>;
+}
+
+// ============================================================
+//  ListeningPlayer — reproductor TTS para el субтест «Аудирование».
+//  Reproduce el `passage` (texto ruso) por TTS al cargar la pregunta
+//  y ofrece botones Escuchar / Repetir. El texto NO se muestra
+//  durante el test (solo audio), como en el ТРКИ oficial.
+// ============================================================
+function ListeningPlayer({ text, lang }: { text: string; lang: "es" | "en" }) {
+  const { play, stop, loading, error } = useTTS();
+  const [attempted, setAttempted] = useState(false);
+
+  // Auto-reproducir al montar / al cambiar el texto. El navegador
+  // puede bloquear el autoplay hasta el primer gesto del usuario;
+  // el botón «Escuchar» cubre ese caso.
+  useEffect(() => {
+    setAttempted(false);
+    let active = true;
+    play(text).finally(() => {
+      if (active) setAttempted(true);
+    });
+    return () => {
+      active = false;
+      stop();
+    };
+  }, [text, play, stop]);
+
+  return (
+    <div className="rounded-lg glass-strong border border-sky-500/20 p-4 space-y-3">
+      <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-label text-sky-300/80">
+        <Headphones className="h-3 w-3" />
+        {lang === "es" ? "Аудио · Escucha" : "Audio · Listen"}
+      </div>
+      <div className="flex items-center gap-2 flex-wrap">
+        <button
+          type="button"
+          onClick={() => play(text)}
+          disabled={loading}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all",
+            "bg-sky-500/15 border border-sky-500/40 text-sky-100 hover:bg-sky-500/25 hover:border-sky-500/60",
+            "disabled:opacity-60 disabled:cursor-wait"
+          )}
+        >
+          {loading ? (
+            <RotateCcw className="h-4 w-4 animate-spin" />
+          ) : (
+            <PlayCircle className="h-4 w-4" />
+          )}
+          {loading
+            ? lang === "es" ? "Cargando…" : "Loading…"
+            : lang === "es" ? "Escuchar" : "Listen"}
+        </button>
+        <button
+          type="button"
+          onClick={() => play(text)}
+          disabled={loading}
+          className={cn(
+            "inline-flex items-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-all",
+            "bg-white/[0.04] border border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:border-amber-500/30 hover:text-amber-300",
+            "disabled:opacity-50"
+          )}
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          {lang === "es" ? "Repetir" : "Replay"}
+        </button>
+        {attempted && !loading && !error && (
+          <span className="text-[11px] text-zinc-500">
+            {lang === "es"
+              ? "Puedes repetir el audio cuantas veces quieras."
+              : "You can replay the audio as many times as you need."}
+          </span>
+        )}
+      </div>
+      {error && (
+        <p className="text-[11px] text-rose-300/80">
+          {lang === "es"
+            ? "No se pudo generar el audio. Pulsa «Escuchar» para reintentar."
+            : "Couldn't generate audio. Press «Listen» to retry."}
+        </p>
+      )}
+    </div>
+  );
 }
 
 export function TrkiExamRunner() {
@@ -816,22 +904,29 @@ export function TrkiExamRunner() {
             )}
             {q.passage ? (
               <div className="space-y-3">
-                {/* Etiqueta + texto para leer */}
-                <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-label text-sky-300/80">
-                  <BookOpen className="h-3 w-3" />
-                  {lang === "es" ? "Texto para leer" : "Reading text"}
-                </div>
-                <div className="rounded-lg glass-strong border border-white/[0.06] p-4 max-h-[260px] overflow-y-auto reading-pass">
-                  <div className="font-serif text-[15px] md:text-base text-zinc-100 leading-relaxed whitespace-pre-line">
-                    {q.passage}
-                  </div>
-                  {showTranslations && mode === "training" && q.passageEs && (
-                    <div className="text-sm text-zinc-500 italic mt-2 pt-2 border-t border-white/[0.06]">
-                      {lang === "es" ? q.passageEn : q.passageEs}
+                {q.audio ? (
+                  /* Аудирование: el pasaje se reproduce por TTS, no se muestra. */
+                  <ListeningPlayer text={q.passage} lang={lang} />
+                ) : (
+                  /* Чтение: texto para leer. */
+                  <>
+                    <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-label text-sky-300/80">
+                      <BookOpen className="h-3 w-3" />
+                      {lang === "es" ? "Texto para leer" : "Reading text"}
                     </div>
-                  )}
-                </div>
-                {/* Pregunta al texto (si existe; en Часть 1-2 basta la instrucción de la parte) */}
+                    <div className="rounded-lg glass-strong border border-white/[0.06] p-4 max-h-[260px] overflow-y-auto reading-pass">
+                      <div className="font-serif text-[15px] md:text-base text-zinc-100 leading-relaxed whitespace-pre-line">
+                        {q.passage}
+                      </div>
+                      {showTranslations && mode === "training" && q.passageEs && (
+                        <div className="text-sm text-zinc-500 italic mt-2 pt-2 border-t border-white/[0.06]">
+                          {lang === "es" ? q.passageEn : q.passageEs}
+                        </div>
+                      )}
+                    </div>
+                  </>
+                )}
+                {/* Pregunta al pasaje (en Чтение Часть 1-2 basta la instrucción de la parte) */}
                 {q.questionText && (
                   <div className="font-serif text-lg text-amber-200/90 leading-relaxed">
                     {q.questionText}

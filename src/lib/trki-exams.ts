@@ -13,6 +13,7 @@ import { A1_REAL_V1_POOL } from "@/lib/trki-a1-bank";
 import { A1_REAL_V2_POOL } from "@/lib/trki-a1-bank-v2";
 import { A1_SPUTNIK_POOL } from "@/lib/trki-a1-bank-sputnik";
 import { A1_READING_POOL } from "@/lib/trki-a1-reading-bank";
+import { A1_LISTENING_POOL } from "@/lib/trki-a1-listening-bank";
 
 export type TrkiLevel = "A1" | "A2" | "B1" | "B2";
 export type TrkiSubtestId = "grammar" | "reading" | "listening" | "writing" | "speaking";
@@ -39,6 +40,11 @@ export interface TrkiQuestion {
   questionText?: string;
   questionTextEs?: string;
   questionTextEn?: string;
+  // ---- SUBTEST «Аудирование» (comprensión auditiva) ----
+  // `audio: true` marca que `passage` debe REPRODUCIRSE por TTS,
+  // no mostrarse como texto durante el test. La transcripción
+  // (passage) se muestra solo en revisión / resultados.
+  audio?: boolean;
 }
 
 // ============================================================
@@ -138,6 +144,15 @@ const READING_TOPIC_BY_PART: Record<number, TrkiTopic> = {
   3: { key: "reading-main-idea", es: "Главная мысль · Idea principal", en: "Main idea / topic", icon: "Lightbulb" },
   4: { key: "reading-detail", es: "Текст · Comprensión literal", en: "Text comprehension", icon: "FileText" },
   5: { key: "reading-detail", es: "Текст · Comprensión literal", en: "Text comprehension", icon: "FileText" },
+};
+
+// Temas del субтест «Аудирование»: derivados por parte. Cada parte
+// del Аудирование entrena una destreza auditiva distinta. Se usa
+// cuando la pregunta lleva `audio: true`.
+const LISTENING_TOPIC_BY_PART: Record<number, TrkiTopic> = {
+  1: { key: "listening-dialogue", es: "Диалог · Comprensión oral", en: "Listening: dialogue", icon: "Headphones" },
+  2: { key: "listening-notices", es: "Объявления · Anuncios orales", en: "Listening: notices", icon: "Megaphone" },
+  3: { key: "listening-text", es: "Монолог · Texto oral", en: "Listening: short text", icon: "Volume2" },
 };
 
 // ============================================================
@@ -243,6 +258,9 @@ export function groupTextUnits<T extends TrkiQuestion>(questions: T[]): TextUnit
 // Devuelve el tema de una pregunta. Para Чтение (con passage) se usa la parte;
 // para Грамматика se escanea la explicación y el contexto por palabras clave.
 export function deriveTopic(q: TrkiQuestion): TrkiTopic {
+  if (q.audio && q.part && LISTENING_TOPIC_BY_PART[q.part]) {
+    return LISTENING_TOPIC_BY_PART[q.part];
+  }
   if (q.passage && q.part && READING_TOPIC_BY_PART[q.part]) {
     return READING_TOPIC_BY_PART[q.part];
   }
@@ -953,6 +971,49 @@ const A1_READING_SUBTEST: TrkiSubtest = {
   simulacroCount: 30,
 };
 
+// ============================================================
+//  СУБТЕСТ «АУДИРОВАНИЕ» (Comprensión auditiva) — ТРКИ ТЭУ/А1
+//  3 части · 30 заданий · 30 минут · formato А/Б/В (3 opciones).
+//  Banco: trki-a1-listening-bank.ts (30 preguntas originales A1).
+//  Часть 1: диálogos; Часть 2: anuncios; Часть 3: textos cortos.
+//  El pasaje se REPRODUCE por TTS (no se muestra durante el test).
+//  Симулакро: 30 preguntas en 30 min; Тренировка recorre las 30.
+// ============================================================
+const A1_LISTENING_SUBTEST: TrkiSubtest = {
+  id: "listening",
+  title: "Аудирование",
+  titleEs: "Comprensión auditiva",
+  titleEn: "Listening",
+  descEs:
+    "Субтест oficial del ТРКИ ТЭУ/A1 (СПбГУ). 3 части, 30 минут. Formato oficial: А/Б/В. Banco: 30 preguntas originales A1. Часть 1: diálogos; Часть 2: anuncios; Часть 3: textos cortos. El pasaje se reproduce por TTS (no se muestra durante el test). Симулакро: 30 preguntas en 30 min; Тренировка recorre las 30 en 2 bloques.",
+  descEn:
+    "Official TRKI TEU/A1 subtest (SPbSU). 3 parts, 30 minutes. Official format: А/Б/В. Bank: 30 original A1 questions. Part 1: dialogues; Part 2: notices; Part 3: short texts. The passage is played via TTS (not shown during the test). Simulacro: 30 questions in 30 min; Training runs all 30 in 2 blocks.",
+  timeLimitMin: 30,
+  passingPct: 66,
+  parts: [
+    {
+      instruction: "Послушайте диалог и ответьте на вопрос (А, Б, В).",
+      instructionEs: "Escucha el diálogo y responde la pregunta (А, Б, В).",
+      instructionEn: "Listen to the dialogue and answer the question (А, Б, В).",
+      questions: A1_LISTENING_POOL.filter((q) => q.part === 1),
+    },
+    {
+      instruction: "Послушайте объявление и выполните задание.",
+      instructionEs: "Escucha el anuncio y realiza la tarea.",
+      instructionEn: "Listen to the notice and do the task.",
+      questions: A1_LISTENING_POOL.filter((q) => q.part === 2),
+    },
+    {
+      instruction: "Послушайте текст и выполните задания.",
+      instructionEs: "Escucha el texto y realiza las tareas.",
+      instructionEn: "Listen to the text and do the tasks.",
+      questions: A1_LISTENING_POOL.filter((q) => q.part === 3),
+    },
+  ],
+  pool: A1_LISTENING_POOL,
+  simulacroCount: 30,
+};
+
 
 // Случайная выборка n вопросов из пула (без повторов), порядок перемешан.
 export function samplePool(pool: TrkiQuestion[], n: number): TrkiQuestion[] {
@@ -1038,16 +1099,16 @@ export const TRKI_LEVELS: TrkiLevelInfo[] = [
     titleEs: "A1 · ТЭУ — Elemental",
     titleEn: "A1 · TEU — Elementary",
     descEs:
-      "Nivel elemental del ТРКИ. Certificado ТЭУ/А1 (válido 5 años). 5 субтестов: Лексика.Грамматика, Чтение, Аудирование, Письмо, Говорение. Disponibles: Лексика.Грамматика (Вариант 1) y Чтение (Вариант 1).",
+      "Nivel elemental del ТРКИ. Certificado ТЭУ/А1 (válido 5 años). 5 субтестов: Лексика.Грамматика, Чтение, Аудирование, Письмо, Говорение. Disponibles: Лексика.Грамматика (Вариант 1), Чтение (Вариант 1) y Аудирование (Вариант 1).",
     descEn:
-      "Elementary TRKI level. TEU/A1 certificate (valid 5 years). 5 subtests: Vocabulary.Grammar, Reading, Listening, Writing, Speaking. Available: Vocabulary.Grammar (Variant 1) and Reading (Variant 1).",
+      "Elementary TRKI level. TEU/A1 certificate (valid 5 years). 5 subtests: Vocabulary.Grammar, Reading, Listening, Writing, Speaking. Available: Vocabulary.Grammar (Variant 1), Reading (Variant 1) and Listening (Variant 1).",
     available: true,
     variants: [
       {
         variant: 1,
         labelEs: "Вариант 1",
         labelEn: "Variant 1",
-        subtests: [A1_GRAMMAR_SUBTEST, A1_READING_SUBTEST],
+        subtests: [A1_GRAMMAR_SUBTEST, A1_READING_SUBTEST, A1_LISTENING_SUBTEST],
       },
     ],
   },
