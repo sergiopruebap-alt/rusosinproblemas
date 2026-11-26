@@ -204,6 +204,12 @@ export function GrammarGame() {
   };
 
   const current = questions[currentIdx];
+  // Mezclar las opciones de opción múltiple por pregunta: la posición
+  // correcta nunca es fija (antes siempre era options[0]).
+  const shuffledOptions = useMemo(
+    () => (current?.options ? shuffle(current.options) : []),
+    [current]
+  );
 
   const checkAnswer = () => {
     if (!current || feedback) return;
@@ -538,7 +544,7 @@ export function GrammarGame() {
           {/* Multiple choice options */}
           {current.type === "multiple-choice" && current.options && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
-              {current.options.map((opt, i) => {
+              {shuffledOptions.map((opt, i) => {
                 const isSel = selectedOption === opt;
                 const isCorrect = feedback && normalize(opt) === normalize(current.answer);
                 const isWrong = feedback && isSel && !isCorrect;

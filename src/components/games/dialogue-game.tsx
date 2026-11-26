@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { MessagesSquare } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { DialogueTask, DialogueKind } from "@/lib/book1-data";
@@ -33,11 +33,14 @@ export function DialogueGame() {
 
   const [queue, setQueue] = useState<DialogueTask[]>(() => makeQueue(stats));
   const [idx, setIdx] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
   const current = queue[idx];
+  // Mezclar las opciones por pregunta: la posición correcta nunca es fija.
+  const opts = useMemo(() => (current ? shuffle(current.options) : []), [current]);
+  const correctValue = current ? current.options[current.answer] : "";
 
   const restart = () => {
     setQueue(makeQueue(stats));
@@ -47,18 +50,18 @@ export function DialogueGame() {
     setFinished(false);
   };
 
-  const choose = (i: number) => {
+  const choose = (opt: string) => {
     if (selected !== null) return;
-    setSelected(i);
-    const isCorrect = i === current.answer;
+    setSelected(opt);
+    const isCorrect = opt === correctValue;
     if (isCorrect) setScore((s) => s + 1);
     else {
       recordMistake({
         gameId: "dialogue",
         questionRu: current.promptRu,
         questionLang: current.contextEs,
-        userAnswer: current.options[i],
-        correctAnswer: current.options[current.answer],
+        userAnswer: opt,
+        correctAnswer: correctValue,
         explanation: current.explanation,
       });
     }
@@ -87,7 +90,7 @@ export function DialogueGame() {
     );
   }
 
-  const status = selected !== null ? (selected === current.answer ? "correct" : "incorrect") : null;
+  const status = selected !== null ? (selected === correctValue ? "correct" : "incorrect") : null;
   const kl = KIND_LABEL[current.kind];
   // El "hueco" se muestra con ___ ; para mostrarlo destacado reemplazamos ___ por un marcador
   const promptDisplay = current.kind === "complete"
@@ -132,15 +135,15 @@ export function DialogueGame() {
         </div>
 
         {/* Opciones */}
-        <div className={cn("grid gap-2", current.options.length === 2 ? "grid-cols-2" : "grid-cols-1")}>
-          {current.options.map((opt, i) => {
-            const isPicked = selected === i;
-            const isAnswer = i === current.answer;
+        <div className={cn("grid gap-2", opts.length === 2 ? "grid-cols-2" : "grid-cols-1")}>
+          {opts.map((opt, i) => {
+            const isPicked = opt === selected;
+            const isAnswer = opt === correctValue;
             return (
-              <button key={i} onClick={() => choose(i)} disabled={selected !== null}
+              <button key={i} onClick={() => choose(opt)} disabled={selected !== null}
                 className={cn(
                   "rounded-lg px-4 py-2.5 border transition-all text-center",
-                  current.options.length === 2 ? "font-semibold" : "font-serif text-lg text-left",
+                  opts.length === 2 ? "font-semibold" : "font-serif text-lg text-left",
                   selected === null && "border-white/[0.1] bg-white/[0.03] hover:bg-amber-500/10 hover:border-amber-500/30 text-zinc-100",
                   isPicked && isAnswer && "border-emerald-500/40 bg-emerald-500/10 text-emerald-200",
                   isPicked && !isAnswer && "border-rose-500/40 bg-rose-500/10 text-rose-200",
@@ -154,7 +157,7 @@ export function DialogueGame() {
         </div>
 
         {status && (
-          <AnswerFeedback status={status} correctAnswer={current.options[current.answer]}
+          <AnswerFeedback status={status} correctAnswer={correctValue}
             explanation={current.explanation} onNext={next} />
         )}
       </div>

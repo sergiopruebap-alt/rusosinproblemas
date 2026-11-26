@@ -1,0 +1,1290 @@
+import type { DorogaModule } from "./doroga1-grammar";
+
+// ============================================================
+//  FASE I · УРОК 4 — «Это аптека? Когда жарко? Где метро?»
+//  PDF: «Дорога в Россию 1», Урок 4 (pág. ~38).
+//  Речевые образцы (verbatim del MAPA DvR1_MAPA_15_УРОКОВ.md):
+//    «Это аптека? Когда жарко? Где метро?»
+//  Грамматический материал del урок (del MAPA + book-chapters):
+//    • Отрицание: dos piezas. (1) «не» — partícula negativa que se
+//      coloca DELANTE de la palabra negada (verbo, sustantivo,
+//      adjetivo), escrita separada: «Это не аптека» (Esto no es la
+//      farmacia), «Я не Иван». (2) «нет» — respuesta independiente
+//      «no» («—Это аптека? —Нет.») y negación de existencia /
+//      ausencia («Ивана нет», Iván no está), que en el Урок 12 se
+//      desarrollará con genitivo («у меня нет книги»). Construcción
+//      «не ... а ...» (no X, sino Y): «Это не аптека, а метро»
+//      (reutiliza А contrastivo del Урок 3). Triple en la
+//      construcción «Это»: afirmativo «Это аптека.» (ИК-1) /
+//      pregunta «Это аптека?» (ИК-3, entonación ascendente, sin
+//      palabra interrogativa) / negativo «Это не аптека.».
+//    • Обобщение рода: consolidación del род del Урок 2 aplicada
+//      al vocabulario de lugares (аптека ж, метро с indeclinable,
+//      школа ж, университет м, дом м, кафе с indeclinable, музей м,
+//      библиотека ж, магазин м, театр м, стадион м). Indéclinables
+//      extranjerismos en -о/-е (метро, кафе, такси) → с por defecto.
+//    • Императив (повелительное наклонение): «Дай(те)!» (da/dé,
+//      del verbo «дать») y «Скажи(те)!» (di/diga, del verbo
+//      «сказать»). Oposición tú/usted: -й (tú informal) / -йте
+//      (usted formal o plural), paralela a ты/вы del Урок 3;
+//      algunos verbos usan -и/-ите (скажи/скажите). Objeto:
+//      «Дай(те), пожалуйста, ручку.» (ручка→ручку acusativo, que
+//      se enseña como bloque en el Урок 4; el acusativo pleno llega
+//      en el Урок 7). «пожалуйста» = por favor, antepuesto o
+//      pospuesto para cortesía.
+//    • Вопрос «Где?»: palabra interrogativa de lugar (¿dónde?):
+//      «Где аптека?», «Где метро?», «Где Иван?». En el Урок 4 se
+//      usa «Где + sustantivo (nominativo como bloque)» con respuestas
+//      «Здесь / Тут» (aquí) y «Там» (allí); el pleno caso
+//      preposicional («в аптеке», «в Москве») llega en el Урок 8
+//      («Где вы живёте? — В Москве»).
+//    • «Когда жарко?»: «когда» (¿cuándo?, interrogativo de tiempo)
+//      + estado impersonal (безличное предложение): «жарко» (hace
+//      calor), «холодно» (hace frío), «тепло» (está templado) —
+//      oraciones sin sujeto (como «hace calor» en español), donde
+//      el adverbio de estado es el predicado: «Здесь жарко.»
+//  Prerrequisito: Урок 3 (posesivos, pronombres, союз А) y, vía
+//  éste, Уроки 1-2 (Это, род, animacidad).
+// ============================================================
+
+export const L4_MODULE: DorogaModule = {
+  id: "l4",
+  book: 1,
+  lesson: 4,
+  fase: "I",
+  urokTitleRu: "Это аптека? Когда жарко?",
+  urokTitleEs: "¿Es la farmacia? ¿Cuándo hace calor?",
+  skill: {
+    es: "Negar con «не» (partícula separada: «Это не аптека») y «нет» (respuesta/ausencia: «Ивана нет»).\nConstruir el triple de «Это»: afirm. ИК-1 / pregunta ИК-3 / negativo, y la oposición «не … а …».\nFormar imperativos tú/usted: -й/-йте (Дай/Дайте), -и/-ите (Скажи/Скажите) + «пожалуйста».\nPreguntar lugar con «Где?» y responder Здесь/Тут/Там.\nConsolidar el género (incl. indeclinables метро, кафе, такси→с).\nConstruir estados impersonales: «жарко/холодно/тепло» (hace calor/frío).",
+    en: "Negate with «не» (separate particle: «Это не аптека») and «нет» (response/absence: «Ивана нет»).\nBuild the «Это» triple: affirm. ИК-1 / question ИК-3 / negative, and the «не … а …» opposition.\nForm tú/usted imperatives: -й/-йте (Дай/Дайте), -и/-ите (Скажи/Скажите) + «пожалуйста».\nAsk location with «Где?» and answer Здесь/Тут/Там.\nConsolidate gender (incl. indeclinables метро, кафе, такси→n).\nBuild impersonal states: «жарко/холодно/тепло» (it's hot/cold).",
+  },
+  requires: ["l3"], // tras los posesivos, pronombres y союз А del Урок 3
+
+  // ---------- 1. SUB-TARJETAS DE GRAMÁTICA PURA ----------
+  subCards: [
+    // ---- 4.1 Отрицание: не / нет / Это не ----
+    {
+      id: "l4-negation",
+      ruleStructured: {
+        lead: { es: "Dos piezas: «не» = partícula que precede a la palabra negada (escrita separada: «Это не аптека»); «нет» = respuesta «no» y negación de ausencia («Ивана нет»). Triple de «Это»: afirmativo «Это аптека.» / pregunta «Это аптека?» / negativo «Это не аптека.».", en: "Two pieces: 'не' = particle preceding the negated word (written separately: 'Это не аптека'); 'нет' = the response 'no' and absence negation ('Ивана нет'). Triple of 'Это': affirmative 'Это аптека.' / question 'Это аптека?' / negative 'Это не аптека.'." },
+        points: [
+          { tag: { es: "не (partícula)", en: "не (particle)" }, text: { es: "Delante de la palabra negada, separada: «Это не аптека», «Я не Иван», «Это не метро».", en: "Before the negated word, separate: 'Это не аптека', 'Я не Иван', 'Это не метро'." } },
+          { tag: { es: "нет (respuesta)", en: "нет (response)" }, text: { es: "Respuesta independiente «no»: «—Это аптека? —Нет.»", en: "Independent response 'no': '—Это аптека? —Нет.'" } },
+          { tag: { es: "нет (ausencia)", en: "нет (absence)" }, text: { es: "Negación de existencia/ausencia: «Ивана нет» (Iván no está); en Урок 12 con genitivo: «у меня нет книги».", en: "Existence/absence negation: 'Ивана нет' (Ivan is not here); in Lesson 12 with genitive: 'у меня нет книги'." } },
+          { tag: { es: "triple «Это»", en: "«Это» triple" }, text: { es: "Afirmativo «Это аптека.» (ИК-1) / pregunta «Это аптека?» (ИК-3, sin palabra interrogativa) / negativo «Это не аптека.».", en: "Affirmative 'Это аптека.' (ИК-1) / question 'Это аптека?' (ИК-3, no question word) / negative 'Это не аптека.'." } },
+          { tag: { es: "не ... а ...", en: "не ... а ..." }, text: { es: "«Это не аптека, а метро» (no X, sino Y); reutiliza А contrastivo del Урок 3.", en: "'Это не аптека, а метро' (not X, but Y); reuses contrastive А from Lesson 3." } },
+          { tag: { es: "trampa", en: "trap" }, text: { es: "«не» va con la palabra negada (dentro de la frase); «нет» es respuesta o ausencia (independiente). No confundir.", en: "'не' goes with the negated word (within the sentence); 'нет' is a response or absence (independent). Do not confuse." } },
+        ],
+      },
+      title: {
+        es: "Отрицание: не (partícula) vs нет (respuesta/ausencia); «Это не аптека»",
+        en: "Negation: не (particle) vs нет (response/absence); 'Это не аптека'",
+      },
+      rule: {
+        es: "El Урок 4 introduce la negación rusa, que se construye con dos piezas distintas. La primera es «не», la partícula negativa que se coloca DELANTE de la palabra que se niega y se escribe separada (no va unida como un clítico): «Это не аптека» (Esto no es la farmacia), «Я не Иван» (No soy Iván), «Это не метро» (Esto no es el metro). En la construcción «Это» del Урок 1, la negación se inserta entre «Это» y el sustantivo: «Это аптека» (afirmativo) se vuelve «Это не аптека» (negativo) con solo añadir «не» antes del sustantivo. La segunda pieza es «нет», que tiene dos usos: como respuesta independiente «no» en un diálogo («—Это аптека? —Нет.») y como negación de existencia o ausencia («Ивана нет», Iván no está / no hay Iván), donde «нет» niega la presencia de alguien o algo; este segundo uso se desarrollará en el Урок 12 con el caso genitivo («у меня нет книги», no tengo libro). La diferencia clave es que «не» niega una palabra DENTRO de la frase (el verbo, el sustantivo, el adjetivo), mientras que «нет» es una respuesta independiente o una negación de existencia que abre su propia construcción. Así, «Я не студент» (no soy estudiante) usa «не» porque niega el predicado «студент»; en cambio «—Ты студент? —Нет» usa «нет» porque es la respuesta de toda la frase. El Урок 4 organiza además el triple de la construcción «Это» en tres formas paralelas que conviene memorizar juntas: el afirmativo «Это аптека.» (con entonación ИК-1, descendente, centro en «аптека»), la pregunta «Это аптека?» (con entonación ИК-3, ascendente, sin palabra interrogativa, porque el centro de la pregunta es la palabra dudosa) y el negativo «Это не аптека.»; estas tres formas permiten ya afirmar, preguntar y negar identificaciones, un repertorio comunicativo completo. Además, la negación se combina con la conjunción «А» del Урок 3 para formar la construcción «не ... а ...» (no X, sino Y): «Это не аптека, а метро» (Esto no es la farmacia, sino el metro), «Это не Иван, а Антон» (Este no es Iván, sino Antón), donde «не» niega el primer sustantivo y «а» introduce el correcto, reutilizando la А contrastiva.",
+        en: "Lesson 4 introduces Russian negation, which is built with two distinct pieces. The first is 'не', the negative particle placed BEFORE the negated word and written separately (not attached as a clitic): 'Это не аптека' (This is not the pharmacy), 'Я не Иван' (I am not Ivan), 'Это не метро' (This is not the metro). In the 'Это' construction from Lesson 1, negation is inserted between 'Это' and the noun: 'Это аптека' (affirmative) becomes 'Это не аптека' (negative) by simply adding 'не' before the noun. The second piece is 'нет', which has two uses: as an independent response 'no' in a dialogue ('—Это аптека? —Нет.') and as a negation of existence or absence ('Ивана нет', Ivan is not here / there is no Ivan), where 'нет' denies someone's or something's presence; this second use will be developed in Lesson 12 with the genitive case ('у меня нет книги', I have no book). The key difference is that 'не' negates a word WITHIN the sentence (the verb, noun, adjective), while 'нет' is an independent response or an existence negation that opens its own construction. Thus, 'Я не студент' (I am not a student) uses 'не' because it negates the predicate 'студент'; whereas '—Ты студент? —Нет' uses 'нет' because it is the response to the whole sentence. Lesson 4 also organizes the triple of the 'Это' construction in three parallel forms worth memorizing together: the affirmative 'Это аптека.' (with ИК-1 intonation, descending, center on 'аптека'), the question 'Это аптека?' (with ИК-3 intonation, ascending, no question word, because the question's center is the doubtful word) and the negative 'Это не аптека.'; these three forms already allow affirming, asking and negating identifications, a complete communicative repertoire. Furthermore, negation combines with the conjunction 'А' from Lesson 3 to form the 'не ... а ...' construction (not X, but Y): 'Это не аптека, а метро' (This is not the pharmacy, but the metro), 'Это не Иван, а Антон' (This is not Ivan, but Anton), where 'не' negates the first noun and 'а' introduces the correct one, reusing contrastive А.",
+      },
+      why: {
+        es: "El ruso no hace nada que tú no hagas: lo que pasa es que reparte en dos palabras el trabajo que el español le encomienda a una sola. Tu «no» hace dos papeles distintos —niega una palabra dentro de la frase («no es la farmacia», «no soy Iván») y, solo, sirve de respuesta entera («—¿Es la farmacia? —No»)—. El ruso separa esos dos papeles: «не» es tu «no» que va pegado a la palabra que niega («Это не аптека»), y «нет» es tu «no» cuando va solo como respuesta. Y cuando dices «no hay Iván» o «Iván no está», estás usando «no + haber/estar» —pues bien, el ruso fundió ese «no + hay» en una sola palabra: «Ивана нет».\n\nLo inevitable: «не ... а ...» es exactamente tu «no X, sino Y». «Это не аптека, а метро» se construye como «no es la farmacia, sino el metro»: misma pieza «no», misma pieza «sino» (aquí «а»), mismo contraste. Y la pregunta «Это аптека?» sin palabra interrogativa es tu «¿Es la farmacia?» al pie de la letra: subes la entonación porque no tienes palabra interrogativa que la haga por ti, exactamente como en español.",
+        en: "Russian does nothing you don't already do — it just splits into two words the job Spanish assigns to one. Your «no» plays two distinct roles: it negates a word inside the sentence («no es la farmacia», «no soy Iván») and, standing alone, it serves as a full response («—¿Es la farmacia? —No»). Russian separates those two roles: «не» is your «no» attached to the word it negates («Это не аптека»), and «нет» is your «no» when it stands alone as a reply. And when you say «no hay Iván» or «Iván no está», you are using «no + haber/estar» — well, Russian fused that «no + there is» into a single word: «Ивана нет».\n\nThe inevitable part: «не ... а ...» is exactly your «no X, sino Y». «Это не аптека, а метро» is built like «no es la farmacia, sino el metro»: same «no», same «sino» (here «а»), same contrast. And the question «Это аптека?» with no question word is your «¿Es la farmacia?» word for word: you raise the intonation because you have no question word to do it for you, exactly as in Spanish.",
+      },
+      table: {
+        caption: {
+          es: "Отрицание: не (partícula) vs нет (respuesta/ausencia); triple «Это»",
+          en: "Negation: не (particle) vs нет (response/absence); «Это» triple",
+        },
+        headers: [
+          { es: "pieza", en: "piece" },
+          { es: "función", en: "function" },
+          { es: "uso", en: "use" },
+          { es: "ejemplo", en: "example" },
+        ],
+        rows: [
+          { label: { es: "не", en: "не" }, cells: ["partícula", "niega una palabra en la frase", "Это не аптека. / Я не Иван."] },
+          { label: { es: "нет (respuesta)", en: "нет (response)" }, cells: ["respuesta", "«no» independiente", "—Это аптека? —Нет."] },
+          { label: { es: "нет (ausencia)", en: "нет (absence)" }, cells: ["existencia", "X no está / no hay X", "Ивана нет. (→ Урок 12: нет + gen.)"] },
+          { label: { es: "не ... а ...", en: "не ... а ..." }, cells: ["oposición", "no X, sino Y", "Это не аптека, а метро."] },
+        ],
+      },
+      examples: [
+        { ru: "Это аптека. (afirmativo, ИК-1)", es: "Es la farmacia. (afirmativo)", en: "This is the pharmacy. (affirmative)" },
+        { ru: "Это аптека? (pregunta, ИК-3)", es: "¿Es la farmacia? (pregunta)", en: "Is this the pharmacy? (question)" },
+        { ru: "Это не аптека. (negativo)", es: "Esto no es la farmacia. (negativo)", en: "This is not the pharmacy. (negative)" },
+        { ru: "—Это метро? —Нет, это не метро, это аптека.", es: "—¿Es el metro? —No, esto no es el metro, es la farmacia.", en: "—Is this the metro? —No, this isn't the metro, it's the pharmacy." },
+        { ru: "Это не аптека, а метро.", es: "Esto no es la farmacia, sino el metro.", en: "This is not the pharmacy, but the metro." },
+        { ru: "Ивана нет.", es: "Iván no está. (ausencia)", en: "Ivan is not here. (absence)" },
+      ],
+      microCheck: [
+        {
+          prompt: { es: "«Это ___ аптека.» (negativo: Esto no es la farmacia).", en: "'Это ___ аптека.' (negative: This is not the pharmacy)." },
+          ru: "Это ___ аптека.",
+          options: ["не", "нет", "ни", "а"],
+          answer: "не",
+          explanation: { es: "«не» niega el sustantivo dentro de la frase: «Это не аптека».", en: "'не' negates the noun within the sentence: 'Это не аптека'." },
+          trap: { es: "Trampa: «нет» es respuesta/ausencia; aquí niega una palabra → «не».", en: "Trap: 'нет' is response/absence; here a word is negated → 'не'." },
+        },
+        {
+          prompt: { es: "«—Это аптека? —___» (respuesta «no»).", en: "'—Это аптека? —___' (response 'no')." },
+          ru: "—___",
+          options: ["Нет", "Не", "Нет, не", "А"],
+          answer: "Нет",
+          explanation: { es: "«нет» = respuesta «no» independiente.", en: "'нет' = independent 'no' response." },
+          trap: { es: "Trampa: la respuesta es «Нет» (no «Не»); «не» niega palabras, no responde.", en: "Trap: the response is 'Нет' (not 'Не'); 'не' negates words, doesn't respond." },
+        },
+        {
+          prompt: { es: "¿«не» se escribe unida o separada del sustantivo?", en: "Is 'не' written attached or separate from the noun?" },
+          ru: "Это не аптека",
+          options: ["separada (Это не аптека)", "unida (Этон еаптека)", "unida (Этоне аптека)", "indiferente"],
+          answer: "separada (Это не аптека)",
+          explanation: { es: "«не» va separada: «Это не аптека» (no «Этон еаптека»).", en: "'не' is separate: 'Это не аптека' (not 'Этон еаптека')." },
+          trap: { es: "Trampa: «не» no es un clítico; se escribe como palabra independiente.", en: "Trap: 'не' is not a clitic; it is written as an independent word." },
+        },
+        {
+          prompt: { es: "«Это не аптека, ___ метро.» (no X, sino Y).", en: "'Это не аптека, ___ метро.' (not X, but Y)." },
+          ru: "Это не аптека, ___ метро.",
+          options: ["а", "и", "но", "или"],
+          answer: "а",
+          explanation: { es: "«не ... а ...» (no X, sino Y); А contrastivo del Урок 3.", en: "'не ... а ...' (not X, but Y); contrastive А from Lesson 3." },
+          trap: { es: "Trampa: la oposición «no X sino Y» usa а, no «но» ni «и».", en: "Trap: the 'not X but Y' opposition uses а, not 'но' nor 'и'." },
+        },
+        {
+          prompt: { es: "¿Cuál es la pregunta (ИК-3, sin palabra interrogativa)?", en: "Which is the question (ИК-3, no question word)?" },
+          ru: "Это аптека?",
+          options: ["Это аптека?", "Это аптека.", "Это не аптека.", "Где аптека?"],
+          answer: "Это аптека?",
+          explanation: { es: "Pregunta sin palabra interrogativa: «Это аптека?» (ИК-3 ascendente).", en: "Question without question word: 'Это аптека?' (ИК-3 ascending)." },
+          trap: { es: "Trampa: «Это аптека.» es afirmativo (ИК-1); la pregunta sube la entonación.", en: "Trap: 'Это аптека.' is affirmative (ИК-1); the question raises intonation." },
+        },
+        {
+          prompt: { es: "«Ивана ___» (Iván no está, ausencia).", en: "'Ивана ___' (Ivan is not here, absence)." },
+          ru: "Ивана ___",
+          options: ["нет", "не", "ни", "а"],
+          answer: "нет",
+          explanation: { es: "«нет» = ausencia/existencia: «Ивана нет» (Iván no está).", en: "'нет' = absence/existence: 'Ивана нет' (Ivan is not here)." },
+          trap: { es: "Trampa: la ausencia («X no está») usa «нет», no «не».", en: "Trap: absence ('X is not here') uses 'нет', not 'не'." },
+        },
+      ],
+      // Sin linkTheory: «нет» + genitivo llega en Урок 12 (mencionado en why)
+    },
+
+    // ---- 4.2 «Где?» (pregunta de lugar) ----
+    {
+      id: "l4-where",
+      ruleStructured: {
+        lead: { es: "«Где?» = palabra interrogativa de lugar (¿dónde?): «Где аптека?», «Где метро?». En Урок 4, «Где + sustantivo (nominativo como bloque)»; respuestas «Здесь / Тут» (aquí) y «Там» (allí). El caso preposicional («в аптеке») llega en Урок 8.", en: "'Где?' = question word for place (where?): 'Где аптека?', 'Где метро?'. In Lesson 4, 'Где + noun (nominative as block)'; answers 'Здесь / Тут' (here) and 'Там' (there). The prepositional case ('в аптеке') arrives in Lesson 8." },
+        points: [
+          { tag: { es: "Где? (lugar)", en: "Где? (place)" }, text: { es: "«Где аптека?» (¿dónde está la farmacia?), «Где метро?», «Где Иван?».", en: "'Где аптека?' (where is the pharmacy), 'Где метро?', 'Где Иван?'." } },
+          { tag: { es: "nominativo (bloque)", en: "nominative (block)" }, text: { es: "Урок 4: «Где + sustantivo (nominativo)»; sin preposición ni caso aún.", en: "Lesson 4: 'Где + noun (nominative)'; no preposition or case yet." } },
+          { tag: { es: "Здесь / Тут", en: "Здесь / Тут" }, text: { es: "«Здесь» (aquí, formal) / «Тут» (aquí, coloquial): «Аптека тут.»", en: "'Здесь' (here, formal) / 'Тут' (here, colloquial): 'Аптека тут.'" } },
+          { tag: { es: "Там", en: "Там" }, text: { es: "«Там» (allí): «Метро там.»", en: "'Там' (there): 'Метро там.'" } },
+          { tag: { es: "= Урок 1", en: "= Lesson 1" }, text: { es: "«Где» es palabra interrogativa (como «Кто?/Что?» del Урок 2); la pregunta «Где + X?» no necesita «Это».", en: "'Где' is a question word (like 'Кто?/Что?' from Lesson 2); the question 'Где + X?' needs no 'Это'." } },
+          { tag: { es: "→ Урок 8", en: "→ Lesson 8" }, text: { es: "En Урок 8, «Где?» se desarrolla con caso preposicional: «Где вы живёте? — В Москве».", en: "In Lesson 8, 'Где?' develops with prepositional case: 'Где вы живёте? — В Москве'." } },
+        ],
+      },
+      title: {
+        es: "«Где?» (¿dónde?): pregunta de lugar + Здесь/Тут/Там",
+        en: "«Где?» (where?): location question + Здесь/Тут/Там",
+      },
+      rule: {
+        es: "El Урок 4 introduce la pregunta de lugar con la palabra interrogativa «Где» (¿dónde?), que se construye de manera sencilla en este nivel: «Где» + sustantivo en nominativo, como un bloque, sin preposición ni caso marcado todavía. Así, «Где аптека?» pregunta dónde está la farmacia, «Где метро?» dónde está el metro, «Где Иван?» dónde está Iván, y «Где Анна?» dónde está Ana. La pregunta «Где + X?» es una pregunta con palabra interrogativa (como «Кто это?» del Урок 2), de modo que no necesita «Это» ni entonación ИК-3 ascendente sobre una palabra dudosa: la palabra interrogativa «Где» al inicio marca ya el carácter de pregunta, con entonación ИК-2 (descendente, centro en «Где») propia de las preguntas con palabra interrogativa. Las respuestas típicas del Урок 4 son los adverbios de lugar «Здесь» (aquí, forma estándar), «Тут» (aquí, forma coloquial) y «Там» (allí, allí): «—Где аптека? —Аптека здесь» (o «Аптека тут»), «—Где метро? —Метро там». Estos adverbios permiten ya localizar sin recurrir al caso, y conviene memorizar la pareja «Здесь/Тут» (aquí) frente a «Там» (allí) como los dos polos de la localización básica. Es importante señalar que el Урок 4 trabaja «Где» en su forma más simple, como bloque con nominativo, y que el desarrollo pleno de la localización con el caso preposicional («в аптеке», «в Москве», «на уроке») llega en el Урок 8, cuando se introducen las preposiciones «в» y «на» con el sexto caso; ahí «Где вы живёте? — В Москве» mostrará la forma marcada. Por ahora, el alumno maneja «Где + sustantivo?» y «Здесь/Тут/Там», que bastan para preguntar y responder sobre localización en el nivel A1 inicial, y que preparan el terreno para el caso preposicional posterior.",
+        en: "Lesson 4 introduces the location question with the question word 'Где' (where?), built simply at this level: 'Где' + noun in the nominative, as a block, with no preposition or marked case yet. Thus, 'Где аптека?' asks where the pharmacy is, 'Где метро?' where the metro is, 'Где Иван?' where Ivan is, and 'Где Анна?' where Anna is. The question 'Где + X?' is a question with a question word (like 'Кто это?' from Lesson 2), so it needs neither 'Это' nor ИК-3 ascending intonation on a doubtful word: the question word 'Где' at the start already marks the question character, with ИК-2 intonation (descending, center on 'Где') typical of questions with a question word. Typical Lesson 4 answers are the adverbs of place 'Здесь' (here, standard form), 'Тут' (here, colloquial form) and 'Там' (there): '—Где аптека? —Аптека здесь' (or 'Аптека тут'), '—Где метро? —Метро там'. These adverbs already allow locating without resorting to case, and it is worth memorizing the pair 'Здесь/Тут' (here) versus 'Там' (there) as the two poles of basic location. It is important to note that Lesson 4 works 'Где' in its simplest form, as a block with the nominative, and that the full development of location with the prepositional case ('в аптеке', 'в Москве', 'на уроке') arrives in Lesson 8, when the prepositions 'в' and 'на' with the sixth case are introduced; there 'Где вы живёте? — В Москве' will show the marked form. For now, the learner handles 'Где + noun?' and 'Здесь/Тут/Там', which suffice to ask and answer about location at the initial A1 level, and which prepare the ground for the later prepositional case.",
+      },
+      why: {
+        es: "Fíjate en lo que haces en español: para preguntar por un lugar metes el verbo «estar» —«¿dónde está la farmacia?»— y para responder lo vuelves a meter —«está aquí», «está allí»—. El ruso te ahorra ese verbo: «Где аптека?» se traduce literalmente como «¿dónde farmacia?», sin verbo, porque la palabra «Где» ya lleva dentro el significado de lugar y no necesita que «estar» lo confirme. Y la respuesta «Аптека тут» / «Метро там» funciona igual: el adverbio «тут/там» basta, como si dijeras «la farmacia, aquí» y se entendiera. Es el mismo truco que con «жарко»: el adverbio hace de predicado sin verbo.\n\nLo inevitable: «Здесь/Тут/Там» son tus «aquí/acá/allí», y el ruso tiene los mismos tres grados que tú (aquí formal / acá coloquial / allí). La pregunta «Где аптека?» no lleva «Это» porque «Где» ya es palabra interrogativa — igual que en español «¿dónde está?» no necesita «¿es dónde?». Y el caso preposicional («в аптеке») llega en el Урок 8: ahí el ruso hará lo que el español hace con «en» («en la farmacia»), meter una preposición. Por ahora, sin preposición, basta «Где + sustantivo?».",
+        en: "Notice what you do in Spanish: to ask about a place you put in the verb «estar» —«¿dónde está la farmacia?»— and to answer you put it in again —«está aquí», «está allí»—. Russian saves you that verb: «Где аптека?» translates literally as «where pharmacy?», with no verb, because the word «Где» already carries the locative meaning inside it and needs no «estar» to confirm it. And the answer «Аптека тут» / «Метро там» works the same: the adverb «тут/там» suffices, as if you said «the pharmacy, here» and it were understood. It's the same trick as with «жарко»: the adverb is the predicate with no verb.\n\nThe inevitable part: «Здесь/Тут/Там» are your «aquí/acá/allí», and Russian has the same three degrees you do (formal here / colloquial here / there). The question «Где аптека?» takes no «Это» because «Где» is itself a question word — just as in Spanish «¿dónde está?» needs no «¿es dónde?». And the prepositional case («в аптеке») arrives in Lesson 8: there Russian will do what Spanish does with «en» («en la farmacia»), inserting a preposition. For now, with no preposition, «Где + noun?» suffices.",
+      },
+      table: {
+        caption: {
+          es: "«Где?» (Урок 4): bloque nominativo + respuestas Здесь/Тут/Там",
+          en: "«Где?» (Lesson 4): nominative block + answers Здесь/Тут/Там",
+        },
+        headers: [
+          { es: "forma", en: "form" },
+          { es: "función", en: "function" },
+          { es: "entonación", en: "intonation" },
+          { es: "ejemplo", en: "example" },
+        ],
+        rows: [
+          { label: { es: "Где + sust.", en: "Где + noun" }, cells: ["pregunta de lugar", "ИК-2 (descendente)", "Где аптека? / Где метро?"] },
+          { label: { es: "Здесь / Тут", en: "Здесь / Тут" }, cells: ["respuesta: aquí", "—", "Аптека здесь. / Аптека тут."] },
+          { label: { es: "Там", en: "Там" }, cells: ["respuesta: allí", "—", "Метро там."] },
+        ],
+      },
+      examples: [
+        { ru: "Где аптека?", es: "¿Dónde está la farmacia?", en: "Where is the pharmacy?" },
+        { ru: "Где метро?", es: "¿Dónde está el metro?", en: "Where is the metro?" },
+        { ru: "Где Иван?", es: "¿Dónde está Iván?", en: "Where is Ivan?" },
+        { ru: "—Где аптека? —Аптека тут.", es: "—¿Dónde está la farmacia? —La farmacia está aquí.", en: "—Where is the pharmacy? —The pharmacy is here." },
+        { ru: "—Где метро? —Метро там.", es: "—¿Dónde está el metro? —El metro está allí.", en: "—Where is the metro? —The metro is there." },
+        { ru: "Где Анна? —Она здесь.", es: "¿Dónde está Ana? —Está aquí.", en: "Where is Anna? —She is here." },
+      ],
+      microCheck: [
+        {
+          prompt: { es: "«___ аптека?» (¿dónde está la farmacia?).", en: "'___ аптека?' (where is the pharmacy?)." },
+          ru: "___ аптека?",
+          options: ["Где", "Кто", "Что", "Когда"],
+          answer: "Где",
+          explanation: { es: "«Где» = pregunta de lugar (¿dónde?).", en: "'Где' = location question (where?)." },
+          trap: { es: "Trampa: «Кто» (quién) y «Что» (qué) son del Урок 2; «Где» es lugar.", en: "Trap: 'Кто' (who) and 'Что' (what) are from Lesson 2; 'Где' is place." },
+        },
+        {
+          prompt: { es: "«—Где метро? —Метро ___» (allí).", en: "'—Где метро? —Метро ___' (there)." },
+          ru: "Метро ___",
+          options: ["там", "тут", "здесь", "где"],
+          answer: "там",
+          explanation: { es: "«Там» = allí; «Здесь/Тут» = aquí.", en: "'Там' = there; 'Здесь/Тут' = here." },
+          trap: { es: "Trampa: «тут/здесь» = aquí; «там» = allí.", en: "Trap: 'тут/здесь' = here; 'там' = there." },
+        },
+        {
+          prompt: { es: "«—Где Анна? —Она ___» (aquí).", en: "'—Где Анна? —Она ___' (here)." },
+          ru: "Она ___",
+          options: ["здесь", "там", "где", "когда"],
+          answer: "здесь",
+          explanation: { es: "«Здесь» (o «тут») = aquí.", en: "'Здесь' (or 'тут') = here." },
+          trap: { es: "Trampa: «там» = allí; aquí es «здесь» o «тут».", en: "Trap: 'там' = there; here is 'здесь' or 'тут'." },
+        },
+        {
+          prompt: { es: "¿La pregunta «Где аптека?» lleva «Это»?", en: "Does the question 'Где аптека?' take 'Это'?" },
+          ru: "Где аптека?",
+          options: ["no, «Где + sustantivo?» sin «Это»", "sí, «Где это аптека?»", "sí, siempre", "a veces"],
+          answer: "no, «Где + sustantivo?» sin «Это»",
+          explanation: { es: "«Где» es palabra interrogativa; no necesita «Это»: «Где аптека?».", en: "'Где' is a question word; it needs no 'Это': 'Где аптека?'." },
+          trap: { es: "Trampa: no se dice «Где это аптека?»; basta «Где аптека?».", en: "Trap: one does not say 'Где это аптека?'; 'Где аптека?' suffices." },
+        },
+        {
+          prompt: { es: "Distingue: «Где аптека?» vs «Это аптека?».", en: "Distinguish: 'Где аптека?' vs 'Это аптека?'." },
+          ru: "Где / Это",
+          options: ["Где=lugar; Это=identificación", "ambas = lugar", "ambas = identificación", "Где=identificación"],
+          answer: "Где=lugar; Это=identificación",
+          explanation: { es: "«Где?» pregunta dónde (lugar); «Это...?» pregunta qué es (identificación).", en: "'Где?' asks where (place); 'Это...?' asks what (identification)." },
+          trap: { es: "Trampa: «Где» = dónde (lugar); «Это» = esto/es (identificación).", en: "Trap: 'Где' = where (place); 'Это' = this/is (identification)." },
+        },
+        {
+          prompt: { es: "¿Qué caso usa «Где + sustantivo» en el Урок 4?", en: "What case does 'Где + noun' use in Lesson 4?" },
+          ru: "Где аптека?",
+          options: ["nominativo (bloque, sin caso aún)", "preposicional", "acusativo", "genitivo"],
+          answer: "nominativo (bloque, sin caso aún)",
+          explanation: { es: "Урок 4: «Где + nominativo (bloque)»; el preposicional llega en Урок 8.", en: "Lesson 4: 'Где + nominative (block)'; the prepositional arrives in Lesson 8." },
+          trap: { es: "Trampa: el preposicional («в аптеке») es del Урок 8, no del 4.", en: "Trap: the prepositional ('в аптеке') is from Lesson 8, not 4." },
+        },
+      ],
+      // Sin linkTheory: el caso preposicional con «Где» llega en Урок 8 (mencionado en why)
+    },
+
+    // ---- 4.3 Императив: Дай(те)! / Скажи(те)! ----
+    {
+      id: "l4-imperative",
+      ruleStructured: {
+        lead: { es: "Императив (повелительное наклонение): formas tú/usted. «Дай!» (da, tú) / «Дайте!» (dé, usted) del verbo «дать»; «Скажи!» (di, tú) / «Скажите!» (diga, usted) del verbo «сказать». Desinencias -й/-йте (Дай/Дайте) y -и/-ите (Скажи/Скажите); paralelo a ты/вы del Урок 3. Objeto: «Дай(те), пожалуйста, ручку.»", en: "Imperative (повелительное наклонение): tú/usted forms. 'Дай!' (give, tú) / 'Дайте!' (give, usted) from the verb 'дать'; 'Скажи!' (say, tú) / 'Скажите!' (say, usted) from 'сказать'. Endings -й/-йте (Дай/Дайте) and -и/-ите (Скажи/Скажите); parallel to ты/вы from Lesson 3. Object: 'Дай(те), пожалуйста, ручку.'" },
+        points: [
+          { tag: { es: "Дай / Дайте", en: "Дай / Дайте" }, text: { es: "Del verbo «дать» (dar): «Дай!» (tú), «Дайте!» (usted/plural).", en: "From the verb 'дать' (to give): 'Дай!' (tú), 'Дайте!' (usted/plural)." } },
+          { tag: { es: "Скажи / Скажите", en: "Скажи / Скажите" }, text: { es: "Del verbo «сказать» (decir): «Скажи!» (tú), «Скажите!» (usted).", en: "From the verb 'сказать' (to say): 'Скажи!' (tú), 'Скажите!' (usted)." } },
+          { tag: { es: "-й / -йте", en: "-й / -йте" }, text: { es: "Desinencias tú/usted: -й (Дай) / -йте (Дайте); añaden -те para el formal/plural.", en: "Tú/usted endings: -й (Дай) / -йте (Дайте); they add -те for formal/plural." } },
+          { tag: { es: "-и / -ите", en: "-и / -ите" }, text: { es: "Otra desinencia: -и (Скажи) / -ите (Скажите); verbos como «сказать» usan -и/-ите.", en: "Another ending: -и (Скажи) / -ите (Скажите); verbs like 'сказать' use -и/-ите." } },
+          { tag: { es: "tú / usted", en: "tú / usted" }, text: { es: "Paralelo a ты/вы (Урок 3): «Дай» (tú, informal) ↔ «Дайте» (usted, formal).", en: "Parallel to ты/вы (Lesson 3): 'Дай' (tú, informal) ↔ 'Дайте' (usted, formal)." } },
+          { tag: { es: "objeto + пожалуйста", en: "object + пожалуйста" }, text: { es: "«Дай(те), пожалуйста, ручку.» (ручка→ручку acus.); «пожалуйста» = por favor, antepuesto o pospuesto.", en: "'Дай(те), пожалуйста, ручку.' (ручка→ручку acc.); 'пожалуйста' = please, before or after." } },
+        ],
+      },
+      title: {
+        es: "Императив: Дай(те)! / Скажи(те)! (tú/usted, -й/-йте)",
+        en: "Imperative: Дай(те)! / Скажи(те)! (tú/usted, -й/-йте)",
+      },
+      rule: {
+        es: "El Урок 4 introduce el imperativo ruso (повелительное наклонение), el modo que ordena, pide o sugiere, y lo hace con dos verbos de alta frecuencia que conviene memorizar como bloques: «дать» (dar) y «сказать» (decir). Del verbo «дать» se forman «Дай!» (da, tú informal) y «Дайте!» (dé, usted formal o plural); del verbo «сказать» se forman «Скажи!» (di, tú) y «Скажите!» (diga, usted). La oposición tú/usted es la misma que la de los pronombres «ты/вы» del Урок 3: la forma de tú es la base simple (Дай, Скажи) y la forma de usted añade «-те» (Дайте, Скажите), de modo que el sufijo «-те» es la marca del tratamiento formal o plural en el imperativo, igual que «вы» lo es en los pronombres. Las desinencias del imperativo que el Урок 4 muestra son dos: «-й/-йте» (para «дать»: Дай/Дайте) y «-и/-ите» (para «сказать»: Скажи/Скажите); la elección de la desinencia depende del verbo y se aprenderá caso a caso, pero el patrón tú-sin-«-те» / usted-con-«-те» es constante. El imperativo se usa con un objeto cuando se pide algo: «Дай, пожалуйста, ручку» (Dame, por favor, el bolígrafo) o «Дайте, пожалуйста, ручку» (Déme, por favor, el bolígrafo), donde «ручку» es la forma de acusativo de «ручка» (pluma, femenino en -а → acusativo -у: ручка→ручку); el Урок 4 enseña este objeto como un bloque fijo, y el acusativo pleno con su declinación se introduce en el Урок 7. Para la cortesía, «пожалуйста» (por favor) puede ir al principio, en medio o al final de la orden-petición: «Пожалуйста, дайте ручку», «Дайте, пожалуйста, ручку», «Дайте ручку, пожалуйста», todas equivalentes y correctas. El imperativo formal «Скажите, пожалуйста, где метро?» (Dígame, por favor, ¿dónde está el metro?) combina ya tres piezas del Урок 4 —imperativo, «пожалуйста» y «Где?»— en una petición educada típica de un extranjero que pregunta por un lugar, y muestra cómo las piezas se acumulan en un enunciado comunicativo útil desde el primer momento.",
+        en: "Lesson 4 introduces the Russian imperative (повелительное наклонение), the mood that orders, requests or suggests, and does so with two high-frequency verbs worth memorizing as blocks: 'дать' (to give) and 'сказать' (to say). From the verb 'дать' are formed 'Дай!' (give, tú informal) and 'Дайте!' (give, usted formal or plural); from the verb 'сказать' are formed 'Скажи!' (say, tú) and 'Скажите!' (say, usted). The tú/usted opposition is the same as that of the pronouns 'ты/вы' from Lesson 3: the tú form is the simple base (Дай, Скажи) and the usted form adds '-те' (Дайте, Скажите), so the suffix '-те' is the mark of formal or plural address in the imperative, just as 'вы' is in pronouns. The imperative endings Lesson 4 shows are two: '-й/-йте' (for 'дать': Дай/Дайте) and '-и/-ите' (for 'сказать': Скажи/Скажите); the choice of ending depends on the verb and will be learned case by case, but the pattern tú-without-'-те' / usted-with-'-те' is constant. The imperative is used with an object when something is requested: 'Дай, пожалуйста, ручку' (Give me, please, the pen) or 'Дайте, пожалуйста, ручку' (Give me, please, the pen), where 'ручку' is the accusative form of 'ручка' (pen, feminine in -а → accusative -у: ручка→ручку); Lesson 4 teaches this object as a fixed block, and the full accusative with its declension is introduced in Lesson 7. For politeness, 'пожалуйста' (please) can go at the beginning, middle or end of the order-request: 'Пожалуйста, дайте ручку', 'Дайте, пожалуйста, ручку', 'Дайте ручку, пожалуйста', all equivalent and correct. The formal imperative 'Скажите, пожалуйста, где метро?' (Tell me, please, where is the metro?) already combines three pieces of Lesson 4 —imperative, 'пожалуйста' and 'Где?'— in a polite request typical of a foreigner asking for a place, and shows how the pieces accumulate in a communicative utterance useful from the first moment.",
+      },
+      why: {
+        es: "Lo que hace el ruso aquí es lo que tú haces cada vez que das una orden con cortesía: separar la orden del trato. En español tú tienes «da» (tú) y «dé» (usted), «di» (tú) y «diga» (usted): al pasar de tú a usted cambias la forma entera del verbo (de hecho usas el subjuntivo: «que usted dé», «que usted diga»). El ruso hace el mismo trabajo pero con un sufijo: la forma de tú es la base («Дай», «Скажи») y al añadir «-те» («Дайте», «Скажите») la conviertes en usted. Es exactamente tu «da/dé» y «di/diga» — mismo corte mental entre el informal y el formal, solo que tú lo resuelves cambiando la palabra y el ruso añadiendo una piecita al final.\n\nLo inevitable: «пожалуйста» tiene posición libre porque es tu «por favor» con posición libre: «por favor, dame el boli» / «dame el boli, por favor» / «dame, por favor, el boli» — las tres funcionan en español, y las tres funcionan en ruso. Y el objeto «ручку» es tu «el bolígrafo»: lo que pides va detrás del verbo, igual. El acusativo pleno llega en el Урок 7; aquí lo usas como bloque fijo, como cuando aprendiste «dame el boli» antes de saber que «boli» era un objeto directo.",
+        en: "What Russian does here is what you do every time you give a polite command: it separates the order from the address. In Spanish you have «da» (tú) and «dé» (usted), «di» (tú) and «diga» (usted): to go from tú to usted you change the whole verb form (in fact you switch to the subjunctive: «que usted dé», «que usted diga»). Russian does the same job but with a suffix: the tú form is the base («Дай», «Скажи») and by adding «-те» («Дайте», «Скажите») you turn it into usted. It is exactly your «da/dé» and «di/diga» — same mental cut between informal and formal, only you solve it by changing the word and Russian by adding a little piece at the end.\n\nThe inevitable part: «пожалуйста» has free position because it is your «por favor» with free position: «por favor, dame el boli» / «dame el boli, por favor» / «dame, por favor, el boli» — all three work in Spanish, and all three work in Russian. And the object «ручку» is your «el bolígrafo»: what you ask for goes after the verb, the same. The full accusative arrives in Lesson 7; here you use it as a fixed block, like when you learned «dame el boli» before knowing «boli» was a direct object.",
+      },
+      table: {
+        caption: {
+          es: "Императив (Урок 4): Дай(те) / Скажи(те), tú/usted (-й/-йте, -и/-ите)",
+          en: "Imperative (Lesson 4): Дай(те) / Скажи(те), tú/usted (-й/-йте, -и/-ите)",
+        },
+        headers: [
+          { es: "verbo (inf.)", en: "verb (inf.)" },
+          { es: "tú (informal)", en: "tú (informal)" },
+          { es: "usted (formal/pl)", en: "usted (formal/pl)" },
+          { es: "desinencia", en: "ending" },
+        ],
+        rows: [
+          { label: { es: "дать (dar)", en: "дать (give)" }, cells: ["Дай!", "Дайте!", "-й / -йте"] },
+          { label: { es: "сказать (decir)", en: "сказать (say)" }, cells: ["Скажи!", "Скажите!", "-и / -ите"] },
+        ],
+      },
+      examples: [
+        { ru: "Дай, пожалуйста, ручку.", es: "Dame, por favor, el bolígrafo. (tú)", en: "Give me the pen, please. (tú)" },
+        { ru: "Дайте, пожалуйста, ручку.", es: "Déme, por favor, el bolígrafo. (usted)", en: "Give me the pen, please. (usted)" },
+        { ru: "Скажи, пожалуйста.", es: "Di, por favor. (tú)", en: "Say/Tell, please. (tú)" },
+        { ru: "Скажите, пожалуйста, где метро?", es: "Dígame, por favor, ¿dónde está el metro? (usted)", en: "Tell me, please, where is the metro? (usted)" },
+        { ru: "Дай книгу.", es: "Da el libro. (tú)", en: "Give the book. (tú)" },
+        { ru: "Дайте кофе, пожалуйста.", es: "Déme un café, por favor. (usted)", en: "Give me a coffee, please. (usted)" },
+      ],
+      microCheck: [
+        {
+          prompt: { es: "«___, пожалуйста, ручку.» (déme, usted).", en: "'___, пожалуйста, ручку.' (give me, usted)." },
+          ru: "___, пожалуйста, ручку.",
+          options: ["Дайте", "Дай", "Скажи", "Скажите"],
+          answer: "Дайте",
+          explanation: { es: "«дать» + usted → Дайте (-те = formal/plural).", en: "'дать' + usted → Дайте (-те = formal/plural)." },
+          trap: { es: "Trampa: «Дай» es tú; «Дайте» es usted (añade -те).", en: "Trap: 'Дай' is tú; 'Дайте' is usted (adds -те)." },
+        },
+        {
+          prompt: { es: "«___, пожалуйста, ручку.» (dame, tú).", en: "'___, пожалуйста, ручку.' (give me, tú)." },
+          ru: "___, пожалуйста, ручку.",
+          options: ["Дай", "Дайте", "Скажи", "Скажите"],
+          answer: "Дай",
+          explanation: { es: "«дать» + tú → Дай (base, sin -те).", en: "'дать' + tú → Дай (base, no -те)." },
+          trap: { es: "Trampa: «Дайте» es formal; «Дай» es tú (informal).", en: "Trap: 'Дайте' is formal; 'Дай' is tú (informal)." },
+        },
+        {
+          prompt: { es: "«___, пожалуйста, где метро?» (dígame, usted).", en: "'___, пожалуйста, где метро?' (tell me, usted)." },
+          ru: "___, пожалуйста, где метро?",
+          options: ["Скажите", "Скажи", "Дай", "Дайте"],
+          answer: "Скажите",
+          explanation: { es: "«сказать» + usted → Скажите (-ите = formal).", en: "'сказать' + usted → Скажите (-ите = formal)." },
+          trap: { es: "Trampa: «Скажи» es tú; «Скажите» es usted.", en: "Trap: 'Скажи' is tú; 'Скажите' is usted." },
+        },
+        {
+          prompt: { es: "¿Qué marca el sufijo «-те» en el imperativo (Дайте, Скажите)?", en: "What does the suffix '-те' mark in the imperative (Дайте, Скажите)?" },
+          ru: "Дайте / Скажите",
+          options: ["formal/plural (usted)", "tú (informal)", "pasado", "negación"],
+          answer: "formal/plural (usted)",
+          explanation: { es: "«-те» = marca de formal/plural; paralelo a «вы» del Урок 3.", en: "'-те' = formal/plural mark; parallel to 'вы' from Lesson 3." },
+          trap: { es: "Trampa: «-те» es la marca de usted; la base (Дай/Скажи) es tú.", en: "Trap: '-те' is the usted mark; the base (Дай/Скажи) is tú." },
+        },
+        {
+          prompt: { es: "¿«пожалуйста» va solo al final?", en: "Does 'пожалуйста' go only at the end?" },
+          ru: "Дайте, пожалуйста, ручку.",
+          options: ["no, puede ir al inicio, medio o final", "sí, solo al final", "sí, solo al inicio", "sí, solo tras el verbo"],
+          answer: "no, puede ir al inicio, medio o final",
+          explanation: { es: "«пожалуйста» (por favor) tiene posición libre: inicio, medio o final.", en: "'пожалуйста' (please) has free position: beginning, middle or end." },
+          trap: { es: "Trampa: «пожалуйста» es móvil; las tres posiciones son correctas.", en: "Trap: 'пожалуйста' is mobile; all three positions are correct." },
+        },
+        {
+          prompt: { es: "«ручку» (objeto de «Дай») es ¿qué forma de «ручка»?", en: "'ручку' (object of 'Дай') is what form of 'ручка'?" },
+          ru: "Дай ручку.",
+          options: ["acusativo (ручка→ручку, ж -а→-у)", "nominativo", "genitivo", "preposicional"],
+          answer: "acusativo (ручка→ручку, ж -а→-у)",
+          explanation: { es: "«ручка» (ж) → acusativo «ручку» (-а→-у); caso pleno en Урок 7.", en: "'ручка' (f) → accusative 'ручку' (-а→-у); full case in Lesson 7." },
+          trap: { es: "Trampa: «ручка» nominativo es la base; el objeto de «Дай» va en acusativo «ручку».", en: "Trap: 'ручка' nominative is the base; the object of 'Дай' goes in accusative 'ручку'." },
+        },
+      ],
+      // Sin linkTheory: la conjugación plena llega en Урок 8; el acusativo pleno en Урок 7
+    },
+
+    // ---- 4.4 Обобщение рода + lugares + ИК-3 ----
+    {
+      id: "l4-places-gender",
+      ruleStructured: {
+        lead: { es: "Обобщение рода: consolidación del género (Урок 2) sobre el vocabulario de lugares. Reglas: cons/-й→м (дом, музей), -а/-я→ж (аптека, школа), -о/-е→с (окно); indeclinables extranjerismos -о/-е (метро, кафе, такси)→с. Pregunta sin palabra interrogativa «Это аптека?» (ИК-3).", en: "Обобщение рода: consolidation of gender (Lesson 2) on place vocabulary. Rules: cons/-й→m (дом, музей), -а/-я→f (аптека, школа), -о/-е→n (окно); indeclinable loanwords -о/-е (метро, кафе, такси)→n. Question without question word 'Это аптека?' (ИК-3)." },
+        points: [
+          { tag: { es: "lugares м", en: "places m" }, text: { es: "дом (casa), университет, музей, театр, магазин, стадион, класс, урок (cons/-й→м).", en: "дом (house), университет, музей, театр, магазин, стадион, класс, урок (cons/-й→m)." } },
+          { tag: { es: "lugares ж", en: "places f" }, text: { es: "аптека (farmacia), школа (escuela), библиотека (biblioteca) (-а→ж).", en: "аптека (pharmacy), школа (school), библиотека (library) (-а→f)." } },
+          { tag: { es: "indeclinables с", en: "indeclinable n" }, text: { es: "метро, кафе, такси (extranjerismos -о/-е/-и) → с por defecto; NO se declinan.", en: "метро, кафе, такси (loanwords -о/-е/-и) → n by default; do NOT decline." } },
+          { tag: { es: "= Урок 2", en: "= Lesson 2" }, text: { es: "Mismas reglas: cons/-й→м, -а/-я→ж, -о/-е→с; excepciones varón en -а (папа, дядя).", en: "Same rules: cons/-й→m, -а/-я→f, -о/-е→n; male exceptions in -а (папа, дядя)." } },
+          { tag: { es: "ИК-3 pregunta", en: "ИК-3 question" }, text: { es: "«Это аптека?» (¿es la farmacia?): pregunta sin palabra interrogativa, entonación ascendente ИК-3.", en: "'Это аптека?' (is this the pharmacy?): question without question word, ИК-3 ascending intonation." } },
+          { tag: { es: "Это + sust.", en: "Это + noun" }, text: { es: "«Это метро.» (identificación, Это invariable del Урок 1, incluso con indeclinables).", en: "'Это метро.' (identification, invariable Это from Lesson 1, even with indeclinables)." } },
+        ],
+      },
+      title: {
+        es: "Обобщение рода + lugares: «Это аптека? Где метро?» (ИК-3)",
+        en: "Gender consolidation + places: 'Это аптека? Где метро?' (ИК-3)",
+      },
+      rule: {
+        es: "El Урок 4 aprovecha el vocabulario de lugares para consolidar («обобщение») el género de los sustantivos, cuya regla se introdujo en el Урок 2. Las reglas son las mismas: los sustantivos en consonante o -й son masculinos (дом, университет, музей, театр, магазин, стадион, класс, урок); los sustantivos en -а o -я son femeninos (аптека, школа, библиотека); los sustantivos en -о o -е son neutros (окно, море). A este vocabulario se suman los indeclinables extranjerismos terminados en -о, -е o -и, como «метро» (metro), «кафе» (café) y «такси» (taxi), que no se declinan en ningún caso y cuyo género es por defecto neutro (с), de modo que se dicen «Это метро» (n), «Это кафе» (n), «Это такси» (n). La consolidación del género en el Урок 4 sirve para que el alumno aplique con soltura las reglas a los nuevos sustantivos y, sobre todo, para que entierre la excepción de los varones en -а (папа, дедушка, дядя, masculinos por sexo del Урок 2-3), que aquí no aparecen en el vocabulario de lugares pero que conviene no revivir por error. La pregunta «Это аптека?» muestra además la entonación ИК-3, propia de las preguntas sin palabra interrogativa: a diferencia de «Где аптека?» (que lleva «Где» y tiene ИК-2 descendente sobre la palabra interrogativa), «Это аптека?» no tiene palabra interrogativa y sube la entonación sobre la palabra dudosa (apтека), con un centro ascendente que marca la pregunta; el afirmativo correspondiente es «Это аптека.» con ИК-1 descendente. Así, el Урок 4 despliega tres patrones de pregunta ya disponibles: «Это аптека?» (sin palabra interrogativa, ИК-3), «Где аптека?» (con palabra interrogativa, ИК-2) y, del Урок 2, «Кто это?» (con palabra interrogativa de persona). La construcción «Это» del Урок 1, invariable, sirve para todos los sustantivos de lugar, incluidos los indeclinables: «Это аптека», «Это метро», «Это кафе», «Это школа», con «Это» sin cambios sea cual sea el género del sustantivo, porque «Это» es por sí mismo una forma neutra de identificación.",
+        en: "Lesson 4 takes advantage of place vocabulary to consolidate ('обобщение') noun gender, whose rule was introduced in Lesson 2. The rules are the same: nouns in a consonant or -й are masculine (дом, университет, музей, театр, магазин, стадион, класс, урок); nouns in -а or -я are feminine (аптека, школа, библиотека); nouns in -о or -е are neuter (окно, море). This vocabulary is joined by indeclinable loanwords ending in -о, -е or -и, such as 'метро' (metro), 'кафе' (cafe) and 'такси' (taxi), which do not decline in any case and whose gender is neuter (n) by default, so one says 'Это метро' (n), 'Это кафе' (n), 'Это такси' (n). The consolidation of gender in Lesson 4 serves for the learner to fluently apply the rules to new nouns and, above all, to bury the exception of males in -а (папа, дедушка, дядя, masculine by sex from Lesson 2-3), which do not appear here in place vocabulary but should not be revived by mistake. The question 'Это аптека?' also shows the ИК-3 intonation, typical of questions without a question word: unlike 'Где аптека?' (which has 'Где' and has ИК-2 descending on the question word), 'Это аптека?' has no question word and raises the intonation on the doubtful word (аптека), with an ascending center that marks the question; the corresponding affirmative is 'Это аптека.' with ИК-1 descending. Thus, Lesson 4 displays three question patterns already available: 'Это аптека?' (without question word, ИК-3), 'Где аптека?' (with question word, ИК-2) and, from Lesson 2, 'Кто это?' (with question word for person). The 'Это' construction from Lesson 1, invariable, serves for all place nouns, including indeclinables: 'Это аптека', 'Это метро', 'Это кафе', 'Это школа', with 'Это' unchanged whatever the noun's gender, because 'Это' is itself a neutral form of identification.",
+      },
+      why: {
+        es: "El ruso y el español asignan el género de la misma manera: por la terminación. Tú dices «el libro» (-o → masc) y «la casa» (-a → fem) sin pensar, porque tu cerebro leyó la terminación y eligió el artículo. El ruso hace exactamente eso: «дом» (consonante → masc), «аптека» (-а → fem), «окно» (-о → neutro). La terminación decide, no el significado: por eso «аптека» es fem aunque «farmacia» lo sea también — los dos cerebros leyeron la -а.\n\nLo inevitable son los extranjerismos: cuando una palabra no es rusa y acaba en -о/-е (метро, кафе, такси), el ruso hace lo que tú haces con los préstamos griegos «el problema», «el tema», «el mapa» — palabras en -a que tu cerebro reescribe como masculinas porque vienen de fuera. El ruso reescribe estas como neutras y, además, las congela: «метро» no se declina nunca, igual que «el sofá» o «el chalé» no cambian de género. «Это метро» funciona como «es el metro»: una pieza neutra de identificación («Это») que no concierta, como tu «es».",
+        en: "Russian and Spanish assign gender the same way: by the ending. You say «el libro» (-o → masc) and «la casa» (-a → fem) without thinking, because your brain read the ending and picked the article. Russian does exactly that: «дом» (consonant → masc), «аптека» (-а → fem), «окно» (-о → neuter). The ending decides, not the meaning: that's why «аптека» is fem even though «farmacia» is too — both brains read the -а.\n\nThe inevitable part is loanwords: when a word isn't Russian and ends in -о/-е (метро, кафе, такси), Russian does what you do with Greek loans «el problema», «el tema», «el mapa» — words in -a that your brain rewrites as masculine because they come from outside. Russian rewrites these as neuter and, on top, freezes them: «метро» never declines, just as «el sofá» or «el chalé» don't change gender. «Это метро» works like «es el metro»: a neuter piece of identification («Это») that doesn't agree, like your «es».",
+      },
+      table: {
+        caption: {
+          es: "Lugares por género (обобщение рода) + indeclinables",
+          en: "Places by gender (обобщение рода) + indeclinables",
+        },
+        headers: [
+          { es: "género", en: "gender" },
+          { es: "terminación", en: "ending" },
+          { es: "lugares", en: "places" },
+          { es: "ejemplo", en: "example" },
+        ],
+        rows: [
+          { label: { es: "м", en: "m" }, cells: ["cons / -й", "дом, музей, театр, магазин", "Это музей."] },
+          { label: { es: "ж", en: "f" }, cells: ["-а / -я", "аптека, школа, библиотека", "Это аптека?"] },
+          { label: { es: "с", en: "n" }, cells: ["-о / -е", "окно, море", "Это окно."] },
+          { label: { es: "с (indecl.)", en: "n (indecl.)" }, cells: ["-о/-е/-и extranjerismo", "метро, кафе, такси", "Это метро. (no se declina)"] },
+        ],
+      },
+      examples: [
+        { ru: "Это аптека? (ИК-3, pregunta)", es: "¿Es la farmacia? (pregunta)", en: "Is this the pharmacy? (question)" },
+        { ru: "Это аптека. (ИК-1, afirmativo)", es: "Es la farmacia. (afirmativo)", en: "This is the pharmacy. (affirmative)" },
+        { ru: "Это метро. (indeclinable, с)", es: "Es el metro. (indeclinable, n)", en: "This is the metro. (indeclinable, n)" },
+        { ru: "Это школа? (ж, -а)", es: "¿Es la escuela?", en: "Is this the school?" },
+        { ru: "Это музей. (м, consonante)", es: "Es el museo.", en: "This is the museum." },
+        { ru: "Это кафе. (indeclinable, с)", es: "Es el café. (indeclinable)", en: "This is the cafe. (indeclinable)" },
+      ],
+      microCheck: [
+        {
+          prompt: { es: "¿Género de «аптека» (farmacia)?", en: "Gender of 'аптека' (pharmacy)?" },
+          ru: "аптека",
+          options: ["ж (-а)", "м", "с", "indeclinable"],
+          answer: "ж (-а)",
+          explanation: { es: "«аптека» (-а) → ж → она.", en: "'аптека' (-а) → f → она." },
+          trap: { es: "Trampa: «farmacia» es m en español, pero «аптека» (-а) es ж.", en: "Trap: 'farmacia' is m in Spanish, but 'аптека' (-а) is f." },
+        },
+        {
+          prompt: { es: "¿Género de «метро»?", en: "Gender of 'метро'?" },
+          ru: "метро",
+          options: ["с (indeclinable, extranjerismo)", "м", "ж", "с declinable"],
+          answer: "с (indeclinable, extranjerismo)",
+          explanation: { es: "«метро» (-о, extranjerismo) → с, INDECLINABLE (no se declina).", en: "'метро' (-о, loanword) → n, INDECLINABLE (does not decline)." },
+          trap: { es: "Trampa: «метро» es с indeclinable, no declinable; no cambia en ningún caso.", en: "Trap: 'метро' is n indeclinable, not declinable; it never changes." },
+        },
+        {
+          prompt: { es: "¿Género de «музей» (museo)?", en: "Gender of 'музей' (museum)?" },
+          ru: "музей",
+          options: ["м (-й)", "ж", "с", "indeclinable"],
+          answer: "м (-й)",
+          explanation: { es: "«музей» (-й) → м → он.", en: "'музей' (-й) → m → он." },
+          trap: { es: "Trampa: -й → м (como consonante); no es ж.", en: "Trap: -й → m (like a consonant); it is not f." },
+        },
+        {
+          prompt: { es: "«___ аптека?» (¿es la farmacia?, sin palabra interrogativa, ИК-3).", en: "'___ аптека?' (is this the pharmacy?, no question word, ИК-3)." },
+          ru: "___ аптека?",
+          options: ["Это", "Где", "Кто", "Когда"],
+          answer: "Это",
+          explanation: { es: "«Это аптека?» = pregunta sin palabra interrogativa (ИК-3).", en: "'Это аптека?' = question without question word (ИК-3)." },
+          trap: { es: "Trampa: «Где аптека?» pregunta lugar; «Это аптека?» pregunta qué es.", en: "Trap: 'Где аптека?' asks place; 'Это аптека?' asks what." },
+        },
+        {
+          prompt: { es: "TRAMPA: ¿«метро» se declina como «книга» (книгу, книге...)?", en: "TRAP: does 'метро' decline like 'книга' (книгу, книге...)?" },
+          ru: "метро",
+          options: ["no, метро es indeclinable", "sí, → метру", "sí, → метрою", "sí, → метрам"],
+          answer: "no, метро es indeclinable",
+          explanation: { es: "«метро» (extranjerismo -о) es INDECLINABLE: forma única en todos los casos.", en: "'метро' (loanword -о) is INDECLINABLE: single form in all cases." },
+          trap: { es: "TRAMPA: los extranjerismos en -о/-е/-и (метро, кафе, такси) no se declinan.", en: "TRAP: loanwords in -о/-е/-и (метро, кафе, такси) do not decline." },
+        },
+        {
+          prompt: { es: "«Это кафе?» — ¿«кафе» es м, ж o с?", en: "'Это кафе?' — is 'кафе' m, f or n?" },
+          ru: "кафе",
+          options: ["с (indeclinable)", "м", "ж", "с declinable"],
+          answer: "с (indeclinable)",
+          explanation: { es: "«кафе» (-е, extranjerismo) → с, indeclinable.", en: "'кафе' (-е, loanword) → n, indeclinable." },
+          trap: { es: "Trampa: «кафе» parece -е neutro, pero además es indeclinable (extranjerismo).", en: "Trap: 'кафе' looks like -е neuter, but is also indeclinable (loanword)." },
+        },
+      ],
+      // Sin linkTheory: los casos (incl. declinación) llegan en Урок 7-8
+    },
+
+    // ---- 4.5 «Когда жарко?»: когда + estado impersonal ----
+    {
+      id: "l4-when-state",
+      ruleStructured: {
+        lead: { es: "«Когда?» = palabra interrogativa de tiempo (¿cuándo?). Estados impersonales (безличные предложения): «жарко» (hace calor), «холодно» (hace frío), «тепло» (está templado) — oraciones sin sujeto, como «hace calor». «Когда жарко?» combina cuando + estado impersonal.", en: "'Когда?' = question word for time (when?). Impersonal states (безличные предложения): 'жарко' (it's hot), 'холодно' (it's cold), 'тепло' (it's warm) — sentences without a subject, like 'hace calor'. 'Когда жарко?' combines when + impersonal state." },
+        points: [
+          { tag: { es: "Когда? (tiempo)", en: "Когда? (time)" }, text: { es: "«Когда жарко?» (¿cuándo hace calor?); «когда» = cuándo (interrogativo de tiempo).", en: "'Когда жарко?' (when is it hot?); 'когда' = when (time question word)." } },
+          { tag: { es: "жарко", en: "жарко" }, text: { es: "«жарко» = hace calor (estado, sin sujeto).", en: "'жарко' = it's hot (state, no subject)." } },
+          { tag: { es: "холодно", en: "холодно" }, text: { es: "«холодно» = hace frío (estado impersonal).", en: "'холодно' = it's cold (impersonal state)." } },
+          { tag: { es: "тепло", en: "тепло" }, text: { es: "«тепло» = está templado (estado impersonal).", en: "'тепло' = it's warm (impersonal state)." } },
+          { tag: { es: "impersonal", en: "impersonal" }, text: { es: "Sin sujeto: «Здесь жарко.» (Aquí hace calor.); el adverbio de estado es el predicado.", en: "No subject: 'Здесь жарко.' (It's hot here.); the state adverb is the predicate." } },
+          { tag: { es: "Где vs Когда", en: "Где vs Когда" }, text: { es: "«Где» = dónde (lugar, Урок 4); «Когда» = cuándo (tiempo). Distinguir.", en: "'Где' = where (place, Lesson 4); 'Когда' = when (time). Distinguish." } },
+        ],
+      },
+      title: {
+        es: "«Когда жарко?»: cuando + estados impersonales (жарко/холодно/тепло)",
+        en: "'Когда жарко?': when + impersonal states (жарко/холодно/тепло)",
+      },
+      rule: {
+        es: "El Урок 4 cierra con dos piezas menores pero útiles que aparecen en el речевой образец «Когда жарко?»: la palabra interrogativa de tiempo «когда» (¿cuándo?) y los estados impersonales. «Когда» es la palabra interrogativa que pregunta por el tiempo, paralela a «Где» (¿dónde?, lugar) que se introduce en el mismo урокo: así, «Где?» pregunta lugar y «Когда?» pregunta tiempo, y conviene aprenderlas juntas como las dos interrogativas básicas de localización espacio-temporal. La pregunta «Когда жарко?» significa «¿cuándo hace calor?» y combina «когда» con un estado impersonal. Los estados impersonales (безличные предложения) son oraciones sin sujeto, donde un adverbio de estado funciona como predicado: «жарко» (hace calor), «холодно» (hace frío), «тепло» (está templado), «хорошо» (está bien), «плохо» (está mal). Estos adverbios describen el estado del ambiente (clima, sensación, valoración) y no conciertan con ningún sujeto porque no lo hay, igual que en español «hace calor» o en inglés «it's hot» no tienen sujeto léxico (el «it» inglés es un sujeto formal vacío, y el ruso ni siquiera lo tiene). Así, «Здесь жарко» (Aquí hace calor), «Сейчас холодно» (Ahora hace frío), «Сегодня тепло» (Hoy está templado) son oraciones impersonales correctas, donde «здесь/сейчас/сегодня» son circunstanciales de lugar o tiempo y el adverbio de estado es el núcleo del predicado. La pregunta «Когда жарко?» indaga el momento en que se da ese estado, y la respuesta puede ser «Летом жарко» (En verano hace calor) o «Днём жарко» (De día hace calor), aunque estas expresiones temporales se desarrollan más adelante. Para el hispanohablante, el paralelo con «hace calor/hace frío» hace el contenido transparente; lo que conviene fijar es que el ruso NO usa un verbo como «hace» (no hay «делает жарко» ni «есть жарко»), sino que el adverbio de estado basta por sí solo como predicado, y que la oración es impersonal (sin sujeto). Esta pieza, junto con «Где?» y «когда», da al alumno las dos interrogativas de localización (lugar y tiempo) y un patrón de oración impersonal que se reutilizará en los estados de ánimo y el clima de уроки posteriores.",
+        en: "Lesson 4 closes with two minor but useful pieces that appear in the речевой образец 'Когда жарко?': the time question word 'когда' (when?) and impersonal states. 'Когда' is the question word that asks about time, parallel to 'Где' (where?, place) introduced in the same lesson: thus, 'Где?' asks place and 'Когда?' asks time, and it is worth learning them together as the two basic interrogatives of spatio-temporal location. The question 'Когда жарко?' means 'when is it hot?' and combines 'когда' with an impersonal state. Impersonal states (безличные предложения) are sentences without a subject, where a state adverb functions as the predicate: 'жарко' (it's hot), 'холодно' (it's cold), 'тепло' (it's warm), 'хорошо' (it's fine), 'плохо' (it's bad). These adverbs describe the state of the environment (climate, sensation, valuation) and do not agree with any subject because there is none, just as in Spanish 'hace calor' or in English 'it's hot' have no lexical subject (the English 'it' is an empty formal subject, and Russian does not even have that). Thus, 'Здесь жарко' (It's hot here), 'Сейчас холодно' (It's cold now), 'Сегодня тепло' (It's warm today) are correct impersonal sentences, where 'здесь/сейчас/сегодня' are circumstances of place or time and the state adverb is the predicate's nucleus. The question 'Когда жарко?' inquires about the moment when that state occurs, and the answer can be 'Летом жарко' (It's hot in summer) or 'Днём жарко' (It's hot by day), although these time expressions are developed later. For the Spanish speaker, the parallel with 'hace calor/hace frío' makes the content transparent; what is worth fixing is that Russian does NOT use a verb like 'hace' (there is no 'делает жарко' nor 'есть жарко'), but the state adverb suffices by itself as a predicate, and that the sentence is impersonal (without subject). This piece, together with 'Где?' and 'когда', gives the learner the two interrogatives of location (place and time) and an impersonal sentence pattern that will be reused in the moods and weather of later lessons.",
+      },
+      why: {
+        es: "Mira de cerca tu «hace calor»: no hay sujeto, nadie «hace» nada, el «hace» es un verbo vacío que ocupa el sitio del predicado para que «calor» (un sustantivo) pueda funcionar. Pues el ruso «Здесь жарко» hace exactamente lo mismo, pero sin ese verbo vacío: el adverbio «жарко» ocupa él solo el sitio del predicado, como si dijeras «aquí, calor» y se entendiera. Es la misma oración impersonal —sin sujeto, estado del ambiente—, solo que el español necesita el «hace» de apoyo y el ruso no. Tu «¿cuándo hace calor?» y el ruso «Когда жарко?» son la misma pregunta: cuando (interrogativo de tiempo) + estado.\n\nLo inevitable: si el español mete «hacer» en «hace calor» es porque su gramática exige un verbo en cualquier oración —por eso también mete «ser» en «es difícil» o «es fácil». El ruso no tiene esa exigencia: el adverbio basta. Por eso aquí no se dice ni «делает жарко» ni «есть жарко»: serían calcos redundantes. Y la pareja «Где/Когда» (lugar/tiempo) es tu «dónde/cuándo»: las dos interrogativas que sitúan en el espacio y en el tiempo, idénticas en los dos idiomas.",
+        en: "Look closely at your «hace calor»: there's no subject, nobody «does» anything, the «hace» is an empty verb filling the predicate slot so that «calor» (a noun) can function. Well, the Russian «Здесь жарко» does exactly the same, but without that empty verb: the adverb «жарко» alone fills the predicate slot, as if you said «here, heat» and it were understood. It's the same impersonal sentence — no subject, state of the environment — only Spanish needs the supporting «hace» and Russian doesn't. Your «¿cuándo hace calor?» and the Russian «Когда жарко?» are the same question: when (time question word) + state.\n\nThe inevitable part: if Spanish puts «hacer» into «hace calor» it's because its grammar requires a verb in every sentence — that's why it also puts «ser» into «es difícil» or «es fácil». Russian has no such requirement: the adverb suffices. That's why here one says neither «делает жарко» nor «есть жарко»: they'd be redundant calques. And the pair «Где/Когда» (place/time) is your «dónde/cuándo»: the two interrogatives that locate in space and in time, identical in both languages.",
+      },
+      table: {
+        caption: {
+          es: "«Когда?» + estados impersonales (жарко/холодно/тепло)",
+          en: "'Когда?' + impersonal states (жарко/холодно/тепло)",
+        },
+        headers: [
+          { es: "pieza", en: "piece" },
+          { es: "significado", en: "meaning" },
+          { es: "tipo", en: "type" },
+          { es: "ejemplo", en: "example" },
+        ],
+        rows: [
+          { label: { es: "Где?", en: "Где?" }, cells: ["¿dónde?", "interrogativo lugar", "Где аптека?"] },
+          { label: { es: "Когда?", en: "Когда?" }, cells: ["¿cuándo?", "interrogativo tiempo", "Когда жарко?"] },
+          { label: { es: "жарко", en: "жарко" }, cells: ["hace calor", "estado impersonal", "Здесь жарко."] },
+          { label: { es: "холодно", en: "холодно" }, cells: ["hace frío", "estado impersonal", "Сейчас холодно."] },
+          { label: { es: "тепло", en: "тепло" }, cells: ["está templado", "estado impersonal", "Сегодня тепло."] },
+        ],
+      },
+      examples: [
+        { ru: "Когда жарко?", es: "¿Cuándo hace calor?", en: "When is it hot?" },
+        { ru: "Здесь жарко.", es: "Aquí hace calor.", en: "It's hot here." },
+        { ru: "Сейчас холодно.", es: "Ahora hace frío.", en: "It's cold now." },
+        { ru: "Сегодня тепло.", es: "Hoy está templado.", en: "It's warm today." },
+        { ru: "Где аптека? А когда жарко?", es: "¿Dónde está la farmacia? ¿Y cuándo hace calor?", en: "Where is the pharmacy? And when is it hot?" },
+        { ru: "Там холодно, а здесь тепло.", es: "Allí hace frío, y aquí está templado.", en: "It's cold there, and it's warm here." },
+      ],
+      microCheck: [
+        {
+          prompt: { es: "«___ жарко?» (¿cuándo hace calor?).", en: "'___ жарко?' (when is it hot?)." },
+          ru: "___ жарко?",
+          options: ["Когда", "Где", "Кто", "Что"],
+          answer: "Когда",
+          explanation: { es: "«Когда» = cuándo (interrogativo de tiempo).", en: "'Когда' = when (time question word)." },
+          trap: { es: "Trampa: «Где» = dónde (lugar); «Когда» = cuándo (tiempo).", en: "Trap: 'Где' = where (place); 'Когда' = when (time)." },
+        },
+        {
+          prompt: { es: "«___» = hace calor (estado impersonal).", en: "'___' = it's hot (impersonal state)." },
+          ru: "Здесь ___.",
+          options: ["жарко", "холодно", "тепло", "когда"],
+          answer: "жарко",
+          explanation: { es: "«жарко» = hace calor (sin sujeto).", en: "'жарко' = it's hot (no subject)." },
+          trap: { es: "Trampa: «холодно» = frío; «жарко» = calor.", en: "Trap: 'холодно' = cold; 'жарко' = hot." },
+        },
+        {
+          prompt: { es: "«___» = hace frío.", en: "'___' = it's cold." },
+          ru: "Сейчас ___.",
+          options: ["холодно", "жарко", "тепло", "где"],
+          answer: "холодно",
+          explanation: { es: "«холодно» = hace frío (estado impersonal).", en: "'холодно' = it's cold (impersonal state)." },
+          trap: { es: "Trampa: «тепло» = templado; «холодно» = frío.", en: "Trap: 'тепло' = warm; 'холодно' = cold." },
+        },
+        {
+          prompt: { es: "¿La oración «Здесь жарко» tiene sujeto?", en: "Does the sentence 'Здесь жарко' have a subject?" },
+          ru: "Здесь жарко.",
+          options: ["no, es impersonal (sin sujeto)", "sí, «Здесь»", "sí, «жарко»", "sí, sujeto tácito"],
+          answer: "no, es impersonal (sin sujeto)",
+          explanation: { es: "Oración impersonal: «Здесь» es circunstancial, «жарко» es el predicado; sin sujeto.", en: "Impersonal sentence: 'Здесь' is a circumstance, 'жарко' is the predicate; no subject." },
+          trap: { es: "Trampa: «Здесь» no es sujeto; la oración es impersonal (como «hace calor»).", en: "Trap: 'Здесь' is not a subject; the sentence is impersonal (like 'hace calor')." },
+        },
+        {
+          prompt: { es: "Distingue: «Где?» vs «Когда?».", en: "Distinguish: 'Где?' vs 'Когда?'." },
+          ru: "Где / Когда",
+          options: ["Где=lugar; Когда=tiempo", "ambas=tiempo", "ambas=lugar", "Когда=lugar"],
+          answer: "Где=lugar; Когда=tiempo",
+          explanation: { es: "«Где» = dónde (lugar); «Когда» = cuándo (tiempo).", en: "'Где' = where (place); 'Когда' = when (time)." },
+          trap: { es: "Trampa: las dos interrogativas de localización: lugar (Где) y tiempo (Когда).", en: "Trap: the two location interrogatives: place (Где) and time (Когда)." },
+        },
+        {
+          prompt: { es: "TRAMPA: ¿«жарко» lleva verbo «hacer» (hace calor)?", en: "TRAP: does 'жарко' take a 'hacer' verb (hace calor)?" },
+          ru: "Здесь жарко.",
+          options: ["no, el adverbio basta (sin verbo)", "sí, «делает жарко»", "sí, «есть жарко»", "sí, «жаркает»"],
+          answer: "no, el adverbio basta (sin verbo)",
+          explanation: { es: "Ruso: «Здесь жарко» (sin verbo); el adverbio de estado es el predicado.", en: "Russian: 'Здесь жарко' (no verb); the state adverb is the predicate." },
+          trap: { es: "TRAMPA: el ruso no usa «hacer» ni sujeto formal; el adverbio basta.", en: "TRAP: Russian uses no 'hacer' nor formal subject; the adverb suffices." },
+        },
+      ],
+      // Sin linkTheory: otros impersonales (clima/ánimo) llegan en уроки posteriores
+    },
+  ],
+
+  // ---------- 2. FÓRMULAS (речевые образцы) ----------
+  formulas: [
+    {
+      id: "l4-f-this-pharmacy",
+      title: {
+        es: "¿Es la farmacia? — Это аптека? / Esto no es la farmacia. (Esto + sustantivo, ИК-1/ИК-3/не)",
+        en: "Is this the pharmacy? — Это аптека? / This is not the pharmacy. (Это + noun, ИК-1/ИК-3/не)",
+      },
+      patternRu: "Это + {sustantivo}. / Это + {sustantivo}? / Это + не + {sustantivo}.",
+      pattern: {
+        es: "Triple de «Это»: afirmativo ИК-1 (Это аптека.) / pregunta ИК-3 sin palabra interrogativa (Это аптека?) / negativo con «не» (Это не аптека.). La negación inserta «не» entre «Это» y el sustantivo.",
+        en: "«Это» triple: affirmative ИК-1 (Это аптека.) / question ИК-3 no question word (Это аптека?) / negative with 'не' (Это не аптека.). Negation inserts 'не' between 'Это' and the noun.",
+      },
+      slots: [
+        { es: "Это (invariable)", en: "Это (invariable)" },
+        { es: "[не] (negativo, opcional)", en: "[не] (negative, optional)" },
+        { es: "sustantivo (lugar: аптека, метро, школа...)", en: "noun (place: аптека, метро, школа...)" },
+        { es: "[?] ИК-3 / [.] ИК-1", en: "[?] ИК-3 / [.] ИК-1" },
+      ],
+      examples: [
+        { ru: "Это аптека.", es: "Es la farmacia.", en: "This is the pharmacy." },
+        { ru: "Это аптека?", es: "¿Es la farmacia?", en: "Is this the pharmacy?" },
+        { ru: "Это не аптека.", es: "Esto no es la farmacia.", en: "This is not the pharmacy." },
+        { ru: "Это не аптека, а метро.", es: "Esto no es la farmacia, sino el metro.", en: "This is not the pharmacy, but the metro." },
+      ],
+      // Sin linkTheory: triple de Это (Урок 1) + negación (Урок 4)
+    },
+    {
+      id: "l4-f-where-metro",
+      title: {
+        es: "¿Dónde está el metro? — Где метро? (Где + sustantivo)",
+        en: "Where is the metro? — Где метро? (Где + noun)",
+      },
+      patternRu: "Где + {sustantivo}? — {sustantivo} + {Здесь/Тут/Там}.",
+      pattern: {
+        es: "Pregunta de lugar con palabra interrogativa «Где» (ИК-2, descendente sobre «Где») + sustantivo en nominativo (bloque, sin caso aún). Respuesta con adverbios: Здесь/Тут (aquí), Там (allí). Caso preposicional en Урок 8.",
+        en: "Location question with question word 'Где' (ИК-2, descending on 'Где') + noun in nominative (block, no case yet). Answer with adverbs: Здесь/Тут (here), Там (there). Prepositional case in Lesson 8.",
+      },
+      slots: [
+        { es: "Где (¿dónde?)", en: "Где (where?)" },
+        { es: "sustantivo (metro, аптека, Иван...)", en: "noun (metro, аптека, Иван...)" },
+        { es: "respuesta: Здесь/Тут/Там", en: "answer: Здесь/Тут/Там" },
+      ],
+      examples: [
+        { ru: "Где метро?", es: "¿Dónde está el metro?", en: "Where is the metro?" },
+        { ru: "—Где аптека? —Аптека тут.", es: "—¿Dónde está la farmacia? —La farmacia está aquí.", en: "—Where is the pharmacy? —The pharmacy is here." },
+        { ru: "—Где метро? —Метро там.", es: "—¿Dónde está el metro? —El metro está allí.", en: "—Where is the metro? —The metro is there." },
+        { ru: "Где Иван? —Он здесь.", es: "¿Dónde está Iván? —Está aquí.", en: "Where is Ivan? —He is here." },
+      ],
+      // Sin linkTheory: el preposicional con «Где» llega en Урок 8 (mencionado en pattern)
+    },
+    {
+      id: "l4-f-when-hot",
+      title: {
+        es: "¿Cuándo hace calor? — Когда жарко? (когда + estado impersonal)",
+        en: "When is it hot? — Когда жарко? (when + impersonal state)",
+      },
+      patternRu: "Когда + {жарко/холодно/тепло}?",
+      pattern: {
+        es: "Pregunta de tiempo con «когда» (¿cuándo?) + estado impersonal (жарко/холодно/тепло), oración sin sujeto (como «hace calor»). El adverbio de estado es el predicado; sin verbo «hacer».",
+        en: "Time question with 'когда' (when?) + impersonal state (жарко/холодно/тепло), subjectless sentence (like 'hace calor'). The state adverb is the predicate; no 'hacer' verb.",
+      },
+      slots: [
+        { es: "Когда (¿cuándo?)", en: "Когда (when?)" },
+        { es: "estado impersonal: жарко / холодно / тепло", en: "impersonal state: жарко / холодно / тепло" },
+      ],
+      examples: [
+        { ru: "Когда жарко?", es: "¿Cuándo hace calor?", en: "When is it hot?" },
+        { ru: "Здесь жарко.", es: "Aquí hace calor.", en: "It's hot here." },
+        { ru: "Сейчас холодно.", es: "Ahora hace frío.", en: "It's cold now." },
+        { ru: "Там холодно, а здесь тепло.", es: "Allí hace frío, y aquí está templado.", en: "It's cold there, and it's warm here." },
+      ],
+      // Sin linkTheory: otros impersonales llegan en уроки posteriores
+    },
+    {
+      id: "l4-f-give-pen",
+      title: {
+        es: "Da/Déme el bolígrafo, por favor. — Дай(те), пожалуйста, ручку. (imperativo + objeto)",
+        en: "Give me the pen, please. — Дай(те), пожалуйста, ручку. (imperative + object)",
+      },
+      patternRu: "{Дай/Дайте/Скажи/Скажите} + [пожалуйста] + {objeto}.",
+      pattern: {
+        es: "Imperativo tú/usted: Дай (tú) / Дайте (usted, -те) del «дать»; Скажи (tú) / Скажите (usted, -ите) del «сказать». Objeto en acusativo (ручка→ручку, como bloque en Урок 4; caso pleno en Урок 7). «пожалуйста» libre.",
+        en: "Imperative tú/usted: Дай (tú) / Дайте (usted, -те) from 'дать'; Скажи (tú) / Скажите (usted, -ите) from 'сказать'. Object in accusative (ручка→ручку, as a block in Lesson 4; full case in Lesson 7). 'пожалуйста' free.",
+      },
+      slots: [
+        { es: "imperativo: Дай/Дайте/Скажи/Скажите (tú/usted)", en: "imperative: Дай/Дайте/Скажи/Скажите (tú/usted)" },
+        { es: "[пожалуйста] (por favor, libre)", en: "[пожалуйста] (please, free)" },
+        { es: "objeto: ручку (acus. de ручка), кофе, книгу...", en: "object: ручку (acc. of ручка), кофе, книгу..." },
+      ],
+      examples: [
+        { ru: "Дай, пожалуйста, ручку.", es: "Dame, por favor, el bolígrafo. (tú)", en: "Give me the pen, please. (tú)" },
+        { ru: "Дайте, пожалуйста, ручку.", es: "Déme, por favor, el bolígrafo. (usted)", en: "Give me the pen, please. (usted)" },
+        { ru: "Скажите, пожалуйста, где метро?", es: "Dígame, por favor, ¿dónde está el metro? (usted)", en: "Tell me, please, where is the metro? (usted)" },
+        { ru: "Дайте кофе, пожалуйста.", es: "Déme un café, por favor.", en: "Give me a coffee, please." },
+      ],
+      // Sin linkTheory: conjugación plena en Урок 8; acusativo pleno en Урок 7
+    },
+  ],
+
+  // ---------- 3. SÍNTESIS ----------
+  synthesis: {
+    title: {
+      es: "Síntesis — Урок 4: отрицание (не/нет/Это не), обобщение рода, императив (Дай(те)!/Скажи(те)!) y «Где?»/«Когда?»",
+      en: "Synthesis — Lesson 4: negation (не/нет/Это не), gender consolidation, imperative (Дай(те)!/Скажи(те)!) and «Где?»/«Когда?»",
+    },
+    paragraphs: [
+      {
+        es: "El Урок 4 despliega cuatro piezas gramaticales que amplían el repertorio comunicativo de la Fase I: negar, localizar, ordenar/pedir y consolidar el género, todo sobre el vocabulario de lugares y el clima. La primera pieza es la negación, construida con dos palabras distintas: «не», la partícula que se coloca delante de la palabra negada y se escribe separada («Это не аптека», «Я не Иван»), y «нет», que es la respuesta «no» independiente («—Это аптека? —Нет.») y la negación de existencia o ausencia («Ивана нет», Iván no está), que en el Урок 12 se desarrollará con el caso genitivo («у меня нет книги»). La diferencia clave es que «не» niega una palabra dentro de la frase y «нет» es respuesta o negación de existencia; así, el español cubre con un solo «no» lo que el ruso reparte en «не» y «нет». El Урок 4 organiza además el triple de la construcción «Это» —afirmativo «Это аптека.» (ИК-1), pregunta «Это аптека?» (ИК-3, sin palabra interrogativa) y negativo «Это не аптека.»—, que permite ya afirmar, preguntar y negar identificaciones, y la construcción «не ... а ...» («Это не аптека, а метро», no X sino Y), que reutiliza la А contrastiva del Урок 3.",
+        en: "Lesson 4 deploys four grammatical pieces that expand Phase I's communicative repertoire: negating, locating, ordering/requesting and consolidating gender, all over place and weather vocabulary. The first piece is negation, built with two distinct words: 'не', the particle placed before the negated word and written separately ('Это не аптека', 'Я не Иван'), and 'нет', which is the independent response 'no' ('—Это аптека? —Нет.') and the negation of existence or absence ('Ивана нет', Ivan is not here), which in Lesson 12 will be developed with the genitive case ('у меня нет книги'). The key difference is that 'не' negates a word within the sentence and 'нет' is a response or existence negation; thus, Spanish covers with a single 'no' what Russian splits into 'не' and 'нет'. Lesson 4 also organizes the triple of the 'Это' construction —affirmative 'Это аптека.' (ИК-1), question 'Это аптека?' (ИК-3, no question word) and negative 'Это не аптека.'—, which already allows affirming, asking and negating identifications, and the 'не ... а ...' construction ('Это не аптека, а метро', not X but Y), which reuses contrastive А from Lesson 3.",
+      },
+      {
+        es: "La segunda pieza es la pregunta de lugar «Где?» (¿dónde?), introducida en su forma más accesible: «Где + sustantivo» en nominativo como bloque, sin preposición ni caso marcado todavía, con respuestas adverbiales «Здесь/Тут» (aquí) y «Там» (allí): «Где аптека? —Аптека тут», «Где метро? —Метро там». La pregunta «Где + X?» es una pregunta con palabra interrogativa (entonación ИК-2 descendente sobre «Где»), a diferencia de «Это аптека?» (sin palabra interrogativa, ИК-3 ascendente); conviene fijar que «Где аптека?» no lleva «Это». El pleno caso preposicional («в аптеке», «в Москве») llega en el Урок 8 con las preposiciones «в/на»; por ahora, el bloque «Где + nominativo» basta para localizar. La cuarta pieza —tercera en orden de importancia— es el imperativo (повелительное наклонение), introducido con dos verbos de supervivencia: «дать» (dar) → «Дай!» (tú) / «Дайте!» (usted, -те); «сказать» (decir) → «Скажи!» (tú) / «Скажите!» (usted, -ite). La oposición tú/usted sigue el mismo patrón que ты/вы del Урок 3: la base es la forma de tú y el sufijo «-те» marca el formal/plural; el objeto va en acusativo («Дай, пожалуйста, ручку», ручка→ручку), que se enseña como bloque y cuyo caso pleno llega en el Урок 7, y «пожалуйста» (por favor) tiene posición libre para la cortesía. Un enunciado como «Скажите, пожалуйста, где метро?» combina ya tres piezas del Урок 4 —imperativo, «пожалуйста» y «Где?»— en una petición educada típica del extranjero.",
+        en: "The second piece is the location question 'Где?' (where?), introduced in its most accessible form: 'Где + noun' in the nominative as a block, with no preposition or marked case yet, with adverbial answers 'Здесь/Тут' (here) and 'Там' (there): 'Где аптека? —Аптека тут', 'Где метро? —Метро там'. The question 'Где + X?' is a question with a question word (ИК-2 intonation descending on 'Где'), unlike 'Это аптека?' (no question word, ИК-3 ascending); it is worth fixing that 'Где аптека?' takes no 'Это'. The full prepositional case ('в аптеке', 'в Москве') arrives in Lesson 8 with the prepositions 'в/на'; for now, the 'Где + nominative' block suffices to locate. The fourth piece —third in order of importance— is the imperative (повелительное наклонение), introduced with two survival verbs: 'дать' (to give) → 'Дай!' (tú) / 'Дайте!' (usted, -те); 'сказать' (to say) → 'Скажи!' (tú) / 'Скажите!' (usted, -ite). The tú/usted opposition follows the same pattern as ты/вы from Lesson 3: the base is the tú form and the suffix '-те' marks formal/plural; the object goes in the accusative ('Дай, пожалуйста, ручку', ручка→ручку), taught as a block whose full case arrives in Lesson 7, and 'пожалуйста' (please) has free position for politeness. An utterance like 'Скажите, пожалуйста, где метро?' already combines three pieces of Lesson 4 —imperative, 'пожалуйста' and 'Где?'— in a polite request typical of a foreigner.",
+      },
+      {
+        es: "La cuarta pieza es la consolidación del género (обобщение рода) sobre el vocabulario de lugares, que reactiva las reglas del Урок 2 (cons/-й→м: дом, музей, театр, магазин; -а/-я→ж: аптека, школа, библиотека; -о/-е→с: окно) e introduce los indeclinables extranjerismos en -о/-е/-и (метро, кафе, такси), que son neutros por defecto y NO se declinan en ningún caso. Esta consolidación sirve para que la asignación de género se automatice tras los posesivos del Урок 3 (que dependen del género: мой друг / моя книга / моё окно) y antes de los casos del Урок 7-8. El речевой образец «Когда жарко?» añade dos piezas menores: «когда» (¿cuándo?), la palabra interrogativa de tiempo paralela a «Где» (lugar), y los estados impersonales «жарко/холодно/тепло» (hace calor/frío/está templado), oraciones sin sujeto donde el adverbio de estado es el predicado, como «hace calor» en español pero sin verbo «hacer» ni sujeto formal: «Здесь жарко», «Сейчас холодно». Así, el Урок 4 deja al alumno con un repertorio completo para la Fase I: identificar y negar («Это аптека. / Это аптека? / Это не аптека, а метро.»), localizar en lugar y tiempo («Где метро? —Там. / Когда жарко?»), pedir y ordenar educadamente («Дайте, пожалуйста, ручку. / Скажите, пожалуйста, где аптека?») y manejar el género de los lugares, incluyendo los indeclinables; todo un mini-discurso A1 que combina las piezas de los Уроки 1-4 y prepara el plural y la conjugación del Урок 5.",
+        en: "The fourth piece is the consolidation of gender (обобщение рода) on place vocabulary, which reactivates Lesson 2's rules (cons/-й→m: дом, музей, театр, магазин; -а/-я→f: аптека, школа, библиотека; -о/-е→n: окно) and introduces indeclinable loanwords in -о/-е/-и (метро, кафе, такси), which are neuter by default and do NOT decline in any case. This consolidation serves for gender assignment to automatize after Lesson 3's possessives (which depend on gender: мой друг / моя книга / моё окно) and before the cases of Lesson 7-8. The речевой образец 'Когда жарко?' adds two minor pieces: 'когда' (when?), the time question word parallel to 'Где' (place), and the impersonal states 'жарко/холодно/тепло' (it's hot/cold/warm), subjectless sentences where the state adverb is the predicate, like 'hace calor' in Spanish but with no 'hacer' verb nor formal subject: 'Здесь жарко', 'Сейчас холодно'. Thus, Lesson 4 leaves the learner with a complete repertoire for Phase I: identify and negate ('Это аптека. / Это аптека? / Это не аптека, а метро.'), locate in place and time ('Где метро? —Там. / Когда жарко?'), request and order politely ('Дайте, пожалуйста, ручку. / Скажите, пожалуйста, где аптека?') and handle the gender of places, including indeclinables; a whole A1 mini-discourse that combines the pieces of Lessons 1-4 and prepares the plural and conjugation of Lesson 5.",
+      },
+    ],
+    algorithm: {
+      title: { es: "Algoritmo del Урок 4: negar, localizar, pedir, género", en: "Lesson 4 algorithm: negate, locate, request, gender" },
+      intro: {
+        es: "Cinco pasos: ¿afirmo/pregunto/niego? → ¿dónde o cuándo? → ¿imperativo tú/usted? → ¿género del lugar? → ¿indeclinable?",
+        en: "Five steps: affirm/ask/negate? → where or when? → imperative tú/usted? → place gender? → indeclinable?",
+      },
+      steps: [
+        {
+          id: "s1",
+          num: 1,
+          question: { es: "¿Afirmo, pregunto o niego con «Это»?", en: "Do I affirm, ask or negate with 'Это'?" },
+          guidance: { es: "Afirmativo «Это аптека.» (ИК-1) / pregunta «Это аптека?» (ИК-3, sin palabra interrogativa) / negativo «Это не аптека.» (не delante del sustantivo).", en: "Affirmative 'Это аптека.' (ИК-1) / question 'Это аптека?' (ИК-3, no question word) / negative 'Это не аптека.' (не before the noun)." },
+          branches: [
+            { id: "b1", label: { es: "afirmo → Это X.", en: "affirm → Это X." }, leadsTo: { es: "→ Это аптека.", en: "→ Это аптека." } },
+            { id: "b2", label: { es: "pregunto → Это X?", en: "ask → Это X?" }, leadsTo: { es: "→ Это аптека?", en: "→ Это аптека?" } },
+            { id: "b3", label: { es: "niego → Это не X.", en: "negate → Это не X." }, leadsTo: { es: "→ Это не аптека.", en: "→ Это не аптека." } },
+          ],
+          validation: { es: "✓ «Это аптека.» / «Это аптека?» / «Это не аптека.»", en: "✓ 'Это аптека.' / 'Это аптека?' / 'Это не аптека.'" },
+        },
+        {
+          id: "s2",
+          num: 2,
+          question: { es: "¿Pregunto lugar o tiempo? (Где / Когда)", en: "Do I ask place or time? (Где / Когда)" },
+          guidance: { es: "Lugar → «Где + sustantivo?» (ИК-2, nominativo bloque) + respuesta Здесь/Тут/Там; tiempo → «Когда + estado?». Sin «Это».", en: "Place → 'Где + noun?' (ИК-2, nominative block) + answer Здесь/Тут/Там; time → 'Когда + state?'. No 'Это'." },
+          branches: [
+            { id: "b4", label: { es: "lugar → Где", en: "place → Где" }, leadsTo: { es: "→ Где метро? —Там.", en: "→ Где метро? —Там." } },
+            { id: "b5", label: { es: "tiempo → Когда", en: "time → Когда" }, leadsTo: { es: "→ Когда жарко?", en: "→ Когда жарко?" } },
+          ],
+          validation: { es: "✓ «Где аптека?» (lugar) / «Когда жарко?» (tiempo).", en: "✓ 'Где аптека?' (place) / 'Когда жарко?' (time)." },
+        },
+        {
+          id: "s3",
+          num: 3,
+          question: { es: "¿Imperativo tú o usted? (Дай/Дайте, Скажи/Скажите)", en: "Imperative tú or usted? (Дай/Дайте, Скажи/Скажите)" },
+          guidance: { es: "tú = base (Дай, Скажи); usted = +те (Дайте, Скажите). Objeto: ручка→ручку. «пожалуйста» libre.", en: "tú = base (Дай, Скажи); usted = +те (Дайте, Скажите). Object: ручка→ручку. 'пожалуйста' free." },
+          branches: [
+            { id: "b6", label: { es: "tú → Дай / Скажи", en: "tú → Дай / Скажи" }, leadsTo: { es: "→ Дай, пожалуйста, ручку.", en: "→ Дай, пожалуйста, ручку." } },
+            { id: "b7", label: { es: "usted → Дайте / Скажите", en: "usted → Дайте / Скажите" }, leadsTo: { es: "→ Дайте, пожалуйста, ручку.", en: "→ Дайте, пожалуйста, ручку." } },
+          ],
+          validation: { es: "✓ «Дай» (tú) / «Дайте» (usted, +те).", en: "✓ 'Дай' (tú) / 'Дайте' (usted, +те)." },
+        },
+        {
+          id: "s4",
+          num: 4,
+          question: { es: "¿Género del lugar? (обобщение рода)", en: "Place gender? (обобщение рода)" },
+          guidance: { es: "cons/-й→м (дом, музей); -а/-я→ж (аптека, школа); -о/-е→с (окно); indeclinable -о/-е/-и (метро, кафе, такси)→с.", en: "cons/-й→m (дом, музей); -а/-я→f (аптека, школа); -о/-е→n (окно); indeclinable -о/-е/-и (метро, кафе, такси)→n." },
+          branches: [
+            { id: "b8", label: { es: "м → дом, музей", en: "m → дом, музей" }, leadsTo: { es: "→ Это музей.", en: "→ Это музей." } },
+            { id: "b9", label: { es: "ж → аптека, школа", en: "f → аптека, школа" }, leadsTo: { es: "→ Это аптека?", en: "→ Это аптека?" } },
+            { id: "b10", label: { es: "с indeclinable → метро, кафе", en: "n indeclinable → метро, кафе" }, leadsTo: { es: "→ Это метро. (no se declina)", en: "→ Это метро. (no decline)" } },
+          ],
+          validation: { es: "✓ аптека(ж) / музей(м) / метро(с indecl.).", en: "✓ аптека(f) / музей(m) / метро(n indecl.)." },
+        },
+        {
+          id: "s5",
+          num: 5,
+          question: { es: "¿Combino las piezas? (mini-diálogo)", en: "Do I combine the pieces? (mini-dialogue)" },
+          guidance: { es: "«—Это аптека? —Нет, это не аптека, а метро. —А где аптека? —Аптека там. —Скажите, пожалуйста, когда жарко?»", en: "'—Это аптека? —Нет, это не аптека, а метро. —А где аптека? —Аптека там. —Скажите, пожалуйста, когда жарко?'" },
+          validation: { es: "✓ negación + А + Где + imperativo + когда.", en: "✓ negation + А + Где + imperative + когда." },
+        },
+      ],
+    },
+    formulaBlock: {
+      slots: [
+        { role: "noun", label: { es: "Это + [не] + sustantivo (triple afirmar/preguntar/negar)", en: "Это + [не] + noun (affirm/ask/negate triple)" } },
+        { role: "verb", symbol: "+", label: { es: "imperativo Дай(те)/Скажи(те) (tú/usted, -те)", en: "imperative Дай(те)/Скажи(те) (tú/usted, -те)" } },
+        { role: "adv", symbol: "+", label: { es: "Где?/Когда? (lugar/tiempo) + Здесь/Тут/Там", en: "Где?/Когда? (place/time) + Здесь/Тут/Там" } },
+        { role: "noun", symbol: "+", label: { es: "обобщение рода + indeclinables (метро, кафе)", en: "gender consolidation + indeclinables (метро, кафе)" } },
+      ],
+      message: {
+        es: "El Урок 4 se compone de cuatro capas: la negación (не/нет y el triple de «Это»), la localización (Где/Когда + respuestas), el imperativo (Дай(те)/Скажи(те)) y la consolidación del género (incluidos los indeclinables). Cuatro capas que prolongan los Уроки 1-3 y permiten ya negar, localizar, pedir y manejar lugares con precisión.",
+        en: "Lesson 4 is composed of four layers: negation (не/нет and the 'Это' triple), location (Где/Когда + answers), the imperative (Дай(те)/Скажи(те)) and gender consolidation (including indeclinables). Four layers that extend Lessons 1-3 and already allow negating, locating, requesting and handling places with precision.",
+      },
+      example: [
+        { role: "dem", ru: "Это", gloss: { es: "esto/es (ИК-3)", en: "this/is (ИК-3)" } },
+        { role: "noun", ru: "аптека?", gloss: { es: "¿la farmacia?", en: "the pharmacy?" } },
+        { role: "adv", ru: "Нет,", gloss: { es: "no (respuesta)", en: "no (answer)" } },
+        { role: "dem", ru: "это", gloss: { es: "esto/es", en: "this/is" } },
+        { role: "adv", ru: "не", gloss: { es: "no (partícula)", en: "not (particle)" } },
+        { role: "noun", ru: "аптека,", gloss: { es: "farmacia,", en: "pharmacy," } },
+        { role: "connector", ru: "а", gloss: { es: "sino (contrastivo)", en: "but (contrastive)" } },
+        { role: "noun", ru: "метро", gloss: { es: "metro", en: "metro" } },
+        { role: "connector", ru: "А", gloss: { es: "y (¿y...?)", en: "and" } },
+        { role: "adv", ru: "где", gloss: { es: "dónde (lugar)", en: "where (place)" } },
+        { role: "noun", ru: "аптека?", gloss: { es: "¿la farmacia?", en: "the pharmacy?" } },
+        { role: "verb", ru: "Скажите,", gloss: { es: "diga (imper. usted)", en: "tell (usted imper.)" } },
+        { role: "adv", ru: "пожалуйста,", gloss: { es: "por favor", en: "please" } },
+        { role: "noun", ru: "аптека", gloss: { es: "la farmacia", en: "the pharmacy" } },
+        { role: "adv", ru: "там?", gloss: { es: "¿allí?", en: "there?" } },
+      ],
+      exampleGloss: { es: "—¿Es la farmacia? —No, no es la farmacia, sino el metro. —¿Y dónde está la farmacia? —Dígame, por favor, ¿la farmacia está allí?", en: "—Is this the pharmacy? —No, it's not the pharmacy, but the metro. —And where is the pharmacy? —Tell me, please, is the pharmacy there?" },
+    },
+    buildChains: [
+      {
+        id: "bc-basic",
+        title: { es: "Negación: el triple de «Это»", en: "Negation: the 'Это' triple" },
+        level: "basic",
+        steps: [
+          { ru: "Это аптека. (afirmativo, ИК-1)", es: "Es la farmacia. (afirmativo)", en: "This is the pharmacy. (affirmative)" },
+          { ru: "Это аптека? (pregunta, ИК-3)", es: "¿Es la farmacia? (pregunta)", en: "Is this the pharmacy? (question)" },
+          { ru: "Это не аптека. (negativo)", es: "Esto no es la farmacia. (negativo)", en: "This is not the pharmacy. (negative)" },
+          { ru: "—Это аптека? —Нет.", es: "—¿Es la farmacia? —No.", en: "—Is this the pharmacy? —No." },
+          { ru: "Это не аптека, а метро.", es: "Esto no es la farmacia, sino el metro.", en: "This is not the pharmacy, but the metro." },
+        ],
+        coloredExample: [
+          { role: "dem", ru: "Это", gloss: { es: "esto/es", en: "this/is" } },
+          { role: "adv", ru: "не", gloss: { es: "no (partícula)", en: "not (particle)" } },
+          { role: "noun", ru: "аптека,", gloss: { es: "farmacia,", en: "pharmacy," } },
+          { role: "connector", ru: "а", gloss: { es: "sino (А contrastivo)", en: "but (contrastive А)" } },
+          { role: "noun", ru: "метро", gloss: { es: "metro", en: "metro" } },
+        ],
+        coloredExampleGloss: { es: "Esto no es la farmacia, sino el metro.", en: "This is not the pharmacy, but the metro." },
+      },
+      {
+        id: "bc-medium",
+        title: { es: "Imperativo: Дай(те) / Скажи(те) (tú/usted)", en: "Imperative: Дай(те) / Скажи(те) (tú/usted)" },
+        level: "medium",
+        steps: [
+          { ru: "Дай ручку. (tú)", es: "Da el bolígrafo. (tú)", en: "Give the pen. (tú)" },
+          { ru: "Дайте ручку. (usted, -те)", es: "Dé el bolígrafo. (usted)", en: "Give the pen. (usted)" },
+          { ru: "Дай, пожалуйста, ручку.", es: "Dame, por favor, el bolígrafo.", en: "Give me the pen, please." },
+          { ru: "Скажи, пожалуйста. (tú)", es: "Di, por favor. (tú)", en: "Say, please. (tú)" },
+          { ru: "Скажите, пожалуйста, где метро? (usted)", es: "Dígame, por favor, ¿dónde está el metro? (usted)", en: "Tell me, please, where is the metro? (usted)" },
+        ],
+        coloredExample: [
+          { role: "verb", ru: "Скажите,", gloss: { es: "diga (imper. usted)", en: "tell (usted imper.)" } },
+          { role: "adv", ru: "пожалуйста,", gloss: { es: "por favor", en: "please" } },
+          { role: "adv", ru: "где", gloss: { es: "dónde (Где)", en: "where (Где)" } },
+          { role: "noun", ru: "метро?", gloss: { es: "¿el metro?", en: "the metro?" } },
+        ],
+        coloredExampleGloss: { es: "Dígame, por favor, ¿dónde está el metro?", en: "Tell me, please, where is the metro?" },
+      },
+      {
+        id: "bc-adv1",
+        title: { es: "Localización: Где? + Когда? (lugar y tiempo)", en: "Location: Где? + Когда? (place and time)" },
+        level: "advanced",
+        steps: [
+          { ru: "Где аптека? (lugar, ИК-2)", es: "¿Dónde está la farmacia? (lugar)", en: "Where is the pharmacy? (place)" },
+          { ru: "—Аптека тут. (aquí)", es: "—La farmacia está aquí.", en: "—The pharmacy is here." },
+          { ru: "Где метро? —Метро там. (allí)", es: "¿Dónde está el metro? —Está allí.", en: "Where is the metro? —It's there." },
+          { ru: "Когда жарко? (tiempo)", es: "¿Cuándo hace calor? (tiempo)", en: "When is it hot? (time)" },
+          { ru: "Здесь жарко, а там холодно.", es: "Aquí hace calor, y allí hace frío.", en: "It's hot here, and it's cold there." },
+        ],
+        coloredExample: [
+          { role: "adv", ru: "Где", gloss: { es: "dónde (lugar, ИК-2)", en: "where (place, ИК-2)" } },
+          { role: "noun", ru: "аптека?", gloss: { es: "¿la farmacia?", en: "the pharmacy?" } },
+          { role: "noun", ru: "Аптека", gloss: { es: "la farmacia", en: "the pharmacy" } },
+          { role: "adv", ru: "тут", gloss: { es: "aquí (Тут)", en: "here (Тут)" } },
+        ],
+        coloredExampleGloss: { es: "¿Dónde está la farmacia? —Está aquí.", en: "Where is the pharmacy? —It's here." },
+      },
+      {
+        id: "bc-adv2",
+        title: { es: "Mini-diálogo A1: negación + Где + imperativo + estado", en: "A1 mini-dialogue: negation + Где + imperative + state" },
+        level: "advanced",
+        steps: [
+          { ru: "—Это аптека?", es: "—¿Es la farmacia?", en: "—Is this the pharmacy?" },
+          { ru: "—Нет, это не аптека, а метро.", es: "—No, no es la farmacia, sino el metro.", en: "—No, it's not the pharmacy, but the metro." },
+          { ru: "—А где аптека?", es: "—¿Y dónde está la farmacia?", en: "—And where is the pharmacy?" },
+          { ru: "—Аптека там.", es: "—La farmacia está allí.", en: "—The pharmacy is there." },
+          { ru: "—Скажите, пожалуйста, когда жарко? —Когда жарко? Летом.", es: "—Dígame, por favor, ¿cuándo hace calor? —¿Cuándo hace calor? En verano.", en: "—Tell me, please, when is it hot? —When is it hot? In summer." },
+        ],
+        coloredExample: [
+          { role: "adv", ru: "Нет,", gloss: { es: "no", en: "no" } },
+          { role: "dem", ru: "это", gloss: { es: "esto/es", en: "this/is" } },
+          { role: "adv", ru: "не", gloss: { es: "no (part.)", en: "not (part.)" } },
+          { role: "noun", ru: "аптека,", gloss: { es: "farmacia,", en: "pharmacy," } },
+          { role: "connector", ru: "а", gloss: { es: "sino", en: "but" } },
+          { role: "noun", ru: "метро", gloss: { es: "metro", en: "metro" } },
+          { role: "connector", ru: "А", gloss: { es: "y", en: "and" } },
+          { role: "adv", ru: "где", gloss: { es: "dónde", en: "where" } },
+          { role: "noun", ru: "аптека?", gloss: { es: "¿farmacia?", en: "pharmacy?" } },
+          { role: "noun", ru: "Аптека", gloss: { es: "farmacia", en: "pharmacy" } },
+          { role: "adv", ru: "там", gloss: { es: "allí (Там)", en: "there (Там)" } },
+          { role: "verb", ru: "Скажите,", gloss: { es: "diga (imper.)", en: "tell (imper.)" } },
+          { role: "adv", ru: "пожалуйста,", gloss: { es: "por favor", en: "please" } },
+          { role: "adv", ru: "когда", gloss: { es: "cuándo", en: "when" } },
+          { role: "adv", ru: "жарко?", gloss: { es: "¿calor?", en: "hot?" } },
+          { role: "adv", ru: "Летом.", gloss: { es: "en verano", en: "in summer" } },
+        ],
+        coloredExampleGloss: { es: "Mini-diálogo que combina negación, А, Где, imperativo y estado impersonal.", en: "Mini-dialogue combining negation, А, Где, imperative and impersonal state." },
+      },
+    ],
+  },
+
+  // ---------- 4. EJERCICIOS TEMÁTICOS ----------
+  exercises: {
+    themes: [
+      {
+        id: "l4-ex-negation",
+        title: { es: "Отрицание: не / нет / «Это не аптека»", en: "Negation: не / нет / 'Это не аптека'" },
+        desc: { es: "Distingue «не» (partícula que niega una palabra) de «нет» (respuesta/ausencia); construye el triple de «Это» y «не ... а ...».", en: "Distinguish 'не' (particle negating a word) from 'нет' (response/absence); build the 'Это' triple and 'не ... а ...'." },
+        items: [
+          {
+            kind: "choice",
+            id: "l4-n1",
+            context: { es: "«Это ___ аптека.» (negativo).", en: "'Это ___ аптека.' (negative)." },
+            sentenceRu: "Это ___ аптека.",
+            sentence: { es: "Esto no es la farmacia.", en: "This is not the pharmacy." },
+            options: ["не", "нет", "ни", "а"],
+            answer: "не",
+            explanation: { es: "«не» niega el sustantivo dentro de la frase: «Это не аптека».", en: "'не' negates the noun within the sentence: 'Это не аптека'." },
+          },
+          {
+            kind: "fill",
+            id: "l4-n2",
+            ruTemplate: "—Это аптека? —___ (respuesta «no»).",
+            answer: "Нет",
+            hint: { es: "Respuesta independiente «no» → Нет.", en: "Independent response 'no' → Нет." },
+            options: ["Нет", "Не", "Нет, не", "А"],
+          },
+          {
+            kind: "error",
+            id: "l4-n3",
+            sentenceRu: "Это не аптека, и метро.",
+            errorWord: "и",
+            fixWord: "а",
+            explanation: { es: "«не ... а ...» (no X, sino Y); А contrastivo, no И.", en: "'не ... а ...' (not X, but Y); contrastive А, not И." },
+          },
+          {
+            kind: "translate",
+            id: "l4-n4",
+            es: "Esto no es la farmacia, sino el metro.",
+            answer: "Это не аптека, а метро.",
+            accept: ["Это не аптека, а метро.", "Это не аптека, а метро", "Это не аптека,а метро."],
+            hint: { es: "Это + не + аптека + а + метро.", en: "Это + не + аптека + а + метро." },
+          },
+          {
+            kind: "match",
+            id: "l4-n5",
+            adjRu: "Ивана нет",
+            nounRu: "нет",
+            gender: "m",
+            gloss: { es: "«Ивана нет» = Iván no está (ausencia, нет)", en: "'Ивана нет' = Ivan is not here (absence, нет)" },
+          },
+          {
+            kind: "qa",
+            id: "l4-n6",
+            qRu: "—Это метро? —Нет, это не метро. А это что?",
+            aRu: "Это аптека.",
+            qGloss: { es: "—¿Es el metro? —No, no es el metro. ¿Y esto qué es?", en: "—Is this the metro? —No, this isn't the metro. And what is this?" },
+            aGloss: { es: "Es la farmacia.", en: "It's the pharmacy." },
+          },
+        ],
+      },
+      {
+        id: "l4-ex-where",
+        title: { es: "«Где?» (¿dónde?): pregunta de lugar + Здесь/Тут/Там", en: "'Где?' (where?): location question + Здесь/Тут/Там" },
+        desc: { es: "Forma la pregunta de lugar «Где + sustantivo?» y responde con Здесь/Тут (aquí) y Там (allí).", en: "Form the location question 'Где + noun?' and answer with Здесь/Тут (here) and Там (there)." },
+        items: [
+          {
+            kind: "choice",
+            id: "l4-w1",
+            context: { es: "«___ аптека?» (¿dónde está la farmacia?).", en: "'___ аптека?' (where is the pharmacy?)." },
+            sentenceRu: "___ аптека?",
+            sentence: { es: "¿Dónde está la farmacia?", en: "Where is the pharmacy?" },
+            options: ["Где", "Кто", "Что", "Когда"],
+            answer: "Где",
+            explanation: { es: "«Где» = pregunta de lugar (¿dónde?).", en: "'Где' = location question (where?)." },
+          },
+          {
+            kind: "fill",
+            id: "l4-w2",
+            ruTemplate: "—Где метро? —Метро ___ (allí).",
+            answer: "там",
+            hint: { es: "«Там» = allí; «Здесь/Тут» = aquí.", en: "'Там' = there; 'Здесь/Тут' = here." },
+            options: ["там", "тут", "здесь", "где"],
+          },
+          {
+            kind: "error",
+            id: "l4-w3",
+            sentenceRu: "Где это аптека?",
+            errorWord: "это",
+            fixWord: "",
+            explanation: { es: "«Где» es palabra interrogativa; no necesita «Это»: «Где аптека?» (no «Где это аптека?»).", en: "'Где' is a question word; it needs no 'Это': 'Где аптека?' (not 'Где это аптека?')." },
+          },
+          {
+            kind: "translate",
+            id: "l4-w4",
+            es: "¿Dónde está el metro?",
+            answer: "Где метро?",
+            accept: ["Где метро?", "Где метро"],
+            hint: { es: "Где + метро (indeclinable, bloque).", en: "Где + метро (indeclinable, block)." },
+          },
+          {
+            kind: "match",
+            id: "l4-w5",
+            adjRu: "Где метро",
+            nounRu: "Где",
+            gender: "m",
+            gloss: { es: "«Где метро?» = ¿dónde está el metro? (nominativo bloque)", en: "'Где метро?' = where is the metro? (nominative block)" },
+          },
+          {
+            kind: "qa",
+            id: "l4-w6",
+            qRu: "—Где Анна? —Она тут. А где Иван?",
+            aRu: "Иван там.",
+            qGloss: { es: "—¿Dónde está Ana? —Está aquí. ¿Y dónde está Iván?", en: "—Where is Anna? —She is here. And where is Ivan?" },
+            aGloss: { es: "Iván está allí.", en: "Ivan is there." },
+          },
+        ],
+      },
+      {
+        id: "l4-ex-imperative",
+        title: { es: "Императив: Дай(те)! / Скажи(те)! (tú/usted)", en: "Imperative: Дай(те)! / Скажи(те)! (tú/usted)" },
+        desc: { es: "Elige la forma tú/usted del imperativo (Дай/Дайте, Скажи/Скажите) y combina con «пожалуйста» y el objeto.", en: "Choose the tú/usted imperative form (Дай/Дайте, Скажи/Скажите) and combine with 'пожалуйста' and the object." },
+        items: [
+          {
+            kind: "choice",
+            id: "l4-i1",
+            context: { es: "«___, пожалуйста, ручку.» (déme, usted).", en: "'___, пожалуйста, ручку.' (give me, usted)." },
+            sentenceRu: "___, пожалуйста, ручку.",
+            sentence: { es: "Déme, por favor, el bolígrafo.", en: "Give me the pen, please." },
+            options: ["Дайте", "Дай", "Скажи", "Скажите"],
+            answer: "Дайте",
+            explanation: { es: "«дать» + usted → Дайте (-те = formal/plural).", en: "'дать' + usted → Дайте (-те = formal/plural)." },
+          },
+          {
+            kind: "fill",
+            id: "l4-i2",
+            ruTemplate: "___, пожалуйста, где метро? (dígame, usted)",
+            answer: "Скажите",
+            hint: { es: "«сказать» + usted → Скажите (-ите).", en: "'сказать' + usted → Скажите (-ите)." },
+            options: ["Скажите", "Скажи", "Дай", "Дайте"],
+          },
+          {
+            kind: "error",
+            id: "l4-i3",
+            sentenceRu: "Дай, пожалуйста, ручку. (a un desconocido, usted)",
+            errorWord: "Дай",
+            fixWord: "Дайте",
+            explanation: { es: "A un desconocido se trata de usted → Дайте (no Дай, que es tú).", en: "To a stranger one uses usted → Дайте (not Дай, which is tú)." },
+          },
+          {
+            kind: "translate",
+            id: "l4-i4",
+            es: "Dame, por favor, el bolígrafo. (tú)",
+            answer: "Дай, пожалуйста, ручку.",
+            accept: ["Дай, пожалуйста, ручку.", "Дай, пожалуйста, ручку", "Дай ручку, пожалуйста."],
+            hint: { es: "Дай (tú) + пожалуйста + ручку (acus.).", en: "Дай (tú) + пожалуйста + ручку (acc.)." },
+          },
+          {
+            kind: "match",
+            id: "l4-i5",
+            adjRu: "Дайте",
+            nounRu: "Дайте",
+            gender: "m",
+            gloss: { es: "«Дайте» = dé (usted, -те del «дать»)", en: "'Дайте' = give (usted, -те from 'дать')" },
+          },
+          {
+            kind: "qa",
+            id: "l4-i6",
+            qRu: "Скажите, пожалуйста, где аптека?",
+            aRu: "Аптека там.",
+            qGloss: { es: "Dígame, por favor, ¿dónde está la farmacia?", en: "Tell me, please, where is the pharmacy?" },
+            aGloss: { es: "La farmacia está allí.", en: "The pharmacy is there." },
+          },
+        ],
+      },
+      {
+        id: "l4-ex-gender-places",
+        title: { es: "Обобщение рода + lugares (incl. indeclinables)", en: "Gender consolidation + places (incl. indeclinables)" },
+        desc: { es: "Aplica las reglas de género del Урок 2 al vocabulario de lugares, incluyendo los indeclinables extranjerismos (метро, кафе, такси).", en: "Apply Lesson 2's gender rules to place vocabulary, including indeclinable loanwords (метро, кафе, такси)." },
+        items: [
+          {
+            kind: "choice",
+            id: "l4-g1",
+            context: { es: "¿Género de «аптека» (farmacia)?", en: "Gender of 'аптека' (pharmacy)?" },
+            sentenceRu: "аптека",
+            sentence: { es: "Palabra «аптека».", en: "Word 'аптека'." },
+            options: ["ж (-а)", "м", "с", "indeclinable"],
+            answer: "ж (-а)",
+            explanation: { es: "«аптека» (-а) → ж → она.", en: "'аптека' (-а) → f → она." },
+          },
+          {
+            kind: "fill",
+            id: "l4-g2",
+            ruTemplate: "Это ___ (metro, indeclinable, с)",
+            answer: "метро",
+            hint: { es: "«метро» (-о, extranjerismo) → с indeclinable.", en: "'метро' (-о, loanword) → n indeclinable." },
+            options: ["метро", "метра", "метру", "метром"],
+          },
+          {
+            kind: "error",
+            id: "l4-g3",
+            sentenceRu: "Это не кафе, а кафа. (café, indeclinable)",
+            errorWord: "кафа",
+            fixWord: "кафе",
+            explanation: { es: "«кафе» (extranjerismo -е) es indeclinable: forma única, no «кафа».", en: "'кафе' (loanword -е) is indeclinable: single form, not 'кафа'." },
+          },
+          {
+            kind: "translate",
+            id: "l4-g4",
+            es: "¿Es el museo?",
+            answer: "Это музей?",
+            accept: ["Это музей?", "Это музей"],
+            hint: { es: "«музей» (-й) → м; Это + музей + ? (ИК-3).", en: "'музей' (-й) → m; Это + музей + ? (ИК-3)." },
+          },
+          {
+            kind: "match",
+            id: "l4-g5",
+            adjRu: "Это метро",
+            nounRu: "метро",
+            gender: "m",
+            gloss: { es: "«метро» с indeclinable (extranjerismo -о)", en: "'метро' n indeclinable (loanword -о)" },
+          },
+          {
+            kind: "qa",
+            id: "l4-g6",
+            qRu: "Это аптека или метро?",
+            aRu: "Это аптека. А это метро.",
+            qGloss: { es: "¿Es la farmacia o el metro?", en: "Is this the pharmacy or the metro?" },
+            aGloss: { es: "Es la farmacia. Y esto es el metro.", en: "It's the pharmacy. And this is the metro." },
+          },
+        ],
+      },
+      {
+        id: "l4-ex-when-state",
+        title: { es: "«Когда жарко?»: cuando + estados impersonales", en: "'Когда жарко?': when + impersonal states" },
+        desc: { es: "Practica «когда» (¿cuándo?) y los estados impersonales жарко/холодно/тепло (sin sujeto, como «hace calor»).", en: "Practice 'когда' (when?) and the impersonal states жарко/холодно/тепло (no subject, like 'hace calor')." },
+        items: [
+          {
+            kind: "choice",
+            id: "l4-k1",
+            context: { es: "«___ жарко?» (¿cuándo hace calor?).", en: "'___ жарко?' (when is it hot?)." },
+            sentenceRu: "___ жарко?",
+            sentence: { es: "¿Cuándo hace calor?", en: "When is it hot?" },
+            options: ["Когда", "Где", "Кто", "Что"],
+            answer: "Когда",
+            explanation: { es: "«Когда» = cuándo (interrogativo de tiempo).", en: "'Когда' = when (time question word)." },
+          },
+          {
+            kind: "fill",
+            id: "l4-k2",
+            ruTemplate: "Здесь ___ (hace calor).",
+            answer: "жарко",
+            hint: { es: "«жарко» = hace calor (estado impersonal).", en: "'жарко' = it's hot (impersonal state)." },
+            options: ["жарко", "холодно", "тепло", "когда"],
+          },
+          {
+            kind: "error",
+            id: "l4-k3",
+            sentenceRu: "Здесь делает жарко.",
+            errorWord: "делает",
+            fixWord: "",
+            explanation: { es: "El ruso no usa verbo «hacer» en los estados impersonales: «Здесь жарко» (sin verbo).", en: "Russian uses no 'hacer' verb in impersonal states: 'Здесь жарко' (no verb)." },
+          },
+          {
+            kind: "translate",
+            id: "l4-k4",
+            es: "Ahora hace frío.",
+            answer: "Сейчас холодно.",
+            accept: ["Сейчас холодно.", "Сейчас холодно"],
+            hint: { es: "Сейчас + холодно (estado impersonal, sin verbo).", en: "Сейчас + холодно (impersonal state, no verb)." },
+          },
+          {
+            kind: "match",
+            id: "l4-k5",
+            adjRu: "Когда жарко",
+            nounRu: "Когда",
+            gender: "m",
+            gloss: { es: "«Когда жарко?» = ¿cuándo hace calor? (impersonal)", en: "'Когда жарко?' = when is it hot? (impersonal)" },
+          },
+          {
+            kind: "qa",
+            id: "l4-k6",
+            qRu: "Когда жарко? А когда холодно?",
+            aRu: "Летом жарко, а зимой холодно.",
+            qGloss: { es: "¿Cuándo hace calor? ¿Y cuándo hace frío?", en: "When is it hot? And when is it cold?" },
+            aGloss: { es: "En verano hace calor, y en invierno hace frío.", en: "It's hot in summer, and cold in winter." },
+          },
+        ],
+      },
+      {
+        id: "l4-ex-mixed",
+        title: { es: "Repaso mixto: negación + Где/Когда + imperativo + género", en: "Mixed review: negation + Где/Когда + imperative + gender" },
+        desc: { es: "Preguntas variadas que combinan las piezas del Урок 4 (negación, localización, imperativo, género).", en: "Varied questions combining Lesson 4's pieces (negation, location, imperative, gender)." },
+        items: [
+          {
+            kind: "choice",
+            id: "l4-m1",
+            context: { es: "«Это не аптека, ___ метро.» (no X, sino Y).", en: "'Это не аптека, ___ метро.' (not X, but Y)." },
+            sentenceRu: "Это не аптека, ___ метро.",
+            sentence: { es: "Esto no es la farmacia, ___ el metro.", en: "This is not the pharmacy, ___ the metro." },
+            options: ["а", "и", "но", "или"],
+            answer: "а",
+            explanation: { es: "«не ... а ...» (no X, sino Y); А contrastivo del Урок 3.", en: "'не ... а ...' (not X, but Y); contrastive А from Lesson 3." },
+          },
+          {
+            kind: "fill",
+            id: "l4-m2",
+            ruTemplate: "___, пожалуйста, где метро? (dígame, usted)",
+            answer: "Скажите",
+            hint: { es: "«сказать» + usted → Скажите (-ите).", en: "'сказать' + usted → Скажите (-ите)." },
+            options: ["Скажите", "Скажи", "Дай", "Дайте"],
+          },
+          {
+            kind: "error",
+            id: "l4-m3",
+            sentenceRu: "Где это аптека?",
+            errorWord: "это",
+            fixWord: "",
+            explanation: { es: "«Где» es palabra interrogativa; no lleva «Это»: «Где аптека?».", en: "'Где' is a question word; it takes no 'Это': 'Где аптека?'." },
+          },
+          {
+            kind: "translate",
+            id: "l4-m4",
+            es: "—¿Es la farmacia? —No, no es la farmacia, sino el metro. ¿Y dónde está el metro?",
+            answer: "—Это аптека? —Нет, это не аптека, а метро. А где метро?",
+            accept: ["—Это аптека? —Нет, это не аптека, а метро. А где метро?", "Это аптека? Нет, это не аптека, а метро. А где метро?", "—Это аптека? —Нет, это не аптека, а метро. А где метро?"],
+            hint: { es: "Это аптека? + Нет + не...а + А где метро?", en: "Это аптека? + Нет + не...а + А где метро?" },
+          },
+          {
+            kind: "match",
+            id: "l4-m5",
+            adjRu: "Это метро",
+            nounRu: "метро",
+            gender: "m",
+            gloss: { es: "«метро» с indeclinable (extranjerismo -о)", en: "'метро' n indeclinable (loanword -о)" },
+          },
+          {
+            kind: "qa",
+            id: "l4-m6",
+            qRu: "Скажите, пожалуйста, это аптека?",
+            aRu: "Нет, это не аптека, это кафе. Аптека там.",
+            qGloss: { es: "Dígame, por favor, ¿es la farmacia?", en: "Tell me, please, is this the pharmacy?" },
+            aGloss: { es: "No, no es la farmacia, es un café. La farmacia está allí.", en: "No, it's not the pharmacy, it's a cafe. The pharmacy is there." },
+          },
+        ],
+      },
+    ],
+  },
+
+  // ---------- 5. TEST DEL УРОК ----------
+  lessonTest: {
+    title: { es: "Test — Урок 4: отрицание (не/нет/Это не), обобщение рода, императив (Дай(те)!/Скажи(те)!) y «Где?»/«Когда?»", en: "Test — Lesson 4: negation (не/нет/Это не), gender consolidation, imperative (Дай(те)!/Скажи(те)!) and «Где?»/«Когда?»" },
+    desc: {
+      es: "35 preguntas de respuesta libre, ordenadas de fácil a difícil. Al final recibes un diagnóstico con las áreas a reforzar.",
+      en: "35 free-answer questions, ordered easy to hard. At the end you get a diagnosis with the areas to reinforce.",
+    },
+    questions: [
+      // --- FÁCIL (1-12): identificación aislada ---
+      { id: "l4-q1", difficulty: "easy", category: "neg", prompt: { es: "«Это ___ аптека.» (negativo: Esto no es la farmacia).", en: "'Это ___ аптека.' (negative: This is not the pharmacy)." }, answer: "не", trap: { es: "«не» niega el sustantivo dentro de la frase; «нет» es respuesta/ausencia.", en: "'не' negates the noun within the sentence; 'нет' is response/absence." } },
+      { id: "l4-q2", difficulty: "easy", category: "neg", prompt: { es: "«—Это аптека? —___» (respuesta «no»).", en: "'—Это аптека? —___' (response 'no')." }, answer: "Нет", trap: { es: "La respuesta independiente es «Нет» (no «Не»).", en: "The independent response is 'Нет' (not 'Не')." } },
+      { id: "l4-q3", difficulty: "easy", category: "neg", prompt: { es: "«нет» como palabra sola significa… (sí / no / quizá).", en: "'нет' as a standalone word means… (yes / no / maybe)." }, answer: "no", trap: { es: "«нет» = no (respuesta); «не» es la partícula dentro de la frase.", en: "'нет' = no (response); 'не' is the particle within the sentence." } },
+      { id: "l4-q4", difficulty: "easy", category: "where", prompt: { es: "«___ аптека?» (¿dónde está la farmacia?).", en: "'___ аптека?' (where is the pharmacy?)." }, answer: "Где", trap: { es: "«Где» = dónde (lugar); «Когда» = cuándo (tiempo).", en: "'Где' = where (place); 'Когда' = when (time)." } },
+      { id: "l4-q5", difficulty: "easy", category: "where", prompt: { es: "«Где» significa… (dónde / cuándo / quién).", en: "'Где' means… (where / when / who)." }, answer: "dónde", trap: { es: "«Где» = dónde (lugar); «Кто» = quién (persona, Урок 2).", en: "'Где' = where (place); 'Кто' = who (person, Lesson 2)." } },
+      { id: "l4-q6", difficulty: "easy", category: "imperative", prompt: { es: "«Дай» significa… (da, tú / dé, usted).", en: "'Дай' means… (give, tú / give, usted)." }, answer: "da, tú", trap: { es: "«Дай» = da (tú, base sin -те); «Дайте» = dé (usted, +те).", en: "'Дай' = give (tú, base no -те); 'Дайте' = give (usted, +те)." } },
+      { id: "l4-q7", difficulty: "easy", category: "imperative", prompt: { es: "«Дайте» significa… (da, tú / dé, usted).", en: "'Дайте' means… (give, tú / give, usted)." }, answer: "dé, usted", trap: { es: "«Дайте» = dé (usted, +те); la base «Дай» es tú.", en: "'Дайте' = give (usted, +те); the base 'Дай' is tú." } },
+      { id: "l4-q8", difficulty: "easy", category: "gender", prompt: { es: "¿Género de «аптека» (farmacia)? (м/ж/с)", en: "Gender of 'аптека' (pharmacy)? (m/f/n)" }, answer: "ж", trap: { es: "«аптека» (-а) → ж; «farmacia» es m en español, pero ruso ж.", en: "'аптека' (-а) → f; 'farmacia' is m in Spanish, but Russian f." } },
+      { id: "l4-q9", difficulty: "easy", category: "gender", prompt: { es: "¿Género de «метро»? (м/ж/с, ¿declinable?)", en: "Gender of 'метро'? (m/f/n, declinable?)" }, answer: "с, indeclinable", trap: { es: "«метро» (-о, extranjerismo) → с INDECLINABLE (no se declina).", en: "'метро' (-о, loanword) → n INDECLINABLE (does not decline)." } },
+      { id: "l4-q10", difficulty: "easy", category: "eto", prompt: { es: "Traduce: «¿Es la farmacia?»", en: "Translate: 'Is this the pharmacy?'" }, answer: "Это аптека?", accept: ["Это аптека?", "Это аптека"], trap: { es: "Pregunta sin palabra interrogativa: «Это аптека?» (ИК-3).", en: "Question without question word: 'Это аптека?' (ИК-3)." } },
+      { id: "l4-q11", difficulty: "easy", category: "time", prompt: { es: "«когда» significa… (dónde / cuándo / quién).", en: "'когда' means… (where / when / who)." }, answer: "cuándo", trap: { es: "«когда» = cuándo (tiempo); «Где» = dónde (lugar).", en: "'когда' = when (time); 'Где' = where (place)." } },
+      { id: "l4-q12", difficulty: "easy", category: "neg", prompt: { es: "¿Cuál es la partícula que se pone delante de la palabra negada? (не/нет).", en: "Which particle is placed before the negated word? (не/нет)." }, answer: "не", trap: { es: "«не» precede la palabra negada; «нет» es respuesta/ausencia.", en: "'не' precedes the negated word; 'нет' is response/absence." } },
+      // --- MEDIO (13-26): completar / traducir corto ---
+      { id: "l4-q13", difficulty: "medium", category: "neg", prompt: { es: "Traduce: «Esto no es la farmacia.»", en: "Translate: 'This is not the pharmacy.'" }, answer: "Это не аптека.", accept: ["Это не аптека.", "Это не аптека"], trap: { es: "Это + не + аптека (не delante del sustantivo).", en: "Это + не + аптека (не before the noun)." } },
+      { id: "l4-q14", difficulty: "medium", category: "neg", prompt: { es: "Completa: «—Это метро? —___, это не метро, это аптека.»", en: "Fill in: '—Это метро? —___, это не метро, это аптека.'" }, answer: "Нет", trap: { es: "La respuesta «no» es «Нет» (no «Не»); luego «это не метро».", en: "The 'no' response is 'Нет' (not 'Не'); then 'это не метро'." } },
+      { id: "l4-q15", difficulty: "medium", category: "where", prompt: { es: "Traduce: «¿Dónde está el metro?»", en: "Translate: 'Where is the metro?'" }, answer: "Где метро?", accept: ["Где метро?", "Где метро"], trap: { es: "Где + метро (sin «Это», nominativo bloque).", en: "Где + метро (no 'Это', nominative block)." } },
+      { id: "l4-q16", difficulty: "medium", category: "where", prompt: { es: "«—Где Анна? —Она ___» (aquí).", en: "'—Где Анна? —Она ___' (here)." }, answer: "здесь", accept: ["здесь", "тут"], trap: { es: "«здесь» o «тут» = aquí; «там» = allí.", en: "'здесь' or 'тут' = here; 'там' = there." } },
+      { id: "l4-q17", difficulty: "medium", category: "imperative", prompt: { es: "Traduce: «Dame, por favor, el bolígrafo.» (tú)", en: "Translate: 'Give me the pen, please.' (tú)" }, answer: "Дай, пожалуйста, ручку.", accept: ["Дай, пожалуйста, ручку.", "Дай, пожалуйста, ручку", "Дай ручку, пожалуйста."], trap: { es: "Дай (tú) + пожалуйста + ручку (acus. ручка→ручку).", en: "Дай (tú) + пожалуйста + ручку (acc. ручка→ручку)." } },
+      { id: "l4-q18", difficulty: "medium", category: "imperative", prompt: { es: "«Скажи» = ___ (tú) ; «Скажите» = ___ (usted).", en: "'Скажи' = ___ (tú) ; 'Скажите' = ___ (usted)." }, answer: "di / diga", accept: ["di / diga", "di/diga", "di; diga"], trap: { es: "«Скажи» = di (tú); «Скажите» = diga (usted, +те).", en: "'Скажи' = say (tú); 'Скажите' = say (usted, +те)." } },
+      { id: "l4-q19", difficulty: "medium", category: "imperative", prompt: { es: "«Дай» es ¿tú o usted?; «Дайте» es ¿tú o usted?", en: "'Дай' is tú or usted?; 'Дайте' is tú or usted?" }, answer: "Дай=tú; Дайте=usted", accept: ["Дай=tú; Дайте=usted", "Дай=tu;Дайте=usted", "Дай tú, Дайте usted"], trap: { es: "«Дай» = tú (base); «Дайте» = usted (+те).", en: "'Дай' = tú (base); 'Дайте' = usted (+те)." } },
+      { id: "l4-q20", difficulty: "medium", category: "gender", prompt: { es: "«Это не аптека, это ___» (metro, с indeclinable).", en: "'Это не аптека, это ___' (metro, n indeclinable)." }, answer: "метро", trap: { es: "«метро» с indeclinable; «Это метро» (forma única).", en: "'метро' n indeclinable; 'Это метро' (single form)." } },
+      { id: "l4-q21", difficulty: "medium", category: "eto", prompt: { es: "¿Cuál es la PREGUNTA (ИК-3, sin palabra interrogativa) sobre si es la farmacia?", en: "Which is the QUESTION (ИК-3, no question word) about whether it's the pharmacy?" }, answer: "Это аптека?", accept: ["Это аптека?", "Это аптека"], trap: { es: "Pregunta sin palabra interrogativa: «Это аптека?» (ИК-3 ascendente).", en: "Question without question word: 'Это аптека?' (ИК-3 ascending)." } },
+      { id: "l4-q22", difficulty: "medium", category: "time", prompt: { es: "Traduce: «¿Cuándo hace calor?»", en: "Translate: 'When is it hot?'" }, answer: "Когда жарко?", accept: ["Когда жарко?", "Когда жарко"], trap: { es: "Когда + жарко (estado impersonal, sin sujeto).", en: "Когда + жарко (impersonal state, no subject)." } },
+      { id: "l4-q23", difficulty: "medium", category: "time", prompt: { es: "«жарко» significa… (hace calor / hace frío / está templado).", en: "'жарко' means… (it's hot / it's cold / it's warm)." }, answer: "hace calor", trap: { es: "«жарко» = hace calor; «холодно» = hace frío; «тепло» = templado.", en: "'жарко' = it's hot; 'холодно' = it's cold; 'тепло' = warm." } },
+      { id: "l4-q24", difficulty: "medium", category: "where", prompt: { es: "«—Где Иван? —___» (allí).", en: "'—Где Иван? —___' (there)." }, answer: "Там", trap: { es: "«Там» = allí; «Здесь/Тут» = aquí.", en: "'Там' = there; 'Здесь/Тут' = here." } },
+      { id: "l4-q25", difficulty: "medium", category: "order", prompt: { es: "Ordena las palabras y escribe la frase:", en: "Order the words and write the sentence:" }, answer: "Это не аптека.", accept: ["Это не аптека.", "Это не аптека"], words: ["Это", "не", "аптека."], trap: { es: "Это + не + аптека (negativo: не entre Это y sustantivo).", en: "Это + не + аптека (negative: не between Это and noun)." } },
+      { id: "l4-q26", difficulty: "medium", category: "greeting", prompt: { es: "Completa la fórmula cortés: «___, пожалуйста, где аптека?» (dígame, usted).", en: "Complete the polite formula: '___, пожалуйста, где аптека?' (tell me, usted)." }, answer: "Скажите", trap: { es: "«Скажите» + пожалуйста = fórmula cortés de petición (usted).", en: "'Скажите' + пожалуйста = polite request formula (usted)." } },
+      // --- DIFÍCIL (27-35): frases multi-pieza / mini-diálogo ---
+      { id: "l4-q27", difficulty: "hard", category: "neg", prompt: { es: "Traduce: «Esto no es la farmacia, sino el metro.»", en: "Translate: 'This is not the pharmacy, but the metro.'" }, answer: "Это не аптека, а метро.", accept: ["Это не аптека, а метро.", "Это не аптека, а метро", "Это не аптека,а метро."], trap: { es: "«не ... а ...» (no X, sino Y); А contrastivo del Урок 3.", en: "'не ... а ...' (not X, but Y); contrastive А from Lesson 3." } },
+      { id: "l4-q28", difficulty: "hard", category: "imperative", prompt: { es: "Traduce: «Déme, por favor, el bolígrafo.» (usted)", en: "Translate: 'Give me the pen, please.' (usted)" }, answer: "Дайте, пожалуйста, ручку.", accept: ["Дайте, пожалуйста, ручку.", "Дайте, пожалуйста, ручку", "Дайте ручку, пожалуйста."], trap: { es: "Дайте (usted, +те) + пожалуйста + ручку (acus.).", en: "Дайте (usted, +те) + пожалуйста + ручку (acc.)." } },
+      { id: "l4-q29", difficulty: "hard", category: "imperative", prompt: { es: "Traduce: «Dígame, por favor, ¿dónde está el metro?» (usted)", en: "Translate: 'Tell me, please, where is the metro?' (usted)" }, answer: "Скажите, пожалуйста, где метро?", accept: ["Скажите, пожалуйста, где метро?", "Скажите, пожалуйста, где метро", "Скажите пожалуйста, где метро?"], trap: { es: "Скажите (usted) + пожалуйста + где метро (Где + sust.).", en: "Скажите (usted) + пожалуйста + где метро (Где + noun)." } },
+      { id: "l4-q30", difficulty: "hard", category: "where", prompt: { es: "Traduce el mini-diálogo: «—¿Dónde está la farmacia? —La farmacia está aquí. ¿Y dónde está el metro? —El metro está allí.»", en: "Translate the mini-dialogue: '—Where is the pharmacy? —The pharmacy is here. And where is the metro? —The metro is there.'" }, answer: "—Где аптека? —Аптека тут. А где метро? —Метро там.", accept: ["—Где аптека? —Аптека тут. А где метро? —Метро там.", "Где аптека? Аптека тут. А где метро? Метро там.", "—Где аптека? —Аптека здесь. А где метро? —Метро там."], trap: { es: "Где + sust. (lugar) + Тут/Здесь (aquí) + А (¿y?) + Там (allí).", en: "Где + noun (place) + Тут/Здесь (here) + А (and?) + Там (there)." } },
+      { id: "l4-q31", difficulty: "hard", category: "eto", prompt: { es: "Traduce el mini-diálogo: «—¿Es la farmacia? —No, no es la farmacia. Es el metro. —¿Y dónde está la farmacia? —La farmacia está allí.»", en: "Translate the mini-dialogue: '—Is this the pharmacy? —No, it's not the pharmacy. It's the metro. —And where is the pharmacy? —The pharmacy is there.'" }, answer: "—Это аптека? —Нет, это не аптека. Это метро. —А где аптека? —Аптека там.", accept: ["—Это аптека? —Нет, это не аптека. Это метро. —А где аптека? —Аптека там.", "Это аптека? Нет, это не аптека. Это метро. А где аптека? Аптека там.", "—Это аптека? —Нет, это не аптека, а метро. —А где аптека? —Аптека там."], trap: { es: "Это аптека? + Нет + не аптека + Это метро + А где + Там.", en: "Это аптека? + Нет + не аптека + Это метро + А где + Там." } },
+      { id: "l4-q32", difficulty: "hard", category: "gender", prompt: { es: "TRAMPA: «Это не аптека, это кафе» — ¿«кафе» se declina como «книга» (книгу, книге...)?", en: "TRAP: 'Это не аптека, это кафе' — does 'кафе' decline like 'книга' (книгу, книге...)?" }, answer: "no, кафе es indeclinable", accept: ["no, кафе es indeclinable", "no", "no, es indeclinable"], trap: { es: "«кафе» (-е, extranjerismo) es INDECLINABLE: forma única en todos los casos.", en: "'кафе' (-е, loanword) is INDECLINABLE: single form in all cases." } },
+      { id: "l4-q33", difficulty: "hard", category: "time", prompt: { es: "Traduce: «¿Cuándo hace frío?»", en: "Translate: 'When is it cold?'" }, answer: "Когда холодно?", accept: ["Когда холодно?", "Когда холодно"], trap: { es: "Когда + холодно (estado impersonal, sin sujeto ni verbo).", en: "Когда + холодно (impersonal state, no subject or verb)." } },
+      { id: "l4-q34", difficulty: "hard", category: "order", prompt: { es: "Ordena las palabras y escribe la frase:", en: "Order the words and write the sentence:" }, answer: "Дайте, пожалуйста, ручку.", accept: ["Дайте, пожалуйста, ручку.", "Дайте, пожалуйста, ручку", "Дайте пожалуйста ручку."], words: ["Дайте,", "пожалуйста,", "ручку."], trap: { es: "Дайте (usted) + пожалуйста + ручку (acus.).", en: "Дайте (usted) + пожалуйста + ручку (acc.)." } },
+      { id: "l4-q35", difficulty: "hard", category: "eto", prompt: { es: "Traduce la presentación completa: «—¿Es la farmacia? —No, no es la farmacia, sino el metro. ¿Y dónde está la farmacia? —Dígame, por favor, ¿la farmacia está allí?»", en: "Translate the full presentation: '—Is this the pharmacy? —No, it's not the pharmacy, but the metro. And where is the pharmacy? —Tell me, please, is the pharmacy there?'" }, answer: "—Это аптека? —Нет, это не аптека, а метро. А где аптека? —Скажите, пожалуйста, аптека там?", accept: ["—Это аптека? —Нет, это не аптека, а метро. А где аптека? —Скажите, пожалуйста, аптека там?", "Это аптека? Нет, это не аптека, а метро. А где аптека? Скажите, пожалуйста, аптека там?", "—Это аптека? —Нет, это не аптека, а метро. —А где аптека? —Скажите, пожалуйста, аптека там?"], trap: { es: "Это аптека? + Нет + не...а + А где + Скажите пожалуйста + Там.", en: "Это аптека? + Нет + не...а + А где + Скажите пожалуйста + Там." } },
+    ],
+  },
+};

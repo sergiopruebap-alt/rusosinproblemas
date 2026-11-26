@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Image as ImageIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { DescribeTask } from "@/lib/book1-data";
@@ -35,13 +35,16 @@ export function DescribeGame() {
 
   const [queue, setQueue] = useState<DItem[]>(() => makeQueue(stats));
   const [idx, setIdx] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
   const item = queue[idx];
   const task = item?.task;
   const step = task?.steps[item.stepIdx];
+  // Mezclar las opciones por paso: la posición correcta nunca es fija.
+  const opts = useMemo(() => (step ? shuffle(step.options) : []), [step]);
+  const correctValue = step ? step.options[step.answer] : "";
 
   const restart = () => {
     setQueue(makeQueue(stats));
@@ -51,18 +54,18 @@ export function DescribeGame() {
     setFinished(false);
   };
 
-  const choose = (i: number) => {
+  const choose = (opt: string) => {
     if (selected !== null) return;
-    setSelected(i);
-    const isCorrect = i === step.answer;
+    setSelected(opt);
+    const isCorrect = opt === correctValue;
     if (isCorrect) setScore((s) => s + 1);
     else {
       recordMistake({
         gameId: "describe",
         questionRu: task.sceneLabelRu,
         questionLang: step.promptEs,
-        userAnswer: step.options[i],
-        correctAnswer: step.options[step.answer],
+        userAnswer: opt,
+        correctAnswer: correctValue,
         explanation: step.explanation,
       });
     }
@@ -91,7 +94,7 @@ export function DescribeGame() {
     );
   }
 
-  const status = selected !== null ? (selected === step.answer ? "correct" : "incorrect") : null;
+  const status = selected !== null ? (selected === correctValue ? "correct" : "incorrect") : null;
   // Oración construida hasta ahora (respuestas correctas de pasos previos)
   const builtSoFar = task.steps.slice(0, item.stepIdx).map((s) => s.options[s.answer]);
 
@@ -130,11 +133,11 @@ export function DescribeGame() {
 
         {/* Opciones */}
         <div className="grid gap-2">
-          {step.options.map((opt, i) => {
-            const isPicked = selected === i;
-            const isAnswer = i === step.answer;
+          {opts.map((opt, i) => {
+            const isPicked = opt === selected;
+            const isAnswer = opt === correctValue;
             return (
-              <button key={i} onClick={() => choose(i)} disabled={selected !== null}
+              <button key={i} onClick={() => choose(opt)} disabled={selected !== null}
                 className={cn(
                   "text-left rounded-lg px-4 py-2.5 border transition-all font-serif text-lg",
                   selected === null && "border-white/[0.1] bg-white/[0.03] hover:bg-amber-500/10 hover:border-amber-500/30 text-zinc-100",

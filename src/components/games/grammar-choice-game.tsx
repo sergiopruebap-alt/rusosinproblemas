@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { LucideIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { GrammarChoiceTask } from "@/lib/book2-grammar-data";
@@ -39,11 +39,15 @@ export function GrammarChoiceGame({ gameId, titleEs, titleEn, descEs, descEn, ic
 
   const [queue, setQueue] = useState<GrammarChoiceTask[]>(() => makeQueue(data, stats));
   const [idx, setIdx] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
   const current = queue[idx];
+  // Mezclar las opciones por pregunta (no por cola): la posición correcta
+  // nunca es fija. El valor correcto se compara por string.
+  const opts = useMemo(() => (current ? shuffle(current.options) : []), [current]);
+  const correctValue = current ? current.options[current.answer] : "";
 
   const restart = () => {
     setQueue(makeQueue(data, stats));
@@ -53,18 +57,18 @@ export function GrammarChoiceGame({ gameId, titleEs, titleEn, descEs, descEn, ic
     setFinished(false);
   };
 
-  const choose = (i: number) => {
+  const choose = (opt: string) => {
     if (selected !== null) return;
-    setSelected(i);
-    const isCorrect = i === current.answer;
+    setSelected(opt);
+    const isCorrect = opt === correctValue;
     if (isCorrect) setScore((s) => s + 1);
     else {
       recordMistake({
         gameId,
         questionRu: current.sentenceRu,
         questionLang: current.contextEs,
-        userAnswer: current.options[i],
-        correctAnswer: current.options[current.answer],
+        userAnswer: opt,
+        correctAnswer: correctValue,
         explanation: current.explanation,
       });
     }
@@ -94,7 +98,7 @@ export function GrammarChoiceGame({ gameId, titleEs, titleEn, descEs, descEn, ic
     );
   }
 
-  const status = selected !== null ? (selected === current.answer ? "correct" : "incorrect") : null;
+  const status = selected !== null ? (selected === correctValue ? "correct" : "incorrect") : null;
   const parts = current.sentenceRu.split("___");
 
   return (
@@ -130,12 +134,12 @@ export function GrammarChoiceGame({ gameId, titleEs, titleEn, descEs, descEn, ic
         </div>
 
         {/* Opciones */}
-        <div className={cn("grid gap-2", current.options.length === 2 ? "grid-cols-2" : "grid-cols-1")}>
-          {current.options.map((opt, i) => {
-            const isPicked = selected === i;
-            const isAnswer = i === current.answer;
+        <div className={cn("grid gap-2", opts.length === 2 ? "grid-cols-2" : "grid-cols-1")}>
+          {opts.map((opt, i) => {
+            const isPicked = opt === selected;
+            const isAnswer = opt === correctValue;
             return (
-              <button key={i} onClick={() => choose(i)} disabled={selected !== null}
+              <button key={i} onClick={() => choose(opt)} disabled={selected !== null}
                 className={cn(
                   "rounded-lg px-4 py-3 border transition-all font-serif text-xl text-center",
                   selected === null && "border-white/[0.1] bg-white/[0.03] hover:bg-amber-500/10 hover:border-amber-500/30 text-zinc-100",
@@ -151,7 +155,7 @@ export function GrammarChoiceGame({ gameId, titleEs, titleEn, descEs, descEn, ic
         </div>
 
         {status && (
-          <AnswerFeedback status={status} correctAnswer={current.audioText}
+          <AnswerFeedback status={status} correctAnswer={correctValue}
             explanation={current.explanation} onNext={next} />
         )}
       </div>

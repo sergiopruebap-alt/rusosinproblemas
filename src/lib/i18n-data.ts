@@ -33,7 +33,7 @@ interface CaseEn {
   short: string;
   questions: { ru: string; en: string }[];
   uses: { title: string; explanation: string; example: { ru: string; en: string; highlight: string[] } }[];
-  exampleSentences: { ru: string; en: string; highlight: string[] }[];
+  exampleSentences: { ru: string; en: string; highlight: string[]; tag?: { es: string; en: string } }[];
 
   // Tabla de terminaciones de adjetivos en este caso (etiquetas en inglés)
   adjectiveEndings?: {
@@ -57,6 +57,8 @@ interface CaseEn {
     title: string;
     explanation: string;
     examples: string[];
+    question?: string;
+    qa?: { q: string; a: string };
   }[];
 }
 
@@ -101,9 +103,20 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
       },
     ],
     exampleSentences: [
-      { ru: "Мой брат работает в банке.", en: "My brother works in a bank.", highlight: ["брат"] },
-      { ru: "Это новая книга.", en: "This is a new book.", highlight: ["Это", "книга"] },
-      { ru: "Преподаватель объясняет правило.", en: "The teacher explains the rule.", highlight: ["Преподаватель"] },
+      { ru: "Студент читает книгу.", en: "The student reads the book.", highlight: ["Студент"], tag: { es: "Sujeto", en: "Subject" } },
+      { ru: "Москва — столица России.", en: "Moscow is the capital of Russia.", highlight: ["Москва", "столица"], tag: { es: "Predicado", en: "Predicate" } },
+      { ru: "Это новый дом.", en: "This is a new house.", highlight: ["Это", "дом"], tag: { es: "«Esto»", en: "«This»" } },
+      { ru: "Новый дом стоит на улице.", en: "The new house stands on the street.", highlight: ["дом"], tag: { es: "Term. masc", en: "End. masc" } },
+      { ru: "Красивая книга лежит на столе.", en: "A beautiful book lies on the table.", highlight: ["книга"], tag: { es: "Term. fem", en: "End. fem" } },
+      { ru: "Высокое окно выходит в сад.", en: "A tall window faces the garden.", highlight: ["окно"], tag: { es: "Term. neutro", en: "End. neuter" } },
+      { ru: "Большие города растут быстро.", en: "Big cities grow fast.", highlight: ["города"], tag: { es: "Pl. -а/-я", en: "Pl. -а/-я" } },
+      { ru: "Имя автора известно всем.", en: "The author's name is known to everyone.", highlight: ["Имя"], tag: { es: "Term. -мя", en: "End. -мя" } },
+      { ru: "Русский студент любит музыку.", en: "A Russian student loves music.", highlight: ["Русский"], tag: { es: "Adj. gutural", en: "Adj. guttural" } },
+      { ru: "Мои друзья живут в Москве.", en: "My friends live in Moscow.", highlight: ["Мои", "друзья"], tag: { es: "Posesivo", en: "Possessive" } },
+      { ru: "Этот преподаватель объясняет хорошо.", en: "This teacher explains well.", highlight: ["Этот", "преподаватель"], tag: { es: "Demostrativo", en: "Demonstrative" } },
+      { ru: "Меня зовут Анна, я студентка.", en: "My name is Anna, I am a student.", highlight: ["Анна", "я"], tag: { es: "Verbo", en: "Verb" } },
+      { ru: "Врачи работают в больнице.", en: "Doctors work in a hospital.", highlight: ["Врачи"], tag: { es: "Regla ы→и", en: "Rule ы→и" } },
+      { ru: "Дети играют в парке.", en: "Children play in the park.", highlight: ["Дети"], tag: { es: "Irregular", en: "Irregular" } },
     ],
     adjectiveEndings: [
       { type: "Masc hard (ый/ой)", singular: "-ый / -ой", exampleAdj: "новый", exampleNoun: "дом", combined: "новый дом" },
@@ -124,16 +137,32 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
       { type: "Personal", pronoun: "мы", form: "мы", translation: "we" },
       { type: "Personal", pronoun: "вы", form: "вы", translation: "you (pl./formal)" },
       { type: "Personal", pronoun: "они", form: "они", translation: "they" },
-      { type: "Possessive", pronoun: "мой / моя", form: "мой / моя", translation: "my" },
-      { type: "Possessive", pronoun: "твой / твоя", form: "твой / твоя", translation: "your (sg.)" },
+      { type: "Possessive", pronoun: "мой / моя / моё / мои", form: "мой / моя / моё / мои", translation: "my" },
+      { type: "Possessive", pronoun: "твой / твоя / твоё / твои", form: "твой / твоя / твоё / твои", translation: "your (sg.)" },
       { type: "Possessive", pronoun: "его", form: "его", translation: "his" },
       { type: "Possessive", pronoun: "её", form: "её", translation: "her" },
       { type: "Possessive", pronoun: "его", form: "его", translation: "its" },
-      { type: "Possessive", pronoun: "наш / наша", form: "наш / наша", translation: "our" },
-      { type: "Possessive", pronoun: "ваш / ваша", form: "ваш / ваша", translation: "your (pl./formal)" },
+      { type: "Possessive", pronoun: "наш / наша / наше / наши", form: "наш / наша / наше / наши", translation: "our" },
+      { type: "Possessive", pronoun: "ваш / ваша / ваше / ваши", form: "ваш / ваша / ваше / ваши", translation: "your (pl./formal)" },
       { type: "Possessive", pronoun: "их", form: "их", translation: "their" },
     ],
     specialRules: [
+      {
+        title: "Subject: the agent goes in nominative",
+        explanation:
+          "The subject —who or what performs the action or is being talked about— always goes in the nominative. It is the basic dictionary form: Студент читает (The student reads).",
+        examples: ["Студент читает", "Книга лежит на столе", "Дети играют в парке"],
+        question: "Кто? / Что?",
+        qa: { q: "Кто читает книгу?", a: "Студент читает книгу." },
+      },
+      {
+        title: "Predicate with «быть»: both nominative",
+        explanation:
+          "With the verb «to be» (быть), omitted in the present, the nominal predicate goes in the nominative (not the instrumental): Он студент (He is a student), Москва — столица (Moscow is the capital).",
+        examples: ["Он студент", "Моя мама — врач", "Москва — столица России"],
+        question: "Кто? / Что?",
+        qa: { q: "Кто он по профессии?", a: "Он инженер." },
+      },
       {
         title: "The only singular ending shared by several genders is ь",
         explanation:
@@ -218,32 +247,43 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
         },
       },
       {
-        title: "Spelling rule: и instead of ы",
+        title: "Comparatives (more / less than)",
         explanation:
-          "After the consonants г, к, х, ж, ч, ш, щ we never write ы; we write и. That is why the genitive singular feminine of «книга», «ручка», «задача» ends in -и (not -ы).",
+          "After comparatives (больше, меньше, старше, выше) the second term may go in the genitive: Он старше меня (He is older than me, lit.: older of me).",
         example: {
-          ru: "У меня нет ручки.",
-          en: "I have no pen. (not: ручкы)",
-          highlight: ["ручки"],
+          ru: "Он старше меня.",
+          en: "He is older than me.",
+          highlight: ["старше", "меня"],
         },
       },
       {
-        title: "Irregular plurals and special forms",
+        title: "Partitive (a part or portion of)",
         explanation:
-          "Some nouns have an irregular genitive plural: друг → друзей, брат → братьев, сын → сыновей, стул → стульев. Nouns in -мя (имя, время) take genitive in -ени: имя → имени, время → времени. мать → матери, дочь → дочери.",
+          "To indicate a portion or measure (a glass of, a piece of, a kilo of) the second noun goes in the genitive. Some masculines also have a partitive form in -у: стакан чаю (beside чай).",
         example: {
-          ru: "У него много друзей.",
-          en: "He has many friends. (друг → друзей)",
-          highlight: ["друзей"],
+          ru: "Дайте, пожалуйста, стакан воды.",
+          en: "Give me a glass of water, please.",
+          highlight: ["стакан", "воды"],
         },
       },
     ],
     exampleSentences: [
-      { ru: "У меня есть брат.", en: "I have a brother.", highlight: ["У", "меня"] },
-      { ru: "Сегодня нет уроков.", en: "Today there are no classes.", highlight: ["нет", "уроков"] },
-      { ru: "Цвет книги — красный.", en: "The color of the book is red.", highlight: ["книги"] },
-      { ru: "Чашка кофе, пожалуйста.", en: "A cup of coffee, please.", highlight: ["кофе"] },
-      { ru: "Я из Испании.", en: "I am from Spain.", highlight: ["из", "Испании"] },
+      { ru: "Это книга студента.", en: "It is the student's book.", highlight: ["студента"], tag: { es: "Posesión", en: "Possession" } },
+      { ru: "У меня нет времени.", en: "I have no time.", highlight: ["нет", "времени"], tag: { es: "Negación", en: "Negation" } },
+      { ru: "Я купил много книг.", en: "I bought many books.", highlight: ["много", "книг"], tag: { es: "Cantidad", en: "Quantity" } },
+      { ru: "Он приехал из Москвы.", en: "He arrived from Moscow.", highlight: ["из", "Москвы"], tag: { es: "Origen", en: "Origin" } },
+      { ru: "Он старше меня.", en: "He is older than me.", highlight: ["старше", "меня"], tag: { es: "Comparativo", en: "Comparative" } },
+      { ru: "Дайте, пожалуйста, стакан воды.", en: "Give me a glass of water, please.", highlight: ["стакан", "воды"], tag: { es: "Partitivo", en: "Partitive" } },
+      { ru: "Это дом друга.", en: "It is a friend's house.", highlight: ["друга"], tag: { es: "Term. masc", en: "End. masc" } },
+      { ru: "Цвет книги — красный.", en: "The color of the book is red.", highlight: ["книги"], tag: { es: "Term. fem", en: "End. fem" } },
+      { ru: "Цвет моря — синий.", en: "The color of the sea is blue.", highlight: ["моря"], tag: { es: "Term. neutro", en: "End. neuter" } },
+      { ru: "Я не помню имени автора.", en: "I don't remember the author's name.", highlight: ["имени"], tag: { es: "Term. -мя", en: "End. -мя" } },
+      { ru: "Это журнал врача.", en: "It is the doctor's magazine.", highlight: ["врача"], tag: { es: "Term. 5-letras", en: "End. 5-letter" } },
+      { ru: "У нового друга есть машина.", en: "The new friend has a car.", highlight: ["нового", "друга"], tag: { es: "Adjetivo", en: "Adjective" } },
+      { ru: "У меня есть брат.", en: "I have a brother.", highlight: ["У", "меня"], tag: { es: "Pronombre", en: "Pronoun" } },
+      { ru: "Он боится темноты.", en: "He is afraid of the dark.", highlight: ["боится", "темноты"], tag: { es: "Verbo", en: "Verb" } },
+      { ru: "У него много друзей.", en: "He has many friends.", highlight: ["друзей"], tag: { es: "Irregular", en: "Irregular" } },
+      { ru: "Здесь много американцев.", en: "There are many Americans here.", highlight: ["американцев"], tag: { es: "Vocal fugaz", en: "Fleeting vowel" } },
     ],
     adjectiveEndings: [
       { type: "Masc hard (ый/ой)", singular: "-ого", exampleAdj: "новый", exampleNoun: "друг", combined: "нового друга" },
@@ -279,48 +319,72 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
         explanation:
           "Indicates possession or belonging. The possessor goes in genitive and is placed after the possessed object: Это книга студента (This is the student's book).",
         examples: ["книга студента", "машина брата", "дом друга"],
+        question: "Чей?",
+        qa: { q: "Чья это книга?", a: "Это книга студента." },
       },
       {
         title: "Negation with нет",
         explanation:
           "With нет (there is no) the absent object goes in genitive: У меня нет времени (I have no time, lit.: In me there is no of-time).",
         examples: ["У меня нет времени", "Здесь нет студентов", "У него нет машины"],
+        question: "Чего?",
+        qa: { q: "Чего у тебя нет?", a: "У меня нет времени." },
       },
       {
         title: "After numerals: 2-4 singular, 5-20 plural",
         explanation:
           "After 2, 3 and 4 the noun goes in genitive singular (два студента). After 5-20 and larger numerals it goes in genitive plural (пять студентов).",
         examples: ["два студента", "четыре книги", "пять студентов", "десять рублей"],
+        question: "Сколько?",
+        qa: { q: "Сколько студентов в группе?", a: "Пять студентов." },
       },
       {
         title: "Quantity words: много, мало, несколько, сколько",
         explanation:
           "Quantity words (much, few, several, how many) always take genitive: много книг (many books), несколько студентов (several students).",
         examples: ["много книг", "мало времени", "несколько студентов", "сколько денег?"],
+        question: "Сколько?",
+        qa: { q: "Сколько книг ты купил?", a: "Я купил много книг." },
       },
       {
-        title: "Common irregular genitives",
+        title: "Irregular genitive singulars",
         explanation:
-          "Some nouns have an irregular genitive: мать → матери, дочь → дочери, время → времени, деньги → денег, ребёнок → ребёнка, человек → человека.",
-        examples: ["мать → матери", "дочь → дочери", "время → времени", "деньги → денег"],
+          "Some nouns have an irregular genitive singular (not -а/-я/-ы/-и): мать → матери, дочь → дочери, время → времени, имя → имени, путь → пути.",
+        examples: ["мать → матери", "дочь → дочери", "время → времени", "имя → имени"],
       },
       {
         title: "Prepositions taking genitive",
         explanation:
           "The prepositions без (without), для (for), из (from), до (until), после (after), у (at / at the house of), около (near), от (from), недалеко от (not far from) require genitive.",
         examples: ["без сахара", "для друга", "из Москвы", "у брата", "около дома"],
+        question: "Откуда?",
+        qa: { q: "Откуда он приехал?", a: "Он приехал из Москвы." },
       },
       {
         title: "у + genitive expresses possession (to have)",
         explanation:
           "The construction у + genitive is equivalent to 'to have': У брата есть машина (Brother has a car, lit.: At the brother's there is a car).",
         examples: ["У брата есть машина", "У меня есть время", "У них нет детей"],
+        question: "У кого?",
+        qa: { q: "У кого есть машина?", a: "У брата есть машина." },
       },
       {
         title: "Feminine genitive plural: inserting о / е",
         explanation:
           "For the feminine genitive plural you remove the final -а. If a consonant cluster appears, you insert о or е: девушка → девушек, книга → книг, ручка → ручек.",
         examples: ["девушка → девушек", "книга → книг", "ручка → ручек", "задача → задач"],
+      },
+      {
+        title: "Spelling rule: и instead of ы",
+        explanation:
+          "After г, к, х, ж, ч, ш, щ we never write ы; we write и. That is why the genitive singular feminine ends in -и: книга → книги, ручка → ручки (not ручкы), задача → задачи.",
+        examples: ["книга → книги", "ручка → ручки", "задача → задачи"],
+      },
+      {
+        title: "Fleeting vowel (беглая гласная)",
+        explanation:
+          "In the genitive plural, many nouns with -ок/-ек/-ец lose the vowel: кусок → кусков, американец → американцев, отец → отцов, конец → концов, письмо → писем.",
+        examples: ["кусок → кусков", "отец → отцов", "письмо → писем", "американец → американцев"],
       },
     ],
   },
@@ -396,11 +460,21 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
       },
     ],
     exampleSentences: [
-      { ru: "Мама звонит бабушке.", en: "Mom calls grandma.", highlight: ["бабушке"] },
-      { ru: "Студент отвечает преподавателю.", en: "The student answers the teacher.", highlight: ["преподавателю"] },
-      { ru: "Брату двадцать лет.", en: "The brother is twenty years old.", highlight: ["Брату", "лет"] },
-      { ru: "Мы идём к друзьям.", en: "We are going to our friends' place.", highlight: ["к", "друзьям"] },
-      { ru: "Мне нужен словарь.", en: "I need a dictionary. (lit.: To me is necessary…)", highlight: ["Мне"] },
+      { ru: "Мама звонит бабушке.", en: "Mom calls grandma.", highlight: ["бабушке"], tag: { es: "Obj. indirecto", en: "Indirect obj" } },
+      { ru: "Ивану нравится музыка.", en: "Ivan likes music.", highlight: ["Ивану"], tag: { es: "«нравится»", en: "«нравится»" } },
+      { ru: "Мне нужен словарь.", en: "I need a dictionary. (lit.: To me is necessary…)", highlight: ["Мне"], tag: { es: "Predicado", en: "Predicate" } },
+      { ru: "Брату двадцать лет.", en: "The brother is twenty years old.", highlight: ["Брату", "лет"], tag: { es: "Edad", en: "Age" } },
+      { ru: "Мы идём к друзьям.", en: "We are going to our friends' place.", highlight: ["к", "друзьям"], tag: { es: "Dirección «к»", en: "Direction «к»" } },
+      { ru: "Я звоню другу по телефону.", en: "I call my friend on the phone.", highlight: ["по", "телефону"], tag: { es: "«по»", en: "«по»" } },
+      { ru: "Студент отвечает преподавателю.", en: "The student answers the teacher.", highlight: ["преподавателю"], tag: { es: "Verbo", en: "Verb" } },
+      { ru: "Подарок брату.", en: "A gift for the brother.", highlight: ["брату"], tag: { es: "Term. masc", en: "End. masc" } },
+      { ru: "Помощь подруге.", en: "Help for the (female) friend.", highlight: ["подруге"], tag: { es: "Term. fem", en: "End. fem" } },
+      { ru: "Я рад морю.", en: "I am glad of the sea.", highlight: ["морю"], tag: { es: "Term. neutro", en: "End. neuter" } },
+      { ru: "Подарки студентам.", en: "Gifts for the students.", highlight: ["студентам"], tag: { es: "Plural", en: "Plural" } },
+      { ru: "Я знаю его по имени.", en: "I know him by name.", highlight: ["по", "имени"], tag: { es: "Term. -мя", en: "End. -мя" } },
+      { ru: "Я звоню новому другу.", en: "I call a new friend.", highlight: ["новому", "другу"], tag: { es: "Adjetivo", en: "Adjective" } },
+      { ru: "Дай мне книгу.", en: "Give me the book.", highlight: ["мне"], tag: { es: "Pronombre", en: "Pronoun" } },
+      { ru: "Я звоню дочери.", en: "I call my daughter.", highlight: ["дочери"], tag: { es: "Irregular", en: "Irregular" } },
     ],
     adjectiveEndings: [
       { type: "Masc hard (ый/ой)", singular: "-ому", exampleAdj: "новый", exampleNoun: "друг", combined: "новому другу" },
@@ -432,46 +506,64 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
     ],
     specialRules: [
       {
-        title: "Spelling rule: и, у, а after г, к, х, ж, ч, ш, щ",
+        title: "Indirect object: the recipient goes in dative",
         explanation:
-          "After г, к, х, ж, ч, ш, щ you never write ы, ю, я; you write и, у, а instead. That is why the dative of книга is книге (not книгье) and of врач is врачу.",
-        examples: ["книга → книге", "врач → врачу", "карандаш → карандашу"],
-      },
-      {
-        title: "Irregular dative forms",
-        explanation:
-          "Some nouns have an irregular dative: мать → матери, дочь → дочери, отец → отцу. Neuter nouns in -мя form the dative in -ени: имя → имени, время → времени.",
-        examples: ["мать → матери", "дочь → дочери", "отец → отцу", "имя → имени"],
+          "The recipient or beneficiary of the action (to whom / for what it is done) goes in the dative: писать другу (to write to a friend), давать книгу студенту (to give the book to the student), звонить бабушке (to call grandma).",
+        examples: ["писать другу", "давать книгу студенту", "звонить бабушке"],
+        question: "Кому? / Чему?",
+        qa: { q: "Кому ты пишешь письмо?", a: "Я пишу письмо другу." },
       },
       {
         title: "нравиться (to like) requires dative",
         explanation:
           "The verb нравиться (to like) takes the dative of the experiencer. In Russian the grammatical subject is the thing liked: Мне нравится футбол (literally: To me football pleases).",
         examples: ["Мне нравится футбол", "Ей нравится музыка", "Нам нравятся книги"],
-      },
-      {
-        title: "Age with dative",
-        explanation:
-          "To express age you use dative of the subject + how many years: Моему брату 25 лет (My brother is 25, lit.: To my brother 25 years).",
-        examples: ["Моему брату 25 лет", "Мне 20 лет", "Ей 30 лет"],
+        question: "Кому?",
+        qa: { q: "Кому нравится футбол?", a: "Мне нравится футбол." },
       },
       {
         title: "можно / нельзя / нужно / надо take dative",
         explanation:
           "The impersonal words можно (one may), нельзя (one may not), нужно (it is necessary) and надо (it is needed) require dative of the experiencer: Пациенту нельзя есть сладкое.",
         examples: ["Пациенту нельзя есть сладкое", "Мне нужно работать", "Детям можно играть"],
+        question: "Кому?",
+        qa: { q: "Кому нельзя есть сладкое?", a: "Пациенту нельзя есть сладкое." },
       },
       {
-        title: "по: along, distribution and professions",
+        title: "Age with dative",
         explanation:
-          "The preposition по + dative indicates movement along (where) or distribution (to each one). It is also used for professions/nationalities: Кто вы по профессии? and with media: по радио, по телефону.",
-        examples: ["Мы гуляем по парку", "по одному", "Кто вы по профессии?", "по радио"],
+          "To express age you use dative of the subject + how many years: Моему брату 25 лет (My brother is 25, lit.: To my brother 25 years).",
+        examples: ["Моему брату 25 лет", "Мне 20 лет", "Ей 30 лет"],
+        question: "Сколько лет?",
+        qa: { q: "Сколько лет твоему брату?", a: "Моему брату двадцать лет." },
       },
       {
         title: "к: movement toward someone",
         explanation:
           "The preposition к + dative means 'toward / to someone's place': Завтра я иду к врачу (Tomorrow I am going to the doctor). It indicates approaching a person.",
         examples: ["Я иду к врачу", "Мы идём к друзьям", "Он подошёл к окну"],
+        question: "К кому?",
+        qa: { q: "К кому ты идёшь?", a: "Я иду к врачу." },
+      },
+      {
+        title: "по: along, distribution and professions",
+        explanation:
+          "The preposition по + dative indicates movement along (where) or distribution (to each one). It is also used for professions/nationalities: Кто вы по профессии? and with media: по радио, по телефону.",
+        examples: ["Мы гуляем по парку", "по одному", "Кто вы по профессии?", "по радио"],
+        question: "По чему?",
+        qa: { q: "По чему вы гуляете?", a: "Мы гуляем по парку." },
+      },
+      {
+        title: "Irregular dative forms",
+        explanation:
+          "Some nouns have an irregular dative: мать → матери, дочь → дочери, отец → отцу. Neuter nouns in -мя form the dative in -ени: имя → имени, время → времени. In the plural: дети → детям, люди → людям.",
+        examples: ["мать → матери", "дочь → дочери", "отец → отцу", "имя → имени", "дети → детям", "люди → людям"],
+      },
+      {
+        title: "Spelling rule: и, у, а after г, к, х, ж, ч, ш, щ",
+        explanation:
+          "After г, к, х, ж, ч, ш, щ you never write ы, ю, я; you write и, у, а instead. That is why the dative of книга is книге (not книгье) and of врач is врачу.",
+        examples: ["книга → книге", "врач → врачу", "карандаш → карандашу"],
       },
     ],
   },
@@ -548,11 +640,22 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
       },
     ],
     exampleSentences: [
-      { ru: "Она читает газету.", en: "She reads the newspaper.", highlight: ["газету"] },
-      { ru: "Я люблю музыку.", en: "I love music.", highlight: ["музыку"] },
-      { ru: "Студенты слушают преподавателя.", en: "The students listen to the teacher.", highlight: ["преподавателя"] },
-      { ru: "Летом мы едем на море.", en: "In summer we go to the sea.", highlight: ["на", "море"] },
-      { ru: "Он знает русский язык.", en: "He knows Russian.", highlight: ["язык"] },
+      { ru: "Она читает газету.", en: "She reads the newspaper.", highlight: ["газету"], tag: { es: "Obj. directo", en: "Direct obj" } },
+      { ru: "Я люблю музыку.", en: "I love music.", highlight: ["музыку"], tag: { es: "Obj. directo", en: "Direct obj" } },
+      { ru: "Он знает русский язык.", en: "He knows Russian.", highlight: ["язык"], tag: { es: "Obj. directo", en: "Direct obj" } },
+      { ru: "Студенты слушают преподавателя.", en: "The students listen to the teacher.", highlight: ["преподавателя"], tag: { es: "Animado", en: "Animate" } },
+      { ru: "Я иду в школу.", en: "I am going to school.", highlight: ["в", "школу"], tag: { es: "Dirección «в»", en: "Direction «в»" } },
+      { ru: "Летом мы едем на море.", en: "In summer we go to the sea.", highlight: ["на", "море"], tag: { es: "Dirección «на»", en: "Direction «на»" } },
+      { ru: "Студенты идут на выставку.", en: "The students are going to the exhibition.", highlight: ["на", "выставку"], tag: { es: "«на» actividad", en: "«на» activity" } },
+      { ru: "Я работал всю неделю.", en: "I worked all week.", highlight: ["всю", "неделю"], tag: { es: "Duración", en: "Duration" } },
+      { ru: "В понедельник мы идём в кино.", en: "On Monday we go to the cinema.", highlight: ["В", "понедельник"], tag: { es: "Días semana", en: "Days of week" } },
+      { ru: "Меня зовут Анна.", en: "My name is Anna.", highlight: ["Меня", "Анна"], tag: { es: "меня зовут", en: "меня зовут" } },
+      { ru: "Я вижу нового друга.", en: "I see a new friend.", highlight: ["нового", "друга"], tag: { es: "Term. masc anim", en: "End. masc anim" } },
+      { ru: "Я вижу новый дом.", en: "I see a new house.", highlight: ["новый", "дом"], tag: { es: "Term. masc inanim", en: "End. masc inanim" } },
+      { ru: "Я покупаю новую книгу.", en: "I buy a new book.", highlight: ["новую", "книгу"], tag: { es: "Term. fem", en: "End. fem" } },
+      { ru: "Я вижу новое окно.", en: "I see a new window.", highlight: ["новое", "окно"], tag: { es: "Term. neutro", en: "End. neuter" } },
+      { ru: "Я знаю этих студентов.", en: "I know these students.", highlight: ["этих", "студентов"], tag: { es: "Plural anim", en: "Plural anim" } },
+      { ru: "Я знаю его.", en: "I know him.", highlight: ["его"], tag: { es: "Pronombre", en: "Pronoun" } },
     ],
     adjectiveEndings: [
       { type: "Masc hard animate (ый/ой)", singular: "-ого", exampleAdj: "новый", exampleNoun: "друг", combined: "нового друга" },
@@ -584,6 +687,38 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
     ],
     specialRules: [
       {
+        title: "Direct object: the direct object goes in accusative",
+        explanation:
+          "The direct object of a transitive verb (what is done or to whom) goes in the accusative: читать книгу (to read a book), любить музыку (to love music), знать русский язык (to know Russian).",
+        examples: ["читать книгу", "любить музыку", "знать русский язык"],
+        question: "Кого? / Что?",
+        qa: { q: "Что ты читаешь?", a: "Я читаю книгу." },
+      },
+      {
+        title: "Direction: «в» / «на» + accusative",
+        explanation:
+          "With the prepositions «в» (to / into) and «на» (to / onto) the accusative indicates the place one goes to: в школу (to school), на концерт (to a concert), на выставку (to an exhibition).",
+        examples: ["в школу", "на концерт", "на выставку", "на почту"],
+        question: "Куда?",
+        qa: { q: "Куда ты идёшь?", a: "Я иду в школу." },
+      },
+      {
+        title: "меня зовут (my name is) uses accusative",
+        explanation:
+          "The construction меня зовут (my name is) uses accusative because меня is the direct object of the verb звать (to call): Меня зовут Анна = literally: They call me Anna.",
+        examples: ["Меня зовут Анна", "Как тебя зовут?", "Его зовут Иван"],
+        question: "Кого?",
+        qa: { q: "Кого зовут Анна?", a: "Меня зовут Анна." },
+      },
+      {
+        title: "Days of the week in accusative",
+        explanation:
+          "Days of the week are used in accusative with the preposition в / во: в понедельник (on Monday), во вторник (on Tuesday), в среду (on Wednesday), в четверг (on Thursday), в пятницу (on Friday), в субботу (on Saturday), в воскресенье (on Sunday).",
+        examples: ["в понедельник", "во вторник", "в среду", "в пятницу", "в воскресенье"],
+        question: "Когда?",
+        qa: { q: "Когда мы идём в кино?", a: "В субботу." },
+      },
+      {
         title: "Animate vs inanimate in masculine",
         explanation:
           "Animate masculine nouns (people and animals) and their adjectives take the genitive form in accusative. Inanimate masculines stay in nominative: Я вижу нового друга (friend, animate) vs Я вижу новый дом (house, inanimate).",
@@ -612,18 +747,6 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
         explanation:
           "The third-person pronouns его, её, их become него, неё, них after a preposition: на него (toward him), у неё (at her place), с ними (with them).",
         examples: ["на него", "у неё", "с ними", "к ним"],
-      },
-      {
-        title: "меня зовут (my name is) uses accusative",
-        explanation:
-          "The construction меня зовут (my name is) uses accusative because меня is the direct object of the verb звать (to call): Меня зовут Анна = literally: They call me Anna.",
-        examples: ["Меня зовут Анна", "Как тебя зовут?", "Его зовут Иван"],
-      },
-      {
-        title: "Days of the week in accusative",
-        explanation:
-          "Days of the week are used in accusative with the preposition в / во: в понедельник (on Monday), во вторник (on Tuesday), в среду (on Wednesday), в четверг (on Thursday), в пятницу (on Friday), в субботу (on Saturday), в воскресенье (on Sunday).",
-        examples: ["в понедельник", "во вторник", "в среду", "в пятницу", "в воскресенье"],
       },
     ],
   },
@@ -700,11 +823,22 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
       },
     ],
     exampleSentences: [
-      { ru: "Я ем суп ложкой.", en: "I eat soup with a spoon.", highlight: ["ложкой"] },
-      { ru: "Антон разговаривает с учителем.", en: "Anton talks with the teacher.", highlight: ["с", "учителем"] },
-      { ru: "Дети идут в школу с мамой.", en: "The children go to school with mom.", highlight: ["с", "мамой"] },
-      { ru: "Мой дедушка был инженером.", en: "My grandpa was an engineer.", highlight: ["инженером"] },
-      { ru: "Самолёт летит над городом.", en: "The plane flies over the city.", highlight: ["над", "городом"] },
+      { ru: "Я ем суп ложкой.", en: "I eat soup with a spoon.", highlight: ["ложкой"], tag: { es: "Instrumento", en: "Instrument" } },
+      { ru: "Я пишу ручкой.", en: "I write with a pen.", highlight: ["ручкой"], tag: { es: "Instrumento", en: "Instrument" } },
+      { ru: "Антон разговаривает с учителем.", en: "Anton talks with the teacher.", highlight: ["с", "учителем"], tag: { es: "Compañía «с»", en: "Company «с»" } },
+      { ru: "Дети идут в школу с мамой.", en: "The children go to school with mom.", highlight: ["с", "мамой"], tag: { es: "Compañía «с»", en: "Company «с»" } },
+      { ru: "Мой дедушка был инженером.", en: "My grandpa was an engineer.", highlight: ["инженером"], tag: { es: "Predicado", en: "Predicate" } },
+      { ru: "Мама работает врачом.", en: "Mom works as a doctor.", highlight: ["врачом"], tag: { es: "Profesión", en: "Profession" } },
+      { ru: "Самолёт летит над городом.", en: "The plane flies over the city.", highlight: ["над", "городом"], tag: { es: "Preposición", en: "Preposition" } },
+      { ru: "Книга лежит под столом.", en: "The book lies under the table.", highlight: ["под", "столом"], tag: { es: "Preposición", en: "Preposition" } },
+      { ru: "Я люблю гулять летом.", en: "I like to walk in summer.", highlight: ["летом"], tag: { es: "Estaciones", en: "Seasons" } },
+      { ru: "Я пишу новым карандашом.", en: "I write with a new pencil.", highlight: ["новым", "карандашом"], tag: { es: "Term. masc", en: "End. masc" } },
+      { ru: "Антон разговаривает с новой подругой.", en: "Anton talks with a new (female) friend.", highlight: ["новой", "подругой"], tag: { es: "Term. fem", en: "End. fem" } },
+      { ru: "Я любуюсь синим морем.", en: "I admire the blue sea.", highlight: ["синим", "морем"], tag: { es: "Term. neutro", en: "End. neuter" } },
+      { ru: "Я разговариваю с новыми студентами.", en: "I talk with new students.", highlight: ["новыми", "студентами"], tag: { es: "Plural", en: "Plural" } },
+      { ru: "Мать гуляет с детьми.", en: "The mother walks with the children.", highlight: ["детьми"], tag: { es: "Irregular", en: "Irregular" } },
+      { ru: "Я ужинаю с тобой.", en: "I have dinner with you.", highlight: ["с", "тобой"], tag: { es: "Pronombre", en: "Pronoun" } },
+      { ru: "Я ем с тётей.", en: "I eat with my aunt.", highlight: ["тётей"], tag: { es: "Regla е", en: "Rule е" } },
     ],
     adjectiveEndings: [
       { type: "Masc hard (ый/ой)", singular: "-ым", exampleAdj: "новый", exampleNoun: "друг", combined: "новым другом" },
@@ -736,6 +870,60 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
     ],
     specialRules: [
       {
+        title: "Instrument or means: the instrument goes in instrumental",
+        explanation:
+          "The instrument or means with which the action is performed goes in the instrumental, with no preposition: писать ручкой (to write with a pen), есть суп ложкой (to eat soup with a spoon), резать ножом (to cut with a knife).",
+        examples: ["писать ручкой", "есть суп ложкой", "резать ножом"],
+        question: "Чем?",
+        qa: { q: "Чем ты пишешь?", a: "Я пишу ручкой." },
+      },
+      {
+        title: "с (with) for company, no preposition for instrument",
+        explanation:
+          "The preposition с is used for company (with whom), not for instruments: Я ем суп ложкой (instrument, no preposition) vs Я иду с другом (company, with preposition).",
+        examples: ["ложкой (instrument)", "с другом (company)", "ручкой (instrument)", "с мамой (company)"],
+        question: "С кем? / Чем?",
+        qa: { q: "С кем ты ужинаешь?", a: "Я ужинаю с другом." },
+      },
+      {
+        title: "Verbs that take instrumental",
+        explanation:
+          "Verbs such as быть (to be, in past/future), стать (to become), работать (to work as), заниматься (to be engaged in), интересоваться (to be interested in), гордиться (to be proud of), пользоваться (to use) require the predicate in instrumental.",
+        examples: ["был студентом", "работает врачом", "интересуется музыкой", "гордится сыном"],
+        question: "Кем? / Чем?",
+        qa: { q: "Кем работает твоя мама?", a: "Моя мама работает врачом." },
+      },
+      {
+        title: "«С кем?» — pronouns with «с / со» (Sputnik, Lesson 21)",
+        explanation:
+          "With the preposition «с» (with) personal pronouns take the instrumental form. Before «мной» the preposition is reinforced to «со» for euphony: со мной (not *с мной). Full paradigm marked in the book with «Запомните!»: я → со мной, ты → с тобой, он → с ним, она → с ней, мы → с нами, вы → с вами, они → с ними. The question is «С кем?» (with whom?).",
+        examples: ["со мной (with me)", "с тобой (with you)", "с ним (with him)", "с ней (with her)", "с нами (with us)", "с вами (with you pl.)", "с ними (with them)"],
+        question: "С кем?",
+        qa: { q: "С кем ты разговариваешь?", a: "Я разговариваю с учителем." },
+      },
+      {
+        title: "Seasons of the year in instrumental",
+        explanation:
+          "Seasons are used in instrumental to indicate when: зимой (in winter), весной (in spring), летом (in summer), осенью (in autumn).",
+        examples: ["зимой", "весной", "летом", "осенью"],
+        question: "Когда?",
+        qa: { q: "Когда ты любишь гулять?", a: "Я люблю гулять летом." },
+      },
+      {
+        title: "Prepositions taking instrumental",
+        explanation:
+          "The prepositions под (under), над (above), перед (before / in front of), за (behind), рядом с (next to), между (between) require instrumental.",
+        examples: ["под столом", "над городом", "перед домом", "за углом", "рядом с мамой", "между ними"],
+        question: "Где?",
+        qa: { q: "Где летит самолёт?", a: "Самолёт летит над городом." },
+      },
+      {
+        title: "Irregular instrumental forms",
+        explanation:
+          "Some nouns have an irregular instrumental: мать → матерью, дочь → дочерью, отец → отцом, ребёнок → ребёнком. The plurals: дети → детьми, люди → людьми, дочери → дочерьми.",
+        examples: ["мать → матерью", "дочь → дочерью", "отец → отцом", "дети → детьми"],
+      },
+      {
         title: "Spelling rule: и, у, а after г, к, х, ж, ч, ш, щ",
         explanation:
           "After г, к, х, ж, ч, ш, щ you never write ы, ю, я; you write и, у, а instead. That is why the instrumental of книга is книгой (not книгёй) and of карандаш is карандашом.",
@@ -746,36 +934,6 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
         explanation:
           "After ж, ч, ш, щ, ц you never write an unstressed о; you write е: с курицей (not с курицой), с тётей (not с тётой). If the о is stressed, it is kept: врачом, свечой.",
         examples: ["с курицей", "с тётей", "перед отцом", "врачом (stressed)"],
-      },
-      {
-        title: "Irregular instrumental forms",
-        explanation:
-          "Some nouns have an irregular instrumental: мать → матерью, дочь → дочерью, отец → отцом, ребёнок → ребёнком. The plurals: дети → детьми, люди → людьми, дочери → дочерьми.",
-        examples: ["мать → матерью", "дочь → дочерью", "отец → отцом", "дети → детьми"],
-      },
-      {
-        title: "Verbs that take instrumental",
-        explanation:
-          "Verbs such as быть (to be, in past/future), стать (to become), работать (to work as), заниматься (to be engaged in), интересоваться (to be interested in), гордиться (to be proud of), пользоваться (to use) require the predicate in instrumental.",
-        examples: ["был студентом", "работает врачом", "интересуется музыкой", "гордится сыном"],
-      },
-      {
-        title: "с (with) for company, no preposition for instrument",
-        explanation:
-          "The preposition с is used for company (with whom), not for instruments: Я ем суп ложкой (instrument, no preposition) vs Я иду с другом (company, with preposition).",
-        examples: ["ложкой (instrument)", "с другом (company)", "ручкой (instrument)", "с мамой (company)"],
-      },
-      {
-        title: "Seasons of the year in instrumental",
-        explanation:
-          "Seasons are used in instrumental to indicate when: зимой (in winter), весной (in spring), летом (in summer), осенью (in autumn).",
-        examples: ["зимой", "весной", "летом", "осенью"],
-      },
-      {
-        title: "Prepositions taking instrumental",
-        explanation:
-          "The prepositions под (under), над (above), перед (before / in front of), за (behind), рядом с (next to), между (between) require instrumental.",
-        examples: ["под столом", "над городом", "перед домом", "за углом", "рядом с мамой", "между ними"],
       },
     ],
   },
@@ -852,11 +1010,22 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
       },
     ],
     exampleSentences: [
-      { ru: "Я живу в Москве.", en: "I live in Moscow.", highlight: ["в", "Москве"] },
-      { ru: "Студенты сидят в аудитории.", en: "The students are sitting in the classroom.", highlight: ["в", "аудитории"] },
-      { ru: "Она думает о лете.", en: "She thinks about summer.", highlight: ["о", "лете"] },
-      { ru: "Книга на полке.", en: "The book is on the shelf.", highlight: ["на", "полке"] },
-      { ru: "Мы едем на поезде.", en: "We travel by train.", highlight: ["на", "поезде"] },
+      { ru: "Я живу в Москве.", en: "I live in Moscow.", highlight: ["в", "Москве"], tag: { es: "Lugar «в»", en: "Location «в»" } },
+      { ru: "Книга на полке.", en: "The book is on the shelf.", highlight: ["на", "полке"], tag: { es: "Lugar «на»", en: "Location «на»" } },
+      { ru: "Она думает о лете.", en: "She thinks about summer.", highlight: ["о", "лете"], tag: { es: "Tema «о»", en: "Topic «о»" } },
+      { ru: "Мы говорим о фильме.", en: "We are talking about the movie.", highlight: ["о", "фильме"], tag: { es: "Tema «о»", en: "Topic «о»" } },
+      { ru: "Мы думаем об отце.", en: "We think about the father.", highlight: ["об", "отце"], tag: { es: "Tema «об»", en: "Topic «об»" } },
+      { ru: "Он думает обо мне.", en: "He thinks about me.", highlight: ["обо", "мне"], tag: { es: "Tema «обо»", en: "Topic «обо»" } },
+      { ru: "Мы едем на автобусе.", en: "We travel by bus.", highlight: ["на", "автобусе"], tag: { es: "Transporte", en: "Transport" } },
+      { ru: "Она играет на пианино.", en: "She plays the piano.", highlight: ["на", "пианино"], tag: { es: "Instrumento", en: "Instrument" } },
+      { ru: "Я гуляю в лесу.", en: "I walk in the forest.", highlight: ["в", "лесу"], tag: { es: "Doble -у", en: "Double -у" } },
+      { ru: "Мы говорим о лесе.", en: "We talk about the forest.", highlight: ["о", "лесе"], tag: { es: "Doble -е", en: "Double -е" } },
+      { ru: "Я думаю о новом друге.", en: "I think about a new friend.", highlight: ["о", "новом", "друге"], tag: { es: "Term. masc", en: "End. masc" } },
+      { ru: "Я думаю о новой книге.", en: "I think about a new book.", highlight: ["о", "новой", "книге"], tag: { es: "Term. fem", en: "End. fem" } },
+      { ru: "Цветы в новом окне.", en: "Flowers in a new window.", highlight: ["в", "новом", "окне"], tag: { es: "Term. neutro", en: "End. neuter" } },
+      { ru: "Мы говорим о старых книгах.", en: "We talk about old books.", highlight: ["о", "старых", "книгах"], tag: { es: "Plural", en: "Plural" } },
+      { ru: "Я думаю о времени.", en: "I think about time.", highlight: ["о", "времени"], tag: { es: "Term. -мя", en: "End. -мя" } },
+      { ru: "Они говорят о нём.", en: "They talk about him.", highlight: ["о", "нём"], tag: { es: "Pronombre", en: "Pronoun" } },
     ],
     adjectiveEndings: [
       { type: "Masc hard (ый/ой)", singular: "-ом", exampleAdj: "новый", exampleNoun: "дом", combined: "в новом доме" },
@@ -888,6 +1057,56 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
     ],
     specialRules: [
       {
+        title: "Location: «в» / «на» + prepositional",
+        explanation:
+          "To indicate where something happens you use «в» (in) or «на» (in / on) + prepositional: в Москве (in Moscow), на уроке (in class), на столе (on the table), в магазине (in the store).",
+        examples: ["в Москве", "на уроке", "на столе", "в магазине"],
+        question: "Где?",
+        qa: { q: "Где ты живёшь?", a: "Я живу в Москве." },
+      },
+      {
+        title: "Topic: «о» / «об» + prepositional",
+        explanation:
+          "To indicate the topic being talked about, thought of or written you use «о» / «об» + prepositional: о фильме (about the movie), об отце (about the father), о музыке (about music).",
+        examples: ["о фильме", "об отце", "о музыке", "обо мне"],
+        question: "О ком? / О чём?",
+        qa: { q: "О чём вы говорите?", a: "Мы говорим о фильме." },
+      },
+      {
+        title: "Transport and instrument: «на» + prepositional",
+        explanation:
+          "To indicate the means of transport one travels by or the instrument one plays you use «на» + prepositional: на автобусе (by bus), на поезде (by train), играть на пианино (to play the piano).",
+        examples: ["на автобусе", "на поезде", "играть на пианино", "на гитаре"],
+        question: "На чём?",
+        qa: { q: "На чём вы едете?", a: "Мы едем на автобусе." },
+      },
+      {
+        title: "Double masculine prepositional: -е (topic) / -у (place)",
+        explanation:
+          "Some masculine nouns have two prepositional forms: the regular (-е) for the topic (о чём?) and the irregular (-у) for the place (где?): лес → в лесу (where?) but о лесе (about what?).",
+        examples: ["лес → в лесу / о лесе", "сад → в саду / о саде", "мост → на мосту / о мосте", "пол → на полу / о поле", "шкаф → в шкафу / о шкафе", "берег → на берегу / о береге", "порт → в порту / о порте", "год → в году / о годе", "снег → в снегу / о снеге", "угол → в углу / об угле"],
+        question: "Где? / О чём?",
+        qa: { q: "Где ты гуляешь?", a: "Я гуляю в лесу." },
+      },
+      {
+        title: "Irregular plurals in prepositional",
+        explanation:
+          "Some plurals have an irregular prepositional form: друзья → друзьях, братья → братьях, сыновья → сыновьях, дети → детях, люди → людях, дочери → дочерях, матери → матерях.",
+        examples: ["друзья → друзьях", "братья → братьях", "дети → детях", "люди → людях"],
+      },
+      {
+        title: "Prepositional plural from the SINGULAR nominative",
+        explanation:
+          "The prepositional plural of nouns is formed from the nominative SINGULAR, not the plural: книга → о книгах (not from книг), стол → о столах, окно → об окнах.",
+        examples: ["книга → о книгах", "стол → о столах", "окно → об окнах"],
+      },
+      {
+        title: "о changes to об (vowel) and to обо (before мне)",
+        explanation:
+          "The preposition о changes to об before a vowel: об экономике (about the economy), об отце (about the father). And it changes to обо before the pronoun мне: обо мне (about me).",
+        examples: ["об экономике", "об отце", "об артисте", "обо мне"],
+      },
+      {
         title: "Spelling rule: и, у, а after г, к, х, ж, ч, ш, щ",
         explanation:
           "After г, к, х, ж, ч, ш, щ you never write ы, ю, я; you write и, у, а instead. That is why the prepositional of книга is книге (not книгье) and of карандаш is карандаше.",
@@ -898,30 +1117,6 @@ export const CASES_EN: Record<CaseId, CaseEn> = {
         explanation:
           "After ж, ч, ш, щ, ц you never write an unstressed о; you write е: о товарище (not о товарищо), на площади (not на площады).",
         examples: ["о товарище", "на площади", "в роще"],
-      },
-      {
-        title: "Prepositional plural from the SINGULAR nominative",
-        explanation:
-          "The prepositional plural of nouns is formed from the nominative SINGULAR, not the plural: книга → о книгах (not from книг), стол → о столах, окно → об окнах.",
-        examples: ["книга → о книгах", "стол → о столах", "окно → об окнах"],
-      },
-      {
-        title: "Double masculine prepositional: -е (topic) / -у (place)",
-        explanation:
-          "Some masculine nouns have two prepositional forms: the regular (-е) for the topic (о чём?) and the irregular (-у) for the place (где?): лес → в лесу (where?) but о лесе (about what?).",
-        examples: ["лес → в лесу / о лесе", "сад → в саду / о саде", "мост → на мосту / о мосте", "пол → на полу / о поле", "шкаф → в шкафу / о шкафе", "берег → на берегу / о береге", "порт → в порту / о порте", "год → в году / о годе", "снег → в снегу / о снеге", "угол → в углу / об угле"],
-      },
-      {
-        title: "Irregular plurals in prepositional",
-        explanation:
-          "Some plurals have an irregular prepositional form: друзья → друзьях, братья → братьях, сыновья → сыновьях, дети → детях, люди → людях, дочери → дочерях, матери → матерях.",
-        examples: ["друзья → друзьях", "братья → братьях", "дети → детях", "люди → людях"],
-      },
-      {
-        title: "о changes to об (vowel) and to обо (before мне)",
-        explanation:
-          "The preposition о changes to об before a vowel: об экономике (about the economy), об отце (about the father). And it changes to обо before the pronoun мне: обо мне (about me).",
-        examples: ["об экономике", "об отце", "об артисте", "обо мне"],
       },
     ],
   },
@@ -2188,13 +2383,15 @@ export function pickCase(caso: CaseTheory, lang: Lang) {
         explanation: u.explanationEs,
         example: { ru: u.example.ru, lang: u.example.es, highlight: u.example.highlight },
       })),
-      exampleSentences: caso.exampleSentences.map((s) => ({ ru: s.ru, lang: s.es, highlight: s.highlight })),
+      exampleSentences: caso.exampleSentences.map((s) => ({ ru: s.ru, lang: s.es, highlight: s.highlight, tag: s.tag })),
       adjectiveEndings: caso.adjectiveEndings,
       pronounTable: caso.pronounTable,
       specialRules: caso.specialRules?.map((r) => ({
         title: r.titleEs,
         explanation: r.explanationEs,
         examples: r.examples,
+        question: r.question,
+        qa: r.qa,
       })),
       demonstrative: caso.demonstrative,
     };
@@ -2209,13 +2406,15 @@ export function pickCase(caso: CaseTheory, lang: Lang) {
       explanation: u.explanation,
       example: { ru: u.example.ru, lang: u.example.en, highlight: u.example.highlight },
     })),
-    exampleSentences: en.exampleSentences.map((s) => ({ ru: s.ru, lang: s.en, highlight: s.highlight })),
+    exampleSentences: en.exampleSentences.map((s) => ({ ru: s.ru, lang: s.en, highlight: s.highlight, tag: s.tag })),
     adjectiveEndings: en.adjectiveEndings ?? caso.adjectiveEndings,
     pronounTable: en.pronounTable ?? caso.pronounTable,
     specialRules: en.specialRules ?? caso.specialRules?.map((r) => ({
       title: r.titleEs,
       explanation: r.explanationEs,
       examples: r.examples,
+      question: r.question,
+      qa: r.qa,
     })),
     demonstrative: caso.demonstrative,
   };

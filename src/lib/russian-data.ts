@@ -35,7 +35,7 @@ export interface CaseTheory {
   }[];
   triggerVerbs: { infinitive: string; translation: string }[];
   triggerPrepositions?: string[];
-  exampleSentences: { ru: string; es: string; highlight: string[] }[];
+  exampleSentences: { ru: string; es: string; highlight: string[]; tag?: { es: string; en: string } }[];
 
   // Tabla de terminaciones de adjetivos en este caso
   adjectiveEndings?: {
@@ -59,6 +59,8 @@ export interface CaseTheory {
     titleEs: string; // título de la regla en español
     explanationEs: string; // explicación detallada
     examples: string[]; // palabras o frases de ejemplo
+    question?: string; // pregunta del caso a la que responde (p. ej. "Чей?")
+    qa?: { q: string; a: string }; // mini ejemplo pregunta → respuesta
   }[];
 
   // Pronombre demostrativo este en este caso
@@ -119,19 +121,33 @@ export const CASES: CaseTheory[] = [
       { gender: "Masculino (consonante)", singular: "-∅", plural: "-ы / -и", exampleWord: "стол", exampleSingular: "стол", examplePlural: "столы" },
       { gender: "Masculino (-й)", singular: "-й", plural: "-и", exampleWord: "музей", exampleSingular: "музей", examplePlural: "музеи" },
       { gender: "Masculino (-ь)", singular: "-ь", plural: "-и", exampleWord: "словарь", exampleSingular: "словарь", examplePlural: "словари" },
+      { gender: "Masculino (pl. -а/-я)", singular: "-∅", plural: "-а / -я", exampleWord: "город", exampleSingular: "город", examplePlural: "города" },
       { gender: "Femenino (-а)", singular: "-а", plural: "-ы / -и", exampleWord: "книга", exampleSingular: "книга", examplePlural: "книги" },
       { gender: "Femenino (-я)", singular: "-я", plural: "-и", exampleWord: "неделя", exampleSingular: "неделя", examplePlural: "недели" },
       { gender: "Femenino (-ь)", singular: "-ь", plural: "-и", exampleWord: "тетрадь", exampleSingular: "тетрадь", examplePlural: "тетради" },
       { gender: "Neutro (-о)", singular: "-о", plural: "-а", exampleWord: "окно", exampleSingular: "окно", examplePlural: "окна" },
       { gender: "Neutro (-е)", singular: "-е", plural: "-я", exampleWord: "море", exampleSingular: "море", examplePlural: "моря" },
+      { gender: "Neutro (-мя)", singular: "-мя", plural: "-ена", exampleWord: "имя", exampleSingular: "имя", examplePlural: "имена" },
     ],
     triggerVerbs: [
       { infinitive: "быть (ser)", translation: "ser / estar" },
+      { infinitive: "звать (llamar)", translation: "llamarse: меня зовут Анна" },
     ],
     exampleSentences: [
-      { ru: "Мой брат работает в банке.", es: "Mi hermano trabaja en un banco.", highlight: ["брат"] },
-      { ru: "Это новая книга.", es: "Este es un libro nuevo.", highlight: ["Это", "книга"] },
-      { ru: "Преподаватель объясняет правило.", es: "El profesor explica la regla.", highlight: ["Преподаватель"] },
+      { ru: "Студент читает книгу.", es: "El estudiante lee el libro.", highlight: ["Студент"], tag: { es: "Sujeto", en: "Subject" } },
+      { ru: "Москва — столица России.", es: "Moscú es la capital de Rusia.", highlight: ["Москва", "столица"], tag: { es: "Predicado", en: "Predicate" } },
+      { ru: "Это новый дом.", es: "Esta es una casa nueva.", highlight: ["Это", "дом"], tag: { es: "«Esto»", en: "«This»" } },
+      { ru: "Новый дом стоит на улице.", es: "La casa nueva está en la calle.", highlight: ["дом"], tag: { es: "Term. masc", en: "End. masc" } },
+      { ru: "Красивая книга лежит на столе.", es: "Un libro bonito está sobre la mesa.", highlight: ["книга"], tag: { es: "Term. fem", en: "End. fem" } },
+      { ru: "Высокое окно выходит в сад.", es: "Una ventana alta da al jardín.", highlight: ["окно"], tag: { es: "Term. neutro", en: "End. neuter" } },
+      { ru: "Большие города растут быстро.", es: "Las grandes ciudades crecen rápido.", highlight: ["города"], tag: { es: "Pl. -а/-я", en: "Pl. -а/-я" } },
+      { ru: "Имя автора известно всем.", es: "El nombre del autor es conocido por todos.", highlight: ["Имя"], tag: { es: "Term. -мя", en: "End. -мя" } },
+      { ru: "Русский студент любит музыку.", es: "Un estudiante ruso ama la música.", highlight: ["Русский"], tag: { es: "Adj. gutural", en: "Adj. guttural" } },
+      { ru: "Мои друзья живут в Москве.", es: "Mis amigos viven en Moscú.", highlight: ["Мои", "друзья"], tag: { es: "Posesivo", en: "Possessive" } },
+      { ru: "Этот преподаватель объясняет хорошо.", es: "Este profesor explica bien.", highlight: ["Этот", "преподаватель"], tag: { es: "Demostrativo", en: "Demonstrative" } },
+      { ru: "Меня зовут Анна, я студентка.", es: "Me llamo Anna, soy estudiante.", highlight: ["Анна", "я"], tag: { es: "Verbo", en: "Verb" } },
+      { ru: "Врачи работают в больнице.", es: "Médicos trabajan en un hospital.", highlight: ["Врачи"], tag: { es: "Regla ы→и", en: "Rule ы→и" } },
+      { ru: "Дети играют в парке.", es: "Los niños juegan en el parque.", highlight: ["Дети"], tag: { es: "Irregular", en: "Irregular" } },
     ],
     adjectiveEndings: [
       { type: "Masc duro (ый/ой)", singular: "-ый / -ой", exampleAdj: "новый", exampleNoun: "дом", combined: "новый дом" },
@@ -152,17 +168,32 @@ export const CASES: CaseTheory[] = [
       { type: "Personal", pronoun: "мы", form: "мы", translation: "nosotros" },
       { type: "Personal", pronoun: "вы", form: "вы", translation: "ustedes / vosotros" },
       { type: "Personal", pronoun: "они", form: "они", translation: "ellos" },
-      { type: "Posesivo", pronoun: "мой / моя", form: "мой / моя", translation: "mi" },
-      { type: "Posesivo", pronoun: "твой / твоя", form: "твой / твоя", translation: "tu" },
+      { type: "Posesivo", pronoun: "мой / моя / моё / мои", form: "мой / моя / моё / мои", translation: "mi" },
+      { type: "Posesivo", pronoun: "твой / твоя / твоё / твои", form: "твой / твоя / твоё / твои", translation: "tu" },
       { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de él)" },
       { type: "Posesivo", pronoun: "её", form: "её", translation: "su (de ella)" },
-      { type: "Posesivo", pronoun: "его", form: "его", translation: "su (de ello)" },
-      { type: "Posesivo", pronoun: "наш / наша", form: "наш / наша", translation: "nuestro / nuestra" },
-      { type: "Posesivo", pronoun: "ваш / ваша", form: "ваш / ваша", translation: "vuestro / su (formal)" },
+      { type: "Posesivo", pronoun: "наш / наша / наше / наши", form: "наш / наша / наше / наши", translation: "nuestro / nuestra" },
+      { type: "Posesivo", pronoun: "ваш / ваша / ваше / ваши", form: "ваш / ваша / ваше / ваши", translation: "vuestro / su (formal)" },
       { type: "Posesivo", pronoun: "их", form: "их", translation: "su (de ellos)" },
     ],
     demonstrative: { masculine: "этот", feminine: "эта", neuter: "это", plural: "эти" },
     specialRules: [
+      {
+        titleEs: "Sujeto: el agente va en nominativo",
+        explanationEs:
+          "El sujeto —quien o qué realiza la acción o de quien/qué se habla— va siempre en nominativo. Es la forma básica del diccionario: Студент читает (El estudiante lee).",
+        examples: ["Студент читает", "Книга лежит на столе", "Дети играют в парке"],
+        question: "Кто? / Что?",
+        qa: { q: "Кто читает книгу?", a: "Студент читает книгу." },
+      },
+      {
+        titleEs: "Predicado con «быть»: ambos nominativos",
+        explanationEs:
+          "Con el verbo «ser» (быть), omitido en presente, el predicado nominal va en nominativo (no en instrumental): Он студент (Él es estudiante), Москва — столица (Moscú es la capital).",
+        examples: ["Он студент", "Моя мама — врач", "Москва — столица России"],
+        question: "Кто? / Что?",
+        qa: { q: "Кто он по профессии?", a: "Он инженер." },
+      },
       {
         titleEs: "La única terminación común a varios géneros es ь",
         explanationEs:
@@ -253,23 +284,23 @@ export const CASES: CaseTheory[] = [
         },
       },
       {
-        titleEs: "Regla ortográfica: и en vez de ы",
+        titleEs: "Comparativos (más / menos que)",
         explanationEs:
-          "Tras las consonantes г, к, х, ж, ч, ш, щ nunca se escribe ы; se escribe и. Por eso el genitivo singular femenino de «книга», «ручка», «задача» acaba en -и (no en -ы).",
+          "Tras comparativos (больше, меньше, старше, выше) el segundo término puede ir en genitivo: Он старше меня (Él es mayor que yo, lit.: mayor de mí).",
         example: {
-          ru: "У меня нет ручки.",
-          es: "No tengo bolígrafo. (no: ручкы)",
-          highlight: ["ручки"],
+          ru: "Он старше меня.",
+          es: "Él es mayor que yo.",
+          highlight: ["старше", "меня"],
         },
       },
       {
-        titleEs: "Plurales irregulares y formas especiales",
+        titleEs: "Partitivo (una parte o porción de)",
         explanationEs:
-          "Algunos sustantivos tienen un plural irregular en genitivo: друг → друзей, брат → братьев, сын → сыновей, стул → стульев. Los sustantivos en -мя (имя, время) hacen genitivo en -ени: имя → имени, время → времени. мать → матери, дочь → дочери.",
+          "Para indicar una porción o medida (un vaso de, un trozo de, un kilo de) el segundo sustantivo va en genitivo. Algunos masculinos tienen además una forma partitiva en -у: стакан чаю (junto a чай).",
         example: {
-          ru: "У него много друзей.",
-          es: "Él tiene muchos amigos. (друг → друзей)",
-          highlight: ["друзей"],
+          ru: "Дайте, пожалуйста, стакан воды.",
+          es: "Deme un vaso de agua, por favor.",
+          highlight: ["стакан", "воды"],
         },
       },
     ],
@@ -277,25 +308,44 @@ export const CASES: CaseTheory[] = [
       { gender: "Masculino (consonante)", singular: "-а", plural: "-ов", exampleWord: "студент", exampleSingular: "студента", examplePlural: "студентов" },
       { gender: "Masculino (-й)", singular: "-я", plural: "-ев", exampleWord: "музей", exampleSingular: "музея", examplePlural: "музеев" },
       { gender: "Masculino (-ь)", singular: "-я", plural: "-ей", exampleWord: "словарь", exampleSingular: "словаря", examplePlural: "словарей" },
+      { gender: "Masculino (ж, ш, щ, ч, ц)", singular: "-а", plural: "-ей", exampleWord: "врач", exampleSingular: "врача", examplePlural: "врачей" },
       { gender: "Femenino (-а)", singular: "-ы", plural: "-∅", exampleWord: "книга", exampleSingular: "книги", examplePlural: "книг" },
       { gender: "Femenino (-я)", singular: "-и", plural: "-ь", exampleWord: "неделя", exampleSingular: "недели", examplePlural: "недель" },
       { gender: "Femenino (-ь)", singular: "-и", plural: "-ей", exampleWord: "тетрадь", exampleSingular: "тетради", examplePlural: "тетрадей" },
       { gender: "Neutro (-о)", singular: "-а", plural: "-∅", exampleWord: "окно", exampleSingular: "окна", examplePlural: "окон" },
       { gender: "Neutro (-е)", singular: "-я", plural: "-ей", exampleWord: "море", exampleSingular: "моря", examplePlural: "морей" },
+      { gender: "Neutro (-мя)", singular: "-ени", plural: "-ён", exampleWord: "имя", exampleSingular: "имени", examplePlural: "имён" },
     ],
     triggerVerbs: [
       { infinitive: "нет / не быть", translation: "no haber / no ser" },
-      { infinitive: "боиться", translation: "temer (a algo/alguien)" },
+      { infinitive: "бояться", translation: "temer (a algo/alguien)" },
       { infinitive: "хотеть (con objeto)", translation: "querer (algo)" },
-      { infinitive: "слушать (con genitivo poético)", translation: "escuchar" },
+      { infinitive: "просить", translation: "pedir (algo)" },
+      { infinitive: "искать", translation: "buscar (algo)" },
+      { infinitive: "ждать", translation: "esperar (algo/a alguien)" },
+      { infinitive: "слушать", translation: "escuchar (a alguien)" },
+      { infinitive: "достигать", translation: "alcanzar / lograr (algo)" },
+      { infinitive: "избегать", translation: "evitar (algo)" },
+      { infinitive: "требовать", translation: "exigir / requerir (algo)" },
     ],
-    triggerPrepositions: ["у (junto a / en casa de)", "из (de / desde)", "от (de / desde)", "до (hasta)", "без (sin)", "для (para)", "после (después de)"],
+    triggerPrepositions: ["у (junto a / en casa de)", "из (de / desde)", "от (de / desde)", "до (hasta)", "без (sin)", "для (para)", "после (después de)", "около (cerca de)", "против (contra)", "кроме (excepto)", "из-за (de detrás de / por)", "из-под (de debajo de)"],
     exampleSentences: [
-      { ru: "У меня есть брат.", es: "Tengo un hermano.", highlight: ["У", "меня"] },
-      { ru: "Сегодня нет уроков.", es: "Hoy no hay clases.", highlight: ["нет", "уроков"] },
-      { ru: "Цвет книги — красный.", es: "El color del libro es rojo.", highlight: ["книги"] },
-      { ru: "Чашка кофе, пожалуйста.", es: "Una taza de café, por favor.", highlight: ["кофе"] },
-      { ru: "Я из Испании.", es: "Soy de España.", highlight: ["из", "Испании"] },
+      { ru: "Это книга студента.", es: "Es el libro del estudiante.", highlight: ["студента"], tag: { es: "Posesión", en: "Possession" } },
+      { ru: "У меня нет времени.", es: "No tengo tiempo.", highlight: ["нет", "времени"], tag: { es: "Negación", en: "Negation" } },
+      { ru: "Я купил много книг.", es: "Compré muchos libros.", highlight: ["много", "книг"], tag: { es: "Cantidad", en: "Quantity" } },
+      { ru: "Он приехал из Москвы.", es: "Él llegó de Moscú.", highlight: ["из", "Москвы"], tag: { es: "Origen", en: "Origin" } },
+      { ru: "Он старше меня.", es: "Él es mayor que yo.", highlight: ["старше", "меня"], tag: { es: "Comparativo", en: "Comparative" } },
+      { ru: "Дайте, пожалуйста, стакан воды.", es: "Deme un vaso de agua, por favor.", highlight: ["стакан", "воды"], tag: { es: "Partitivo", en: "Partitive" } },
+      { ru: "Это дом друга.", es: "Es la casa de un amigo.", highlight: ["друга"], tag: { es: "Term. masc", en: "End. masc" } },
+      { ru: "Цвет книги — красный.", es: "El color del libro es rojo.", highlight: ["книги"], tag: { es: "Term. fem", en: "End. fem" } },
+      { ru: "Цвет моря — синий.", es: "El color del mar es azul.", highlight: ["моря"], tag: { es: "Term. neutro", en: "End. neuter" } },
+      { ru: "Я не помню имени автора.", es: "No recuerdo el nombre del autor.", highlight: ["имени"], tag: { es: "Term. -мя", en: "End. -мя" } },
+      { ru: "Это журнал врача.", es: "Es la revista del médico.", highlight: ["врача"], tag: { es: "Term. 5-letras", en: "End. 5-letter" } },
+      { ru: "У нового друга есть машина.", es: "El amigo nuevo tiene coche.", highlight: ["нового", "друга"], tag: { es: "Adjetivo", en: "Adjective" } },
+      { ru: "У меня есть брат.", es: "Tengo un hermano.", highlight: ["У", "меня"], tag: { es: "Pronombre", en: "Pronoun" } },
+      { ru: "Он боится темноты.", es: "Él teme a la oscuridad.", highlight: ["боится", "темноты"], tag: { es: "Verbo", en: "Verb" } },
+      { ru: "У него много друзей.", es: "Él tiene muchos amigos.", highlight: ["друзей"], tag: { es: "Irregular", en: "Irregular" } },
+      { ru: "Здесь много американцев.", es: "Aquí hay muchos estadounidenses.", highlight: ["американцев"], tag: { es: "Vocal fugaz", en: "Fleeting vowel" } },
     ],
     adjectiveEndings: [
       { type: "Masc duro (ый/ой)", singular: "-ого", exampleAdj: "новый", exampleNoun: "друг", combined: "нового друга" },
@@ -332,48 +382,72 @@ export const CASES: CaseTheory[] = [
         explanationEs:
           "Indica posesión o pertenencia. El poseedor va en genitivo y se coloca después del objeto poseído: Это книга студента (Este es el libro del estudiante).",
         examples: ["книга студента", "машина брата", "дом друга"],
+        question: "Чей?",
+        qa: { q: "Чья это книга?", a: "Это книга студента." },
       },
       {
         titleEs: "Negación con нет",
         explanationEs:
           "Con нет (no hay / no está) el objeto ausente va en genitivo: У меня нет времени (No tengo tiempo, lit.: En mí no hay de tiempo).",
         examples: ["У меня нет времени", "Здесь нет студентов", "У него нет машины"],
+        question: "Чего?",
+        qa: { q: "Чего у тебя нет?", a: "У меня нет времени." },
       },
       {
         titleEs: "Tras numerales: 2-4 singular, 5-20 plural",
         explanationEs:
           "Tras 2, 3 y 4 el sustantivo va en genitivo singular (два студента). Tras 5-20 y numerales mayores va en genitivo plural (пять студентов).",
         examples: ["два студента", "четыре книги", "пять студентов", "десять рублей"],
+        question: "Сколько?",
+        qa: { q: "Сколько студентов в группе?", a: "Пять студентов." },
       },
       {
         titleEs: "Palabras de cantidad: много, мало, несколько, сколько",
         explanationEs:
           "Las palabras de cantidad (mucho, poco, varios, cuántos) siempre rigen genitivo: много книг (muchos libros), несколько студентов (varios estudiantes).",
         examples: ["много книг", "мало времени", "несколько студентов", "сколько денег?"],
+        question: "Сколько?",
+        qa: { q: "Сколько книг ты купил?", a: "Я купил много книг." },
       },
       {
-        titleEs: "Genitivos irregulares frecuentes",
+        titleEs: "Genitivos singulares irregulares",
         explanationEs:
-          "Algunos sustantivos tienen un genitivo irregular: мать → матери, дочь → дочери, время → времени, деньги → денег, ребёнок → ребёнка, человек → человека.",
-        examples: ["мать → матери", "дочь → дочери", "время → времени", "деньги → денег"],
+          "Algunos sustantivos tienen un genitivo singular irregular (no -а/-я/-ы/-и): мать → матери, дочь → дочери, время → времени, имя → имени, путь → пути.",
+        examples: ["мать → матери", "дочь → дочери", "время → времени", "имя → имени"],
       },
       {
         titleEs: "Preposiciones que rigen genitivo",
         explanationEs:
           "Las preposiciones без (sin), для (para), из (de/desde), до (hasta), после (después de), у (junto a / en casa de), около (cerca de), от (de / desde), недалеко от (no lejos de) exigen genitivo.",
         examples: ["без сахара", "для друга", "из Москвы", "у брата", "около дома"],
+        question: "Откуда?",
+        qa: { q: "Откуда он приехал?", a: "Он приехал из Москвы." },
       },
       {
         titleEs: "у + genitivo expresa posesión (tener)",
         explanationEs:
           "La construcción у + genitivo equivale a tener: У брата есть машина (El hermano tiene un coche, lit.: En el hermano hay un coche).",
         examples: ["У брата есть машина", "У меня есть время", "У них нет детей"],
+        question: "У кого?",
+        qa: { q: "У кого есть машина?", a: "У брата есть машина." },
       },
       {
         titleEs: "Genitivo plural femenino: inserción de о / е",
         explanationEs:
           "Para el genitivo plural femenino se quita la -а final. Si queda un grupo de consonantes, se inserta о o е: девушка → девушек, книга → книг, ручка → ручек.",
         examples: ["девушка → девушек", "книга → книг", "ручка → ручек", "задача → задач"],
+      },
+      {
+        titleEs: "Regla ortográfica: и en vez de ы",
+        explanationEs:
+          "Tras г, к, х, ж, ч, ш, щ no se escribe ы, sino и. Por eso el genitivo singular femenino acaba en -и: книга → книги, ручка → ручки (no ручкы), задача → задачи.",
+        examples: ["книга → книги", "ручка → ручки", "задача → задачи"],
+      },
+      {
+        titleEs: "Vocal fugaz (беглая гласная)",
+        explanationEs:
+          "En el genitivo plural, muchos sustantivos con -ок/-ек/-ец pierden la vocal: кусок → кусков, американец → американцев, отец → отцов, конец → концов, письмо → писем.",
+        examples: ["кусок → кусков", "отец → отцов", "письмо → писем", "американец → американцев"],
       },
     ],
   },
@@ -476,11 +550,21 @@ export const CASES: CaseTheory[] = [
     ],
     triggerPrepositions: ["к (hacia alguien)", "по (por / según / a lo largo de)"],
     exampleSentences: [
-      { ru: "Мама звонит бабушке.", es: "Mamá llama (por teléfono) a la abuela.", highlight: ["бабушке"] },
-      { ru: "Студент отвечает преподавателю.", es: "El estudiante responde al profesor.", highlight: ["преподавателю"] },
-      { ru: "Брату двадцать лет.", es: "El hermano tiene veinte años.", highlight: ["Брату", "лет"] },
-      { ru: "Мы идём к друзьям.", es: "Vamos a casa de los amigos.", highlight: ["к", "друзьям"] },
-      { ru: "Мне нужен словарь.", es: "Necesito un diccionario. (lit.: A mí es necesario…)", highlight: ["Мне"] },
+      { ru: "Мама звонит бабушке.", es: "Mamá llama (por teléfono) a la abuela.", highlight: ["бабушке"], tag: { es: "Obj. indirecto", en: "Indirect obj" } },
+      { ru: "Ивану нравится музыка.", es: "A Iván le gusta la música.", highlight: ["Ивану"], tag: { es: "«нравится»", en: "«нравится»" } },
+      { ru: "Мне нужен словарь.", es: "Necesito un diccionario. (lit.: A mí es necesario…)", highlight: ["Мне"], tag: { es: "Predicado", en: "Predicate" } },
+      { ru: "Брату двадцать лет.", es: "El hermano tiene veinte años.", highlight: ["Брату", "лет"], tag: { es: "Edad", en: "Age" } },
+      { ru: "Мы идём к друзьям.", es: "Vamos a casa de los amigos.", highlight: ["к", "друзьям"], tag: { es: "Dirección «к»", en: "Direction «к»" } },
+      { ru: "Я звоню другу по телефону.", es: "Llamo al amigo por teléfono.", highlight: ["по", "телефону"], tag: { es: "«по»", en: "«по»" } },
+      { ru: "Студент отвечает преподавателю.", es: "El estudiante responde al profesor.", highlight: ["преподавателю"], tag: { es: "Verbo", en: "Verb" } },
+      { ru: "Подарок брату.", es: "Un regalo para el hermano.", highlight: ["брату"], tag: { es: "Term. masc", en: "End. masc" } },
+      { ru: "Помощь подруге.", es: "Ayuda para la amiga.", highlight: ["подруге"], tag: { es: "Term. fem", en: "End. fem" } },
+      { ru: "Я рад морю.", es: "Me alegra el mar.", highlight: ["морю"], tag: { es: "Term. neutro", en: "End. neuter" } },
+      { ru: "Подарки студентам.", es: "Regalos para los estudiantes.", highlight: ["студентам"], tag: { es: "Plural", en: "Plural" } },
+      { ru: "Я знаю его по имени.", es: "Lo conozco de nombre.", highlight: ["по", "имени"], tag: { es: "Term. -мя", en: "End. -мя" } },
+      { ru: "Я звоню новому другу.", es: "Llamo al amigo nuevo.", highlight: ["новому", "другу"], tag: { es: "Adjetivo", en: "Adjective" } },
+      { ru: "Дай мне книгу.", es: "Dame el libro.", highlight: ["мне"], tag: { es: "Pronombre", en: "Pronoun" } },
+      { ru: "Я звоню дочери.", es: "Llamo a mi hija.", highlight: ["дочери"], tag: { es: "Irregular", en: "Irregular" } },
     ],
     adjectiveEndings: [
       { type: "Masc duro (ый/ой)", singular: "-ому", exampleAdj: "новый", exampleNoun: "друг", combined: "новому другу" },
@@ -513,46 +597,64 @@ export const CASES: CaseTheory[] = [
     demonstrative: { masculine: "этому", feminine: "этой", neuter: "этому", plural: "этим" },
     specialRules: [
       {
-        titleEs: "Regla ortográfica: и, у, а tras г, к, х, ж, ч, ш, щ",
+        titleEs: "Objeto indirecto: el destinatario va en dativo",
         explanationEs:
-          "Nunca se escriben ы, ю, я después de г, к, х, ж, ч, ш, щ; se escriben и, у, а. Por eso el dativo de книга es книге (no книгье) y el de врач es врачу.",
-        examples: ["книга → книге", "врач → врачу", "карандаш → карандашу"],
-      },
-      {
-        titleEs: "Dativos irregulares",
-        explanationEs:
-          "Algunos sustantivos tienen un dativo irregular: мать → матери, дочь → дочери, отец → отцу. Los neutros en -мя hacen el dativo en -ени: имя → имени, время → времени.",
-        examples: ["мать → матери", "дочь → дочери", "отец → отцу", "имя → имени"],
+          "El destinatario o beneficiario de la acción (a quién / para qué se hace) va en dativo: писать другу (escribir a un amigo), давать книгу студенту (dar el libro al estudiante), звонить бабушке (llamar a la abuela).",
+        examples: ["писать другу", "давать книгу студенту", "звонить бабушке"],
+        question: "Кому? / Чему?",
+        qa: { q: "Кому ты пишешь письмо?", a: "Я пишу письмо другу." },
       },
       {
         titleEs: "нравиться (gustar) exige dativo",
         explanationEs:
           "El verbo нравиться (gustar) rige dativo del experimentador. En ruso, el sujeto gramatical es la cosa que gusta: Мне нравится футбол (literalmente: A mí el fútbol gusta).",
         examples: ["Мне нравится футбол", "Ей нравится музыка", "Нам нравятся книги"],
-      },
-      {
-        titleEs: "Edad con dativo",
-        explanationEs:
-          "Para expresar edad se usa dativo del sujeto + cuántos años: Моему брату 25 лет (Mi hermano tiene 25 años, lit.: A mi hermano 25 años).",
-        examples: ["Моему брату 25 лет", "Мне 20 лет", "Ей 30 лет"],
+        question: "Кому?",
+        qa: { q: "Кому нравится футбол?", a: "Мне нравится футбол." },
       },
       {
         titleEs: "можно / нельзя / нужно / надо rigen dativo",
         explanationEs:
           "Las palabras impersonales можно (se puede), нельзя (no se puede), нужно (es necesario) y надо (hace falta) exigen dativo del experimentador: Пациенту нельзя есть сладкое.",
         examples: ["Пациенту нельзя есть сладкое", "Мне нужно работать", "Детям можно играть"],
+        question: "Кому?",
+        qa: { q: "Кому нельзя есть сладкое?", a: "Пациенту нельзя есть сладкое." },
       },
       {
-        titleEs: "по: recorrido, distribución y profesiones",
+        titleEs: "Edad con dativo",
         explanationEs:
-          "La preposición по + dativo indica recorrido (por dónde) o distribución (a cada uno). También se usa para profesiones/nacionalidades: Кто вы по профессии? y con medios de comunicación: по радио, по телефону.",
-        examples: ["Мы гуляем по парку", "по одному", "Кто вы по профессии?", "по радио"],
+          "Para expresar edad se usa dativo del sujeto + cuántos años: Моему брату 25 лет (Mi hermano tiene 25 años, lit.: A mi hermano 25 años).",
+        examples: ["Моему брату 25 лет", "Мне 20 лет", "Ей 30 лет"],
+        question: "Сколько лет?",
+        qa: { q: "Сколько лет твоему брату?", a: "Моему брату двадцать лет." },
       },
       {
         titleEs: "к: movimiento hacia alguien",
         explanationEs:
           "La preposición к + dativo significa hacia / al lugar de alguien: Завтра я иду к врачу (Mañana voy al médico). Indica aproximación a una persona.",
         examples: ["Я иду к врачу", "Мы идём к друзьям", "Он подошёл к окну"],
+        question: "К кому?",
+        qa: { q: "К кому ты идёшь?", a: "Я иду к врачу." },
+      },
+      {
+        titleEs: "по: recorrido, distribución y profesiones",
+        explanationEs:
+          "La preposición по + dativo indica recorrido (por dónde) o distribución (a cada uno). También se usa para profesiones/nacionalidades: Кто вы по профессии? y con medios de comunicación: по радио, по телефону.",
+        examples: ["Мы гуляем по парку", "по одному", "Кто вы по профессии?", "по радио"],
+        question: "По чему?",
+        qa: { q: "По чему вы гуляете?", a: "Мы гуляем по парку." },
+      },
+      {
+        titleEs: "Dativos irregulares",
+        explanationEs:
+          "Algunos sustantivos tienen un dativo irregular: мать → матери, дочь → дочери, отец → отцу. Los neutros en -мя hacen el dativo en -ени: имя → имени, время → времени. En plural: дети → детям, люди → людям.",
+        examples: ["мать → матери", "дочь → дочери", "отец → отцу", "имя → имени", "дети → детям", "люди → людям"],
+      },
+      {
+        titleEs: "Regla ortográfica: и, у, а tras г, к, х, ж, ч, ш, щ",
+        explanationEs:
+          "Nunca se escriben ы, ю, я después de г, к, х, ж, ч, ш, щ; se escriben и, у, а. Por eso el dativo de книга es книге (no книгье) y el de врач es врачу.",
+        examples: ["книга → книге", "врач → врачу", "карандаш → карандашу"],
       },
     ],
   },
@@ -654,11 +756,22 @@ export const CASES: CaseTheory[] = [
     ],
     triggerPrepositions: ["в / во (a / hacia dentro)", "на (a / hacia)", "за (detrás de / por)", "через (a través de)", "про (sobre / de)"],
     exampleSentences: [
-      { ru: "Она читает газету.", es: "Ella lee el periódico.", highlight: ["газету"] },
-      { ru: "Я люблю музыку.", es: "Me gusta la música.", highlight: ["музыку"] },
-      { ru: "Студенты слушают преподавателя.", es: "Los estudiantes escuchan al profesor.", highlight: ["преподавателя"] },
-      { ru: "Летом мы едем на море.", es: "En verano vamos al mar.", highlight: ["на", "море"] },
-      { ru: "Он знает русский язык.", es: "Él sabe ruso.", highlight: ["язык"] },
+      { ru: "Она читает газету.", es: "Ella lee el periódico.", highlight: ["газету"], tag: { es: "Obj. directo", en: "Direct obj" } },
+      { ru: "Я люблю музыку.", es: "Me gusta la música.", highlight: ["музыку"], tag: { es: "Obj. directo", en: "Direct obj" } },
+      { ru: "Он знает русский язык.", es: "Él sabe ruso.", highlight: ["язык"], tag: { es: "Obj. directo", en: "Direct obj" } },
+      { ru: "Студенты слушают преподавателя.", es: "Los estudiantes escuchan al profesor.", highlight: ["преподавателя"], tag: { es: "Animado", en: "Animate" } },
+      { ru: "Я иду в школу.", es: "Voy a la escuela.", highlight: ["в", "школу"], tag: { es: "Dirección «в»", en: "Direction «в»" } },
+      { ru: "Летом мы едем на море.", es: "En verano vamos al mar.", highlight: ["на", "море"], tag: { es: "Dirección «на»", en: "Direction «на»" } },
+      { ru: "Студенты идут на выставку.", es: "Los estudiantes van a la exposición.", highlight: ["на", "выставку"], tag: { es: "«на» actividad", en: "«на» activity" } },
+      { ru: "Я работал всю неделю.", es: "Trabajé toda la semana.", highlight: ["всю", "неделю"], tag: { es: "Duración", en: "Duration" } },
+      { ru: "В понедельник мы идём в кино.", es: "El lunes vamos al cine.", highlight: ["В", "понедельник"], tag: { es: "Días semana", en: "Days of week" } },
+      { ru: "Меня зовут Анна.", es: "Me llamo Anna.", highlight: ["Меня", "Анна"], tag: { es: "меня зовут", en: "меня зовут" } },
+      { ru: "Я вижу нового друга.", es: "Veo a un amigo nuevo.", highlight: ["нового", "друга"], tag: { es: "Term. masc anim", en: "End. masc anim" } },
+      { ru: "Я вижу новый дом.", es: "Veo una casa nueva.", highlight: ["новый", "дом"], tag: { es: "Term. masc inanim", en: "End. masc inanim" } },
+      { ru: "Я покупаю новую книгу.", es: "Compro un libro nuevo.", highlight: ["новую", "книгу"], tag: { es: "Term. fem", en: "End. fem" } },
+      { ru: "Я вижу новое окно.", es: "Veo una ventana nueva.", highlight: ["новое", "окно"], tag: { es: "Term. neutro", en: "End. neuter" } },
+      { ru: "Я знаю этих студентов.", es: "Conozco a estos estudiantes.", highlight: ["этих", "студентов"], tag: { es: "Plural anim", en: "Plural anim" } },
+      { ru: "Я знаю его.", es: "Lo conozco.", highlight: ["его"], tag: { es: "Pronombre", en: "Pronoun" } },
     ],
     adjectiveEndings: [
       { type: "Masc duro animado (ый/ой)", singular: "-ого", exampleAdj: "новый", exampleNoun: "друг", combined: "нового друга" },
@@ -691,6 +804,38 @@ export const CASES: CaseTheory[] = [
     demonstrative: { masculine: "этот / этого", feminine: "эту", neuter: "это", plural: "эти / этих" },
     specialRules: [
       {
+        titleEs: "Objeto directo: el objeto directo va en acusativo",
+        explanationEs:
+          "El objeto directo de un verbo transitivo (lo que se hace o a quién) va en acusativo: читать книгу (leer un libro), любить музыку (amar la música), знать русский язык (saber ruso).",
+        examples: ["читать книгу", "любить музыку", "знать русский язык"],
+        question: "Кого? / Что?",
+        qa: { q: "Что ты читаешь?", a: "Я читаю книгу." },
+      },
+      {
+        titleEs: "Dirección: «в» / «на» + acusativo",
+        explanationEs:
+          "Con las preposiciones «в» (a / hacia dentro) y «на» (a / hacia) el acusativo indica el lugar al que se va: в школу (a la escuela), на концерт (al concierto), на выставку (a la exposición).",
+        examples: ["в школу", "на концерт", "на выставку", "на почту"],
+        question: "Куда?",
+        qa: { q: "Куда ты идёшь?", a: "Я иду в школу." },
+      },
+      {
+        titleEs: "меня зовут (me llamo) usa acusativo",
+        explanationEs:
+          "La construcción меня зовут (me llamo) usa acusativo porque меня es el objeto directo del verbo звать (llamar): Меня зовут Анна = Literalmente: A mí llaman Anna.",
+        examples: ["Меня зовут Анна", "Как тебя зовут?", "Его зовут Иван"],
+        question: "Кого?",
+        qa: { q: "Кого зовут Анна?", a: "Меня зовут Анна." },
+      },
+      {
+        titleEs: "Días de la semana en acusativo",
+        explanationEs:
+          "Los días de la semana se usan en acusativo con la preposición в / во: в понедельник (el lunes), во вторник (el martes), в среду (el miércoles), в четверг (el jueves), в пятницу (el viernes), в субботу (el sábado), в воскресенье (el domingo).",
+        examples: ["в понедельник", "во вторник", "в среду", "в пятницу", "в воскресенье"],
+        question: "Когда?",
+        qa: { q: "Когда мы идём в кино?", a: "В субботу." },
+      },
+      {
         titleEs: "Animado vs inanimado en masculino",
         explanationEs:
           "Los sustantivos masculinos animados (personas y animales) y sus adjetivos toman la forma de genitivo en acusativo. Los masculinos inanimados se quedan en nominativo: Я вижу нового друга (amigo, animado) vs Я вижу новый дом (casa, inanimado).",
@@ -719,18 +864,6 @@ export const CASES: CaseTheory[] = [
         explanationEs:
           "Los pronombres de tercera persona его, её, их se vuelven него, неё, них después de una preposición: на него (hacia él), у неё (en ella), с ними (con ellos).",
         examples: ["на него", "у неё", "с ними", "к ним"],
-      },
-      {
-        titleEs: "меня зовут (me llamo) usa acusativo",
-        explanationEs:
-          "La construcción меня зовут (me llamo) usa acusativo porque меня es el objeto directo del verbo звать (llamar): Меня зовут Анна = Literalmente: A mí llaman Anna.",
-        examples: ["Меня зовут Анна", "Как тебя зовут?", "Его зовут Иван"],
-      },
-      {
-        titleEs: "Días de la semana en acusativo",
-        explanationEs:
-          "Los días de la semana se usan en acusativo con la preposición в / во: в понедельник (el lunes), во вторник (el martes), в среду (el miércoles), в четверг (el jueves), в пятницу (el viernes), в субботу (el sábado), в воскресенье (el domingo).",
-        examples: ["в понедельник", "во вторник", "в среду", "в пятницу", "в воскресенье"],
       },
     ],
   },
@@ -832,11 +965,22 @@ export const CASES: CaseTheory[] = [
     ],
     triggerPrepositions: ["с / со (con)", "за (detrás de)", "перед (delante de / antes de)", "над (encima de)", "под (debajo de)", "между (entre)"],
     exampleSentences: [
-      { ru: "Я ем суп ложкой.", es: "Como la sopa con cuchara.", highlight: ["ложкой"] },
-      { ru: "Антон разговаривает с учителем.", es: "Anton habla con el profesor.", highlight: ["с", "учителем"] },
-      { ru: "Дети идут в школу с мамой.", es: "Los niños van al colegio con mamá.", highlight: ["с", "мамой"] },
-      { ru: "Мой дедушка был инженером.", es: "Mi abuelo era ingeniero.", highlight: ["инженером"] },
-      { ru: "Самолёт летит над городом.", es: "El avión vuela sobre la ciudad.", highlight: ["над", "городом"] },
+      { ru: "Я ем суп ложкой.", es: "Como la sopa con cuchara.", highlight: ["ложкой"], tag: { es: "Instrumento", en: "Instrument" } },
+      { ru: "Я пишу ручкой.", es: "Escribo con bolígrafo.", highlight: ["ручкой"], tag: { es: "Instrumento", en: "Instrument" } },
+      { ru: "Антон разговаривает с учителем.", es: "Anton habla con el profesor.", highlight: ["с", "учителем"], tag: { es: "Compañía «с»", en: "Company «с»" } },
+      { ru: "Дети идут в школу с мамой.", es: "Los niños van al colegio con mamá.", highlight: ["с", "мамой"], tag: { es: "Compañía «с»", en: "Company «с»" } },
+      { ru: "Мой дедушка был инженером.", es: "Mi abuelo era ingeniero.", highlight: ["инженером"], tag: { es: "Predicado", en: "Predicate" } },
+      { ru: "Мама работает врачом.", es: "Mi madre trabaja como médica.", highlight: ["врачом"], tag: { es: "Profesión", en: "Profession" } },
+      { ru: "Самолёт летит над городом.", es: "El avión vuela sobre la ciudad.", highlight: ["над", "городом"], tag: { es: "Preposición", en: "Preposition" } },
+      { ru: "Книга лежит под столом.", es: "El libro está debajo de la mesa.", highlight: ["под", "столом"], tag: { es: "Preposición", en: "Preposition" } },
+      { ru: "Я люблю гулять летом.", es: "Me gusta pasear en verano.", highlight: ["летом"], tag: { es: "Estaciones", en: "Seasons" } },
+      { ru: "Я пишу новым карандашом.", es: "Escribo con un lápiz nuevo.", highlight: ["новым", "карандашом"], tag: { es: "Term. masc", en: "End. masc" } },
+      { ru: "Антон разговаривает с новой подругой.", es: "Anton habla con una amiga nueva.", highlight: ["новой", "подругой"], tag: { es: "Term. fem", en: "End. fem" } },
+      { ru: "Я любуюсь синим морем.", es: "Contemplo el mar azul.", highlight: ["синим", "морем"], tag: { es: "Term. neutro", en: "End. neuter" } },
+      { ru: "Я разговариваю с новыми студентами.", es: "Hablo con estudiantes nuevos.", highlight: ["новыми", "студентами"], tag: { es: "Plural", en: "Plural" } },
+      { ru: "Мать гуляет с детьми.", es: "La madre pasea con los niños.", highlight: ["детьми"], tag: { es: "Irregular", en: "Irregular" } },
+      { ru: "Я ужинаю с тобой.", es: "Ceno contigo.", highlight: ["с", "тобой"], tag: { es: "Pronombre", en: "Pronoun" } },
+      { ru: "Я ем с тётей.", es: "Como con mi tía.", highlight: ["тётей"], tag: { es: "Regla е", en: "Rule е" } },
     ],
     adjectiveEndings: [
       { type: "Masc duro (ый/ой)", singular: "-ым", exampleAdj: "новый", exampleNoun: "друг", combined: "новым другом" },
@@ -869,6 +1013,60 @@ export const CASES: CaseTheory[] = [
     demonstrative: { masculine: "этим", feminine: "этой", neuter: "этим", plural: "этими" },
     specialRules: [
       {
+        titleEs: "Instrumento o medio: el instrumento va en instrumental",
+        explanationEs:
+          "El instrumento o medio con que se realiza la acción va en instrumental, sin preposición: писать ручкой (escribir con bolígrafo), есть суп ложкой (comer la sopa con cuchara), резать ножом (cortar con cuchillo).",
+        examples: ["писать ручкой", "есть суп ложкой", "резать ножом"],
+        question: "Чем?",
+        qa: { q: "Чем ты пишешь?", a: "Я пишу ручкой." },
+      },
+      {
+        titleEs: "с (con) para compañía, sin preposición para instrumento",
+        explanationEs:
+          "La preposición с se usa para compañía (con quién), no para instrumentos: Я ем суп ложкой (instrumento, sin preposición) vs Я иду с другом (compañía, con preposición).",
+        examples: ["ложкой (instrumento)", "с другом (compañía)", "ручкой (instrumento)", "с мамой (compañía)"],
+        question: "С кем? / Чем?",
+        qa: { q: "С кем ты ужинаешь?", a: "Я ужинаю с другом." },
+      },
+      {
+        titleEs: "Verbos que rigen instrumental",
+        explanationEs:
+          "Verbos como быть (ser, en pasado/futuro), стать (convertirse en), работать (trabajar como), заниматься (dedicarse a), интересоваться (interesarse por), гордиться (enorgullecerse de), пользоваться (usar) exigen el predicado en instrumental.",
+        examples: ["был студентом", "работает врачом", "интересуется музыкой", "гордится сыном"],
+        question: "Кем? / Чем?",
+        qa: { q: "Кем работает твоя мама?", a: "Моя мама работает врачом." },
+      },
+      {
+        titleEs: "«С кем?» — pronombres con «с / со» (Спутник, Урок 21)",
+        explanationEs:
+          "Con la preposición «с» (con) los pronombres personales toman la forma instrumental. Ante «мной» la preposición se refuerza a «со» por eufonía: со мной (no *с мной). Paradigma completo que marca el libro con «Запомните!»: я → со мной, ты → с тобой, он → с ним, она → с ней, мы → с нами, вы → с вами, они → с ними. La pregunta es «С кем?» (¿con quién?).",
+        examples: ["со мной (conmigo)", "с тобой (contigo)", "с ним (con él)", "с ней (con ella)", "с нами (con nosotros)", "с вами (con ustedes)", "с ними (con ellos)"],
+        question: "С кем?",
+        qa: { q: "С кем ты разговариваешь?", a: "Я разговариваю с учителем." },
+      },
+      {
+        titleEs: "Estaciones del año en instrumental",
+        explanationEs:
+          "Las estaciones del año se usan en instrumental para indicar cuándo: зимой (en invierno), весной (en primavera), летом (en verano), осенью (en otoño).",
+        examples: ["зимой", "весной", "летом", "осенью"],
+        question: "Когда?",
+        qa: { q: "Когда ты любишь гулять?", a: "Я люблю гулять летом." },
+      },
+      {
+        titleEs: "Preposiciones que rigen instrumental",
+        explanationEs:
+          "Las preposiciones под (debajo de), над (encima de), перед (delante de / antes de), за (detrás de), рядом с (al lado de), между (entre) exigen instrumental.",
+        examples: ["под столом", "над городом", "перед домом", "за углом", "рядом с мамой", "между ними"],
+        question: "Где?",
+        qa: { q: "Где летит самолёт?", a: "Самолёт летит над городом." },
+      },
+      {
+        titleEs: "Instrumentales irregulares",
+        explanationEs:
+          "Algunos sustantivos tienen un instrumental irregular: мать → матерью, дочь → дочерью, отец → отцом, ребёнок → ребёнком. Los plurales: дети → детьми, люди → людьми, дочери → дочерьми.",
+        examples: ["мать → матерью", "дочь → дочерью", "отец → отцом", "дети → детьми"],
+      },
+      {
         titleEs: "Regla ortográfica: и, у, а tras г, к, х, ж, ч, ш, щ",
         explanationEs:
           "Nunca se escriben ы, ю, я después de г, к, х, ж, ч, ш, щ; se escriben и, у, а. Por eso el instrumental de книга es книгой (no книгёй) y el de карандаш es карандашом.",
@@ -879,36 +1077,6 @@ export const CASES: CaseTheory[] = [
         explanationEs:
           "Nunca se escribe una о átona después de ж, ч, ш, щ, ц; se escribe е: с курицей (no с курицой), с тётей (no с тётой). Si la о lleva acento, se mantiene: врачом, свечой.",
         examples: ["с курицей", "с тётей", "перед отцом", "врачом (acento)"],
-      },
-      {
-        titleEs: "Instrumentales irregulares",
-        explanationEs:
-          "Algunos sustantivos tienen un instrumental irregular: мать → матерью, дочь → дочерью, отец → отцом, ребёнок → ребёнком. Los plurales: дети → детьми, люди → людьми, дочери → дочерьми.",
-        examples: ["мать → матерью", "дочь → дочерью", "отец → отцом", "дети → детьми"],
-      },
-      {
-        titleEs: "Verbos que rigen instrumental",
-        explanationEs:
-          "Verbos como быть (ser, en pasado/futuro), стать (convertirse en), работать (trabajar como), заниматься (dedicarse a), интересоваться (interesarse por), гордиться (enorgullecerse de), пользоваться (usar) exigen el predicado en instrumental.",
-        examples: ["был студентом", "работает врачом", "интересуется музыкой", "гордится сыном"],
-      },
-      {
-        titleEs: "с (con) para compañía, sin preposición para instrumento",
-        explanationEs:
-          "La preposición с se usa para compañía (con quién), no para instrumentos: Я ем суп ложкой (instrumento, sin preposición) vs Я иду с другом (compañía, con preposición).",
-        examples: ["ложкой (instrumento)", "с другом (compañía)", "ручкой (instrumento)", "с мамой (compañía)"],
-      },
-      {
-        titleEs: "Estaciones del año en instrumental",
-        explanationEs:
-          "Las estaciones del año se usan en instrumental para indicar cuándo: зимой (en invierno), весной (en primavera), летом (en verano), осенью (en otoño).",
-        examples: ["зимой", "весной", "летом", "осенью"],
-      },
-      {
-        titleEs: "Preposiciones que rigen instrumental",
-        explanationEs:
-          "Las preposiciones под (debajo de), над (encima de), перед (delante de / antes de), за (detrás de), рядом с (al lado de), между (entre) exigen instrumental.",
-        examples: ["под столом", "над городом", "перед домом", "за углом", "рядом с мамой", "между ними"],
       },
     ],
   },
@@ -1011,11 +1179,22 @@ export const CASES: CaseTheory[] = [
     ],
     triggerPrepositions: ["в / во (en)", "на (en / sobre)", "о / об (sobre)", "при (junto a / en época de)"],
     exampleSentences: [
-      { ru: "Я живу в Москве.", es: "Vivo en Moscú.", highlight: ["в", "Москве"] },
-      { ru: "Студенты сидят в аудитории.", es: "Los estudiantes están sentados en el aula.", highlight: ["в", "аудитории"] },
-      { ru: "Она думает о лете.", es: "Ella piensa en el verano.", highlight: ["о", "лете"] },
-      { ru: "Книга на полке.", es: "El libro está en la estantería.", highlight: ["на", "полке"] },
-      { ru: "Мы едем на поезде.", es: "Viajamos en tren.", highlight: ["на", "поезде"] },
+      { ru: "Я живу в Москве.", es: "Vivo en Moscú.", highlight: ["в", "Москве"], tag: { es: "Lugar «в»", en: "Location «в»" } },
+      { ru: "Книга на полке.", es: "El libro está en la estantería.", highlight: ["на", "полке"], tag: { es: "Lugar «на»", en: "Location «на»" } },
+      { ru: "Она думает о лете.", es: "Ella piensa en el verano.", highlight: ["о", "лете"], tag: { es: "Tema «о»", en: "Topic «о»" } },
+      { ru: "Мы говорим о фильме.", es: "Hablamos de la película.", highlight: ["о", "фильме"], tag: { es: "Tema «о»", en: "Topic «о»" } },
+      { ru: "Мы думаем об отце.", es: "Pensamos en el padre.", highlight: ["об", "отце"], tag: { es: "Tema «об»", en: "Topic «об»" } },
+      { ru: "Он думает обо мне.", es: "Él piensa en mí.", highlight: ["обо", "мне"], tag: { es: "Tema «обо»", en: "Topic «обо»" } },
+      { ru: "Мы едем на автобусе.", es: "Viajamos en autobús.", highlight: ["на", "автобусе"], tag: { es: "Transporte", en: "Transport" } },
+      { ru: "Она играет на пианино.", es: "Ella toca el piano.", highlight: ["на", "пианино"], tag: { es: "Instrumento", en: "Instrument" } },
+      { ru: "Я гуляю в лесу.", es: "Paseo por el bosque.", highlight: ["в", "лесу"], tag: { es: "Doble -у", en: "Double -у" } },
+      { ru: "Мы говорим о лесе.", es: "Hablamos del bosque.", highlight: ["о", "лесе"], tag: { es: "Doble -е", en: "Double -е" } },
+      { ru: "Я думаю о новом друге.", es: "Pienso en un amigo nuevo.", highlight: ["о", "новом", "друге"], tag: { es: "Term. masc", en: "End. masc" } },
+      { ru: "Я думаю о новой книге.", es: "Pienso en un libro nuevo.", highlight: ["о", "новой", "книге"], tag: { es: "Term. fem", en: "End. fem" } },
+      { ru: "Цветы в новом окне.", es: "Flores en una ventana nueva.", highlight: ["в", "новом", "окне"], tag: { es: "Term. neutro", en: "End. neuter" } },
+      { ru: "Мы говорим о старых книгах.", es: "Hablamos de libros viejos.", highlight: ["о", "старых", "книгах"], tag: { es: "Plural", en: "Plural" } },
+      { ru: "Я думаю о времени.", es: "Pienso en el tiempo.", highlight: ["о", "времени"], tag: { es: "Term. -мя", en: "End. -мя" } },
+      { ru: "Они говорят о нём.", es: "Hablan de él.", highlight: ["о", "нём"], tag: { es: "Pronombre", en: "Pronoun" } },
     ],
     adjectiveEndings: [
       { type: "Masc duro (ый/ой)", singular: "-ом", exampleAdj: "новый", exampleNoun: "дом", combined: "в новом доме" },
@@ -1048,6 +1227,56 @@ export const CASES: CaseTheory[] = [
     demonstrative: { masculine: "этом", feminine: "этой", neuter: "этом", plural: "этих" },
     specialRules: [
       {
+        titleEs: "Lugar: «в» / «на» + preposicional",
+        explanationEs:
+          "Para indicar dónde sucede algo se usa «в» (en) o «на» (en / sobre) + preposicional: в Москве (en Moscú), на уроке (en clase), на столе (sobre la mesa), в магазине (en la tienda).",
+        examples: ["в Москве", "на уроке", "на столе", "в магазине"],
+        question: "Где?",
+        qa: { q: "Где ты живёшь?", a: "Я живу в Москве." },
+      },
+      {
+        titleEs: "Tema: «о» / «об» + preposicional",
+        explanationEs:
+          "Para indicar el tema del que se habla, piensa o escribe se usa «о» / «об» + preposicional: о фильме (sobre la película), об отце (sobre el padre), о музыке (sobre la música).",
+        examples: ["о фильме", "об отце", "о музыке", "обо мне"],
+        question: "О ком? / О чём?",
+        qa: { q: "О чём вы говорите?", a: "Мы говорим о фильме." },
+      },
+      {
+        titleEs: "Transporte e instrumento: «на» + preposicional",
+        explanationEs:
+          "Para indicar en qué medio de transporte se viaja o qué instrumento se toca se usa «на» + preposicional: на автобусе (en autobús), на поезде (en tren), играть на пианино (tocar el piano).",
+        examples: ["на автобусе", "на поезде", "играть на пианино", "на гитаре"],
+        question: "На чём?",
+        qa: { q: "На чём вы едете?", a: "Мы едем на автобусе." },
+      },
+      {
+        titleEs: "Doble preposicional masculino: -е (tema) / -у (lugar)",
+        explanationEs:
+          "Algunos sustantivos masculinos tienen dos formas preposicionales: la regular (-е) para el tema (о чём?) y la irregular (-у) para el lugar (где?): лес → в лесу (¿dónde?) pero о лесе (¿sobre qué?).",
+        examples: ["лес → в лесу / о лесе", "сад → в саду / о саде", "мост → на мосту / о мосте", "пол → на полу / о поле", "шкаф → в шкафу / о шкафе", "берег → на берегу / о береге", "порт → в порту / о порте", "год → в году / о годе", "снег → в снегу / о снеге", "угол → в углу / об угле"],
+        question: "Где? / О чём?",
+        qa: { q: "Где ты гуляешь?", a: "Я гуляю в лесу." },
+      },
+      {
+        titleEs: "Plurales irregulares en preposicional",
+        explanationEs:
+          "Algunos plurales tienen una forma irregular en preposicional: друзья → друзьях, братья → братьях, сыновья → сыновьях, дети → детях, люди → людях, дочери → дочерях, матери → матерях.",
+        examples: ["друзья → друзьях", "братья → братьях", "дети → детях", "люди → людях"],
+      },
+      {
+        titleEs: "Plural preposicional a partir del nominativo SINGULAR",
+        explanationEs:
+          "El plural preposicional de los sustantivos se forma a partir del nominativo SINGULAR, no del plural: книга → о книгах (no de книг), стол → о столах, окно → об окнах.",
+        examples: ["книга → о книгах", "стол → о столах", "окно → об окнах"],
+      },
+      {
+        titleEs: "о cambia a об (vocal) y a обо (antes de мне)",
+        explanationEs:
+          "La preposición о cambia a об antes de una vocal: об экономике (sobre la economía), об отце (sobre el padre). Y cambia a обо antes del pronombre мне: обо мне (sobre mí).",
+        examples: ["об экономике", "об отце", "об артисте", "обо мне"],
+      },
+      {
         titleEs: "Regla ortográfica: и, у, а tras г, к, х, ж, ч, ш, щ",
         explanationEs:
           "Nunca se escriben ы, ю, я después de г, к, х, ж, ч, ш, щ; se escriben и, у, а. Por eso el preposicional de книга es книге (no книгье) y el de карандаш es карандаше.",
@@ -1058,30 +1287,6 @@ export const CASES: CaseTheory[] = [
         explanationEs:
           "Nunca se escribe una о átona después de ж, ч, ш, щ, ц; se escribe е: о товарище (no о товарищо), на площади (no на площады).",
         examples: ["о товарище", "на площади", "в роще"],
-      },
-      {
-        titleEs: "Plural preposicional a partir del nominativo SINGULAR",
-        explanationEs:
-          "El plural preposicional de los sustantivos se forma a partir del nominativo SINGULAR, no del plural: книга → о книгах (no de книг), стол → о столах, окно → об окнах.",
-        examples: ["книга → о книгах", "стол → о столах", "окно → об окнах"],
-      },
-      {
-        titleEs: "Doble preposicional masculino: -е (tema) / -у (lugar)",
-        explanationEs:
-          "Algunos sustantivos masculinos tienen dos formas preposicionales: la regular (-е) para el tema (о чём?) y la irregular (-у) para el lugar (где?): лес → в лесу (¿dónde?) pero о лесе (¿sobre qué?).",
-        examples: ["лес → в лесу / о лесе", "сад → в саду / о саде", "мост → на мосту / о мосте", "пол → на полу / о поле", "шкаф → в шкафу / о шкафе", "берег → на берегу / о береге", "порт → в порту / о порте", "год → в году / о годе", "снег → в снегу / о снеге", "угол → в углу / об угле"],
-      },
-      {
-        titleEs: "Plurales irregulares en preposicional",
-        explanationEs:
-          "Algunos plurales tienen una forma irregular en preposicional: друзья → друзьях, братья → братьях, сыновья → сыновьях, дети → детях, люди → людях, дочери → дочерях, матери → матерях.",
-        examples: ["друзья → друзьях", "братья → братьях", "дети → детях", "люди → людях"],
-      },
-      {
-        titleEs: "о cambia a об (vocal) y a обо (antes de мне)",
-        explanationEs:
-          "La preposición о cambia a об antes de una vocal: об экономике (sobre la economía), об отце (sobre el padre). Y cambia a обо antes del pronombre мне: обо мне (sobre mí).",
-        examples: ["об экономике", "об отце", "об артисте", "обо мне"],
       },
     ],
   },
@@ -7291,11 +7496,170 @@ export const CONJUGATIONS: ConjugationQuiz[] = [
       { pronounRu: "они", pronounEs: "ellos", form: "едят" },
     ],
   },
+
 ];
 
 // ============================================================
 //  ASPECTOS VERBALES TEORÍA
 // ============================================================
+
+// Teoría de aspecto (НСВ/СВ) que complementa a la introducción, a las tarjetas
+// НСВ/СВ y a la formación de pares: tiempos, contextos de uso y excepciones.
+// Se muestra en la vista Аспекты (ASPECT_THEORY.sections) sin repetir lo que
+// ya cubren las tarjetas НСВ/СВ ni la formación de pares.
+const ASPECT_CONTENT: GrammarSection["content"] = [
+  {
+    subtitle: "Tiempo y aspecto: el presente sólo es НСВ",
+    explanation: "El aspecto no indica el tiempo, sino cómo se presenta la acción. El СВ no tiene presente: su forma de presente se interpreta siempre como futuro, por eso en presente sólo se usa НСВ. En pasado hay ambas (читал / прочитал); en futuro, el НСВ forma el compuesto быть + infinitivo (я буду читать) y el СВ usa su propia forma conjugada (я прочитаю). La pregunta par clasifica cualquier verbo: что делать? → НСВ; что сделать? → СВ (en pasado: что делал? / что сделал?).",
+    examples: [
+      { ru: "что делать? — читать (НСВ)", es: "¿qué hacer? — leer (la acción en general)" },
+      { ru: "что сделать? — прочитать (СВ)", es: "¿qué haber hecho? — haber leído (acción acabada)" },
+      { ru: "что ты делал вчера? — читал, гулял, писал письма (НСВ)", es: "¿qué hacías ayer? — leía, paseaba, escribía cartas" },
+      { ru: "что ты сделал? — прочитал газету, написал письма (СВ)", es: "¿qué hiciste? — leí el periódico, escribí las cartas" },
+    ],
+    table: {
+      headers: ["Tiempo", "НСВ", "СВ"],
+      rows: [
+        ["Futuro", "буду читать", "прочитаю"],
+        ["Presente", "читаю", "— (no existe)"],
+        ["Pasado", "читал", "прочитал"],
+      ],
+    },
+  },
+  {
+    subtitle: "Futuro: compuesto (НСВ) vs simple (СВ)",
+    explanation: "El futuro НСВ es compuesto: быть conjugado + infinitivo (я буду читать) — expresa un plan, un proceso o una actividad prolongada. El futuro СВ es simple: la propia forma perfectiva conjugada (я прочитаю) — expresa una promesa, un resultado concreto o una acción única futura. La elección sigue el mismo matiz que en pasado: proceso o hábito → НСВ; resultado o único → СВ.",
+    examples: [
+      { ru: "Я буду читать журнал. (НСВ — proceso futuro)", es: "Leeré la revista. (voy a estar leyendo)" },
+      { ru: "Я прочитаю журнал. (СВ — resultado futuro)", es: "Leeré la revista. (la terminaré)" },
+      { ru: "Я буду звонить домой. (НСВ) / Я позвоню домой. (СВ)", es: "Llamaré a casa (habitual) / Haré una llamada (única)" },
+      { ru: "Завтра я обязательно отвечу вам. (СВ — compromiso)", es: "Mañana sin duda les responderé." },
+    ],
+    table: {
+      headers: ["Pronombre", "НСВ (быть + infinitivo)", "СВ (forma simple)"],
+      rows: [
+        ["я", "буду читать", "прочитаю"],
+        ["ты", "будешь читать", "прочитаешь"],
+        ["он / она", "будет читать", "прочитает"],
+        ["мы", "будем читать", "прочитаем"],
+        ["вы", "будете читать", "прочитаете"],
+        ["они", "будут читать", "прочитают"],
+      ],
+    },
+  },
+  {
+    subtitle: "уже / ещё: «ya» y «todavía»",
+    explanation: "уже + СВ marca un resultado ya alcanzado («ya he hecho»); ещё + НСВ marca que el proceso continúa («todavía estoy haciéndolo»). Si se pregunta con СВ (¿ya terminaste?), la respuesta negativa suele cambiar a НСВ + ещё не (aún no he empezado o sigo en ello).",
+    examples: [
+      { ru: "— Ты обедал? — Да, уже пообедал. (СВ + уже)", es: "— ¿Has comido? — Sí, ya he comido." },
+      { ru: "— Ты уже прочитал рассказ? — Нет, ещё читаю. (НСВ + ещё)", es: "— ¿Ya terminaste el relato? — No, todavía lo estoy leyendo." },
+      { ru: "— Почему ты не обедаешь? — Я уже пообедал.", es: "— ¿Por qué no comes? — Ya he comido." },
+      { ru: "ещё не читал (НСВ) — el proceso no ha llegado a resultado", es: "todavía no he leído — ni siquiera en proceso" },
+    ],
+  },
+  {
+    subtitle: "Modales мочь / хотеть + aspecto",
+    explanation: "Tras мочь y хотеть la elección del infinitivo sigue la misma lógica: НСВ para capacidad o deseo general (что делать?); СВ para una acción concreta, posible o deseada en una ocasión (что сделать?). «Я могу говорить по-русски» = habilidad general; «Я могу съесть все эти бананы» = acto concreto posible.",
+    examples: [
+      { ru: "Я могу говорить по-русски. (НСВ — habilidad general)", es: "Sé hablar ruso. (capacidad)" },
+      { ru: "Я могу съесть все эти бананы! (СВ — acto concreto posible)", es: "¡Puedo comerme todos estos plátanos!" },
+      { ru: "Я хочу работать в Москве. (НСВ — deseo general)", es: "Quiero trabajar en Moscú." },
+      { ru: "Я хочу прочитать этот роман. (СВ — acción concreta)", es: "Quiero leer (terminar) esta novela." },
+    ],
+  },
+  {
+    subtitle: "надо / нужно / можно / нельзя + aspecto",
+    explanation: "En afirmativo caben ambos aspectos según el matiz (мне надо позвонить — СВ concreto; мне надо работать — НСВ proceso). La negación impone НСВ: не надо / не нужно + НСВ significa «no hace falta hacerla en absoluto». Y нельзя + НСВ = prohibición general («no se debe»); нельзя + СВ = imposibilidad de un acto concreto.",
+    examples: [
+      { ru: "Мне надо позвонить. (СВ — acto concreto)", es: "Tengo que llamar." },
+      { ru: "— Тебе надо написать упражнение? — Нет, мне не надо писать упражнение. (НЕ + НСВ)", es: "— ¿Tienes que hacer el ejercicio? — No, no hace falta que lo haga." },
+      { ru: "На экзамене нельзя разговаривать. (нельзя + НСВ — prohibición general)", es: "En el examen no se puede hablar. (prohibido en general)" },
+      { ru: "Нельзя открыть окно? (нельзя + СВ — acto concreto)", es: "¿No se puede abrir la ventana? (un acto concreto)" },
+    ],
+  },
+  {
+    subtitle: "Verbos fásales + НСВ",
+    explanation: "Los verbos que indican una FASE de la acción — начать / стать (empezar), продолжать (continuar), кончить / закончить (terminar), бросить / перестать (dejar de) — rigen el infinitivo НСВ, porque describen el proceso que comienza, prosigue o termina. No se usa el СВ tras ellos.",
+    examples: [
+      { ru: "Я начал изучать русский язык в прошлом году. (начать + НСВ)", es: "Empecé a estudiar ruso el año pasado." },
+      { ru: "Мы закончили писать контрольную 5 минут назад.", es: "Terminamos de escribir el control hace 5 minutos." },
+      { ru: "Антон продолжал рассказывать о своей поездке.", es: "Anton seguía contando su viaje." },
+      { ru: "Марк бросил курить 3 года назад. (бросить + НСВ)", es: "Mark dejó de fumar hace 3 años." },
+    ],
+  },
+  {
+    subtitle: "Negación + aspecto",
+    explanation: "Con negación el matiz se invierte: не + СВ significa que el resultado esperado no se alcanzó (la acción pudo ocurrir pero no terminó); не + НСВ significa que la acción no ocurrió en absoluto (ausencia de proceso). «Он читал книгу, но не прочитал её» = leyó (proceso НСВ) pero no terminó (resultado СВ negado).",
+    examples: [
+      { ru: "Вчера Наташа читала книгу, но не прочитала её.", es: "Ayer Natasha leía el libro, pero no se lo terminó." },
+      { ru: "— Ты прочитал текст? — Нет, ещё не читал. (СВ pregunta → НСВ negación)", es: "— ¿Terminaste el texto? — No, todavía no he leído." },
+      { ru: "Он решал задачу, но не решил её. (proceso sí, resultado no)", es: "Hacía el problema, pero no lo resolvió." },
+      { ru: "Я никогда не писал письма. (НСВ — ausencia absoluta)", es: "Nunca he escrito cartas." },
+    ],
+  },
+  {
+    subtitle: "Imperativo + aspecto",
+    explanation: "El imperativo distingue aspecto: НСВ para invitar cortésmente, pedir el proceso o una acción repetida (читайте!, пишите!); СВ para pedir un resultado concreto, una acción única (прочитайте!, напишите!). En negación: не + НСВ prohíbe el hábito (не забывай! — no te acostumbres a olvidar); не + СВ previene un fallo puntual (не забудь! — no te olvides esta vez).",
+    examples: [
+      { ru: "Читайте! Пишите! Слушайте! (НСВ — invitación / proceso)", es: "¡Lean! ¡Escriban! ¡Escuchen!" },
+      { ru: "Прочитайте текст. Напишите письмо. (СВ — resultado)", es: "Lean (terminen) el texto. Escriban la carta." },
+      { ru: "Не забывай! (НСВ — no adquieras el hábito)", es: "¡No te acostumbres a olvidar!" },
+      { ru: "Не забудь! (СВ — no falles esta vez)", es: "¡No te olvides (ahora)!" },
+    ],
+  },
+  {
+    subtitle: "Gerundios: НСВ (simultaneidad) vs СВ (anterioridad)",
+    explanation: "El gerundio (деепричастие) hereda el aspecto del verbo. El НСВ se forma con -а / -я (изучать → изучая) y expresa simultaneidad con el verbo principal. El СВ se forma con -в / -вши / -вшись (прочитать → прочитав) y expresa anterioridad (acción previa).",
+    examples: [
+      { ru: "Читая газету, нашёл интересную информацию. (НСВ — simultaneidad)", es: "Leyendo el periódico, encontré información interesante." },
+      { ru: "Прочитав статью, переведёт её. (СВ — anterioridad)", es: "Tras haber leído el artículo, lo traducirá." },
+      { ru: "Окончив школу, я поступил в университет. (СВ)", es: "Tras terminar el colegio, entré en la universidad." },
+      { ru: "Объясняя теорему, рисовал схему. (НСВ)", es: "Mientras explicaba el teorema, dibujaba el esquema." },
+    ],
+    table: {
+      headers: ["Verbo", "Gerundio НСВ (-а / -я)", "Gerundio СВ (-в / -вши)"],
+      rows: [
+        ["изучать / изучить", "изучая", "изучив"],
+        ["читать / прочитать", "читая", "прочитав"],
+        ["решать / решить", "решая", "решив"],
+        ["встречаться / встретиться", "встречаясь", "встретившись"],
+        ["прийти", "—", "придя"],
+      ],
+    },
+  },
+  {
+    subtitle: "Prefijos que crean un verbo nuevo (verbos de movimiento)",
+    explanation: "Con los verbos de movimiento el prefijo no forma simplemente el par aspectual: crea un verbo nuevo con significado espacial y su propio НСВ. De идти (ir a pie) se derivan уйти «irse», прийти «llegar», войти «entrar», выйти «salir», дойти «llegar a», перейти «cruzar» — y cada uno tiene su НСВ paralelo (уходить, приходить, входить, выходить, доходить, переходить).",
+    examples: [
+      { ru: "при-: приходить (НСВ) → прийти (СВ) — llegada", es: "venir / llegar (a pie)" },
+      { ru: "у-: уходить → уйти — marcha", es: "irse (a pie)" },
+      { ru: "вы-: выходить → выйти — salida", es: "salir (a pie)" },
+      { ru: "в-: входить → войти — entrada", es: "entrar (a pie)" },
+      { ru: "пере-: переходить → перейти — cruzar", es: "cruzar / mudarse" },
+    ],
+    table: {
+      headers: ["Prefijo", "НСВ (Т-группа)", "СВ (П-группа)", "Significado"],
+      rows: [
+        ["при-", "приходить / приезжать", "прийти / приехать", "llegada"],
+        ["у-", "уходить / уезжать", "уйти / уехать", "marcha"],
+        ["вы-", "выходить / выезжать", "выйти / выехать", "salida"],
+        ["до-", "доходить / доезжать", "дойти / доехать", "llegar al destino"],
+        ["пере-", "переходить / переезжать", "перейти / переехать", "cruzar / mudarse"],
+        ["об-", "обходить / объезжать", "обойти / объехать", "rodear"],
+      ],
+    },
+  },
+  {
+    subtitle: "Excepciones y verbos sin par",
+    explanation: "Tres excepciones clave: (1) el presente es siempre НСВ — el СВ no tiene presente. (2) Los verbos de estado y percepción carecen de par perfectivo natural: знать, любить, понимать, видеть, слышать, помнить, стоять, лежать, сидеть, жить, болеть (sólo НСВ; su forma con prefijo cambia el significado, p. ej. знать → узнать «enterarse»). (3) Verbos sólo СВ: случиться («ocurrir»), очнуться («despertarse»), понадобиться («ser necesario»). Memoriza además los pares con cambio de significado: быть / стать (ser / llegar a ser), идти / пойти (ir / ponerse en marcha).",
+    examples: [
+      { ru: "знать (НСВ, sin par) → узнать (СВ, pero = «enterarse»)", es: "saber → enterarse (no es el mismo significado)" },
+      { ru: "любить / понимать / видеть — sólo НСВ", es: "amar / entender / ver — sólo imperfectivo" },
+      { ru: "случиться / очнуться / понадобиться — sólo СВ", es: "ocurrir / despertarse / ser necesario — sólo perfectivo" },
+      { ru: "быть (НСВ) → стать (СВ): «был президентом 8 лет» vs «стал президентом в 1991»", es: "ser / llegar a ser" },
+    ],
+  },
+];
 
 export const ASPECT_THEORY = {
   title: "Виды глагола · Aspectos verbales",
@@ -7336,6 +7700,7 @@ export const ASPECT_THEORY = {
     { rule: "Cambios vocálicos internos", pattern: "Alternancia о/а, и/е en la raíz", example: "собирать → собрать, отвечать → ответить" },
     { rule: "Verbos de raíces distintas", pattern: "Supletivos: diferentes raíces", example: "говорить → сказать, брать → взять" },
   ],
+  sections: ASPECT_CONTENT,
 };
 
 // ============================================================
@@ -7482,13 +7847,14 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     content: [
       {
         subtitle: "Prefijos (más comunes)",
-        explanation: "El aspecto perfectivo (СВ) se forma añadiendo un prefijo al imperfectivo (НСВ). Los prefijos más comunes son: на-, вы-, про-, по-, с-, за-, у-, при-, до-, пере-, о-.",
+        explanation: "El aspecto perfectivo (СВ) se forma añadiendo un prefijo al imperfectivo (НСВ). Los prefijos más comunes son: на-, вы-, про-, по-, с-, за-, у-, при-, до-, пере-, о-. Con verbos de actividad, по- expresa una acción limitada en el tiempo («un poco»): посмотреть = echar un vistazo, пообедать = comer (una vez).",
         examples: [
           { ru: "писать → написать", es: "escribir → haber escrito" },
           { ru: "читать → прочитать", es: "leer → haber leído" },
           { ru: "делать → сделать", es: "hacer → haber hecho" },
-          { ru: "смотреть → посмотреть", es: "mirar → haber mirado" },
-          { ru: "слушать → послушать", es: "escuchar → haber escuchado" },
+          { ru: "смотреть → посмотреть", es: "mirar → echar un vistazo" },
+          { ru: "слушать → послушать", es: "escuchar → escuchar un rato" },
+          { ru: "готовить → приготовить", es: "preparar → haber preparado" },
         ],
       },
       {
@@ -7499,6 +7865,7 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
           { ru: "решать → решить", es: "decidir → haber decidido" },
           { ru: "повторять → повторить", es: "repetir → haber repetido" },
           { ru: "показывать → показать", es: "mostrar → haber mostrado" },
+          { ru: "объяснять → объяснить", es: "explicar → haber explicado" },
         ],
       },
       {
@@ -7508,6 +7875,7 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
           { ru: "собирать → собрать", es: "recoger → haber recogido" },
           { ru: "отвечать → ответить", es: "responder → haber respondido" },
           { ru: "понимать → понять", es: "entender → haber entendido" },
+          { ru: "предлагать → предложить", es: "proponer → haber propuesto" },
         ],
       },
       {
@@ -7518,7 +7886,29 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
           { ru: "брать → взять", es: "tomar → coger" },
           { ru: "класть → положить", es: "poner → haber puesto" },
           { ru: "ловить → поймать", es: "atrapar → haber atrapado" },
+          { ru: "искать → найти", es: "buscar → encontrar" },
         ],
+      },
+      {
+        subtitle: "Significados: cuándo usar НСВ vs СВ",
+        explanation: "El aspecto no indica el tiempo, sino CÓMO se ve la acción. НСВ (imperfectivo) la presenta como hecho, proceso prolongado o acción habitual/repetida; СВ (perfectivo) la presenta como acción única y terminada, o como acción con resultado. Los marcadores temporales ayudan a elegir: «долго, весь день, один час» señalan proceso (НСВ); «каждый день, обычно, siempre, иногда, часто, редко» señalan habitual (НСВ); un resultado concreto o una cantidad (три статьи) señalan СВ.",
+        examples: [
+          { ru: "Он читал статью. (НСВ — hecho)", es: "Leía el artículo. (hecho, sin detallar)" },
+          { ru: "Он читал статью час. (НСВ — proceso)", es: "Leía el artículo durante una hora. (proceso)" },
+          { ru: "Он читал статью каждый день. (НСВ — habitual)", es: "Leía el artículo cada día. (habitual)" },
+          { ru: "Он прочитал статью. (СВ — único completado)", es: "Leyó el artículo (de cabo a rabo). (único terminado)" },
+          { ru: "Они решили задачу правильно. (СВ — resultado)", es: "Resolvieron el problema correctamente. (resultado)" },
+        ],
+        table: {
+          headers: ["Aspecto", "Significado", "Marcadores", "Ejemplo"],
+          rows: [
+            ["НСВ", "hecho / facto", "—", "Он читал статью."],
+            ["НСВ", "proceso prolongado", "долго, весь день, час", "Он читал статью час."],
+            ["НСВ", "habitual / repetido", "каждый день, обычно, всегда, часто, редко, иногда", "Он читал каждый день."],
+            ["СВ", "único y terminado", "una vez", "Он прочитал статью."],
+            ["СВ", "resultado", "correctamente, rápido + cantidad", "Они решили задачу правильно."],
+          ],
+        },
       },
     ],
   },
@@ -7532,6 +7922,27 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     book: "Дорога в Россию 2",
     studyOrder: 11,
     content: [
+      {
+        subtitle: "Conjugación de идти (a pie) y ехать (en vehículo) (Спутник, Урок 14)",
+        explanation: "Los dos verbos unidireccionales básicos se conjugan así en presente. Atención: ехать es irregular en el imperativo — no se dice *езжай, sino Поезжай(-те)! (con el prefijo по-). El presente de идти tiene la raíz -ид- con terminaciones de 1ª conjugación (-у, -ёшь, -ёт, -ём, -ёте, -ут); ехать tiene -ед- con las mismas terminaciones. Ambos son unidireccionales (movimiento en una dirección, en un momento concreto).",
+        examples: [
+          { ru: "идти: я иду, ты идёшь, он/она идёт, мы идём, вы идёте, они идут", es: "ir (a pie)" },
+          { ru: "ехать: я еду, ты едешь, он/она едет, мы едем, вы едете, они едут", es: "ir (en vehículo)" },
+          { ru: "Императив: Иди(-те)! (a pie)", es: "¡Ve! / ¡Vayan! (a pie)" },
+          { ru: "Императив: Поезжай(-те)! (en vehículo, irregular — no *езжай)", es: "¡Ve! / ¡Vayan! (en vehículo)" },
+        ],
+        table: {
+          headers: ["Pronombre", "идти (a pie)", "ехать (en vehículo)"],
+          rows: [
+            ["я", "иду", "еду"],
+            ["ты", "идёшь", "едешь"],
+            ["он / она", "идёт", "едет"],
+            ["мы", "идём", "едем"],
+            ["вы", "идёте", "едете"],
+            ["они", "идут", "едут"],
+          ],
+        },
+      },
       {
         subtitle: "Verbos unidireccionales vs multidireccionales",
         explanation: "El ruso distingue entre movimiento en una dirección (unidireccional: идти, ехать) y movimiento en múltiples direcciones o habitual (multidireccional: ходить, ездить).",
@@ -7558,6 +7969,30 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
             ["до-", "llegar hasta", "доходить", "дойти"],
             ["об-", "rodear", "обходить", "обойти"],
             ["про-", "pasar por", "проходить", "пройти"],
+          ],
+        },
+      },
+      {
+        subtitle: "Valores figurados y extendidos (переносные значения) — Дорога в Россию 3",
+        explanation: "Los verbos de movimiento con prefijo desarrollan sentidos figurados muy frecuentes que ya no indican desplazamiento físico. Дорога в Россию 3 dedica un apartado a estos valores переносные. Son expresiones hechas: hay que aprenderlas como bloques. Algunas muy útiles: прийти в себя (recobrar el conocimiento o la compostura), выйти из себя (perder los nervios), зайти в тупик (llegar a un callejón sin salida), пройти мимо (pasar por alto / ignorar), уйти от ответа (evadir la respuesta), дойти до сути (llegar al fondo del asunto).",
+        examples: [
+          { ru: "Он пришёл в себя после обморока.", es: "Recobró el conocimiento tras el desmayo." },
+          { ru: "Она вышла из себя и крикнула.", es: "Perdió los estribos y gritó." },
+          { ru: "Разговор зашёл в тупик.", es: "La conversación llegó a un callejón sin salida." },
+          { ru: "Он прошёл мимо моего вопроса.", es: "Pasó por alto mi pregunta." },
+          { ru: "Он ушёл от ответа.", es: "Evadió la respuesta." },
+        ],
+        table: {
+          headers: ["Verbo (СВ)", "Sentido figurado", "Expresión"],
+          rows: [
+            ["прийти", "recobrarse / ocurrirse", "прийти в себя; прийти на ум"],
+            ["выйти", "perder la calma / casarse (mujer)", "выйти из себя; выйти замуж"],
+            ["зайти", "llegar a un punto / visitar", "зайти в тупик; зайти в гости"],
+            ["перейти", "cambiar a / pasar límites", "перейти на «ты»; перейти границу"],
+            ["пройти", "pasar por alto / inadvertido", "пройти мимо; пройти незамеченным"],
+            ["дойти", "llegar al fondo / al extremo", "дойти до сути; дойти до ручки"],
+            ["уйти", "evadir / fallecer / sumergirse", "уйти от ответа; уйти из жизни; уйти с головой"],
+            ["отойти", "retirarse / distanciarse", "отойти от дел; отойти в сторону"],
           ],
         },
       },
@@ -7799,6 +8234,23 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
           { ru: "У меня есть время.", es: "Tengo tiempo." },
           { ru: "У неё не было времени.", es: "Ella no tenía tiempo. (быть en pasado neutro)" },
         ],
+      },
+      {
+        subtitle: "Mutaciones consonánticas en la raíz (Спутник, Уроки 9-10)",
+        explanation: "Algunos verbos regulares cambian una consonante de la raíz al conjugar. Las tres mutaciones que enseña el libro: писать (с → ш: пишу, пишешь, пишет, пишем, пишете, пишут), ходить (д → ж: хожу, ходишь, ходит, ходим, ходите, ходят) y спать (п → пл: сплю, спишь, спит, спим, спите, спят). El imperativo conserva la consonante mutada: Пиши! Ходи! Спи! Estas alternancias son fonéticas y se mantienen en toda la conjugación.",
+        examples: [
+          { ru: "писать → я пишу, ты пишешь, он пишет, мы пишем, вы пишете, они пишут", es: "escribir (с→ш, 1ª conj.)" },
+          { ru: "ходить → я хожу, ты ходишь, он ходит, мы ходим, вы ходите, они ходят", es: "ir (д→ж, 2ª conj.)" },
+          { ru: "спать → я сплю, ты спишь, он спит, мы спим, вы спите, они спят", es: "dormir (п→пл, 2ª conj.)" },
+        ],
+        table: {
+          headers: ["Infinitivo", "Mutación", "я", "ты", "он/она", "они", "Imperativo"],
+          rows: [
+            ["писать (1ª)", "с → ш", "пишу", "пишешь", "пишет", "пишут", "Пиши(-те)!"],
+            ["ходить (2ª)", "д → ж", "хожу", "ходишь", "ходит", "ходят", "Ходи(-те)!"],
+            ["спать (2ª)", "п → пл", "сплю", "спишь", "спит", "спят", "Спи(-те)!"],
+          ],
+        },
       },
     ],
   },
@@ -8253,6 +8705,17 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
     studyOrder: 15,
     content: [
       {
+        subtitle: "Registro: lengua escrita vs. hablada (Дорога в Россию 3)",
+        explanation: "Los participios son propios de la lengua escrita: aparecen en prensa, revistas, libros y textos formales (anuncios, instrucciones, noticias). En la conversación cotidiana casi no se usan; se sustituyen por oraciones de relativo con «который» o por construcciones con -ся. Por eso es útil reconocerlos al leer aunque uno no los produzca al hablar. El libro lo advierte explícitamente: «В разговорной речи эти формы не употребляются или употребляются очень редко».",
+        examples: [
+          { ru: "Студенты, уезжающие на каникулы… (escrito)", es: "Los estudiantes que se van de vacaciones…" },
+          { ru: "…студентов, проживающих в общежитии… (escrito)", es: "…de los estudiantes que viven en la residencia…" },
+          { ru: "Провожающих просят выйти из вагона. (estación)", es: "Se pide a quienes despiden que salgan del vagón." },
+          { ru: "Встречающие могут пройти в зал № 2. (aeropuerto)", es: "Quienes reciben pueden pasar a la sala 2." },
+          { ru: "говорящий попугай (anuncio)", es: "loro que habla" },
+        ],
+      },
+      {
         subtitle: "Participio activo presente (НСВ)",
         explanation: "Se forma con la 3ª persona plural (они) sin -ут/-ют/-ат/-ят + -ущий/-ющая/-ущее/-ущие (1ª conjugación) o -ащий/-ащая/-ащее/-ащие (2ª conjugación). Significa: el que hace la acción en presente.",
         examples: [
@@ -8526,4 +8989,993 @@ export const GRAMMAR_SECTIONS: GrammarSection[] = [
       },
     ],
   },
+
+  // ============================================================
+  //  NUEVO — Sustantivos: fuente Спутник (Уроки 2, 6, 7)
+  //  Se insertan al inicio lógico (studyOrder fraccional) porque
+  //  son los temas más elementales: animado/inanimado, plural,
+  //  demostrativos. Contenido verbatim de las tablas del libro.
+  // ============================================================
+
+  // 0.5 — ANIMATE / INANIMATE NOUNS (Спутник, Урок 2)
+  {
+    id: "animate-inanimate-nouns",
+    title: "Одушевлённые и неодушевлённые существительные",
+    titleEs: "Sustantivos animados e inanimados",
+    icon: "Users",
+    book: "Дорога в Россию 1",
+    studyOrder: 0.5,
+    content: [
+      {
+        subtitle: "La distinción fundamental: Кто? vs Что?",
+        explanation: "El ruso divide todos los sustantivos en dos clases: animados (personas y animales, responden a «Кто?» — ¿quién?) e inanimados (cosas, responden a «Что?» — ¿qué?). Esta división es fonamental porque determina la forma del acusativo: los sustantivos animados masculinos singulares toman la terminación del genitivo en acusativo, mientras que los inanimados mantienen el nominativo. Es la primera clasificación que enseña el libro: «Кто это? — Это студент» frente a «Что это? — Это книга».",
+        examples: [
+          { ru: "— Кто это? — Это студент.", es: "— ¿Quién es? — Es un estudiante. (animado)" },
+          { ru: "— Что это? — Это книга.", es: "— ¿Qué es? — Es un libro. (inanimado)" },
+          { ru: "— Кто это? — Это преподаватель.", es: "— ¿Quién es? — Es el profesor. (animado)" },
+          { ru: "— Что это? — Это университет.", es: "— ¿Qué es? — Es una universidad. (inanimado)" },
+        ],
+        table: {
+          headers: ["Categoría", "Pregunta", "Ejemplos"],
+          rows: [
+            ["Animado (одушевлённое)", "Кто? (¿quién?)", "студент, преподаватель, друг, мама, кошка, собака, ребёнок"],
+            ["Inanimado (неодушевлённое)", "Что? (¿qué?)", "книга, стол, университет, машина, автобус, парк, окно"],
+          ],
+        },
+      },
+      {
+        subtitle: "Consecuencia en el acusativo (Винительный падеж)",
+        explanation: "Para sustantivos animados masculinos singulares, el acusativo coincide con el genitivo: вижу друга (no *вижу друг), вижу студента. Para sustantivos inanimados, el acusativo coincide con el nominativo: вижу стол, читаю книгу. Algunos animales son animados en ruso estándar (слон → вижу слона́, медведь → вижу медведя) aunque parezcan cosas; otros como рыба son inanimados en acusativo singular (вижу рыбу, forma regular de fem.). La clase animado/inanimado se aprende con cada palabra nueva.",
+        examples: [
+          { ru: "Я вижу друга. (animado → genitivo: друг → друга)", es: "Veo al amigo." },
+          { ru: "Я вижу стол. (inanimado → = nominativo)", es: "Veo la mesa." },
+          { ru: "Я люблю собаку. (собака → собаку, animado)", es: "Quiero al perro." },
+          { ru: "Я читаю книгу. (книга → книгу, inanimado)", es: "Leo el libro." },
+        ],
+      },
+    ],
+  },
+
+  // 0.7 — PLURAL FORMATION (Спутник, Урок 7)
+  {
+    id: "plural-formation",
+    title: "Множественное число существительных",
+    titleEs: "Formación del plural de los sustantivos",
+    icon: "ListTree",
+    book: "Дорога в Россию 1",
+    studyOrder: 0.7,
+    content: [
+      {
+        subtitle: "Terminaciones regulares del plural",
+        explanation: "El plural se forma añadiendo una terminación al singular según el género y la letra final. Masculino: consonante → -ы; -й y -ь → -и. Femenino: -а → -ы; -я y -ь → -и. Neutro: -о → -а; -е → -я; -мя → -ена. La terminación -ы es la más frecuente; -и aparece tras -й, -ь, -я y tras las consonantes de la regla ortográfica. La tabla reproduce las columnas del libro (Единственное число → Множественное число).",
+        table: {
+          headers: ["Género", "Final (sing.)", "Plural", "Ejemplos"],
+          rows: [
+            ["Masc. (он)", "consonante", "-ы", "стол → столы, магазин → магазины, шарф → шарфы"],
+            ["Masc. (он)", "-ь / -й", "-и", "преподаватель → преподаватели, календарь → календари, трамвай → трамваи, музей → музеи"],
+            ["Fem. (она)", "-а", "-ы", "карта → карты, машина → машины"],
+            ["Fem. (она)", "-я / -ь", "-и", "песня → песни, деревня → деревни, тетрадь → тетради"],
+            ["Neut. (оно)", "-о", "-а", "окно → окна, слово → слова"],
+            ["Neut. (оно)", "-е", "-я", "море → моря, поле → поля"],
+            ["Neut. (оно)", "-мя", "-ена", "имя → имена, время → времена"],
+          ],
+        },
+      },
+      {
+        subtitle: "Regla ortográfica de las 7 letras (шипящие + к/г/х)",
+        explanation: "Después de las consonantes к, г, х, ж, ш, щ, ч se escribe -и en lugar de -ы. Por eso муха → мухи (no *мухы), книга → книги, карандаш → карандаши, врач → врачи. Esta misma regla se aplica a las terminaciones de adjetivos y de verbos (1ª conjugación: они пиш-ут, pero after ш → пишут ya es la forma correcta; la regla rige sobre todo el sufijo -ы → -и).",
+        examples: [
+          { ru: "муха → мухи (no *мухы)", es: "mosca → moscas" },
+          { ru: "книга → книги", es: "libro → libros" },
+          { ru: "карандаш → карандаши", es: "lápiz → lápices" },
+          { ru: "врач → врачи", es: "médico → médicos" },
+          { ru: "учитель → учителя (трудный случай)", es: "profesor → profesores" },
+        ],
+      },
+      {
+        subtitle: "Casos difíciles (трудные случаи)",
+        explanation: "Algunos sustantivos forman el plural de manera irregular o con cambios en la raíz. Hay que memorizarlos: стул → стулья (inserción de -ь-), друг → друзья (alternancia г/з + -ья), сын → сыновья, дерево → деревья, сестра → сёстры (alternancia е/ё), ребёнок → дети (supletivo), человек → люди (supletivo). El libro agrupa todos estos bajo «Трудные случаи».",
+        table: {
+          headers: ["Singular", "Plural", "Nota"],
+          rows: [
+            ["стул", "стулья", "inserción -ь-"],
+            ["друг", "друзья", "alternancia г/з + -ья"],
+            ["сын", "сыновья", "inserción -овь-"],
+            ["дерево", "деревья", "inserción -ь-"],
+            ["сестра", "сёстры", "alternancia е/ё"],
+            ["ребёнок", "дети", "supletivo"],
+            ["человек", "люди", "supletivo"],
+            ["раз", "разы", "animado, regular"],
+          ],
+        },
+      },
+    ],
+  },
+
+  // 0.9 — DEMONSTRATIVE PRONOUNS (Спутник, Урок 6)
+  {
+    id: "demonstrative-pronouns",
+    title: "Указательные местоимения",
+    titleEs: "Pronombres demostrativos (этот, тот, такой)",
+    icon: "Type",
+    book: "Дорога в Россию 1",
+    studyOrder: 0.9,
+    content: [
+      {
+        subtitle: "Este: этот / эта / это / эти",
+        explanation: "El demostrativo «этот» (este) concuerda en género y número con el sustantivo: этот (masc.), эта (fem.), это (neut.), эти (plural). Se usa para señalar algo cercano al hablante. Atención: «это» neutro funciona además como forma invariable para «esto es / estos son»: Это книга, Это студенты. El libro introduce las cuatro formas con ejemplos de comida: Этот суп, Эта рыба, Это мясо, Эти овощи.",
+        table: {
+          headers: ["Género/Número", "Forma", "Ejemplo"],
+          rows: [
+            ["Masculino", "этот", "этот суп, этот стол, этот студент"],
+            ["Femenino", "эта", "эта рыба, эта книга, эта машина"],
+            ["Neutro", "это", "это мясо, это окно, это слово"],
+            ["Plural", "эти", "эти овощи, эти книги, эти студенты"],
+          ],
+        },
+      },
+      {
+        subtitle: "Aquel: тот / та / то / те",
+        explanation: "«тот» (aquel, eso) señala algo alejado del hablante o ya conocido en el contexto. Se declina en paralelo a этот: тот (masc.), та (fem.), то (neut.), те (plural). El contraste típico del libro: Этот борщ вкусный, а тот — нет (Este borscht está rico, aquel no).",
+        examples: [
+          { ru: "Тот борщ вкусный.", es: "Aquel borscht está rico." },
+          { ru: "Та девушка — моя сестра.", es: "Aquella chica es mi hermana." },
+          { ru: "То окно закрыто.", es: "Aquella ventana está cerrada." },
+          { ru: "Те студенты учатся хорошо.", es: "Aquellos estudiantes estudian bien." },
+        ],
+        table: {
+          headers: ["Género/Número", "этот (cercano)", "тот (lejano)"],
+          rows: [
+            ["Masc.", "этот", "тот"],
+            ["Fem.", "эта", "та"],
+            ["Neut.", "это", "то"],
+            ["Plural", "эти", "те"],
+          ],
+        },
+      },
+      {
+        subtitle: "Tal / así: такой y так",
+        explanation: "«такой» (tal, de este tipo) concuerda en género y número: такой (m), такая (f), такое (n), такие (pl). El adverbio «так» (así, de esta manera) es invariable. El libro lo ejemplifica en el café «Му-Му»: «Мне нравится этот салат. Я возьму такой» (Me gusta esta ensalada, cogeré una así) y «Так, салаты, потом первое блюдо…» (Así, las ensaladas, luego el primer plato).",
+        examples: [
+          { ru: "Мне нравится этот салат. Я возьму такой.", es: "Me gusta esta ensalada. Cogeré una así." },
+          { ru: "Так, салаты, потом первое блюдо…", es: "Así, las ensaladas, luego el primer plato…" },
+          { ru: "Это русское кафе «Му-Му».", es: "Es un café ruso «Mu-Mu»." },
+        ],
+      },
+    ],
+  },
+
+  // 0.3 — CASE SYSTEM OVERVIEW (Спутник, Урок 12: paradigma de los 6 casos)
+  {
+    id: "case-system-overview",
+    title: "Падежная система существительных",
+    titleEs: "El sistema de casos: visión general",
+    icon: "BookText",
+    book: "Дорога в Россию 1",
+    studyOrder: 0.3,
+    content: [
+      {
+        subtitle: "Los seis casos del ruso (paradigma completo)",
+        explanation: "El ruso tiene seis casos que indican la función del sustantivo en la oración. Cada caso responde a una pregunta y cambia la terminación. La tabla reproduce el paradigma del libro (Спутник, Урок 12) con cinco palabras modelo: друг (masc. animado), парк (masc. inanimado), подруга (fem. -а), улица (fem. -а tras шип./ц), общежитие (neut. -ие). Estudiar los seis casos en paralelo ayuda a ver todo el sistema antes de profundizar en cada uno.",
+        table: {
+          headers: ["Caso", "Pregunta", "друг (m.anim.)", "парк (m.inanim.)", "подруга (f.)", "улица (f.)", "общежитие (n.)"],
+          rows: [
+            ["1. Именительный", "кто? что?", "друг", "парк", "подруга", "улица", "общежитие"],
+            ["2. Родительный", "кого? чего?", "друга", "парка", "подруги", "улицы", "общежития"],
+            ["3. Дательный", "кому? чему?", "другу", "парку", "подруге", "улице", "общежитию"],
+            ["4. Винительный", "кого? что?", "друга", "парк", "подругу", "улицу", "общежитие"],
+            ["5. Творительный", "кем? чем?", "другом", "парком", "подругой", "улицей", "общежитием"],
+            ["6. Предложный", "о ком? о чём? где?", "о друге", "о парке", "о подруге", "об улице", "об общежитии"],
+          ],
+        },
+      },
+      {
+        subtitle: "Cómo leer las terminaciones del paradigma",
+        explanation: "Fíjate en los patrones: el masculino animado (друг) coincide en genitivo y acusativo (друга), mientras el inanimado (парк) coincide en nominativo y acusativo (парк) — esta es la distinción animado/inanimado. El femenino -а (подруга) hace genitivo -и (подруги), dativo -е (подруге), acusativo -у (подругу), instrumental -ой (подругой), preposicional -е (подруге). El neutro en -ие (общежитие) es especial: preposicional -ии (об общежитии), no -е; genitivo -ия (общежития). Estas alternancias son la base de toda la declinación rusa.",
+        examples: [
+          { ru: "друга = genitivo = acusativo (animado)", es: "la misma forma para 'del / a' amigo" },
+          { ru: "парк = nominativo = acusativo (inanimado)", es: "inanimado: acusativo = nominativo" },
+          { ru: "об общежитии — preposicional especial en -ии", es: "neutros en -ие: preposicional en -ии, no -е" },
+          { ru: "подругой — instrumental fem. -ой", es: "femenino -а → instrumental -ой" },
+        ],
+      },
+    ],
+  },
+
+  // 9.5 — DEGREES OF COMPARISON (Дорога в Россию 3: «Степени сравнения прилагательных и наречий»)
+  {
+    id: "degrees-of-comparison",
+    title: "Степени сравнения прилагательных и наречий",
+    titleEs: "Grados de comparación (adjetivos y adverbios)",
+    icon: "Trophy",
+    book: "Дорога в Россию 2",
+    studyOrder: 9.5,
+    content: [
+      {
+        subtitle: "Comparativo simple (сравнительная степень)",
+        explanation: "El comparativo simple se forma con la raíz del adjetivo + -ее (o -ей en habla rápida): новый → новее, красивый → красивее, быстрый → быстрее, длинный → длиннее. Algunos adjetivos sufren mutación consonántica en la raíz: дорогой → дороже (г→ж), тихий → тише, строгий → строже. El comparativo simple es INVARIABLE: no cambia de género ni número y se usa sobre todo como predicado (Он быстрее).",
+        examples: [
+          { ru: "новый → новее", es: "nuevo → más nuevo" },
+          { ru: "красивый → красивее", es: "bonito → más bonito" },
+          { ru: "быстрый → быстрее", es: "rápido → más rápido" },
+          { ru: "дорогой → дороже (г→ж)", es: "caro → más caro" },
+        ],
+      },
+      {
+        subtitle: "Comparativos irregulares (¡a memorizar!)",
+        explanation: "Siete adjetivos muy frecuentes tienen un comparativo irregular que no se forma con -ее. Hay que aprenderlos de memoria: хороший → лучше, плохой → хуже, большой → больше, маленький → меньше, старый → старше, молодой → моложе, далёкий → дальше. Como los regulares, son invariables.",
+        table: {
+          headers: ["Adjetivo", "Comparativo", "Significado"],
+          rows: [
+            ["хороший", "лучше", "mejor"],
+            ["плохой", "хуже", "peor"],
+            ["большой", "больше", "mayor / más"],
+            ["маленький", "меньше", "menor / menos"],
+            ["старый", "старше", "mayor (de edad)"],
+            ["молодой", "моложе", "menor (de edad)"],
+            ["далёкий", "дальше", "más lejos"],
+          ],
+        },
+      },
+      {
+        subtitle: "Comparativo compuesto (более / менее)",
+        explanation: "Cuando el comparativo se usa como atributo (delante del sustantivo) debe concordar en género, número y caso; el comparativo simple no se declina. Por eso se recurre a la forma compuesta: более (más) o менее (menos) + adjetivo en forma completa: более красивый дом, менее интересная книга. Se declina con normalidad: более красивого дома, более красивой книге.",
+        examples: [
+          { ru: "более красивый дом (atributo)", es: "una casa más bonita" },
+          { ru: "менее интересная книга", es: "un libro menos interesante" },
+          { ru: "более быстрые машины", es: "coches más rápidos" },
+        ],
+      },
+      {
+        subtitle: "Superlativo (превосходная степень)",
+        explanation: "Dos formas de superlativo. La compuesta (la más frecuente en el habla): самый + adjetivo completo, concordando en género/número/caso: самый красивый, самая красивая, самое красивое, самые красивые. La simple (libresca): raíz + -ейший/-айший: красивейший, новейший; tras г/к/х se usa -айший: величайший (de великий), строжайший (de строгий). También наи- + comparativo simple: наилучший, наиважнейший.",
+        examples: [
+          { ru: "самый красивый (compuesto)", es: "el más bonito" },
+          { ru: "самая интересная книга", es: "el libro más interesante" },
+          { ru: "красивейший (simple, escrito)", es: "el más bonito (libresco)" },
+          { ru: "наилучший = el mejor de todos", es: "óptimo / el mejor" },
+        ],
+        table: {
+          headers: ["Tipo", "Formación", "Ejemplo"],
+          rows: [
+            ["Compuesto", "самый + adj.", "самый красивый, самая умная"],
+            ["Simple", "raíz + -ейший / -айший", "красивейший, величайший"],
+            ["Con наи-", "наи- + comparativo", "наилучший, наиважнейший"],
+          ],
+        },
+      },
+      {
+        subtitle: "Comparación con «чем» y sin «чем»",
+        explanation: "Para comparar dos elementos hay dos construcciones: (1) sin чем — el segundo elemento va en nominativo: Москва больше Петербурга; (2) con чем — ambos en nominativo y separados por coma: Москва больше, чем Петербург. La variante con чем es más explícita y se prefiere cuando los elementos son largos o de estructura distinta.",
+        examples: [
+          { ru: "Москва больше Петербурга. (sin чем)", es: "Moscú es más grande que Petersburgo." },
+          { ru: "Москва больше, чем Петербург. (con чем)", es: "Moscú es más grande que Petersburgo." },
+          { ru: "Эта книга интереснее, чем та.", es: "Este libro es más interesante que aquel." },
+        ],
+      },
+    ],
+  },
 ];
+
+// ============================================================
+//  CONJUGATION THEORY · Спряжения глаголов (I / II / irregulares)
+//  Vista propia (paralela a Aspectos). Reutiliza las formas del
+//  array CONJUGATIONS y añade: paradigmas de terminación, reglas de
+//  identificación de clase, verbos curados de Дорога в Россию 1
+//  (elemental) y notas de mutación/irregularidad.
+// ============================================================
+
+export interface Localized2 {
+  es: string;
+  en: string;
+}
+
+export type ConjClass = 1 | 2 | "irregular";
+
+export interface ConjugationClassInfo {
+  id: ConjClass;
+  labelRu: string; // «I спряжение»
+  label: Localized2;
+  desc: Localized2;
+  endings: string[]; // [я, ты, он/она, мы, вы, они]
+  exampleVerb: string; // infinitivo paradigmático
+  exampleForms: string[]; // las 6 formas del ejemplo
+  stemNote: Localized2; // cómo se forma el tema
+}
+
+export interface ConjugationVerb {
+  infinitive: string;
+  translation: Localized2;
+  cls: ConjClass;
+  presentForms: { pronounRu: string; form: string }[]; // 6 formas
+  note?: Localized2; // mutación / irregularidad / regla ortográfica
+  book: 1 | 2; // en qué libro del Дорогa aparece
+}
+
+export interface ConjugationRuleItem {
+  q: Localized2; // «¿Cómo sé si es I o II?»
+  a: Localized2; // respuesta
+}
+
+export interface ConjugationTheory {
+  title: string; // «Спряжение глаголов»
+  titleEs: string;
+  intro: Localized2;
+  pronouns: string[]; // я, ты, он/она, мы, вы, они
+  classes: ConjugationClassInfo[];
+  verbs: ConjugationVerb[];
+  rules: ConjugationRuleItem[]; // identificación de clase
+  irregulars: { infinitive: string; reason: Localized2 }[];
+}
+
+const CONJ_PRONOUNS = ["я", "ты", "он/она", "мы", "вы", "они"];
+
+export const CONJUGATION_THEORY: ConjugationTheory = {
+  title: "Спряжение глаголов",
+  titleEs: "Conjugación de verbos · I y II спряжение",
+  intro: {
+    es: "En ruso, los verbos de presente se agrupan en dos conjugaciones (I y II) según la terminación de sus formas personales. La I спряжение usa las terminaciones -у/-ю, -ешь, -ет, -ем, -ете, -ут/-ют; la II спряжение usa -у/-ю, -ишь, -ит, -им, -ите, -ат/-ят. Hay un puñado de verbos irregulares (разноспрягаемые) que mezclan ambas. Saber la clase te permite conjugar cualquier verbo nuevo sin memorizarlo entero.",
+    en: "In Russian, present-tense verbs fall into two conjugations (I and II) by the ending of their personal forms. I спряжение uses -у/-ю, -ешь, -ет, -ем, -ете, -ут/-ют; II спряжение uses -у/-ю, -ишь, -ит, -им, -ите, -ат/-ят. A handful of verbs are irregular (разноспрягаемые) and mix both. Knowing the class lets you conjugate any new verb without memorizing it whole.",
+  },
+  pronouns: CONJ_PRONOUNS,
+  classes: [
+    {
+      id: 1,
+      labelRu: "I спряжение",
+      label: { es: "Primera conjugación", en: "First conjugation" },
+      desc: {
+        es: "La mayoría de los verbos en -ать, -ять, -еть y algunos -уть/-оть. Terminaciones -у/-ю, -ешь, -ет, -ем, -ете, -ут/-ют. El tema es la raíz + vocal temática «е/ё» (salvo la 1ª persona, que añade -у/-ю directamente).",
+        en: "Most verbs in -ать, -ять, -еть and some -уть/-оть. Endings -у/-ю, -ешь, -ет, -ем, -ете, -ут/-ют. The stem is root + thematic vowel «е/ё» (except 1st person, which adds -у/-ю directly).",
+      },
+      endings: ["-у/-ю", "-ешь", "-ет", "-ем", "-ете", "-ут/-ют"],
+      exampleVerb: "читать",
+      exampleForms: ["читаю", "читаешь", "читает", "читаем", "читаете", "читают"],
+      stemNote: {
+        es: "Tema: raíz «чита-» + vocal temática «е/ё» → «чита-ешь», «чита-ет». La 1ª persona pierde la «е»: «чита-ю».",
+        en: "Stem: root «чита-» + thematic «е/ё» → «чита-ешь», «чита-ет». The 1st person drops the «е»: «чита-ю».",
+      },
+    },
+    {
+      id: 2,
+      labelRu: "II спряжение",
+      label: { es: "Segunda conjugación", en: "Second conjugation" },
+      desc: {
+        es: "Casi todos los verbos en -ить (говорить, учить, любить) y unos pocos en -еть (смотреть, видеть) y -ать (гнать, держать, слышать, дышать, терпеть, обидеть, зависеть, вертеть). Terminaciones -у/-ю, -ишь, -ит, -им, -ите, -ат/-ят. El tema lleva vocal «и».",
+        en: "Almost all verbs in -ить (говорить, учить, любить) and a few in -еть (смотреть, видеть) and -ать (гнать, держать, слышать, дышать, терпеть, обидеть, зависеть, вертеть). Endings -у/-ю, -ишь, -ит, -им, -ите, -ат/-ят. The stem carries vowel «и».",
+      },
+      endings: ["-у/-ю", "-ишь", "-ит", "-им", "-ите", "-ат/-ят"],
+      exampleVerb: "говорить",
+      exampleForms: ["говорю", "говоришь", "говорит", "говорим", "говорите", "говорят"],
+      stemNote: {
+        es: "Tema: raíz «говор-» + «и» → «говор-ишь», «говор-ит». La 1ª persona cambia «и» por «ю»: «говор-ю».",
+        en: "Stem: root «говор-» + «и» → «говор-ишь», «говор-ит». The 1st person swaps «и» for «ю»: «говор-ю».",
+      },
+    },
+    {
+      id: "irregular",
+      labelRu: "Разноспрягаемые",
+      label: { es: "Irregulares (mixtos)", en: "Irregular (mixed)" },
+      desc: {
+        es: "Pocos verbos no encajan en una sola clase: combinan terminaciones de I y II. Los clave del elemental son «хотеть» (1ª sg -у, 2ª/3ª sg -ешь/-ет, pero plural -им/-ите/-ат) y «бежать» (бежишь… pero бегут). También los defectivos «быть» (sin presente propio: есть) y verbos con mutación de consonante fuerte (писать→пишу, любить→люблю).",
+        en: "A few verbs don't fit one class: they mix I and II endings. Key elementary ones are «хотеть» (1st sg -у, 2nd/3rd sg -ешь/-ет, but plural -им/-ите/-ат) and «бежать» (бежишь… but бегут). Also defective «быть» (no present of its own: есть) and verbs with strong consonant mutation (писать→пишу, любить→люблю).",
+      },
+      endings: ["—", "—", "—", "—", "—", "—"],
+      exampleVerb: "хотеть",
+      exampleForms: ["хочу", "хочешь", "хочет", "хотим", "хотите", "хотят"],
+      stemNote: {
+        es: "«хотеть»: 1ª sg «хочу» (-у), 2ª/3ª sg «хочешь/хочет» (terminación de I), pero 1ª/2ª/3ª pl «хотим/хотите/хотят» (terminación de II). Por eso es разноспрягаемый.",
+        en: "'хотеть': 1st sg 'хочу' (-у), 2nd/3rd sg 'хочешь/хочет' (I-conjugation ending), but 1st/2nd/3rd pl 'хотим/хотите/хотят' (II-conjugation ending). Hence разноспрягаемый.",
+      },
+    },
+  ],
+  verbs: [
+    {
+      infinitive: "читать",
+      translation: { es: "leer", en: "to read" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "читаю" },
+        { pronounRu: "ты", form: "читаешь" },
+        { pronounRu: "он/она", form: "читает" },
+        { pronounRu: "мы", form: "читаем" },
+        { pronounRu: "вы", form: "читаете" },
+        { pronounRu: "они", form: "читают" },
+      ],
+      book: 1,
+    },
+    {
+      infinitive: "работать",
+      translation: { es: "trabajar", en: "to work" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "работаю" },
+        { pronounRu: "ты", form: "работаешь" },
+        { pronounRu: "он/она", form: "работает" },
+        { pronounRu: "мы", form: "работаем" },
+        { pronounRu: "вы", form: "работаете" },
+        { pronounRu: "они", form: "работают" },
+      ],
+      book: 1,
+    },
+    {
+      infinitive: "знать",
+      translation: { es: "saber / conocer", en: "to know" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "знаю" },
+        { pronounRu: "ты", form: "знаешь" },
+        { pronounRu: "он/она", form: "знает" },
+        { pronounRu: "мы", form: "знаем" },
+        { pronounRu: "вы", form: "знаете" },
+        { pronounRu: "они", form: "знают" },
+      ],
+      book: 1,
+    },
+    {
+      infinitive: "думать",
+      translation: { es: "pensar", en: "to think" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "думаю" },
+        { pronounRu: "ты", form: "думаешь" },
+        { pronounRu: "он/она", form: "думает" },
+        { pronounRu: "мы", form: "думаем" },
+        { pronounRu: "вы", form: "думаете" },
+        { pronounRu: "они", form: "думают" },
+      ],
+      book: 1,
+    },
+    {
+      infinitive: "делать",
+      translation: { es: "hacer", en: "to do / make" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "делаю" },
+        { pronounRu: "ты", form: "делаешь" },
+        { pronounRu: "он/она", form: "делает" },
+        { pronounRu: "мы", form: "делаем" },
+        { pronounRu: "вы", form: "делаете" },
+        { pronounRu: "они", form: "делают" },
+      ],
+      book: 1,
+    },
+    {
+      infinitive: "понимать",
+      translation: { es: "entender", en: "to understand" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "понимаю" },
+        { pronounRu: "ты", form: "понимаешь" },
+        { pronounRu: "он/она", form: "понимает" },
+        { pronounRu: "мы", form: "понимаем" },
+        { pronounRu: "вы", form: "понимаете" },
+        { pronounRu: "они", form: "понимают" },
+      ],
+      book: 1,
+    },
+    {
+      infinitive: "идти",
+      translation: { es: "ir (a pie)", en: "to go (on foot)" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "иду" },
+        { pronounRu: "ты", form: "идёшь" },
+        { pronounRu: "он/она", form: "идёт" },
+        { pronounRu: "мы", form: "идём" },
+        { pronounRu: "вы", form: "идёте" },
+        { pronounRu: "они", form: "идут" },
+      ],
+      note: {
+        es: "Raíz en -и pero 1ª conjugación; la «д» se mantiene y la vocal temática es «ё» (salvo 1ª sg «иду»).",
+        en: "Stem in -и but 1st conjugation; the «д» stays and the thematic vowel is «ё» (except 1st sg 'иду').",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "писать",
+      translation: { es: "escribir", en: "to write" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "пишу" },
+        { pronounRu: "ты", form: "пишешь" },
+        { pronounRu: "он/она", form: "пишет" },
+        { pronounRu: "мы", form: "пишем" },
+        { pronounRu: "вы", form: "пишете" },
+        { pronounRu: "они", form: "пишут" },
+      ],
+      note: {
+        es: "Mutación consonántica «с → ш» en todo el presente: писа- → пиш-. I спряжение con tema modificado.",
+        en: "Consonant mutation 'с → ш' throughout the present: писа- → пиш-. I conjugation with modified stem.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "жить",
+      translation: { es: "vivir", en: "to live" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "живу" },
+        { pronounRu: "ты", form: "живёшь" },
+        { pronounRu: "он/она", form: "живёт" },
+        { pronounRu: "мы", form: "живём" },
+        { pronounRu: "вы", form: "живёте" },
+        { pronounRu: "они", form: "живут" },
+      ],
+      note: {
+        es: "Verbo en -ить pero I спряжение (excepción). Inserta «в» y usa «ё»: живу/живёшь. Una de las pocas -ить de 1ª.",
+        en: "Verb in -ить but I conjugation (exception). Inserts 'в' and uses 'ё': живу/живёшь. One of the few -ить of 1st.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "говорить",
+      translation: { es: "hablar / decir", en: "to speak / say" },
+      cls: 2,
+      presentForms: [
+        { pronounRu: "я", form: "говорю" },
+        { pronounRu: "ты", form: "говоришь" },
+        { pronounRu: "он/она", form: "говорит" },
+        { pronounRu: "мы", form: "говорим" },
+        { pronounRu: "вы", form: "говорите" },
+        { pronounRu: "они", form: "говорят" },
+      ],
+      book: 1,
+    },
+    {
+      infinitive: "учить",
+      translation: { es: "estudiar / enseñar", en: "to study / teach" },
+      cls: 2,
+      presentForms: [
+        { pronounRu: "я", form: "учу" },
+        { pronounRu: "ты", form: "учишь" },
+        { pronounRu: "он/она", form: "учит" },
+        { pronounRu: "мы", form: "учим" },
+        { pronounRu: "вы", form: "учите" },
+        { pronounRu: "они", form: "учат" },
+      ],
+      book: 1,
+    },
+    {
+      infinitive: "смотреть",
+      translation: { es: "mirar / ver", en: "to look / watch" },
+      cls: 2,
+      presentForms: [
+        { pronounRu: "я", form: "смотрю" },
+        { pronounRu: "ты", form: "смотришь" },
+        { pronounRu: "он/она", form: "смотрит" },
+        { pronounRu: "мы", form: "смотрим" },
+        { pronounRu: "вы", form: "смотрите" },
+        { pronounRu: "они", form: "смотрят" },
+      ],
+      note: {
+        es: "Verbo en -еть pero II спряжение (memorizar). Tema «смотр-» + «и».",
+        en: "Verb in -еть but II conjugation (memorize). Stem 'смотр-' + 'и'.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "любить",
+      translation: { es: "querer / amar / gustar", en: "to love / like" },
+      cls: 2,
+      presentForms: [
+        { pronounRu: "я", form: "люблю" },
+        { pronounRu: "ты", form: "любишь" },
+        { pronounRu: "он/она", form: "любит" },
+        { pronounRu: "мы", form: "любим" },
+        { pronounRu: "вы", form: "любите" },
+        { pronounRu: "они", form: "любят" },
+      ],
+      note: {
+        es: "Mutación «б → бл» solo en 1ª sg: люблю. Resto regular de II: любишь, любит…, любят.",
+        en: "Mutation 'б → бл' only in 1st sg: люблю. Rest regular II: любишь, любит…, любят.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "видеть",
+      translation: { es: "ver", en: "to see" },
+      cls: 2,
+      presentForms: [
+        { pronounRu: "я", form: "вижу" },
+        { pronounRu: "ты", form: "видишь" },
+        { pronounRu: "он/она", form: "видит" },
+        { pronounRu: "мы", form: "видим" },
+        { pronounRu: "вы", form: "видите" },
+        { pronounRu: "они", form: "видят" },
+      ],
+      note: {
+        es: "Mutación «д → ж» en 1ª sg y 3ª pl: вижу, видят. Resto con tema «вид-».",
+        en: "Mutation 'д → ж' in 1st sg and 3rd pl: вижу, видят. Rest with stem 'вид-'.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "хотеть",
+      translation: { es: "querer", en: "to want" },
+      cls: "irregular",
+      presentForms: [
+        { pronounRu: "я", form: "хочу" },
+        { pronounRu: "ты", form: "хочешь" },
+        { pronounRu: "он/она", form: "хочет" },
+        { pronounRu: "мы", form: "хотим" },
+        { pronounRu: "вы", form: "хотите" },
+        { pronounRu: "они", form: "хотят" },
+      ],
+      note: {
+        es: "Разноспрягаемый: singular sigue I (хочешь, хочет) salvo 1ª sg «хочу» (-у); plural sigue II (хотим, хотите, хотят). Mutación «т → ч» en singular.",
+        en: "Mixed: singular follows I (хочешь, хочет) except 1st sg 'хочу' (-у); plural follows II (хотим, хотите, хотят). Mutation 'т → ч' in singular.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "быть",
+      translation: { es: "ser / estar", en: "to be" },
+      cls: "irregular",
+      presentForms: [
+        { pronounRu: "я", form: "—" },
+        { pronounRu: "ты", form: "—" },
+        { pronounRu: "он/она", form: "есть" },
+        { pronounRu: "мы", form: "—" },
+        { pronounRu: "вы", form: "—" },
+        { pronounRu: "они", form: "суть" },
+      ],
+      note: {
+        es: "Defectivo: en presente casi no se usa. La 3ª sg es «есть» (hay/existe); «суть» es libresca. En ruso moderno «Я студент» = «Yo soy estudiante» (sin verbo).",
+        en: "Defective: nearly unused in the present. 3rd sg is 'есть' (there is); 'суть' is bookish. In modern Russian 'Я студент' = 'I am a student' (no verb).",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "рисовать",
+      translation: { es: "dibujar", en: "to draw / paint" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "рисую" },
+        { pronounRu: "ты", form: "рисуешь" },
+        { pronounRu: "он/она", form: "рисует" },
+        { pronounRu: "мы", form: "рисуем" },
+        { pronounRu: "вы", form: "рисуете" },
+        { pronounRu: "они", form: "рисуют" },
+      ],
+      note: {
+        es: "Sufijo -ова- se vuelve -у- en el presente: рисова-ть → рисую, рисуют. I спряжение regular.",
+        en: "Suffix -ова- becomes -у- in the present: рисова-ть → рисую, рисуют. Regular I conjugation.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "давать",
+      translation: { es: "dar", en: "to give" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "даю" },
+        { pronounRu: "ты", form: "даёшь" },
+        { pronounRu: "он/она", form: "даёт" },
+        { pronounRu: "мы", form: "даём" },
+        { pronounRu: "вы", form: "даёте" },
+        { pronounRu: "они", form: "дают" },
+      ],
+      note: {
+        es: "1ª sg irregular: pierde la raíz «-ва-» y queda «да-ю». Resto conserva la raíz con vocal temática «ё»: даёшь, даёт. I спряжение.",
+        en: "Irregular 1st sg: drops the stem «-ва-» leaving «да-ю». Rest keeps the stem with thematic «ё»: даёшь, даёт. I conjugation.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "ждать",
+      translation: { es: "esperar", en: "to wait (for)" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "жду" },
+        { pronounRu: "ты", form: "ждёшь" },
+        { pronounRu: "он/она", form: "ждёт" },
+        { pronounRu: "мы", form: "ждём" },
+        { pronounRu: "вы", form: "ждёте" },
+        { pronounRu: "они", form: "ждут" },
+      ],
+      note: {
+        es: "Acento en la terminación (ё) salvo 1ª sg «жду» (-у). I спряжение sin mutación de consonante.",
+        en: "Stress on the ending (ё) except 1st sg 'жду' (-у). I conjugation with no consonant mutation.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "рассказывать",
+      translation: { es: "contar (relatar)", en: "to tell / recount" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "рассказываю" },
+        { pronounRu: "ты", form: "рассказываешь" },
+        { pronounRu: "он/она", form: "рассказывает" },
+        { pronounRu: "мы", form: "рассказываем" },
+        { pronounRu: "вы", form: "рассказываете" },
+        { pronounRu: "они", form: "рассказывают" },
+      ],
+      book: 1,
+    },
+    {
+      infinitive: "отдыхать",
+      translation: { es: "descansar", en: "to rest" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "отдыхаю" },
+        { pronounRu: "ты", form: "отдыхаешь" },
+        { pronounRu: "он/она", form: "отдыхает" },
+        { pronounRu: "мы", form: "отдыхаем" },
+        { pronounRu: "вы", form: "отдыхаете" },
+        { pronounRu: "они", form: "отдыхают" },
+      ],
+      book: 1,
+    },
+    {
+      infinitive: "фотографировать",
+      translation: { es: "fotografar", en: "to photograph" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "фотографирую" },
+        { pronounRu: "ты", form: "фотографируешь" },
+        { pronounRu: "он/она", form: "фотографирует" },
+        { pronounRu: "мы", form: "фотографируем" },
+        { pronounRu: "вы", form: "фотографируете" },
+        { pronounRu: "они", form: "фотографируют" },
+      ],
+      note: {
+        es: "Sufijo -ова- → -у-: фотографирую. Acento fijo en la raíz «-граф-».",
+        en: "Suffix -ова- → -у-: фотографирую. Fixed stress on the root «-граф-».",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "слушать",
+      translation: { es: "escuchar", en: "to listen" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "слушаю" },
+        { pronounRu: "ты", form: "слушаешь" },
+        { pronounRu: "он/она", form: "слушает" },
+        { pronounRu: "мы", form: "слушаем" },
+        { pronounRu: "вы", form: "слушаете" },
+        { pronounRu: "они", form: "слушают" },
+      ],
+      book: 1,
+    },
+    {
+      infinitive: "советовать",
+      translation: { es: "aconsejar", en: "to advise" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "советую" },
+        { pronounRu: "ты", form: "советуешь" },
+        { pronounRu: "он/она", form: "советует" },
+        { pronounRu: "мы", form: "советуем" },
+        { pronounRu: "вы", form: "советуете" },
+        { pronounRu: "они", form: "советуют" },
+      ],
+      note: {
+        es: "Sufijo -ова- → -у-: советую. I спряжение regular.",
+        en: "Suffix -ова- → -у-: советую. Regular I conjugation.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "опаздывать",
+      translation: { es: "llegar tarde", en: "to be late" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "опаздываю" },
+        { pronounRu: "ты", form: "опаздываешь" },
+        { pronounRu: "он/она", form: "опаздывает" },
+        { pronounRu: "мы", form: "опаздываем" },
+        { pronounRu: "вы", form: "опаздываете" },
+        { pronounRu: "они", form: "опаздывают" },
+      ],
+      book: 1,
+    },
+    {
+      infinitive: "менять",
+      translation: { es: "cambiar", en: "to change" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "меняю" },
+        { pronounRu: "ты", form: "меняешь" },
+        { pronounRu: "он/она", form: "меняет" },
+        { pronounRu: "мы", form: "меняем" },
+        { pronounRu: "вы", form: "меняете" },
+        { pronounRu: "они", form: "меняют" },
+      ],
+      book: 1,
+    },
+    {
+      infinitive: "заниматься",
+      translation: { es: "dedicarse a / estudiar", en: "to study / be busy with" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "занимаюсь" },
+        { pronounRu: "ты", form: "занимаешься" },
+        { pronounRu: "он/она", form: "занимается" },
+        { pronounRu: "мы", form: "занимаемся" },
+        { pronounRu: "вы", form: "занимаетесь" },
+        { pronounRu: "они", form: "занимаются" },
+      ],
+      note: {
+        es: "Verbo reflexivo con -ся: se conjuga como «занимать» + -ся/-сь. La -ся se mantiene en todas las personas.",
+        en: "Reflexive verb with -ся: conjugates as 'занимать' + -ся/-сь. The -ся stays in all persons.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "мочь",
+      translation: { es: "poder", en: "to be able / can" },
+      cls: 1,
+      presentForms: [
+        { pronounRu: "я", form: "могу" },
+        { pronounRu: "ты", form: "можешь" },
+        { pronounRu: "он/она", form: "может" },
+        { pronounRu: "мы", form: "можем" },
+        { pronounRu: "вы", form: "можете" },
+        { pronounRu: "они", form: "могут" },
+      ],
+      note: {
+        es: "Mutación «г → ж» solo en 2ª/3ª sg y pl (можешь, может, можете): raíz «мог-» → «мож-». 1ª sg «могу» y 3ª pl «могут» conservan la «г». I спряжение.",
+        en: "Mutation 'г → ж' only in 2nd/3rd sg and pl (можешь, может, можете): root 'мог-' → 'мож-'. 1st sg 'могу' and 3rd pl 'могут' keep 'г'. I conjugation.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "купить",
+      translation: { es: "comprar", en: "to buy" },
+      cls: 2,
+      presentForms: [
+        { pronounRu: "я", form: "куплю" },
+        { pronounRu: "ты", form: "купишь" },
+        { pronounRu: "он/она", form: "купит" },
+        { pronounRu: "мы", form: "купим" },
+        { pronounRu: "вы", form: "купите" },
+        { pronounRu: "они", form: "купят" },
+      ],
+      note: {
+        es: "Mutación «п → пл» solo en 1ª sg: куплю. Resto regular II (купишь, купят). Aspecto СВ (perfectivo).",
+        en: "Mutation 'п → пл' only in 1st sg: куплю. Rest regular II (купишь, купят). Perfective aspect.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "пригласить",
+      translation: { es: "invitar", en: "to invite" },
+      cls: 2,
+      presentForms: [
+        { pronounRu: "я", form: "приглашу" },
+        { pronounRu: "ты", form: "пригласишь" },
+        { pronounRu: "он/она", form: "пригласит" },
+        { pronounRu: "мы", form: "пригласим" },
+        { pronounRu: "вы", form: "пригласите" },
+        { pronounRu: "они", form: "пригласят" },
+      ],
+      note: {
+        es: "Mutación «с → ш» solo en 1ª sg: приглашу. Resto regular II. Aspecto СВ.",
+        en: "Mutation 'с → ш' only in 1st sg: приглашу. Rest regular II. Perfective aspect.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "переводить",
+      translation: { es: "traducir", en: "to translate" },
+      cls: 2,
+      presentForms: [
+        { pronounRu: "я", form: "перевожу" },
+        { pronounRu: "ты", form: "переводишь" },
+        { pronounRu: "он/она", form: "переводит" },
+        { pronounRu: "мы", form: "переводим" },
+        { pronounRu: "вы", form: "переводите" },
+        { pronounRu: "они", form: "переводят" },
+      ],
+      note: {
+        es: "Mutación «д → ж» solo en 1ª sg: перевожу. Resto regular II (переводишь, переводят).",
+        en: "Mutation 'д → ж' only in 1st sg: перевожу. Rest regular II (переводишь, переводят).",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "решить",
+      translation: { es: "resolver / decidir", en: "to decide / solve" },
+      cls: 2,
+      presentForms: [
+        { pronounRu: "я", form: "решу" },
+        { pronounRu: "ты", form: "решишь" },
+        { pronounRu: "он/она", form: "решит" },
+        { pronounRu: "мы", form: "решим" },
+        { pronounRu: "вы", form: "решите" },
+        { pronounRu: "они", form: "решат" },
+      ],
+      note: {
+        es: "1ª sg pierde la «и»: «реши-ть» → «реш-у». Resto regular II. Aspecto СВ.",
+        en: "1st sg drops 'и': «реши-ть» → «реш-у». Rest regular II. Perfective aspect.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "ездить",
+      translation: { es: "ir (en transporte, multidir.)", en: "to go by transport (multidirectional)" },
+      cls: 2,
+      presentForms: [
+        { pronounRu: "я", form: "езжу" },
+        { pronounRu: "ты", form: "ездишь" },
+        { pronounRu: "он/она", form: "ездит" },
+        { pronounRu: "мы", form: "ездим" },
+        { pronounRu: "вы", form: "ездите" },
+        { pronounRu: "они", form: "ездят" },
+      ],
+      note: {
+        es: "Verbo de movimiento multidireccional (НСВ). Mutación «д → ж» solo en 1ª sg: езжу. II спряжение.",
+        en: "Multidirectional motion verb (НСВ). Mutation 'д → ж' only in 1st sg: езжу. II conjugation.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "ходить",
+      translation: { es: "ir (a pie, multidir.)", en: "to walk (multidirectional)" },
+      cls: 2,
+      presentForms: [
+        { pronounRu: "я", form: "хожу" },
+        { pronounRu: "ты", form: "ходишь" },
+        { pronounRu: "он/она", form: "ходит" },
+        { pronounRu: "мы", form: "ходим" },
+        { pronounRu: "вы", form: "ходите" },
+        { pronounRu: "они", form: "ходят" },
+      ],
+      note: {
+        es: "Verbo de movimiento multidireccional a pie (НСВ). Mutación «д → ж» solo en 1ª sg: хожу. II спряжение.",
+        en: "Multidirectional motion verb on foot (НСВ). Mutation 'д → ж' only in 1st sg: хожу. II conjugation.",
+      },
+      book: 1,
+    },
+    {
+      infinitive: "ехать",
+      translation: { es: "ir (en transporte, unidir.)", en: "to go by transport (unidirectional)" },
+      cls: "irregular",
+      presentForms: [
+        { pronounRu: "я", form: "еду" },
+        { pronounRu: "ты", form: "едешь" },
+        { pronounRu: "он/она", form: "едет" },
+        { pronounRu: "мы", form: "едем" },
+        { pronounRu: "вы", form: "едете" },
+        { pronounRu: "они", form: "едут" },
+      ],
+      note: {
+        es: "Verbo de movimiento unidireccional (НСВ). Pierde la «х» en todo el presente: ехать → еду, едут. Acento en la raíz «е-». Clasificado como I pero con tema peculiar.",
+        en: "Unidirectional motion verb (НСВ). Drops 'х' throughout the present: ехать → еду, едут. Stress on the root 'е-'. Classified as I but with peculiar stem.",
+      },
+      book: 1,
+    }
+  ],
+  rules: [
+    {
+      q: { es: "¿Cómo sé si un verbo es I o II?", en: "How do I know if a verb is I or II?" },
+      a: {
+        es: "Regla general: -ить → II (говорить, учить, любить). -ать/-ять/-еть → I (читать, знать, думать). PERO hay 11 excepciones en -ать/-еть que son II: гнать, держать, смотреть, видеть, дышать, слышать, терпеть, обидеть, зависеть, вертеть, ненавидеть. Se memorizan.",
+        en: "General rule: -ить → II (говорить, учить, любить). -ать/-ять/-еть → I (читать, знать, думать). BUT there are 11 exceptions in -ать/-еть that are II: гнать, держать, смотреть, видеть, дышать, слышать, терпеть, обидеть, зависеть, вертеть, ненавидеть. Memorize them.",
+      },
+    },
+    {
+      q: { es: "¿Y los verbos con mutación (писать, любить)?", en: "And verbs with mutation (писать, любить)?" },
+      a: {
+        es: "La mutación consonántica NO cambia la clase: «писать» sigue siendo I (пишу, пишут → terminaciones de I) y «любить» sigue siendo II (люблю, любят → terminaciones de II). La mutación solo afecta a la consonante de la raíz, no a la terminación.",
+        en: "Consonant mutation does NOT change the class: 'писать' stays I (пишу, пишут → I endings) and 'любить' stays II (люблю, любят → II endings). Mutation only affects the root consonant, not the ending.",
+      },
+    },
+    {
+      q: { es: "¿Por qué «живёт» lleva «ё» y no «е»?", en: "Why does 'живёт' have 'ё' and not 'е'?" },
+      a: {
+        es: "Regla de acento: cuando el acento cae sobre la vocal temática, la «е» de la I спряжение se vuelve «ё»: живёшь, живёт, живём, живёте (pero «живу» sin ё porque el acento va en la raíz). Lo mismo en идёшь, идёт.",
+        en: "Stress rule: when the stress falls on the thematic vowel, the 'е' of I conjugation becomes 'ё': живёшь, живёт, живём, живёте (but 'живу' without ё because the stress is on the root). Same in идёшь, идёт.",
+      },
+    },
+  ],
+  irregulars: [
+    { infinitive: "хотеть", reason: { es: "Разноспрягаемый: singular en I, plural en II.", en: "Mixed: singular in I, plural in II." } },
+    { infinitive: "бежать", reason: { es: "Разноспрягаемый: бежишь… (II) pero бегут (I).", en: "Mixed: бежишь… (II) but бегут (I)." } },
+    { infinitive: "быть", reason: { es: "Defectivo: casi sin presente.", en: "Defective: almost no present." } },
+    { infinitive: "дать", reason: { es: "Arcaico: дам/дашь/даст/дадим/дадите/дадут (no sigue paradigma normal).", en: "Archaic: дам/дашь/даст/дадим/дадите/дадут (not a normal paradigm)." } },
+    { infinitive: "есть", reason: { es: "Arcaico: ем/ешь/ест/едим/едите/едят.", en: "Archaic: ем/ешь/ест/едим/едите/едят." } },
+  ],
+};

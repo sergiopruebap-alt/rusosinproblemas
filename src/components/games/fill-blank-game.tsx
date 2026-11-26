@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { BookText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -38,6 +38,14 @@ export function FillBlankGame() {
   const [typedAnswer, setTypedAnswer] = useState("");
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
+
+  // Mezclar las opciones por pregunta: la posición correcta nunca es fija
+  // (antes seguían el orden del paradigma de casos → atajo memorizable).
+  // Declarado antes de los early returns para respetar las rules-of-hooks.
+  const opts = useMemo(() => {
+    const qq = questions[idx];
+    return qq ? shuffle(qq.options) : [];
+  }, [questions, idx]);
 
   const restart = () => {
     setQuestions(makeQuestions(fillStats));
@@ -238,7 +246,7 @@ export function FillBlankGame() {
 
         {inputMode === "options" && (
         <div className="grid grid-cols-2 gap-2">
-          {q.options.map((opt) => {
+          {opts.map((opt) => {
             const isCorrect = opt === q.answer;
             const isPicked = opt === selected;
             return (

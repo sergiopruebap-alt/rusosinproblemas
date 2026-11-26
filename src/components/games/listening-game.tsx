@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { Headphones } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -36,12 +36,15 @@ export function ListeningGame() {
 
   const [queue, setQueue] = useState<ListeningTask[]>(() => makeQueue(stats));
   const [idx, setIdx] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
   const playedOnceRef = useRef(false);
 
   const current = queue[idx];
+  // Mezclar las opciones por pregunta: la posición correcta nunca es fija.
+  const opts = useMemo(() => (current ? shuffle(current.options) : []), [current]);
+  const correctValue = current ? current.options[current.answer] : "";
 
   // Auto-reproducir el audio al cargar cada pregunta.
   useEffect(() => {
@@ -65,18 +68,18 @@ export function ListeningGame() {
     setFinished(false);
   };
 
-  const choose = (i: number) => {
+  const choose = (opt: string) => {
     if (selected !== null) return;
-    setSelected(i);
-    const isCorrect = i === current.answer;
+    setSelected(opt);
+    const isCorrect = opt === correctValue;
     if (isCorrect) setScore((s) => s + 1);
     else {
       recordMistake({
         gameId: "listening",
         questionRu: current.audioText,
         questionLang: current.questionEs,
-        userAnswer: current.options[i],
-        correctAnswer: current.options[current.answer],
+        userAnswer: opt,
+        correctAnswer: correctValue,
         explanation: current.explanation,
       });
     }
@@ -113,7 +116,7 @@ export function ListeningGame() {
     );
   }
 
-  const status = selected !== null ? (selected === current.answer ? "correct" : "incorrect") : null;
+  const status = selected !== null ? (selected === correctValue ? "correct" : "incorrect") : null;
   const kl = KIND_LABEL[current.kind];
 
   return (
@@ -147,13 +150,13 @@ export function ListeningGame() {
 
         {/* Opciones */}
         <div className="grid gap-2">
-          {current.options.map((opt, i) => {
-            const isPicked = selected === i;
-            const isAnswer = i === current.answer;
+          {opts.map((opt, i) => {
+            const isPicked = opt === selected;
+            const isAnswer = opt === correctValue;
             return (
               <button
                 key={i}
-                onClick={() => choose(i)}
+                onClick={() => choose(opt)}
                 disabled={selected !== null}
                 className={cn(
                   "text-left rounded-lg px-4 py-3 border transition-all font-serif text-lg",
@@ -174,7 +177,7 @@ export function ListeningGame() {
           <AnswerFeedback
             status={status}
             correctAnswer={current.audioText}
-            explanation={`${lang === "es" ? "Respuesta correcta" : "Correct answer"}: ${current.options[current.answer]}. ${current.explanation}`}
+            explanation={`${lang === "es" ? "Respuesta correcta" : "Correct answer"}: ${correctValue}. ${current.explanation}`}
             onNext={next}
           />
         )}

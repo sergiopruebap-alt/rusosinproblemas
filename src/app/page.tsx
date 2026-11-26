@@ -53,6 +53,7 @@ import { cn } from "@/lib/utils";
 import { HomeView } from "@/components/views/home-view";
 import { TheoryView } from "@/components/views/theory-view";
 import { AspectsView } from "@/components/views/aspects-view";
+import { ConjugationView } from "@/components/views/conjugation-view";
 import { GrammarView } from "@/components/views/grammar-view";
 import { FlashcardsView } from "@/components/views/flashcards-view";
 import { ReadingView } from "@/components/views/reading-view";
@@ -66,7 +67,7 @@ import { QuestionFormGame } from "@/components/games/question-form-game";
 import { MatchGame } from "@/components/games/match-game";
 import { AspectGame } from "@/components/games/aspect-game";
 import { SpellingGame } from "@/components/games/spelling-game";
-import { GrammarGame } from "@/components/games/grammar-game";
+import { TrkiExamRunner } from "@/components/games/trki-exam-runner";
 import { MemoryGame } from "@/components/games/memory-game";
 import { ListeningGame } from "@/components/games/listening-game";
 import { ReadingCompGame } from "@/components/games/reading-comp-game";
@@ -86,6 +87,7 @@ import { DorogaPathView } from "@/components/views/doroga-path-view";
 import { ExercisesView } from "@/components/views/exercises-view";
 import { ProgressCircle } from "@/components/shared/progress-circle";
 import { VoiceSelector } from "@/components/shared/voice-selector";
+import type { LinkTheory } from "@/lib/doroga1-grammar";
 
 type ViewId =
   | "home"
@@ -93,6 +95,7 @@ type ViewId =
   | "lesson"
   | "theory"
   | "aspects"
+  | "conjugation"
   | "grammar"
   | "grammar-exam"
   | "learning-path"
@@ -158,6 +161,13 @@ export default function RusoApp() {
   const [selectedCaseId, setSelectedCaseId] = useState<string>(CASES[0].id);
   const [selectedStageId, setSelectedStageId] = useState<number>(1);
   const [selectedLessonId, setSelectedLessonId] = useState<string>("a1-l1");
+  // Contexto de retorno para hipervínculos Gramática → Teoría/Conjugación
+  // (link profundo + vuelta a la tarjeta/sección de origen).
+  const [grammarReturn, setGrammarReturn] = useState<{ cardTitle?: string } | null>(null);
+  const [returnAnchor, setReturnAnchor] = useState<string | undefined>(undefined);
+  // Deep-link hacia pestaña y ancla dentro de TheoryView.
+  const [theoryTab, setTheoryTab] = useState<string | undefined>(undefined);
+  const [theoryAnchor, setTheoryAnchor] = useState<string | undefined>(undefined);
   const hydrated = useHydratedStore();
   const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, exportProgress, importProgress, memoryGameProgress, spellingStats, cards, gameStats } = useSrs();
   const { theme, setTheme } = useTheme();
@@ -166,6 +176,44 @@ export default function RusoApp() {
   const goTo = (v: ViewId, caseId?: string) => {
     if (caseId) setSelectedCaseId(caseId);
     setView(v);
+    // Navegación normal (no desde un hipervínculo): limpia el retorno y los
+    // anclas de deep-link, salvo que estemos entrando a la vista linkeada.
+    if (v !== "theory" && v !== "aspects" && v !== "conjugation") setGrammarReturn(null);
+    if (v === "theory") {
+      setTheoryTab(undefined);
+      setTheoryAnchor(undefined);
+    }
+    if (v === "grammar") setReturnAnchor(undefined);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  // Hipervínculo profundo desde un módulo de Gramática hacia la teoría de
+  // Casos / Aspectos / Conjugación, dejando un "volver" a la tarjeta de origen.
+  const linkTheory = (link: LinkTheory, origin: { anchorId: string; cardTitle: string }) => {
+    setGrammarReturn({ cardTitle: origin.cardTitle });
+    setReturnAnchor(origin.anchorId);
+    if (link.kind === "aspect") {
+      setView("aspects");
+    } else if (link.kind === "conjugation") {
+      setView("conjugation");
+    } else {
+      setSelectedCaseId(link.targetId);
+      setTheoryTab(link.tab);
+      setTheoryAnchor(link.anchor);
+      setView("theory");
+    }
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const backToGrammar = () => {
+    setGrammarReturn(null);
+    setView("grammar");
+    // returnAnchor se conserva para que DorogaModuleView reabra la tarjeta
+    // y haga scroll; se limpia al navegar manualmente a grammar vía goTo.
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -198,10 +246,14 @@ export default function RusoApp() {
     }
   };
 
-  // Build theory items dynamically with current language
+  // Build theory items dynamically with current language.
+  // Orden solicitado por el usuario: Casos gramaticales → Aspectos НСВ/СВ → Conjugación.
+  // Aspectos y Conjugación dejan de ser entradas de nivel superior del menú
+  // y pasan a ser subcategorías dentro de «Teoría», junto a los casos.
   const theoryItems: { id: ViewId; caseId?: string; label: string }[] = [
-    { id: "aspects", label: t("navAspects", lang) },
     ...CASES.map((c) => ({ id: "theory" as ViewId, caseId: c.id, label: caseName(c, lang) })),
+    { id: "aspects", label: t("navAspects", lang) },
+    { id: "conjugation", label: lang === "es" ? "Conjugación" : "Conjugation" },
   ];
 
   const pendingMistakes = hydrated ? mistakes.filter((m) => !m.reviewed).length : 0;
@@ -377,13 +429,6 @@ export default function RusoApp() {
                   </Accordion>
 
                   <NavButton
-                    active={view === "aspects"}
-                    onClick={() => goTo("aspects")}
-                    icon={Sparkles}
-                    label={t("navAspects", lang)}
-                  />
-
-                  <NavButton
                     active={view === "grammar"}
                     onClick={() => goTo("grammar")}
                     icon={BookText}
@@ -554,11 +599,58 @@ export default function RusoApp() {
             />
           )}
           {view === "theory" && (
-            <TheoryView caseId={selectedCaseId} onSelectCase={(c) => goTo("theory", c)} />
+            <div className="space-y-3">
+              {grammarReturn && (
+                <button
+                  onClick={backToGrammar}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/[0.08] px-3 py-1.5 text-sm font-medium text-amber-300 hover:bg-amber-500/15 transition-colors"
+                >
+                  {lang === "es"
+                    ? `← Volver a Урок 7${grammarReturn.cardTitle ? " · " + grammarReturn.cardTitle : ""}`
+                    : `← Back to Lesson 7${grammarReturn.cardTitle ? " · " + grammarReturn.cardTitle : ""}`}
+                </button>
+              )}
+              <TheoryView
+                key={`${selectedCaseId}-${theoryTab ?? "default"}`}
+                caseId={selectedCaseId}
+                onSelectCase={(c) => goTo("theory", c)}
+                initialTab={theoryTab}
+                scrollAnchor={theoryAnchor}
+              />
+            </div>
           )}
-          {view === "aspects" && <AspectsView />}
-          {view === "grammar" && <GrammarView onLaunchExam={() => goTo("grammar-exam")} />}
-          {view === "grammar-exam" && <GrammarGame />}
+          {view === "aspects" && (
+            <div className="space-y-3">
+              {grammarReturn && (
+                <button
+                  onClick={backToGrammar}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/[0.08] px-3 py-1.5 text-sm font-medium text-amber-300 hover:bg-amber-500/15 transition-colors"
+                >
+                  {lang === "es"
+                    ? `← Volver a Урок 7${grammarReturn.cardTitle ? " · " + grammarReturn.cardTitle : ""}`
+                    : `← Back to Lesson 7${grammarReturn.cardTitle ? " · " + grammarReturn.cardTitle : ""}`}
+                </button>
+              )}
+              <AspectsView />
+            </div>
+          )}
+          {view === "conjugation" && (
+            <div className="space-y-3">
+              {grammarReturn && (
+                <button
+                  onClick={backToGrammar}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/[0.08] px-3 py-1.5 text-sm font-medium text-amber-300 hover:bg-amber-500/15 transition-colors"
+                >
+                  {lang === "es"
+                    ? `← Volver a Урок 7${grammarReturn.cardTitle ? " · " + grammarReturn.cardTitle : ""}`
+                    : `← Back to Lesson 7${grammarReturn.cardTitle ? " · " + grammarReturn.cardTitle : ""}`}
+                </button>
+              )}
+              <ConjugationView />
+            </div>
+          )}
+          {view === "grammar" && <GrammarView onLaunchExam={() => goTo("grammar-exam")} onLinkTheory={linkTheory} returnAnchor={returnAnchor} />}
+          {view === "grammar-exam" && <TrkiExamRunner />}
           {view === "learning-path" && <LearningPathView onLaunchStage={goToStage} />}
           {view === "memory-game" && <MemoryGame stageId={selectedStageId} onExit={() => goTo("learning-path")} />}
           {view === "flashcards" && <FlashcardsView />}

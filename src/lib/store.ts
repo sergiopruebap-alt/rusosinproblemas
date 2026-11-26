@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Flashcard } from "@/lib/russian-data";
+import type { TrkiLevel } from "@/lib/trki-exams";
 
 // ============================================================
 //  ALGORITMO SRS (Spaced Repetition System) simplificado
@@ -82,6 +83,32 @@ interface SrsState {
     phase: "menu" | "playing" | "results";
   } | null;
 
+  // ====== TRKI EXAM SESSION (сертификационный симулятор) ======
+  // Sesión persistente del nuevo motor ТРКИ: permite reanudar un examen
+  // iniciado (simulacro o entrenamiento) tras navegar a otra sección.
+  trkiExamSession: {
+    mode: "simulacro" | "training";
+    level: TrkiLevel;
+    variant: number;
+    subtestIds: string[];          // IDs de субтестs en cola
+    currentSubtestIdx: number;     // índice del субтест activo
+    currentQIdx: number;           // índice de pregunta dentro del субтест aplanado
+    answers: Record<string, string>; // questionId → opción seleccionada
+    timeLeftSec: number | null;    // tiempo restante (simulacro); null = sin timer
+    phase: "running" | "results";
+  } | null;
+
+  // ====== TRKI TRAINING BLOCKS — progreso por bloques de 20 ======
+  // Тренировка se entrega en bloques de 20 preguntas (no las 211 de golpe).
+  // Cada bloque es corto y se completa en una sentada → no necesita
+  // autoguardado de posición. Aquí solo registramos qué bloques terminó
+  // el usuario y su mejor %, para mostrar progreso hacia las 211.
+  // Key = `${level}:${variant}:${subtestId}` → { completed: number[], bestPct: Record<blockIdx, pct> }
+  trkiTrainingBlocks: Record<string, {
+    completed: number[];            // índices de bloques completados (0-based)
+    bestPct: Record<number, number>; // blockIdx → mejor % obtenido
+  }>;
+
   // ====== SPELLING GAME — tracking de palabras practicadas ======
   // Permite saber cuántas palabras únicas ha practicado el usuario
   // (no solo cuántas en esta sesión) y priorizar las NO practicadas.
@@ -132,6 +159,26 @@ interface SrsState {
   clearMemoryGameProgress: (stageId: number) => void;
   saveGrammarGameProgress: (progress: { modeId: string | null; topicFilter: string | null; questionIds: string[]; currentIdx: number; score: number; phase: "menu" | "playing" | "results" }) => void;
   clearGrammarGameProgress: () => void;
+  // TRKI exam session
+  saveTrkiExamSession: (session: {
+    mode: "simulacro" | "training";
+    level: TrkiLevel;
+    variant: number;
+    subtestIds: string[];
+    currentSubtestIdx: number;
+    currentQIdx: number;
+    answers: Record<string, string>;
+    timeLeftSec: number | null;
+    phase: "running" | "results";
+  }) => void;
+  clearTrkiExamSession: () => void;
+  // TRKI training blocks — registrar bloque completado con su mejor %
+  markTrainingBlockCompleted: (
+    key: string,
+    blockIdx: number,
+    pct: number,
+  ) => void;
+  clearTrainingBlocks: (key: string) => void;
   // Spelling game — tracking de palabras practicadas
   recordSpellingAttempt: (wordId: string, correct: boolean) => void;
   clearSpellingStats: () => void;
@@ -195,6 +242,8 @@ export const useSrs = create<SrsState>()(
       ttsSpeed: 0.9,
       memoryGameProgress: {},
       grammarGameProgress: null,
+      trkiExamSession: null,
+      trkiTrainingBlocks: {},
       spellingStats: {
         practicedWordIds: [],
         wordAttempts: {},
@@ -319,6 +368,33 @@ export const useSrs = create<SrsState>()(
       },
       saveGrammarGameProgress: (progress) => set({ grammarGameProgress: progress }),
       clearGrammarGameProgress: () => set({ grammarGameProgress: null }),
+      saveTrkiExamSession: (session) => set({ trkiExamSession: session }),
+      clearTrkiExamSession: () => set({ trkiExamSession: null }),
+      // TRKI training blocks — registrar bloque completado
+      markTrainingBlockCompleted: (key, blockIdx, pct) => {
+        const state = get();
+        const prev = state.trkiTrainingBlocks[key] ?? { completed: [], bestPct: {} };
+        const completed = prev.completed.includes(blockIdx)
+          ? prev.completed
+          : [...prev.completed, blockIdx];
+        const prevBest = prev.bestPct[blockIdx] ?? -1;
+        const bestPct = {
+          ...prev.bestPct,
+          [blockIdx]: Math.max(prevBest, pct),
+        };
+        set({
+          trkiTrainingBlocks: {
+            ...state.trkiTrainingBlocks,
+            [key]: { completed, bestPct },
+          },
+        });
+      },
+      clearTrainingBlocks: (key) => {
+        const state = get();
+        const next = { ...state.trkiTrainingBlocks };
+        delete next[key];
+        set({ trkiTrainingBlocks: next });
+      },
       // Spelling game — track practiced words
       recordSpellingAttempt: (wordId, correct) => {
         const state = get();
@@ -508,6 +584,8 @@ export const useSrs = create<SrsState>()(
           ttsSpeed: state.ttsSpeed,
           memoryGameProgress: state.memoryGameProgress,
           grammarGameProgress: state.grammarGameProgress,
+          trkiExamSession: state.trkiExamSession,
+          trkiTrainingBlocks: state.trkiTrainingBlocks,
           spellingStats: state.spellingStats,
           gameStats: state.gameStats,
         };
@@ -533,6 +611,8 @@ export const useSrs = create<SrsState>()(
             ttsSpeed: data.ttsSpeed ?? 0.9,
             memoryGameProgress: data.memoryGameProgress ?? {},
             grammarGameProgress: data.grammarGameProgress ?? null,
+            trkiExamSession: data.trkiExamSession ?? null,
+            trkiTrainingBlocks: data.trkiTrainingBlocks ?? {},
             spellingStats: data.spellingStats ?? {
               practicedWordIds: [],
               wordAttempts: {},
@@ -563,6 +643,8 @@ export const useSrs = create<SrsState>()(
           ttsSpeed: 0.9,
           memoryGameProgress: {},
           grammarGameProgress: null,
+          trkiExamSession: null,
+          trkiTrainingBlocks: {},
           spellingStats: {
             practicedWordIds: [],
             wordAttempts: {},

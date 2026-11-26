@@ -38,6 +38,10 @@ import { useLang } from "@/lib/i18n";
 import { pickGrammar } from "@/lib/i18n-data";
 import { PlayButton } from "@/components/shared/play-button";
 import { cn } from "@/lib/utils";
+import { DorogaModuleView } from "@/components/grammar/grammar-module";
+import { DOROGA1_MODULES, type LinkTheory } from "@/lib/doroga1-grammar";
+import { DOROGA2_MODULES } from "@/lib/doroga2-grammar";
+import { DOROGA3_MODULES } from "@/lib/doroga3-grammar";
 
 // Map of icon name -> component
 const ICONS: Record<string, LucideIcon> = {
@@ -177,25 +181,160 @@ const ACCENTS: Record<string, { ring: string; bg: string; text: string; bar: str
     text: "text-orange-300",
     bar: "from-orange-400 via-amber-500 to-yellow-400",
   },
+  "animate-inanimate-nouns": {
+    ring: "border-sky-500/30",
+    bg: "bg-sky-500/[0.08]",
+    text: "text-sky-300",
+    bar: "from-sky-400 via-blue-500 to-indigo-400",
+  },
+  "plural-formation": {
+    ring: "border-indigo-500/30",
+    bg: "bg-indigo-500/[0.08]",
+    text: "text-indigo-300",
+    bar: "from-indigo-400 via-violet-500 to-purple-400",
+  },
+  "demonstrative-pronouns": {
+    ring: "border-rose-500/30",
+    bg: "bg-rose-500/[0.08]",
+    text: "text-rose-300",
+    bar: "from-rose-400 via-pink-500 to-fuchsia-400",
+  },
+  "case-system-overview": {
+    ring: "border-cyan-500/30",
+    bg: "bg-cyan-500/[0.08]",
+    text: "text-cyan-300",
+    bar: "from-cyan-400 via-sky-500 to-blue-400",
+  },
+  "degrees-of-comparison": {
+    ring: "border-yellow-500/30",
+    bg: "bg-yellow-500/[0.08]",
+    text: "text-yellow-300",
+    bar: "from-yellow-300 via-yellow-400 to-amber-400",
+  },
 };
 
 function accentFor(id: string) {
   return ACCENTS[id] ?? ACCENTS["aspect-formation"];
 }
 
-export function GrammarView({ onLaunchExam }: { onLaunchExam?: () => void } = {}) {
+export function GrammarView({
+  onLaunchExam,
+  onLinkTheory,
+  returnAnchor,
+}: {
+  onLaunchExam?: () => void;
+  onLinkTheory?: (link: LinkTheory, origin: { anchorId: string; cardTitle: string }) => void;
+  returnAnchor?: string;
+} = {}) {
   const { lang } = useLang();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [mode, setMode] = useState<"pilot" | "legacy">("pilot");
+  // Selector de libro: 1 = Дорога в Россию 1 (элементарный A1, 15 уроков);
+  // 2 = Дорога в Россию 2 (базовый B1, 7 уроков). Por defecto el Libro 2
+  // (trabajo activo); el usuario puede conmutar al Libro 1 en cualquier momento.
+  const [book, setBook] = useState<1 | 2 | 3>(2);
+  const modulesFor = (b: 1 | 2 | 3) =>
+    b === 1 ? DOROGA1_MODULES : b === 2 ? DOROGA2_MODULES : DOROGA3_MODULES;
+  const [lesson, setLesson] = useState<number>(modulesFor(2)[0].lesson);
+  const MODULES = modulesFor(book);
+  const activeModule = MODULES.find((m) => m.lesson === lesson) ?? MODULES[0];
+  // Урок siguiente en orden dentro del libro activo. Null en el último урок.
+  const nextModule = useMemo(
+    () => {
+      const idx = MODULES.findIndex((m) => m.lesson === lesson);
+      return idx >= 0 && idx < MODULES.length - 1 ? MODULES[idx + 1] : null;
+    },
+    [lesson, book],
+  );
 
   const selected = useMemo(
     () => GRAMMAR_SECTIONS.find((s) => s.id === selectedId) ?? null,
     [selectedId]
   );
 
+  // ---- Piloto: nueva estructura por módulos (Дорога 1) ----
+  if (mode === "pilot" && !selected) {
+    return (
+      <div className="space-y-4 animate-fade-in">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <Badge variant="outline" className="border-amber-500/30 bg-amber-500/15 text-amber-300">
+            {lang === "es"
+              ? `Gramática · Дорога в Россию ${book} · ${book === 1 ? "Элементарный (A1)" : book === 2 ? "Базовый (B1)" : "Сертификационный (B2)"}`
+              : `Grammar · Дорога в Россию ${book} · ${book === 1 ? "Elementary (A1)" : book === 2 ? "Basic (B1)" : "Certification (B2)"}`}
+          </Badge>
+          <div className="flex items-center gap-2 flex-wrap">
+            {/* Selector de libro: Дорога 1 (A1) / Дорога 2 (B1) */}
+            <div className="flex rounded-lg border border-white/[0.08] overflow-hidden">
+              {([1, 2, 3] as const).map((b) => (
+                <button
+                  key={b}
+                  onClick={() => {
+                    setBook(b);
+                    setLesson(modulesFor(b)[0].lesson);
+                  }}
+                  className={
+                    book === b
+                      ? "px-3 py-1 text-xs font-semibold bg-sky-500/20 text-sky-200 transition-colors"
+                      : "px-3 py-1 text-xs font-medium text-zinc-400 hover:text-sky-300 hover:bg-white/[0.04] transition-colors"
+                  }
+                >
+                  {`Дорога ${b}`}
+                </button>
+              ))}
+            </div>
+            {/* Selector de урок dentro del libro activo */}
+            <div className="flex rounded-lg border border-white/[0.08] overflow-hidden">
+              {MODULES.map((m) => (
+                <button
+                  key={m.id}
+                  onClick={() => setLesson(m.lesson)}
+                  className={
+                    lesson === m.lesson
+                      ? "px-3 py-1 text-xs font-medium bg-amber-500/20 text-amber-200 transition-colors"
+                      : "px-3 py-1 text-xs font-medium text-zinc-400 hover:text-amber-300 hover:bg-white/[0.04] transition-colors"
+                  }
+                >
+                  {lang === "es" ? `Урок ${m.lesson}` : `Lesson ${m.lesson}`}
+                </button>
+              ))}
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setMode("legacy")}
+              className="gap-1.5 text-zinc-400 hover:text-amber-300 hover:bg-white/[0.04]"
+            >
+              {lang === "es" ? "Índice de temas (legacy)" : "Topic index (legacy)"}
+            </Button>
+          </div>
+        </div>
+        <DorogaModuleView
+          module={activeModule}
+          onLinkTheory={onLinkTheory}
+          returnAnchor={returnAnchor}
+          onNextLesson={
+            nextModule
+              ? () => {
+                  setLesson(nextModule.lesson);
+                  if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              : undefined
+          }
+        />
+      </div>
+    );
+  }
+
   // Grid view — show all grammar topic cards
   if (!selected) {
     return (
       <div className="space-y-6 animate-fade-in">
+        <button
+          onClick={() => setMode("pilot")}
+          className="text-xs text-amber-300 hover:text-amber-200 underline-offset-2 hover:underline"
+        >
+          {lang === "es" ? `← Volver al módulo Дорога ${book}` : `← Back to Дорога ${book} module`}
+        </button>
         {/* Hero header */}
         <Card className="overflow-hidden glass-elevated border-white/[0.08] glow-soft">
           <div className="h-1.5 bg-gradient-to-r from-amber-400 via-rose-400 to-violet-400" />
