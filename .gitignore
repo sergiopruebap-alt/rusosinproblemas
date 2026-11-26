@@ -66,3 +66,7 @@ scripts/extracted/
 
 # Entregas / capturas del agente (outputs, no código fuente)
 /download/
+
+# PDFs fuente de upload/ (binarios grandes; la app no los lee en runtime,
+# los datos ya están en src/lib/*-data.ts). Se conservan en disco local.
+/upload/
