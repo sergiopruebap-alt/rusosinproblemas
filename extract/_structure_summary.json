@@ -1,0 +1,219 @@
+{
+  "trki-a1-oficial": {
+    "chars": 96649,
+    "pages": 117,
+    "variant_mentions": 213,
+    "subtest_mentions": 58,
+    "keys_mentions": 8,
+    "matrix_mentions": 88,
+    "answers_mentions": 55
+  },
+  "trki-a2-oficial": {
+    "chars": 124888,
+    "pages": 132,
+    "variant_mentions": 235,
+    "subtest_mentions": 62,
+    "keys_mentions": 13,
+    "matrix_mentions": 78,
+    "answers_mentions": 59
+  },
+  "trki-b1-oficial": {
+    "chars": 152949,
+    "pages": 140,
+    "variant_mentions": 268,
+    "subtest_mentions": 60,
+    "keys_mentions": 14,
+    "matrix_mentions": 84,
+    "answers_mentions": 93
+  },
+  "trki-b2-oficial": {
+    "chars": 166298,
+    "pages": 156,
+    "variant_mentions": 319,
+    "subtest_mentions": 80,
+    "keys_mentions": 16,
+    "matrix_mentions": 106,
+    "answers_mentions": 116
+  },
+  "trenirovochnye-1": {
+    "chars": 139573,
+    "pages": 121,
+    "variant_mentions": 55,
+    "subtest_mentions": 42,
+    "keys_mentions": 15,
+    "matrix_mentions": 29,
+    "answers_mentions": 65
+  },
+  "trenirovochnye-2": {
+    "chars": 157319,
+    "pages": 140,
+    "variant_mentions": 62,
+    "subtest_mentions": 34,
+    "keys_mentions": 17,
+    "matrix_mentions": 30,
+    "answers_mentions": 89
+  },
+  "grammaticheskiy-trening": {
+    "chars": 370019,
+    "pages": 167,
+    "variant_mentions": 2,
+    "subtest_mentions": 0,
+    "keys_mentions": 35,
+    "matrix_mentions": 0,
+    "answers_mentions": 89
+  },
+  "glagoly-1000-az": {
+    "chars": 32292,
+    "pages": 20,
+    "variant_mentions": 0,
+    "subtest_mentions": 0,
+    "keys_mentions": 5,
+    "matrix_mentions": 0,
+    "answers_mentions": 2,
+    "numbered_entries": 2002,
+    "unique_numbers": 1000,
+    "note": "La lista tiene dos columnas (ruso y azerí) numeradas 1–1000; por eso hay 2002 líneas numeradas.",
+    "last_entry": "1000  xəstələnmək "
+  },
+  "sputnik_full": {
+    "chars": 614896,
+    "pages": 464,
+    "variant_mentions": 32,
+    "subtest_mentions": 0,
+    "keys_mentions": 35,
+    "matrix_mentions": 0,
+    "answers_mentions": 266,
+    "lessons": [
+      {
+        "lesson": 1,
+        "title": "Род имён существительных",
+        "line": 5
+      },
+      {
+        "lesson": 2,
+        "title": "Одушевлённые и неодушевлённые",
+        "line": 635
+      },
+      {
+        "lesson": 3,
+        "title": "Имя прилагательное Мой дом",
+        "line": 1120
+      },
+      {
+        "lesson": 4,
+        "title": "Личные местоимения Моя семья",
+        "line": 1537
+      },
+      {
+        "lesson": 5,
+        "title": "Притяжательные местоимения Наше общежитие",
+        "line": 1884
+      },
+      {
+        "lesson": 6,
+        "title": "Указательные местоимения В буфете, в столовой, в кафе",
+        "line": 2320
+      },
+      {
+        "lesson": 7,
+        "title": "Множественное число",
+        "line": 2878
+      },
+      {
+        "lesson": 8,
+        "title": "Императив Учебный день",
+        "line": 3311
+      },
+      {
+        "lesson": 9,
+        "title": "Глаголы I спряжения",
+        "line": 3869
+      },
+      {
+        "lesson": 10,
+        "title": "Глаголы II спряжения Свободное время",
+        "line": 4355
+      },
+      {
+        "lesson": 11,
+        "title": "Прошедшее время глагола Рассказ о себе",
+        "line": 4860
+      },
+      {
+        "lesson": 12,
+        "title": "Падежная система имён существительных.",
+        "line": 5826
+      },
+      {
+        "lesson": 13,
+        "title": "Винительный падеж",
+        "line": 6631
+      },
+      {
+        "lesson": 14,
+        "title": "Глаголы движения идти — ехать Поездки",
+        "line": 7242
+      },
+      {
+        "lesson": 15,
+        "title": "Глаголы движения ходить — ездить Путешествия",
+        "line": 7807
+      },
+      {
+        "lesson": 16,
+        "title": "Виды глагола Не говори, что делал,",
+        "line": 8408
+      },
+      {
+        "lesson": 17,
+        "title": "Будущее время глагола Планы, мечты",
+        "line": 9021
+      },
+      {
+        "lesson": 17,
+        "title": "Будущее время глагола Планы, мечты",
+        "line": 9057
+      },
+      {
+        "lesson": 18,
+        "title": "Дательный падеж Подарки",
+        "line": 9690
+      },
+      {
+        "lesson": 19,
+        "title": "Родительный падеж",
+        "line": 10243
+      },
+      {
+        "lesson": 20,
+        "title": "Глаголы движения",
+        "line": 10839
+      },
+      {
+        "lesson": 21,
+        "title": "Творительный падеж",
+        "line": 11784
+      },
+      {
+        "lesson": 22,
+        "title": "Сложное предложение",
+        "line": 12348
+      },
+      {
+        "lesson": 23,
+        "title": "Сложное предложение",
+        "line": 12808
+      },
+      {
+        "lesson": 24,
+        "title": "Сложное предложение",
+        "line": 13639
+      },
+      {
+        "lesson": 25,
+        "title": "Сложное предложение: Распорядок дня",
+        "line": 14288
+      }
+    ]
+  }
+}

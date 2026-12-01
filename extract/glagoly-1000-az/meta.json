@@ -1,0 +1,12 @@
+{
+  "label": "1000 глаголов русского языка (Глаголы.pdf) — traducción destino: ESPAÑOL",
+  "translation_target": "es",
+  "note": "El PDF original trae la traducción en azerí (columna derecha). No se usará: al integrar el módulo, los 1000 verbos se traducirán al español (traducciones a cargo del autor de la app).",
+  "source_file": "Глаголы.pdf",
+  "source_path": "C:\\Users\\Sergio Grata\\Desktop\\Desktop\\extra\\Глаголы.pdf",
+  "pages": 20,
+  "chars": 32292,
+  "empty_pages": [],
+  "short_pages": [],
+  "extract_errors": []
+}

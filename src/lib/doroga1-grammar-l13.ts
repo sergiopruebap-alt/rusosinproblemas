@@ -740,7 +740,7 @@ export const L13_MODULE: DorogaModule = {
     algorithm: {
       title: { es: "Algoritmo: qué futuro usar y cómo expresar la edad", en: "Algorithm: which future to use and how to express age" },
       intro: {
-        es: "Cinco pasos: ¿hablo del futuro o de la edad? → si futuro, ¿proceso o resultado? → conjugо (буду+inf o СВ) → añado adverbio/negación → si edad, dativo + numeral + год/года/лет.",
+        es: "Cinco pasos: ¿hablo del futuro o de la edad? → si futuro, ¿proceso o resultado? → conjugo (буду+inf o СВ) → añado adverbio/negación → si edad, dativo + numeral + год/года/лет.",
         en: "Five steps: am I speaking about the future or age? → if future, process or result? → conjugate (буду+inf or СВ) → add adverb/negation → if age, dative + numeral + год/года/лет.",
       },
       steps: [
@@ -769,7 +769,7 @@ export const L13_MODULE: DorogaModule = {
         {
           id: "s3",
           num: 3,
-          question: { es: "¿Cómo conjugо? (3a НСВ / 3b СВ)", en: "How do I conjugate? (3a НСВ / 3b СВ)" },
+          question: { es: "¿Cómo conjugo? (3a НСВ / 3b СВ)", en: "How do I conjugate? (3a НСВ / 3b СВ)" },
           guidance: { es: "3a НСВ: быть (буду/будешь/будет/будем/будете/будут) + infinitivo sin cambiar. 3b СВ: perfectivo conjugado con desinencias regulares (1.ª -ать→-аю, 2.ª -ить→-ю/-ишь; cambios como написать→напишу).", en: "3a НСВ: быть (буду/будешь/будет/будем/будете/будут) + infinitive unchanged. 3b СВ: perfective conjugated with regular endings (1st -ать→-аю, 2nd -ить→-ю/-ишь; changes like написать→напишу)." },
           validation: { es: "✓ «Я буду читать» (НСВ); «Я прочитаю» (СВ). El infinitivo НСВ no cambia; el СВ no lleva «буду».", en: "✓ 'Я буду читать' (НСВ); 'Я прочитаю' (СВ). The НСВ infinitive doesn't change; СВ takes no 'буду'." },
         },
@@ -1052,7 +1052,7 @@ export const L13_MODULE: DorogaModule = {
             kind: "match",
             id: "l13-c5",
             adjRu: "буду звонить",
-            nounRu: "проceso",
+            nounRu: "процесс",
             gender: "m",
             gloss: { es: "НСВ (буду + inf) = proceso / costumbre futura", en: "НСВ (буду + inf) = process / future habit" },
           },

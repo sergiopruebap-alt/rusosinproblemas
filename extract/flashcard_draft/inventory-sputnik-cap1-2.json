@@ -1,0 +1,3903 @@
+{
+  "included": [
+    {
+      "ru": "актёры",
+      "count": 1,
+      "forms": [
+        "актёры"
+      ],
+      "lines": [
+        "sputnik-cap002:444"
+      ]
+    },
+    {
+      "ru": "александр",
+      "count": 1,
+      "forms": [
+        "Александр"
+      ],
+      "lines": [
+        "sputnik-cap001:538"
+      ]
+    },
+    {
+      "ru": "александрович",
+      "count": 1,
+      "forms": [
+        "Александрович"
+      ],
+      "lines": [
+        "sputnik-cap001:547"
+      ]
+    },
+    {
+      "ru": "алексей",
+      "count": 3,
+      "forms": [
+        "Алексей"
+      ],
+      "lines": [
+        "sputnik-cap001:104",
+        "sputnik-cap001:104",
+        "sputnik-cap001:110"
+      ]
+    },
+    {
+      "ru": "алина",
+      "count": 2,
+      "forms": [
+        "Алина"
+      ],
+      "lines": [
+        "sputnik-cap001:164",
+        "sputnik-cap001:180"
+      ]
+    },
+    {
+      "ru": "алёша",
+      "count": 1,
+      "forms": [
+        "Алёша"
+      ],
+      "lines": [
+        "sputnik-cap001:110"
+      ]
+    },
+    {
+      "ru": "анастасия",
+      "count": 3,
+      "forms": [
+        "Анастасия"
+      ],
+      "lines": [
+        "sputnik-cap001:321",
+        "sputnik-cap001:322",
+        "sputnik-cap001:322"
+      ]
+    },
+    {
+      "ru": "анатольевна",
+      "count": 1,
+      "forms": [
+        "Анатольевна"
+      ],
+      "lines": [
+        "sputnik-cap001:109"
+      ]
+    },
+    {
+      "ru": "андрей",
+      "count": 8,
+      "forms": [
+        "Андрей"
+      ],
+      "lines": [
+        "sputnik-cap001:125",
+        "sputnik-cap001:159",
+        "sputnik-cap001:238",
+        "sputnik-cap001:345",
+        "sputnik-cap001:345",
+        "sputnik-cap001:345",
+        "sputnik-cap001:346",
+        "sputnik-cap002:428"
+      ]
+    },
+    {
+      "ru": "антипова",
+      "count": 1,
+      "forms": [
+        "Антипова"
+      ],
+      "lines": [
+        "sputnik-cap001:317"
+      ]
+    },
+    {
+      "ru": "антон",
+      "count": 3,
+      "forms": [
+        "Антон"
+      ],
+      "lines": [
+        "sputnik-cap002:65",
+        "sputnik-cap002:91",
+        "sputnik-cap002:113"
+      ]
+    },
+    {
+      "ru": "антонович",
+      "count": 1,
+      "forms": [
+        "Антонович"
+      ],
+      "lines": [
+        "sputnik-cap001:200"
+      ]
+    },
+    {
+      "ru": "артисты",
+      "count": 1,
+      "forms": [
+        "артисты"
+      ],
+      "lines": [
+        "sputnik-cap002:444"
+      ]
+    },
+    {
+      "ru": "аудитбри",
+      "count": 1,
+      "forms": [
+        "аудитбри"
+      ],
+      "lines": [
+        "sputnik-cap001:245"
+      ]
+    },
+    {
+      "ru": "аудитории",
+      "count": 1,
+      "forms": [
+        "аудитории"
+      ],
+      "lines": [
+        "sputnik-cap002:198"
+      ]
+    },
+    {
+      "ru": "аудитория",
+      "count": 12,
+      "forms": [
+        "Аудитория",
+        "аудитория"
+      ],
+      "lines": [
+        "sputnik-cap001:267",
+        "sputnik-cap001:489",
+        "sputnik-cap001:533",
+        "sputnik-cap002:40",
+        "sputnik-cap002:172",
+        "sputnik-cap002:328",
+        "sputnik-cap002:342",
+        "sputnik-cap002:344"
+      ]
+    },
+    {
+      "ru": "аш",
+      "count": 1,
+      "forms": [
+        "АШ"
+      ],
+      "lines": [
+        "sputnik-cap002:360"
+      ]
+    },
+    {
+      "ru": "банк",
+      "count": 2,
+      "forms": [
+        "банк"
+      ],
+      "lines": [
+        "sputnik-cap001:266",
+        "sputnik-cap001:532"
+      ]
+    },
+    {
+      "ru": "баумана",
+      "count": 3,
+      "forms": [
+        "Баумана"
+      ],
+      "lines": [
+        "sputnik-cap002:292",
+        "sputnik-cap002:294",
+        "sputnik-cap002:442"
+      ]
+    },
+    {
+      "ru": "библиотека",
+      "count": 6,
+      "forms": [
+        "библиотека"
+      ],
+      "lines": [
+        "sputnik-cap002:142",
+        "sputnik-cap002:248",
+        "sputnik-cap002:328",
+        "sputnik-cap002:345",
+        "sputnik-cap002:368",
+        "sputnik-cap002:418"
+      ]
+    },
+    {
+      "ru": "билёт",
+      "count": 3,
+      "forms": [
+        "билёт"
+      ],
+      "lines": [
+        "sputnik-cap002:144",
+        "sputnik-cap002:246",
+        "sputnik-cap002:353"
+      ]
+    },
+    {
+      "ru": "большое",
+      "count": 2,
+      "forms": [
+        "Большое"
+      ],
+      "lines": [
+        "sputnik-cap001:490",
+        "sputnik-cap002:224"
+      ]
+    },
+    {
+      "ru": "большой",
+      "count": 1,
+      "forms": [
+        "большой"
+      ],
+      "lines": [
+        "sputnik-cap002:443"
+      ]
+    },
+    {
+      "ru": "борис",
+      "count": 3,
+      "forms": [
+        "Борис"
+      ],
+      "lines": [
+        "sputnik-cap001:464",
+        "sputnik-cap002:114",
+        "sputnik-cap002:436"
+      ]
+    },
+    {
+      "ru": "борисович",
+      "count": 1,
+      "forms": [
+        "Борисович"
+      ],
+      "lines": [
+        "sputnik-cap001:127"
+      ]
+    },
+    {
+      "ru": "борисовна",
+      "count": 1,
+      "forms": [
+        "Борисовна"
+      ],
+      "lines": [
+        "sputnik-cap001:128"
+      ]
+    },
+    {
+      "ru": "будущий",
+      "count": 1,
+      "forms": [
+        "будущий"
+      ],
+      "lines": [
+        "sputnik-cap001:315"
+      ]
+    },
+    {
+      "ru": "буфет",
+      "count": 13,
+      "forms": [
+        "буфет"
+      ],
+      "lines": [
+        "sputnik-cap002:39",
+        "sputnik-cap002:49",
+        "sputnik-cap002:53",
+        "sputnik-cap002:57",
+        "sputnik-cap002:60",
+        "sputnik-cap002:144",
+        "sputnik-cap002:172",
+        "sputnik-cap002:221"
+      ]
+    },
+    {
+      "ru": "вадим",
+      "count": 1,
+      "forms": [
+        "Вадим"
+      ],
+      "lines": [
+        "sputnik-cap001:234"
+      ]
+    },
+    {
+      "ru": "валентин",
+      "count": 1,
+      "forms": [
+        "Валентин"
+      ],
+      "lines": [
+        "sputnik-cap001:537"
+      ]
+    },
+    {
+      "ru": "валентиновна",
+      "count": 1,
+      "forms": [
+        "Валентиновна"
+      ],
+      "lines": [
+        "sputnik-cap001:565"
+      ]
+    },
+    {
+      "ru": "ванесса",
+      "count": 1,
+      "forms": [
+        "Ванесса"
+      ],
+      "lines": [
+        "sputnik-cap002:206"
+      ]
+    },
+    {
+      "ru": "вас",
+      "count": 12,
+      "forms": [
+        "ВАС",
+        "Вас",
+        "вас"
+      ],
+      "lines": [
+        "sputnik-cap001:96",
+        "sputnik-cap001:146",
+        "sputnik-cap001:373",
+        "sputnik-cap001:376",
+        "sputnik-cap001:489",
+        "sputnik-cap001:491",
+        "sputnik-cap001:520",
+        "sputnik-cap002:204"
+      ]
+    },
+    {
+      "ru": "василиса",
+      "count": 2,
+      "forms": [
+        "Василиса"
+      ],
+      "lines": [
+        "sputnik-cap001:126",
+        "sputnik-cap001:465"
+      ]
+    },
+    {
+      "ru": "васильева",
+      "count": 1,
+      "forms": [
+        "Васильева"
+      ],
+      "lines": [
+        "sputnik-cap001:573"
+      ]
+    },
+    {
+      "ru": "ваш",
+      "count": 2,
+      "forms": [
+        "ваш"
+      ],
+      "lines": [
+        "sputnik-cap002:235",
+        "sputnik-cap002:347"
+      ]
+    },
+    {
+      "ru": "ваши",
+      "count": 1,
+      "forms": [
+        "ваши"
+      ],
+      "lines": [
+        "sputnik-cap001:89"
+      ]
+    },
+    {
+      "ru": "вечер",
+      "count": 4,
+      "forms": [
+        "вечер"
+      ],
+      "lines": [
+        "sputnik-cap001:40",
+        "sputnik-cap001:453",
+        "sputnik-cap001:496",
+        "sputnik-cap001:519"
+      ]
+    },
+    {
+      "ru": "виктор",
+      "count": 10,
+      "forms": [
+        "Виктор"
+      ],
+      "lines": [
+        "sputnik-cap001:168",
+        "sputnik-cap001:312",
+        "sputnik-cap001:317",
+        "sputnik-cap001:318",
+        "sputnik-cap001:322",
+        "sputnik-cap001:323",
+        "sputnik-cap001:324",
+        "sputnik-cap001:363"
+      ]
+    },
+    {
+      "ru": "виктория",
+      "count": 1,
+      "forms": [
+        "Виктория"
+      ],
+      "lines": [
+        "sputnik-cap001:160"
+      ]
+    },
+    {
+      "ru": "викторовна",
+      "count": 4,
+      "forms": [
+        "Викторовна"
+      ],
+      "lines": [
+        "sputnik-cap001:105",
+        "sputnik-cap001:355",
+        "sputnik-cap001:356",
+        "sputnik-cap001:357"
+      ]
+    },
+    {
+      "ru": "владимировна",
+      "count": 1,
+      "forms": [
+        "Владимировна"
+      ],
+      "lines": [
+        "sputnik-cap001:107"
+      ]
+    },
+    {
+      "ru": "вопросы",
+      "count": 1,
+      "forms": [
+        "вопросы"
+      ],
+      "lines": [
+        "sputnik-cap001:306"
+      ]
+    },
+    {
+      "ru": "вот",
+      "count": 4,
+      "forms": [
+        "Вот",
+        "вот"
+      ],
+      "lines": [
+        "sputnik-cap002:234",
+        "sputnik-cap002:245",
+        "sputnik-cap002:256",
+        "sputnik-cap002:283"
+      ]
+    },
+    {
+      "ru": "вход",
+      "count": 6,
+      "forms": [
+        "вход"
+      ],
+      "lines": [
+        "sputnik-cap002:37",
+        "sputnik-cap002:66",
+        "sputnik-cap002:348",
+        "sputnik-cap002:364",
+        "sputnik-cap002:373",
+        "sputnik-cap002:442"
+      ]
+    },
+    {
+      "ru": "вы",
+      "count": 4,
+      "forms": [
+        "Вы",
+        "вы"
+      ],
+      "lines": [
+        "sputnik-cap001:378",
+        "sputnik-cap001:422",
+        "sputnik-cap001:492",
+        "sputnik-cap002:203"
+      ]
+    },
+    {
+      "ru": "выход",
+      "count": 4,
+      "forms": [
+        "выход"
+      ],
+      "lines": [
+        "sputnik-cap002:40",
+        "sputnik-cap002:69",
+        "sputnik-cap002:349",
+        "sputnik-cap002:364"
+      ]
+    },
+    {
+      "ru": "галина",
+      "count": 1,
+      "forms": [
+        "Галина"
+      ],
+      "lines": [
+        "sputnik-cap001:394"
+      ]
+    },
+    {
+      "ru": "гардероб",
+      "count": 3,
+      "forms": [
+        "гардероб"
+      ],
+      "lines": [
+        "sputnik-cap002:38",
+        "sputnik-cap002:66",
+        "sputnik-cap002:350"
+      ]
+    },
+    {
+      "ru": "где",
+      "count": 2,
+      "forms": [
+        "Где",
+        "где"
+      ],
+      "lines": [
+        "sputnik-cap002:172",
+        "sputnik-cap002:222"
+      ]
+    },
+    {
+      "ru": "государственный",
+      "count": 1,
+      "forms": [
+        "государственный"
+      ],
+      "lines": [
+        "sputnik-cap002:293"
+      ]
+    },
+    {
+      "ru": "грамматика",
+      "count": 2,
+      "forms": [
+        "Грамматика"
+      ],
+      "lines": [
+        "sputnik-cap001:292",
+        "sputnik-cap002:87"
+      ]
+    },
+    {
+      "ru": "да",
+      "count": 11,
+      "forms": [
+        "Да"
+      ],
+      "lines": [
+        "sputnik-cap001:306",
+        "sputnik-cap001:379",
+        "sputnik-cap001:493",
+        "sputnik-cap002:49",
+        "sputnik-cap002:177",
+        "sputnik-cap002:204",
+        "sputnik-cap002:245",
+        "sputnik-cap002:277"
+      ]
+    },
+    {
+      "ru": "давайте",
+      "count": 5,
+      "forms": [
+        "Давайте"
+      ],
+      "lines": [
+        "sputnik-cap001:66",
+        "sputnik-cap001:300",
+        "sputnik-cap001:335",
+        "sputnik-cap001:494",
+        "sputnik-cap002:327"
+      ]
+    },
+    {
+      "ru": "данила",
+      "count": 2,
+      "forms": [
+        "Данила"
+      ],
+      "lines": [
+        "sputnik-cap001:379",
+        "sputnik-cap001:417"
+      ]
+    },
+    {
+      "ru": "дворец",
+      "count": 1,
+      "forms": [
+        "дворец"
+      ],
+      "lines": [
+        "sputnik-cap002:442"
+      ]
+    },
+    {
+      "ru": "декан",
+      "count": 5,
+      "forms": [
+        "декан"
+      ],
+      "lines": [
+        "sputnik-cap002:142",
+        "sputnik-cap002:351",
+        "sputnik-cap002:367",
+        "sputnik-cap002:375",
+        "sputnik-cap002:438"
+      ]
+    },
+    {
+      "ru": "деканат",
+      "count": 8,
+      "forms": [
+        "деканат"
+      ],
+      "lines": [
+        "sputnik-cap002:39",
+        "sputnik-cap002:213",
+        "sputnik-cap002:248",
+        "sputnik-cap002:328",
+        "sputnik-cap002:352",
+        "sputnik-cap002:364",
+        "sputnik-cap002:367",
+        "sputnik-cap002:437"
+      ]
+    },
+    {
+      "ru": "дела",
+      "count": 8,
+      "forms": [
+        "дела"
+      ],
+      "lines": [
+        "sputnik-cap001:80",
+        "sputnik-cap001:88",
+        "sputnik-cap001:89",
+        "sputnik-cap001:347",
+        "sputnik-cap001:348",
+        "sputnik-cap001:352",
+        "sputnik-cap001:403",
+        "sputnik-cap001:490"
+      ]
+    },
+    {
+      "ru": "день",
+      "count": 12,
+      "forms": [
+        "день"
+      ],
+      "lines": [
+        "sputnik-cap001:39",
+        "sputnik-cap001:334",
+        "sputnik-cap001:335",
+        "sputnik-cap001:400",
+        "sputnik-cap001:402",
+        "sputnik-cap001:497",
+        "sputnik-cap001:519",
+        "sputnik-cap001:563"
+      ]
+    },
+    {
+      "ru": "дк",
+      "count": 1,
+      "forms": [
+        "ДК"
+      ],
+      "lines": [
+        "sputnik-cap002:442"
+      ]
+    },
+    {
+      "ru": "для",
+      "count": 1,
+      "forms": [
+        "для"
+      ],
+      "lines": [
+        "sputnik-cap002:142"
+      ]
+    },
+    {
+      "ru": "до",
+      "count": 15,
+      "forms": [
+        "ДО",
+        "До",
+        "до"
+      ],
+      "lines": [
+        "sputnik-cap001:42",
+        "sputnik-cap001:43",
+        "sputnik-cap001:47",
+        "sputnik-cap001:83",
+        "sputnik-cap001:84",
+        "sputnik-cap001:91",
+        "sputnik-cap001:406",
+        "sputnik-cap001:407"
+      ]
+    },
+    {
+      "ru": "доброе",
+      "count": 17,
+      "forms": [
+        "Доброе",
+        "доброе"
+      ],
+      "lines": [
+        "sputnik-cap001:38",
+        "sputnik-cap001:50",
+        "sputnik-cap001:50",
+        "sputnik-cap001:50",
+        "sputnik-cap001:78",
+        "sputnik-cap001:79",
+        "sputnik-cap001:369",
+        "sputnik-cap001:370"
+      ]
+    },
+    {
+      "ru": "добрый",
+      "count": 15,
+      "forms": [
+        "Добрый",
+        "добрый"
+      ],
+      "lines": [
+        "sputnik-cap001:39",
+        "sputnik-cap001:40",
+        "sputnik-cap001:334",
+        "sputnik-cap001:335",
+        "sputnik-cap001:400",
+        "sputnik-cap001:402",
+        "sputnik-cap001:496",
+        "sputnik-cap001:497"
+      ]
+    },
+    {
+      "ru": "доктор",
+      "count": 4,
+      "forms": [
+        "Доктор",
+        "доктор"
+      ],
+      "lines": [
+        "sputnik-cap001:201",
+        "sputnik-cap001:322",
+        "sputnik-cap001:356",
+        "sputnik-cap001:499"
+      ]
+    },
+    {
+      "ru": "дом",
+      "count": 1,
+      "forms": [
+        "дом"
+      ],
+      "lines": [
+        "sputnik-cap001:267"
+      ]
+    },
+    {
+      "ru": "друг",
+      "count": 10,
+      "forms": [
+        "друг"
+      ],
+      "lines": [
+        "sputnik-cap001:201",
+        "sputnik-cap001:237",
+        "sputnik-cap001:263",
+        "sputnik-cap001:287",
+        "sputnik-cap001:322",
+        "sputnik-cap001:442",
+        "sputnik-cap001:448",
+        "sputnik-cap001:501"
+      ]
+    },
+    {
+      "ru": "его",
+      "count": 7,
+      "forms": [
+        "Его",
+        "его"
+      ],
+      "lines": [
+        "sputnik-cap001:147",
+        "sputnik-cap001:200",
+        "sputnik-cap001:366",
+        "sputnik-cap001:462",
+        "sputnik-cap001:502",
+        "sputnik-cap002:248",
+        "sputnik-cap002:427"
+      ]
+    },
+    {
+      "ru": "екатерина",
+      "count": 1,
+      "forms": [
+        "Екатерина"
+      ],
+      "lines": [
+        "sputnik-cap001:161"
+      ]
+    },
+    {
+      "ru": "елена",
+      "count": 8,
+      "forms": [
+        "Елена"
+      ],
+      "lines": [
+        "sputnik-cap001:107",
+        "sputnik-cap001:107",
+        "sputnik-cap001:113",
+        "sputnik-cap001:202",
+        "sputnik-cap001:202",
+        "sputnik-cap001:217",
+        "sputnik-cap001:337",
+        "sputnik-cap001:560"
+      ]
+    },
+    {
+      "ru": "ен",
+      "count": 1,
+      "forms": [
+        "ен"
+      ],
+      "lines": [
+        "sputnik-cap002:288"
+      ]
+    },
+    {
+      "ru": "есть",
+      "count": 4,
+      "forms": [
+        "есть"
+      ],
+      "lines": [
+        "sputnik-cap002:244",
+        "sputnik-cap002:276",
+        "sputnik-cap002:356",
+        "sputnik-cap002:442"
+      ]
+    },
+    {
+      "ru": "её",
+      "count": 15,
+      "forms": [
+        "Её",
+        "её"
+      ],
+      "lines": [
+        "sputnik-cap001:148",
+        "sputnik-cap001:179",
+        "sputnik-cap001:180",
+        "sputnik-cap001:201",
+        "sputnik-cap001:300",
+        "sputnik-cap001:321",
+        "sputnik-cap001:322",
+        "sputnik-cap001:322"
+      ]
+    },
+    {
+      "ru": "завод",
+      "count": 2,
+      "forms": [
+        "завод"
+      ],
+      "lines": [
+        "sputnik-cap001:266",
+        "sputnik-cap001:504"
+      ]
+    },
+    {
+      "ru": "завтра",
+      "count": 5,
+      "forms": [
+        "завтра"
+      ],
+      "lines": [
+        "sputnik-cap001:43",
+        "sputnik-cap001:47",
+        "sputnik-cap001:407",
+        "sputnik-cap001:436",
+        "sputnik-cap001:498"
+      ]
+    },
+    {
+      "ru": "задание",
+      "count": 2,
+      "forms": [
+        "ЗАДАНИЕ",
+        "задание"
+      ],
+      "lines": [
+        "sputnik-cap001:267",
+        "sputnik-cap002:360"
+      ]
+    },
+    {
+      "ru": "зайцев",
+      "count": 1,
+      "forms": [
+        "Зайцев"
+      ],
+      "lines": [
+        "sputnik-cap001:346"
+      ]
+    },
+    {
+      "ru": "зал",
+      "count": 5,
+      "forms": [
+        "зал"
+      ],
+      "lines": [
+        "sputnik-cap002:144",
+        "sputnik-cap002:236",
+        "sputnik-cap002:352",
+        "sputnik-cap002:365",
+        "sputnik-cap002:443"
+      ]
+    },
+    {
+      "ru": "запомните",
+      "count": 7,
+      "forms": [
+        "Запомните"
+      ],
+      "lines": [
+        "sputnik-cap001:94",
+        "sputnik-cap001:143",
+        "sputnik-cap001:239",
+        "sputnik-cap001:269",
+        "sputnik-cap001:285",
+        "sputnik-cap001:440",
+        "sputnik-cap002:145"
+      ]
+    },
+    {
+      "ru": "здравствуй",
+      "count": 3,
+      "forms": [
+        "Здравствуй"
+      ],
+      "lines": [
+        "sputnik-cap001:45",
+        "sputnik-cap001:505",
+        "sputnik-cap001:557"
+      ]
+    },
+    {
+      "ru": "здравствуйте",
+      "count": 14,
+      "forms": [
+        "Здравствуйте"
+      ],
+      "lines": [
+        "sputnik-cap001:41",
+        "sputnik-cap001:355",
+        "sputnik-cap001:396",
+        "sputnik-cap001:429",
+        "sputnik-cap001:506",
+        "sputnik-cap002:174",
+        "sputnik-cap002:175",
+        "sputnik-cap002:183"
+      ]
+    },
+    {
+      "ru": "знакомство",
+      "count": 1,
+      "forms": [
+        "Знакомство"
+      ],
+      "lines": [
+        "sputnik-cap001:7"
+      ]
+    },
+    {
+      "ru": "зовут",
+      "count": 45,
+      "forms": [
+        "зовут"
+      ],
+      "lines": [
+        "sputnik-cap001:96",
+        "sputnik-cap001:158",
+        "sputnik-cap001:168",
+        "sputnik-cap001:168",
+        "sputnik-cap001:179",
+        "sputnik-cap001:180",
+        "sputnik-cap001:200",
+        "sputnik-cap001:201"
+      ]
+    },
+    {
+      "ru": "иван",
+      "count": 4,
+      "forms": [
+        "Иван"
+      ],
+      "lines": [
+        "sputnik-cap001:252",
+        "sputnik-cap001:252",
+        "sputnik-cap002:94",
+        "sputnik-cap002:432"
+      ]
+    },
+    {
+      "ru": "иванов",
+      "count": 3,
+      "forms": [
+        "Иванов"
+      ],
+      "lines": [
+        "sputnik-cap001:317",
+        "sputnik-cap001:318",
+        "sputnik-cap001:323"
+      ]
+    },
+    {
+      "ru": "иванова",
+      "count": 4,
+      "forms": [
+        "Иванова"
+      ],
+      "lines": [
+        "sputnik-cap001:354",
+        "sputnik-cap001:357",
+        "sputnik-cap002:186",
+        "sputnik-cap002:192"
+      ]
+    },
+    {
+      "ru": "иванович",
+      "count": 1,
+      "forms": [
+        "Иванович"
+      ],
+      "lines": [
+        "sputnik-cap001:104"
+      ]
+    },
+    {
+      "ru": "ивановна",
+      "count": 3,
+      "forms": [
+        "Ивановна"
+      ],
+      "lines": [
+        "sputnik-cap002:112",
+        "sputnik-cap002:203",
+        "sputnik-cap002:204"
+      ]
+    },
+    {
+      "ru": "игорь",
+      "count": 4,
+      "forms": [
+        "Игорь"
+      ],
+      "lines": [
+        "sputnik-cap001:400",
+        "sputnik-cap001:403",
+        "sputnik-cap001:433",
+        "sputnik-cap002:327"
+      ]
+    },
+    {
+      "ru": "извините",
+      "count": 1,
+      "forms": [
+        "Извините"
+      ],
+      "lines": [
+        "sputnik-cap001:508"
+      ]
+    },
+    {
+      "ru": "или",
+      "count": 1,
+      "forms": [
+        "или"
+      ],
+      "lines": [
+        "sputnik-cap001:306"
+      ]
+    },
+    {
+      "ru": "илья",
+      "count": 4,
+      "forms": [
+        "Илья"
+      ],
+      "lines": [
+        "sputnik-cap001:346",
+        "sputnik-cap001:346",
+        "sputnik-cap001:347",
+        "sputnik-cap001:352"
+      ]
+    },
+    {
+      "ru": "им",
+      "count": 1,
+      "forms": [
+        "им"
+      ],
+      "lines": [
+        "sputnik-cap002:292"
+      ]
+    },
+    {
+      "ru": "имени",
+      "count": 1,
+      "forms": [
+        "имени"
+      ],
+      "lines": [
+        "sputnik-cap002:442"
+      ]
+    },
+    {
+      "ru": "имя",
+      "count": 11,
+      "forms": [
+        "ИМЯ",
+        "Имя",
+        "имя"
+      ],
+      "lines": [
+        "sputnik-cap001:1",
+        "sputnik-cap001:117",
+        "sputnik-cap001:318",
+        "sputnik-cap001:323",
+        "sputnik-cap001:324",
+        "sputnik-cap001:345",
+        "sputnik-cap001:352",
+        "sputnik-cap001:357"
+      ]
+    },
+    {
+      "ru": "имён",
+      "count": 1,
+      "forms": [
+        "имён"
+      ],
+      "lines": [
+        "sputnik-cap001:5"
+      ]
+    },
+    {
+      "ru": "инженер",
+      "count": 20,
+      "forms": [
+        "инженер"
+      ],
+      "lines": [
+        "sputnik-cap001:200",
+        "sputnik-cap001:236",
+        "sputnik-cap001:259",
+        "sputnik-cap001:259",
+        "sputnik-cap001:267",
+        "sputnik-cap001:312",
+        "sputnik-cap001:317",
+        "sputnik-cap001:319"
+      ]
+    },
+    {
+      "ru": "инна",
+      "count": 1,
+      "forms": [
+        "Инна"
+      ],
+      "lines": [
+        "sputnik-cap001:163"
+      ]
+    },
+    {
+      "ru": "информатика",
+      "count": 1,
+      "forms": [
+        "Информатика"
+      ],
+      "lines": [
+        "sputnik-cap002:152"
+      ]
+    },
+    {
+      "ru": "информатики",
+      "count": 4,
+      "forms": [
+        "информатики"
+      ],
+      "lines": [
+        "sputnik-cap002:152",
+        "sputnik-cap002:153",
+        "sputnik-cap002:155",
+        "sputnik-cap002:305"
+      ]
+    },
+    {
+      "ru": "ира",
+      "count": 1,
+      "forms": [
+        "Ира"
+      ],
+      "lines": [
+        "sputnik-cap001:111"
+      ]
+    },
+    {
+      "ru": "ирина",
+      "count": 5,
+      "forms": [
+        "Ирина"
+      ],
+      "lines": [
+        "sputnik-cap001:105",
+        "sputnik-cap001:105",
+        "sputnik-cap001:111",
+        "sputnik-cap001:301",
+        "sputnik-cap001:301"
+      ]
+    },
+    {
+      "ru": "ирйн",
+      "count": 1,
+      "forms": [
+        "Ирйн"
+      ],
+      "lines": [
+        "sputnik-cap001:240"
+      ]
+    },
+    {
+      "ru": "используйте",
+      "count": 4,
+      "forms": [
+        "Используйте"
+      ],
+      "lines": [
+        "sputnik-cap001:446",
+        "sputnik-cap002:324",
+        "sputnik-cap002:363",
+        "sputnik-cap002:373"
+      ]
+    },
+    {
+      "ru": "их",
+      "count": 6,
+      "forms": [
+        "Их",
+        "их"
+      ],
+      "lines": [
+        "sputnik-cap001:150",
+        "sputnik-cap001:201",
+        "sputnik-cap001:322",
+        "sputnik-cap001:352",
+        "sputnik-cap001:461",
+        "sputnik-cap001:511"
+      ]
+    },
+    {
+      "ru": "ймени",
+      "count": 1,
+      "forms": [
+        "ймени"
+      ],
+      "lines": [
+        "sputnik-cap002:294"
+      ]
+    },
+    {
+      "ru": "как",
+      "count": 31,
+      "forms": [
+        "Как",
+        "как"
+      ],
+      "lines": [
+        "sputnik-cap001:80",
+        "sputnik-cap001:89",
+        "sputnik-cap001:96",
+        "sputnik-cap001:168",
+        "sputnik-cap001:179",
+        "sputnik-cap001:321",
+        "sputnik-cap001:342",
+        "sputnik-cap001:344"
+      ]
+    },
+    {
+      "ru": "карандаш",
+      "count": 5,
+      "forms": [
+        "карандаш"
+      ],
+      "lines": [
+        "sputnik-cap001:268",
+        "sputnik-cap001:491",
+        "sputnik-cap001:531",
+        "sputnik-cap002:354",
+        "sputnik-cap002:368"
+      ]
+    },
+    {
+      "ru": "карта",
+      "count": 3,
+      "forms": [
+        "карта"
+      ],
+      "lines": [
+        "sputnik-cap001:492",
+        "sputnik-cap001:531",
+        "sputnik-cap001:582"
+      ]
+    },
+    {
+      "ru": "катя",
+      "count": 1,
+      "forms": [
+        "Катя"
+      ],
+      "lines": [
+        "sputnik-cap001:532"
+      ]
+    },
+    {
+      "ru": "кафедра",
+      "count": 14,
+      "forms": [
+        "Кафедра",
+        "кафедра"
+      ],
+      "lines": [
+        "sputnik-cap002:143",
+        "sputnik-cap002:146",
+        "sputnik-cap002:150",
+        "sputnik-cap002:152",
+        "sputnik-cap002:156",
+        "sputnik-cap002:158",
+        "sputnik-cap002:176",
+        "sputnik-cap002:177"
+      ]
+    },
+    {
+      "ru": "кафедры",
+      "count": 1,
+      "forms": [
+        "кафедры"
+      ],
+      "lines": [
+        "sputnik-cap002:319"
+      ]
+    },
+    {
+      "ru": "киоск",
+      "count": 1,
+      "forms": [
+        "киоск"
+      ],
+      "lines": [
+        "sputnik-cap002:365"
+      ]
+    },
+    {
+      "ru": "книга",
+      "count": 7,
+      "forms": [
+        "книга"
+      ],
+      "lines": [
+        "sputnik-cap001:493",
+        "sputnik-cap002:100",
+        "sputnik-cap002:141",
+        "sputnik-cap002:142",
+        "sputnik-cap002:356",
+        "sputnik-cap002:368",
+        "sputnik-cap002:374"
+      ]
+    },
+    {
+      "ru": "коля",
+      "count": 1,
+      "forms": [
+        "Коля"
+      ],
+      "lines": [
+        "sputnik-cap001:112"
+      ]
+    },
+    {
+      "ru": "комната",
+      "count": 3,
+      "forms": [
+        "комната"
+      ],
+      "lines": [
+        "sputnik-cap001:266",
+        "sputnik-cap001:494",
+        "sputnik-cap001:578"
+      ]
+    },
+    {
+      "ru": "компьютер",
+      "count": 4,
+      "forms": [
+        "компьютер"
+      ],
+      "lines": [
+        "sputnik-cap002:143",
+        "sputnik-cap002:357",
+        "sputnik-cap002:368",
+        "sputnik-cap002:375"
+      ]
+    },
+    {
+      "ru": "королёв",
+      "count": 1,
+      "forms": [
+        "Королёв"
+      ],
+      "lines": [
+        "sputnik-cap001:188"
+      ]
+    },
+    {
+      "ru": "кофе",
+      "count": 1,
+      "forms": [
+        "кофе"
+      ],
+      "lines": [
+        "sputnik-cap001:495"
+      ]
+    },
+    {
+      "ru": "кто",
+      "count": 9,
+      "forms": [
+        "Кто",
+        "кто"
+      ],
+      "lines": [
+        "sputnik-cap002:93",
+        "sputnik-cap002:100",
+        "sputnik-cap002:101",
+        "sputnik-cap002:141",
+        "sputnik-cap002:248",
+        "sputnik-cap002:377",
+        "sputnik-cap002:415",
+        "sputnik-cap002:419"
+      ]
+    },
+    {
+      "ru": "культуры",
+      "count": 1,
+      "forms": [
+        "культуры"
+      ],
+      "lines": [
+        "sputnik-cap002:442"
+      ]
+    },
+    {
+      "ru": "куртка",
+      "count": 2,
+      "forms": [
+        "куртка"
+      ],
+      "lines": [
+        "sputnik-cap002:234",
+        "sputnik-cap002:344"
+      ]
+    },
+    {
+      "ru": "лаборант",
+      "count": 3,
+      "forms": [
+        "Лаборант",
+        "лаборант"
+      ],
+      "lines": [
+        "sputnik-cap002:318",
+        "sputnik-cap002:319",
+        "sputnik-cap002:373"
+      ]
+    },
+    {
+      "ru": "лаборантка",
+      "count": 1,
+      "forms": [
+        "Лаборантка"
+      ],
+      "lines": [
+        "sputnik-cap002:318"
+      ]
+    },
+    {
+      "ru": "лаборатория",
+      "count": 15,
+      "forms": [
+        "Лаборатория",
+        "лаборатория"
+      ],
+      "lines": [
+        "sputnik-cap002:41",
+        "sputnik-cap002:146",
+        "sputnik-cap002:150",
+        "sputnik-cap002:152",
+        "sputnik-cap002:156",
+        "sputnik-cap002:158",
+        "sputnik-cap002:172",
+        "sputnik-cap002:265"
+      ]
+    },
+    {
+      "ru": "лампа",
+      "count": 2,
+      "forms": [
+        "лампа"
+      ],
+      "lines": [
+        "sputnik-cap001:496",
+        "sputnik-cap001:531"
+      ]
+    },
+    {
+      "ru": "лариса",
+      "count": 1,
+      "forms": [
+        "Лариса"
+      ],
+      "lines": [
+        "sputnik-cap001:387"
+      ]
+    },
+    {
+      "ru": "лена",
+      "count": 2,
+      "forms": [
+        "Лена"
+      ],
+      "lines": [
+        "sputnik-cap001:113",
+        "sputnik-cap001:300"
+      ]
+    },
+    {
+      "ru": "леонид",
+      "count": 1,
+      "forms": [
+        "Леонид"
+      ],
+      "lines": [
+        "sputnik-cap001:200"
+      ]
+    },
+    {
+      "ru": "лиля",
+      "count": 2,
+      "forms": [
+        "Лиля"
+      ],
+      "lines": [
+        "sputnik-cap001:390",
+        "sputnik-cap001:425"
+      ]
+    },
+    {
+      "ru": "лифт",
+      "count": 2,
+      "forms": [
+        "лифт"
+      ],
+      "lines": [
+        "sputnik-cap002:66",
+        "sputnik-cap002:335"
+      ]
+    },
+    {
+      "ru": "максим",
+      "count": 4,
+      "forms": [
+        "Максим"
+      ],
+      "lines": [
+        "sputnik-cap001:78",
+        "sputnik-cap001:86",
+        "sputnik-cap001:374",
+        "sputnik-cap001:414"
+      ]
+    },
+    {
+      "ru": "мам",
+      "count": 1,
+      "forms": [
+        "мам"
+      ],
+      "lines": [
+        "sputnik-cap001:242"
+      ]
+    },
+    {
+      "ru": "мама",
+      "count": 8,
+      "forms": [
+        "Мама",
+        "мама"
+      ],
+      "lines": [
+        "sputnik-cap001:200",
+        "sputnik-cap001:201",
+        "sputnik-cap001:211",
+        "sputnik-cap001:267",
+        "sputnik-cap001:322",
+        "sputnik-cap001:459",
+        "sputnik-cap001:497",
+        "sputnik-cap001:520"
+      ]
+    },
+    {
+      "ru": "марина",
+      "count": 3,
+      "forms": [
+        "Марина"
+      ],
+      "lines": [
+        "sputnik-cap001:371",
+        "sputnik-cap001:412",
+        "sputnik-cap001:545"
+      ]
+    },
+    {
+      "ru": "мария",
+      "count": 6,
+      "forms": [
+        "Мария"
+      ],
+      "lines": [
+        "sputnik-cap002:91",
+        "sputnik-cap002:94",
+        "sputnik-cap002:111",
+        "sputnik-cap002:112",
+        "sputnik-cap002:144",
+        "sputnik-cap002:194"
+      ]
+    },
+    {
+      "ru": "математика",
+      "count": 1,
+      "forms": [
+        "Математика"
+      ],
+      "lines": [
+        "sputnik-cap002:146"
+      ]
+    },
+    {
+      "ru": "математики",
+      "count": 4,
+      "forms": [
+        "математики"
+      ],
+      "lines": [
+        "sputnik-cap002:146",
+        "sputnik-cap002:147",
+        "sputnik-cap002:149",
+        "sputnik-cap002:384"
+      ]
+    },
+    {
+      "ru": "мать",
+      "count": 3,
+      "forms": [
+        "мать"
+      ],
+      "lines": [
+        "sputnik-cap001:281",
+        "sputnik-cap001:281",
+        "sputnik-cap001:499"
+      ]
+    },
+    {
+      "ru": "маша",
+      "count": 1,
+      "forms": [
+        "Маша"
+      ],
+      "lines": [
+        "sputnik-cap001:549"
+      ]
+    },
+    {
+      "ru": "машина",
+      "count": 3,
+      "forms": [
+        "машина"
+      ],
+      "lines": [
+        "sputnik-cap001:268",
+        "sputnik-cap001:498",
+        "sputnik-cap001:532"
+      ]
+    },
+    {
+      "ru": "машиностроения",
+      "count": 2,
+      "forms": [
+        "машиностроения"
+      ],
+      "lines": [
+        "sputnik-cap002:302",
+        "sputnik-cap002:310"
+      ]
+    },
+    {
+      "ru": "мгту",
+      "count": 2,
+      "forms": [
+        "МГТУ"
+      ],
+      "lines": [
+        "sputnik-cap002:292",
+        "sputnik-cap002:442"
+      ]
+    },
+    {
+      "ru": "менделеев",
+      "count": 1,
+      "forms": [
+        "Менделеев"
+      ],
+      "lines": [
+        "sputnik-cap001:186"
+      ]
+    },
+    {
+      "ru": "меня",
+      "count": 15,
+      "forms": [
+        "Меня",
+        "меня"
+      ],
+      "lines": [
+        "sputnik-cap001:144",
+        "sputnik-cap001:168",
+        "sputnik-cap001:300",
+        "sputnik-cap001:315",
+        "sputnik-cap001:337",
+        "sputnik-cap001:346",
+        "sputnik-cap001:371",
+        "sputnik-cap001:377"
+      ]
+    },
+    {
+      "ru": "местоимение",
+      "count": 1,
+      "forms": [
+        "МЕСТОИМЕНИЕ"
+      ],
+      "lines": [
+        "sputnik-cap001:2"
+      ]
+    },
+    {
+      "ru": "метро",
+      "count": 3,
+      "forms": [
+        "метро"
+      ],
+      "lines": [
+        "sputnik-cap001:266",
+        "sputnik-cap001:502",
+        "sputnik-cap001:533"
+      ]
+    },
+    {
+      "ru": "мила",
+      "count": 1,
+      "forms": [
+        "Мила"
+      ],
+      "lines": [
+        "sputnik-cap001:164"
+      ]
+    },
+    {
+      "ru": "михайлович",
+      "count": 1,
+      "forms": [
+        "Михайлович"
+      ],
+      "lines": [
+        "sputnik-cap001:162"
+      ]
+    },
+    {
+      "ru": "михайловна",
+      "count": 1,
+      "forms": [
+        "Михайловна"
+      ],
+      "lines": [
+        "sputnik-cap001:395"
+      ]
+    },
+    {
+      "ru": "мне",
+      "count": 5,
+      "forms": [
+        "Мне"
+      ],
+      "lines": [
+        "sputnik-cap001:341",
+        "sputnik-cap001:347",
+        "sputnik-cap002:208",
+        "sputnik-cap002:275",
+        "sputnik-cap002:354"
+      ]
+    },
+    {
+      "ru": "модели",
+      "count": 1,
+      "forms": [
+        "Модели"
+      ],
+      "lines": [
+        "sputnik-cap002:47"
+      ]
+    },
+    {
+      "ru": "модель",
+      "count": 14,
+      "forms": [
+        "Модель",
+        "модель"
+      ],
+      "lines": [
+        "sputnik-cap001:50",
+        "sputnik-cap001:168",
+        "sputnik-cap001:179",
+        "sputnik-cap001:252",
+        "sputnik-cap001:259",
+        "sputnik-cap001:281",
+        "sputnik-cap001:295",
+        "sputnik-cap001:446"
+      ]
+    },
+    {
+      "ru": "можно",
+      "count": 2,
+      "forms": [
+        "Можно"
+      ],
+      "lines": [
+        "sputnik-cap001:395",
+        "sputnik-cap001:503"
+      ]
+    },
+    {
+      "ru": "мой",
+      "count": 1,
+      "forms": [
+        "мой"
+      ],
+      "lines": [
+        "sputnik-cap002:65"
+      ]
+    },
+    {
+      "ru": "молоко",
+      "count": 3,
+      "forms": [
+        "молоко"
+      ],
+      "lines": [
+        "sputnik-cap001:504",
+        "sputnik-cap001:532",
+        "sputnik-cap001:581"
+      ]
+    },
+    {
+      "ru": "московский",
+      "count": 1,
+      "forms": [
+        "Московский"
+      ],
+      "lines": [
+        "sputnik-cap002:293"
+      ]
+    },
+    {
+      "ru": "мт",
+      "count": 2,
+      "forms": [
+        "МТ"
+      ],
+      "lines": [
+        "sputnik-cap002:301",
+        "sputnik-cap002:324"
+      ]
+    },
+    {
+      "ru": "музей",
+      "count": 1,
+      "forms": [
+        "музей"
+      ],
+      "lines": [
+        "sputnik-cap001:532"
+      ]
+    },
+    {
+      "ru": "музыканты",
+      "count": 1,
+      "forms": [
+        "музыканты"
+      ],
+      "lines": [
+        "sputnik-cap002:444"
+      ]
+    },
+    {
+      "ru": "на",
+      "count": 1,
+      "forms": [
+        "на"
+      ],
+      "lines": [
+        "sputnik-cap001:306"
+      ]
+    },
+    {
+      "ru": "надежда",
+      "count": 1,
+      "forms": [
+        "Надежда"
+      ],
+      "lines": [
+        "sputnik-cap001:356"
+      ]
+    },
+    {
+      "ru": "нас",
+      "count": 2,
+      "forms": [
+        "Нас",
+        "нас"
+      ],
+      "lines": [
+        "sputnik-cap001:149",
+        "sputnik-cap001:505"
+      ]
+    },
+    {
+      "ru": "наталья",
+      "count": 10,
+      "forms": [
+        "Наталья"
+      ],
+      "lines": [
+        "sputnik-cap001:109",
+        "sputnik-cap001:109",
+        "sputnik-cap001:115",
+        "sputnik-cap001:355",
+        "sputnik-cap001:357",
+        "sputnik-cap002:187",
+        "sputnik-cap002:192",
+        "sputnik-cap002:203"
+      ]
+    },
+    {
+      "ru": "наташа",
+      "count": 5,
+      "forms": [
+        "Наташа"
+      ],
+      "lines": [
+        "sputnik-cap001:79",
+        "sputnik-cap001:87",
+        "sputnik-cap001:115",
+        "sputnik-cap001:402",
+        "sputnik-cap001:432"
+      ]
+    },
+    {
+      "ru": "не",
+      "count": 3,
+      "forms": [
+        "не"
+      ],
+      "lines": [
+        "sputnik-cap002:53",
+        "sputnik-cap002:221",
+        "sputnik-cap002:406"
+      ]
+    },
+    {
+      "ru": "нее",
+      "count": 1,
+      "forms": [
+        "НЕЕ"
+      ],
+      "lines": [
+        "sputnik-cap002:360"
+      ]
+    },
+    {
+      "ru": "неодушевлённые",
+      "count": 3,
+      "forms": [
+        "неодушевлённые"
+      ],
+      "lines": [
+        "sputnik-cap002:3",
+        "sputnik-cap002:88",
+        "sputnik-cap002:95"
+      ]
+    },
+    {
+      "ru": "нет",
+      "count": 18,
+      "forms": [
+        "Нет"
+      ],
+      "lines": [
+        "sputnik-cap001:306",
+        "sputnik-cap001:388",
+        "sputnik-cap001:392",
+        "sputnik-cap001:427",
+        "sputnik-cap001:506",
+        "sputnik-cap001:542",
+        "sputnik-cap002:53",
+        "sputnik-cap002:61"
+      ]
+    },
+    {
+      "ru": "николаевна",
+      "count": 2,
+      "forms": [
+        "Николаевна"
+      ],
+      "lines": [
+        "sputnik-cap001:201",
+        "sputnik-cap002:194"
+      ]
+    },
+    {
+      "ru": "николай",
+      "count": 6,
+      "forms": [
+        "Николай"
+      ],
+      "lines": [
+        "sputnik-cap001:106",
+        "sputnik-cap001:106",
+        "sputnik-cap001:112",
+        "sputnik-cap001:336",
+        "sputnik-cap001:342",
+        "sputnik-cap001:501"
+      ]
+    },
+    {
+      "ru": "нина",
+      "count": 2,
+      "forms": [
+        "Нина"
+      ],
+      "lines": [
+        "sputnik-cap001:201",
+        "sputnik-cap001:356"
+      ]
+    },
+    {
+      "ru": "ничего",
+      "count": 1,
+      "forms": [
+        "Ничего"
+      ],
+      "lines": [
+        "sputnik-cap001:507"
+      ]
+    },
+    {
+      "ru": "новая",
+      "count": 1,
+      "forms": [
+        "новая"
+      ],
+      "lines": [
+        "sputnik-cap002:288"
+      ]
+    },
+    {
+      "ru": "номерок",
+      "count": 3,
+      "forms": [
+        "номерок"
+      ],
+      "lines": [
+        "sputnik-cap002:235",
+        "sputnik-cap002:236",
+        "sputnik-cap002:346"
+      ]
+    },
+    {
+      "ru": "ночь",
+      "count": 2,
+      "forms": [
+        "ночь"
+      ],
+      "lines": [
+        "sputnik-cap001:508",
+        "sputnik-cap001:531"
+      ]
+    },
+    {
+      "ru": "ну",
+      "count": 1,
+      "forms": [
+        "НУ"
+      ],
+      "lines": [
+        "sputnik-cap002:304"
+      ]
+    },
+    {
+      "ru": "нужны",
+      "count": 2,
+      "forms": [
+        "нужны"
+      ],
+      "lines": [
+        "sputnik-cap002:275",
+        "sputnik-cap002:354"
+      ]
+    },
+    {
+      "ru": "одушевлённые",
+      "count": 3,
+      "forms": [
+        "Одушевлённые",
+        "одушевлённые"
+      ],
+      "lines": [
+        "sputnik-cap002:3",
+        "sputnik-cap002:88",
+        "sputnik-cap002:92"
+      ]
+    },
+    {
+      "ru": "окно",
+      "count": 6,
+      "forms": [
+        "окно"
+      ],
+      "lines": [
+        "sputnik-cap001:265",
+        "sputnik-cap001:509",
+        "sputnik-cap001:520",
+        "sputnik-cap001:532",
+        "sputnik-cap001:579",
+        "sputnik-cap002:347"
+      ]
+    },
+    {
+      "ru": "оксана",
+      "count": 1,
+      "forms": [
+        "Оксана"
+      ],
+      "lines": [
+        "sputnik-cap001:266"
+      ]
+    },
+    {
+      "ru": "олег",
+      "count": 2,
+      "forms": [
+        "Олег"
+      ],
+      "lines": [
+        "sputnik-cap001:202",
+        "sputnik-cap001:202"
+      ]
+    },
+    {
+      "ru": "ольга",
+      "count": 2,
+      "forms": [
+        "Ольга"
+      ],
+      "lines": [
+        "sputnik-cap002:179",
+        "sputnik-cap002:185"
+      ]
+    },
+    {
+      "ru": "он",
+      "count": 8,
+      "forms": [
+        "Он",
+        "он"
+      ],
+      "lines": [
+        "sputnik-cap001:252",
+        "sputnik-cap001:259",
+        "sputnik-cap001:263",
+        "sputnik-cap001:319",
+        "sputnik-cap001:323",
+        "sputnik-cap001:468",
+        "sputnik-cap001:473",
+        "sputnik-cap001:520"
+      ]
+    },
+    {
+      "ru": "она",
+      "count": 12,
+      "forms": [
+        "Она",
+        "она"
+      ],
+      "lines": [
+        "sputnik-cap001:264",
+        "sputnik-cap001:281",
+        "sputnik-cap001:317",
+        "sputnik-cap001:321",
+        "sputnik-cap001:342",
+        "sputnik-cap001:356",
+        "sputnik-cap001:356",
+        "sputnik-cap001:471"
+      ]
+    },
+    {
+      "ru": "оно",
+      "count": 4,
+      "forms": [
+        "оно"
+      ],
+      "lines": [
+        "sputnik-cap001:265",
+        "sputnik-cap001:467",
+        "sputnik-cap001:470",
+        "sputnik-cap001:479"
+      ]
+    },
+    {
+      "ru": "ответьте",
+      "count": 1,
+      "forms": [
+        "Ответьте"
+      ],
+      "lines": [
+        "sputnik-cap001:306"
+      ]
+    },
+    {
+      "ru": "отчество",
+      "count": 6,
+      "forms": [
+        "Отчество",
+        "отчество"
+      ],
+      "lines": [
+        "sputnik-cap001:119",
+        "sputnik-cap001:268",
+        "sputnik-cap001:318",
+        "sputnik-cap001:324",
+        "sputnik-cap001:510",
+        "sputnik-cap001:576"
+      ]
+    },
+    {
+      "ru": "очень",
+      "count": 19,
+      "forms": [
+        "Очень",
+        "очень"
+      ],
+      "lines": [
+        "sputnik-cap001:100",
+        "sputnik-cap001:101",
+        "sputnik-cap001:103",
+        "sputnik-cap001:340",
+        "sputnik-cap001:346",
+        "sputnik-cap001:347",
+        "sputnik-cap001:355",
+        "sputnik-cap001:382"
+      ]
+    },
+    {
+      "ru": "павел",
+      "count": 1,
+      "forms": [
+        "Павел"
+      ],
+      "lines": [
+        "sputnik-cap001:165"
+      ]
+    },
+    {
+      "ru": "папа",
+      "count": 8,
+      "forms": [
+        "ПАПА",
+        "Папа",
+        "папа"
+      ],
+      "lines": [
+        "sputnik-cap001:200",
+        "sputnik-cap001:200",
+        "sputnik-cap001:211",
+        "sputnik-cap001:239",
+        "sputnik-cap001:267",
+        "sputnik-cap001:489",
+        "sputnik-cap001:520",
+        "sputnik-cap001:531"
+      ]
+    },
+    {
+      "ru": "парк",
+      "count": 1,
+      "forms": [
+        "парк"
+      ],
+      "lines": [
+        "sputnik-cap001:531"
+      ]
+    },
+    {
+      "ru": "певцы",
+      "count": 1,
+      "forms": [
+        "певцы"
+      ],
+      "lines": [
+        "sputnik-cap002:444"
+      ]
+    },
+    {
+      "ru": "петров",
+      "count": 1,
+      "forms": [
+        "Петров"
+      ],
+      "lines": [
+        "sputnik-cap001:547"
+      ]
+    },
+    {
+      "ru": "петрович",
+      "count": 9,
+      "forms": [
+        "Петрович"
+      ],
+      "lines": [
+        "sputnik-cap001:106",
+        "sputnik-cap001:312",
+        "sputnik-cap001:317",
+        "sputnik-cap001:318",
+        "sputnik-cap001:322",
+        "sputnik-cap001:323",
+        "sputnik-cap001:324",
+        "sputnik-cap002:114"
+      ]
+    },
+    {
+      "ru": "петровна",
+      "count": 4,
+      "forms": [
+        "Петровна"
+      ],
+      "lines": [
+        "sputnik-cap001:161",
+        "sputnik-cap002:187",
+        "sputnik-cap002:193",
+        "sputnik-cap002:336"
+      ]
+    },
+    {
+      "ru": "пирожок",
+      "count": 1,
+      "forms": [
+        "пирожок"
+      ],
+      "lines": [
+        "sputnik-cap002:348"
+      ]
+    },
+    {
+      "ru": "подруг",
+      "count": 1,
+      "forms": [
+        "подруг"
+      ],
+      "lines": [
+        "sputnik-cap001:243"
+      ]
+    },
+    {
+      "ru": "подруга",
+      "count": 10,
+      "forms": [
+        "подруга"
+      ],
+      "lines": [
+        "sputnik-cap001:201",
+        "sputnik-cap001:211",
+        "sputnik-cap001:264",
+        "sputnik-cap001:287",
+        "sputnik-cap001:300",
+        "sputnik-cap001:442",
+        "sputnik-cap001:448",
+        "sputnik-cap001:490"
+      ]
+    },
+    {
+      "ru": "пожалуйста",
+      "count": 14,
+      "forms": [
+        "Пожалуйста",
+        "пожалуйста"
+      ],
+      "lines": [
+        "sputnik-cap001:397",
+        "sputnik-cap001:492",
+        "sputnik-cap001:519",
+        "sputnik-cap002:60",
+        "sputnik-cap002:217",
+        "sputnik-cap002:219",
+        "sputnik-cap002:225",
+        "sputnik-cap002:234"
+      ]
+    },
+    {
+      "ru": "познакомимся",
+      "count": 5,
+      "forms": [
+        "познакомимся"
+      ],
+      "lines": [
+        "sputnik-cap001:66",
+        "sputnik-cap001:300",
+        "sputnik-cap001:335",
+        "sputnik-cap001:494",
+        "sputnik-cap002:327"
+      ]
+    },
+    {
+      "ru": "пока",
+      "count": 4,
+      "forms": [
+        "Пока"
+      ],
+      "lines": [
+        "sputnik-cap001:46",
+        "sputnik-cap001:350",
+        "sputnik-cap001:351",
+        "sputnik-cap001:491"
+      ]
+    },
+    {
+      "ru": "преподаватели",
+      "count": 1,
+      "forms": [
+        "преподаватели"
+      ],
+      "lines": [
+        "sputnik-cap002:443"
+      ]
+    },
+    {
+      "ru": "преподаватель",
+      "count": 23,
+      "forms": [
+        "Преподаватель",
+        "преподаватель"
+      ],
+      "lines": [
+        "sputnik-cap001:319",
+        "sputnik-cap001:321",
+        "sputnik-cap001:323",
+        "sputnik-cap001:342",
+        "sputnik-cap001:354",
+        "sputnik-cap001:357",
+        "sputnik-cap001:456",
+        "sputnik-cap001:458"
+      ]
+    },
+    {
+      "ru": "привет",
+      "count": 7,
+      "forms": [
+        "Привет"
+      ],
+      "lines": [
+        "sputnik-cap001:44",
+        "sputnik-cap001:315",
+        "sputnik-cap001:344",
+        "sputnik-cap001:376",
+        "sputnik-cap001:377",
+        "sputnik-cap001:494",
+        "sputnik-cap001:556"
+      ]
+    },
+    {
+      "ru": "прилагательное",
+      "count": 1,
+      "forms": [
+        "ПРИЛАГАТЕЛЬНОЕ"
+      ],
+      "lines": [
+        "sputnik-cap001:1"
+      ]
+    },
+    {
+      "ru": "приятно",
+      "count": 15,
+      "forms": [
+        "приятно"
+      ],
+      "lines": [
+        "sputnik-cap001:100",
+        "sputnik-cap001:101",
+        "sputnik-cap001:103",
+        "sputnik-cap001:340",
+        "sputnik-cap001:346",
+        "sputnik-cap001:347",
+        "sputnik-cap001:355",
+        "sputnik-cap001:382"
+      ]
+    },
+    {
+      "ru": "пропуск",
+      "count": 5,
+      "forms": [
+        "пропуск"
+      ],
+      "lines": [
+        "sputnik-cap002:142",
+        "sputnik-cap002:244",
+        "sputnik-cap002:350",
+        "sputnik-cap002:356",
+        "sputnik-cap002:374"
+      ]
+    },
+    {
+      "ru": "профессор",
+      "count": 6,
+      "forms": [
+        "профессор"
+      ],
+      "lines": [
+        "sputnik-cap002:143",
+        "sputnik-cap002:170",
+        "sputnik-cap002:195",
+        "sputnik-cap002:351",
+        "sputnik-cap002:375",
+        "sputnik-cap002:430"
+      ]
+    },
+    {
+      "ru": "прочитайте",
+      "count": 1,
+      "forms": [
+        "Прочитайте"
+      ],
+      "lines": [
+        "sputnik-cap002:291"
+      ]
+    },
+    {
+      "ru": "ракета",
+      "count": 4,
+      "forms": [
+        "ракета"
+      ],
+      "lines": [
+        "sputnik-cap001:295",
+        "sputnik-cap001:295",
+        "sputnik-cap001:495",
+        "sputnik-cap001:531"
+      ]
+    },
+    {
+      "ru": "расписание",
+      "count": 4,
+      "forms": [
+        "расписание"
+      ],
+      "lines": [
+        "sputnik-cap002:186",
+        "sputnik-cap002:352",
+        "sputnik-cap002:368",
+        "sputnik-cap002:374"
+      ]
+    },
+    {
+      "ru": "ректор",
+      "count": 2,
+      "forms": [
+        "ректор"
+      ],
+      "lines": [
+        "sputnik-cap002:353",
+        "sputnik-cap002:373"
+      ]
+    },
+    {
+      "ru": "реп",
+      "count": 1,
+      "forms": [
+        "реп"
+      ],
+      "lines": [
+        "sputnik-cap002:116"
+      ]
+    },
+    {
+      "ru": "рита",
+      "count": 2,
+      "forms": [
+        "Рита"
+      ],
+      "lines": [
+        "sputnik-cap001:531",
+        "sputnik-cap001:585"
+      ]
+    },
+    {
+      "ru": "рк",
+      "count": 1,
+      "forms": [
+        "РК"
+      ],
+      "lines": [
+        "sputnik-cap002:298"
+      ]
+    },
+    {
+      "ru": "робототехники",
+      "count": 1,
+      "forms": [
+        "робототехники"
+      ],
+      "lines": [
+        "sputnik-cap002:299"
+      ]
+    },
+    {
+      "ru": "род",
+      "count": 1,
+      "forms": [
+        "Род"
+      ],
+      "lines": [
+        "sputnik-cap001:5"
+      ]
+    },
+    {
+      "ru": "рублей",
+      "count": 1,
+      "forms": [
+        "рублей"
+      ],
+      "lines": [
+        "sputnik-cap002:282"
+      ]
+    },
+    {
+      "ru": "русский",
+      "count": 1,
+      "forms": [
+        "Русский"
+      ],
+      "lines": [
+        "sputnik-cap002:158"
+      ]
+    },
+    {
+      "ru": "русского",
+      "count": 5,
+      "forms": [
+        "русского"
+      ],
+      "lines": [
+        "sputnik-cap002:158",
+        "sputnik-cap002:159",
+        "sputnik-cap002:161",
+        "sputnik-cap002:176",
+        "sputnik-cap002:177"
+      ]
+    },
+    {
+      "ru": "ручка",
+      "count": 6,
+      "forms": [
+        "ручка"
+      ],
+      "lines": [
+        "sputnik-cap001:496",
+        "sputnik-cap001:532",
+        "sputnik-cap002:116",
+        "sputnik-cap002:142",
+        "sputnik-cap002:354",
+        "sputnik-cap002:368"
+      ]
+    },
+    {
+      "ru": "самолёт",
+      "count": 2,
+      "forms": [
+        "самолёт"
+      ],
+      "lines": [
+        "sputnik-cap001:267",
+        "sputnik-cap001:497"
+      ]
+    },
+    {
+      "ru": "саша",
+      "count": 1,
+      "forms": [
+        "Саша"
+      ],
+      "lines": [
+        "sputnik-cap001:165"
+      ]
+    },
+    {
+      "ru": "светлана",
+      "count": 3,
+      "forms": [
+        "Светлана"
+      ],
+      "lines": [
+        "sputnik-cap001:315",
+        "sputnik-cap001:321",
+        "sputnik-cap001:321"
+      ]
+    },
+    {
+      "ru": "свидания",
+      "count": 9,
+      "forms": [
+        "свидания"
+      ],
+      "lines": [
+        "sputnik-cap001:42",
+        "sputnik-cap001:83",
+        "sputnik-cap001:84",
+        "sputnik-cap001:91",
+        "sputnik-cap001:406",
+        "sputnik-cap001:500",
+        "sputnik-cap001:519",
+        "sputnik-cap002:69"
+      ]
+    },
+    {
+      "ru": "секретарь",
+      "count": 3,
+      "forms": [
+        "секретарь"
+      ],
+      "lines": [
+        "sputnik-cap002:143",
+        "sputnik-cap002:178",
+        "sputnik-cap002:373"
+      ]
+    },
+    {
+      "ru": "сергеевич",
+      "count": 3,
+      "forms": [
+        "Сергеевич"
+      ],
+      "lines": [
+        "sputnik-cap001:401",
+        "sputnik-cap001:404",
+        "sputnik-cap001:433"
+      ]
+    },
+    {
+      "ru": "сергеевна",
+      "count": 2,
+      "forms": [
+        "Сергеевна"
+      ],
+      "lines": [
+        "sputnik-cap001:372",
+        "sputnik-cap001:412"
+      ]
+    },
+    {
+      "ru": "сергей",
+      "count": 5,
+      "forms": [
+        "Сергей"
+      ],
+      "lines": [
+        "sputnik-cap001:108",
+        "sputnik-cap001:108",
+        "sputnik-cap001:114",
+        "sputnik-cap001:266",
+        "sputnik-cap001:547"
+      ]
+    },
+    {
+      "ru": "серёжа",
+      "count": 1,
+      "forms": [
+        "Серёжа"
+      ],
+      "lines": [
+        "sputnik-cap001:114"
+      ]
+    },
+    {
+      "ru": "систем",
+      "count": 1,
+      "forms": [
+        "систем"
+      ],
+      "lines": [
+        "sputnik-cap002:305"
+      ]
+    },
+    {
+      "ru": "скажите",
+      "count": 2,
+      "forms": [
+        "Скажите"
+      ],
+      "lines": [
+        "sputnik-cap002:60",
+        "sputnik-cap002:219"
+      ]
+    },
+    {
+      "ru": "сколько",
+      "count": 3,
+      "forms": [
+        "Сколько"
+      ],
+      "lines": [
+        "sputnik-cap002:254",
+        "sputnik-cap002:258",
+        "sputnik-cap002:355"
+      ]
+    },
+    {
+      "ru": "слова",
+      "count": 5,
+      "forms": [
+        "СЛОВА",
+        "Слова",
+        "слова"
+      ],
+      "lines": [
+        "sputnik-cap001:266",
+        "sputnik-cap001:531",
+        "sputnik-cap002:142",
+        "sputnik-cap002:343",
+        "sputnik-cap002:373"
+      ]
+    },
+    {
+      "ru": "словарь",
+      "count": 4,
+      "forms": [
+        "словарь"
+      ],
+      "lines": [
+        "sputnik-cap001:498",
+        "sputnik-cap001:521",
+        "sputnik-cap001:533",
+        "sputnik-cap002:355"
+      ]
+    },
+    {
+      "ru": "словосочетания",
+      "count": 1,
+      "forms": [
+        "словосочетания"
+      ],
+      "lines": [
+        "sputnik-cap002:291"
+      ]
+    },
+    {
+      "ru": "см",
+      "count": 1,
+      "forms": [
+        "СМ"
+      ],
+      "lines": [
+        "sputnik-cap002:309"
+      ]
+    },
+    {
+      "ru": "сок",
+      "count": 1,
+      "forms": [
+        "сок"
+      ],
+      "lines": [
+        "sputnik-cap002:332"
+      ]
+    },
+    {
+      "ru": "солнце",
+      "count": 2,
+      "forms": [
+        "солнце"
+      ],
+      "lines": [
+        "sputnik-cap001:499",
+        "sputnik-cap001:531"
+      ]
+    },
+    {
+      "ru": "сор",
+      "count": 1,
+      "forms": [
+        "сор"
+      ],
+      "lines": [
+        "sputnik-cap002:388"
+      ]
+    },
+    {
+      "ru": "спасибо",
+      "count": 20,
+      "forms": [
+        "Спасибо",
+        "спасибо"
+      ],
+      "lines": [
+        "sputnik-cap001:348",
+        "sputnik-cap001:398",
+        "sputnik-cap001:405",
+        "sputnik-cap001:430",
+        "sputnik-cap001:490",
+        "sputnik-cap001:500",
+        "sputnik-cap001:519",
+        "sputnik-cap001:540"
+      ]
+    },
+    {
+      "ru": "спасйбо",
+      "count": 1,
+      "forms": [
+        "Спасйбо"
+      ],
+      "lines": [
+        "sputnik-cap002:257"
+      ]
+    },
+    {
+      "ru": "специального",
+      "count": 1,
+      "forms": [
+        "специального"
+      ],
+      "lines": [
+        "sputnik-cap002:310"
+      ]
+    },
+    {
+      "ru": "спорт",
+      "count": 1,
+      "forms": [
+        "спорт"
+      ],
+      "lines": [
+        "sputnik-cap001:266"
+      ]
+    },
+    {
+      "ru": "справок",
+      "count": 1,
+      "forms": [
+        "справок"
+      ],
+      "lines": [
+        "sputnik-cap002:142"
+      ]
+    },
+    {
+      "ru": "степанов",
+      "count": 2,
+      "forms": [
+        "Степанов"
+      ],
+      "lines": [
+        "sputnik-cap001:345",
+        "sputnik-cap001:352"
+      ]
+    },
+    {
+      "ru": "стоит",
+      "count": 3,
+      "forms": [
+        "стоит"
+      ],
+      "lines": [
+        "sputnik-cap002:254",
+        "sputnik-cap002:258",
+        "sputnik-cap002:355"
+      ]
+    },
+    {
+      "ru": "стол",
+      "count": 3,
+      "forms": [
+        "стол"
+      ],
+      "lines": [
+        "sputnik-cap002:143",
+        "sputnik-cap002:356",
+        "sputnik-cap002:368"
+      ]
+    },
+    {
+      "ru": "столовая",
+      "count": 15,
+      "forms": [
+        "Столовая",
+        "столовая"
+      ],
+      "lines": [
+        "sputnik-cap002:37",
+        "sputnik-cap002:53",
+        "sputnik-cap002:61",
+        "sputnik-cap002:172",
+        "sputnik-cap002:172",
+        "sputnik-cap002:220",
+        "sputnik-cap002:221",
+        "sputnik-cap002:222"
+      ]
+    },
+    {
+      "ru": "страна",
+      "count": 1,
+      "forms": [
+        "страна"
+      ],
+      "lines": [
+        "sputnik-cap001:531"
+      ]
+    },
+    {
+      "ru": "студент",
+      "count": 20,
+      "forms": [
+        "студент"
+      ],
+      "lines": [
+        "sputnik-cap001:202",
+        "sputnik-cap001:211",
+        "sputnik-cap001:235",
+        "sputnik-cap001:336",
+        "sputnik-cap001:363",
+        "sputnik-cap001:378",
+        "sputnik-cap001:379",
+        "sputnik-cap001:422"
+      ]
+    },
+    {
+      "ru": "студентка",
+      "count": 17,
+      "forms": [
+        "студентка"
+      ],
+      "lines": [
+        "sputnik-cap001:202",
+        "sputnik-cap001:267",
+        "sputnik-cap001:300",
+        "sputnik-cap001:301",
+        "sputnik-cap001:315",
+        "sputnik-cap001:321",
+        "sputnik-cap001:337",
+        "sputnik-cap001:356"
+      ]
+    },
+    {
+      "ru": "студенты",
+      "count": 1,
+      "forms": [
+        "студенты"
+      ],
+      "lines": [
+        "sputnik-cap002:443"
+      ]
+    },
+    {
+      "ru": "студенческий",
+      "count": 1,
+      "forms": [
+        "студенческий"
+      ],
+      "lines": [
+        "sputnik-cap002:144"
+      ]
+    },
+    {
+      "ru": "студёнтк",
+      "count": 1,
+      "forms": [
+        "студёнтк"
+      ],
+      "lines": [
+        "sputnik-cap001:241"
+      ]
+    },
+    {
+      "ru": "стул",
+      "count": 3,
+      "forms": [
+        "стул"
+      ],
+      "lines": [
+        "sputnik-cap001:533",
+        "sputnik-cap002:346",
+        "sputnik-cap002:368"
+      ]
+    },
+    {
+      "ru": "сумароков",
+      "count": 1,
+      "forms": [
+        "Сумароков"
+      ],
+      "lines": [
+        "sputnik-cap001:129"
+      ]
+    },
+    {
+      "ru": "сумарокова",
+      "count": 1,
+      "forms": [
+        "Сумарокова"
+      ],
+      "lines": [
+        "sputnik-cap001:130"
+      ]
+    },
+    {
+      "ru": "существительное",
+      "count": 1,
+      "forms": [
+        "СУЩЕСТВИТЕЛЬНОЕ"
+      ],
+      "lines": [
+        "sputnik-cap001:1"
+      ]
+    },
+    {
+      "ru": "существительные",
+      "count": 3,
+      "forms": [
+        "Существительные",
+        "существительные"
+      ],
+      "lines": [
+        "sputnik-cap002:4",
+        "sputnik-cap002:88",
+        "sputnik-cap002:90"
+      ]
+    },
+    {
+      "ru": "существительных",
+      "count": 1,
+      "forms": [
+        "существительных"
+      ],
+      "lines": [
+        "sputnik-cap001:5"
+      ]
+    },
+    {
+      "ru": "схему",
+      "count": 1,
+      "forms": [
+        "схему"
+      ],
+      "lines": [
+        "sputnik-cap002:363"
+      ]
+    },
+    {
+      "ru": "там",
+      "count": 7,
+      "forms": [
+        "Там",
+        "там"
+      ],
+      "lines": [
+        "sputnik-cap002:66",
+        "sputnik-cap002:215",
+        "sputnik-cap002:223",
+        "sputnik-cap002:268",
+        "sputnik-cap002:327",
+        "sputnik-cap002:328",
+        "sputnik-cap002:444"
+      ]
+    },
+    {
+      "ru": "татьяна",
+      "count": 1,
+      "forms": [
+        "Татьяна"
+      ],
+      "lines": [
+        "sputnik-cap001:266"
+      ]
+    },
+    {
+      "ru": "твой",
+      "count": 1,
+      "forms": [
+        "твой"
+      ],
+      "lines": [
+        "sputnik-cap001:348"
+      ]
+    },
+    {
+      "ru": "те",
+      "count": 1,
+      "forms": [
+        "те"
+      ],
+      "lines": [
+        "sputnik-cap001:151"
+      ]
+    },
+    {
+      "ru": "тебя",
+      "count": 9,
+      "forms": [
+        "Тебя",
+        "тебя"
+      ],
+      "lines": [
+        "sputnik-cap001:145",
+        "sputnik-cap001:168",
+        "sputnik-cap001:344",
+        "sputnik-cap001:377",
+        "sputnik-cap001:379",
+        "sputnik-cap001:387",
+        "sputnik-cap001:389",
+        "sputnik-cap001:416"
+      ]
+    },
+    {
+      "ru": "текст",
+      "count": 3,
+      "forms": [
+        "текст"
+      ],
+      "lines": [
+        "sputnik-cap001:267",
+        "sputnik-cap001:504",
+        "sputnik-cap001:531"
+      ]
+    },
+    {
+      "ru": "тет",
+      "count": 1,
+      "forms": [
+        "тет"
+      ],
+      "lines": [
+        "sputnik-cap002:384"
+      ]
+    },
+    {
+      "ru": "тетрадь",
+      "count": 4,
+      "forms": [
+        "тетрадь"
+      ],
+      "lines": [
+        "sputnik-cap001:505",
+        "sputnik-cap002:144",
+        "sputnik-cap002:347",
+        "sputnik-cap002:375"
+      ]
+    },
+    {
+      "ru": "технический",
+      "count": 1,
+      "forms": [
+        "технический"
+      ],
+      "lines": [
+        "sputnik-cap002:293"
+      ]
+    },
+    {
+      "ru": "тоже",
+      "count": 10,
+      "forms": [
+        "тоже"
+      ],
+      "lines": [
+        "sputnik-cap001:295",
+        "sputnik-cap001:301",
+        "sputnik-cap001:319",
+        "sputnik-cap001:322",
+        "sputnik-cap001:323",
+        "sputnik-cap001:337",
+        "sputnik-cap001:341",
+        "sputnik-cap001:347"
+      ]
+    },
+    {
+      "ru": "тория",
+      "count": 2,
+      "forms": [
+        "тория"
+      ],
+      "lines": [
+        "sputnik-cap002:380",
+        "sputnik-cap002:396"
+      ]
+    },
+    {
+      "ru": "тут",
+      "count": 4,
+      "forms": [
+        "Тут",
+        "тут"
+      ],
+      "lines": [
+        "sputnik-cap002:66",
+        "sputnik-cap002:327",
+        "sputnik-cap002:328",
+        "sputnik-cap002:443"
+      ]
+    },
+    {
+      "ru": "ты",
+      "count": 3,
+      "forms": [
+        "Ты",
+        "ты"
+      ],
+      "lines": [
+        "sputnik-cap001:391",
+        "sputnik-cap001:426",
+        "sputnik-cap001:507"
+      ]
+    },
+    {
+      "ru": "университет",
+      "count": 9,
+      "forms": [
+        "Университет",
+        "университет"
+      ],
+      "lines": [
+        "sputnik-cap001:508",
+        "sputnik-cap002:6",
+        "sputnik-cap002:43",
+        "sputnik-cap002:66",
+        "sputnik-cap002:91",
+        "sputnik-cap002:97",
+        "sputnik-cap002:294",
+        "sputnik-cap002:341"
+      ]
+    },
+    {
+      "ru": "управления",
+      "count": 1,
+      "forms": [
+        "управления"
+      ],
+      "lines": [
+        "sputnik-cap002:306"
+      ]
+    },
+    {
+      "ru": "урок",
+      "count": 1,
+      "forms": [
+        "урок"
+      ],
+      "lines": [
+        "sputnik-cap002:349"
+      ]
+    },
+    {
+      "ru": "уроку",
+      "count": 1,
+      "forms": [
+        "Уроку"
+      ],
+      "lines": [
+        "sputnik-cap002:343"
+      ]
+    },
+    {
+      "ru": "утр",
+      "count": 1,
+      "forms": [
+        "утр"
+      ],
+      "lines": [
+        "sputnik-cap001:249"
+      ]
+    },
+    {
+      "ru": "утро",
+      "count": 19,
+      "forms": [
+        "утро"
+      ],
+      "lines": [
+        "sputnik-cap001:38",
+        "sputnik-cap001:50",
+        "sputnik-cap001:50",
+        "sputnik-cap001:50",
+        "sputnik-cap001:78",
+        "sputnik-cap001:79",
+        "sputnik-cap001:266",
+        "sputnik-cap001:369"
+      ]
+    },
+    {
+      "ru": "учебник",
+      "count": 2,
+      "forms": [
+        "учебник"
+      ],
+      "lines": [
+        "sputnik-cap002:350",
+        "sputnik-cap002:373"
+      ]
+    },
+    {
+      "ru": "учебники",
+      "count": 3,
+      "forms": [
+        "учебники"
+      ],
+      "lines": [
+        "sputnik-cap002:246",
+        "sputnik-cap002:275",
+        "sputnik-cap002:354"
+      ]
+    },
+    {
+      "ru": "факультет",
+      "count": 20,
+      "forms": [
+        "Факультет",
+        "факультет"
+      ],
+      "lines": [
+        "sputnik-cap002:38",
+        "sputnik-cap002:91",
+        "sputnik-cap002:97",
+        "sputnik-cap002:143",
+        "sputnik-cap002:298",
+        "sputnik-cap002:299",
+        "sputnik-cap002:301",
+        "sputnik-cap002:302"
+      ]
+    },
+    {
+      "ru": "фамилия",
+      "count": 8,
+      "forms": [
+        "Фамилия",
+        "фамилия"
+      ],
+      "lines": [
+        "sputnik-cap001:121",
+        "sputnik-cap001:266",
+        "sputnik-cap001:319",
+        "sputnik-cap001:352",
+        "sputnik-cap001:354",
+        "sputnik-cap001:509",
+        "sputnik-cap001:520",
+        "sputnik-cap001:575"
+      ]
+    },
+    {
+      "ru": "фбт",
+      "count": 1,
+      "forms": [
+        "фбт"
+      ],
+      "lines": [
+        "sputnik-cap001:247"
+      ]
+    },
+    {
+      "ru": "физика",
+      "count": 1,
+      "forms": [
+        "Физика"
+      ],
+      "lines": [
+        "sputnik-cap002:150"
+      ]
+    },
+    {
+      "ru": "физики",
+      "count": 6,
+      "forms": [
+        "физики"
+      ],
+      "lines": [
+        "sputnik-cap002:150",
+        "sputnik-cap002:150",
+        "sputnik-cap002:151",
+        "sputnik-cap002:270",
+        "sputnik-cap002:319",
+        "sputnik-cap002:396"
+      ]
+    },
+    {
+      "ru": "фото",
+      "count": 3,
+      "forms": [
+        "фото"
+      ],
+      "lines": [
+        "sputnik-cap001:267",
+        "sputnik-cap001:510",
+        "sputnik-cap002:244"
+      ]
+    },
+    {
+      "ru": "фёдор",
+      "count": 1,
+      "forms": [
+        "Фёдор"
+      ],
+      "lines": [
+        "sputnik-cap001:162"
+      ]
+    },
+    {
+      "ru": "фёдорович",
+      "count": 1,
+      "forms": [
+        "Фёдорович"
+      ],
+      "lines": [
+        "sputnik-cap001:108"
+      ]
+    },
+    {
+      "ru": "хасан",
+      "count": 2,
+      "forms": [
+        "Хасан"
+      ],
+      "lines": [
+        "sputnik-cap001:397",
+        "sputnik-cap001:429"
+      ]
+    },
+    {
+      "ru": "химии",
+      "count": 1,
+      "forms": [
+        "химии"
+      ],
+      "lines": [
+        "sputnik-cap002:156"
+      ]
+    },
+    {
+      "ru": "химия",
+      "count": 1,
+      "forms": [
+        "Химия"
+      ],
+      "lines": [
+        "sputnik-cap002:156"
+      ]
+    },
+    {
+      "ru": "хймии",
+      "count": 2,
+      "forms": [
+        "хймии"
+      ],
+      "lines": [
+        "sputnik-cap002:156",
+        "sputnik-cap002:157"
+      ]
+    },
+    {
+      "ru": "хорошо",
+      "count": 10,
+      "forms": [
+        "Хорошо",
+        "хорошо"
+      ],
+      "lines": [
+        "sputnik-cap001:82",
+        "sputnik-cap001:89",
+        "sputnik-cap001:90",
+        "sputnik-cap001:348",
+        "sputnik-cap001:349",
+        "sputnik-cap001:405",
+        "sputnik-cap001:434",
+        "sputnik-cap001:511"
+      ]
+    },
+    {
+      "ru": "чайковский",
+      "count": 1,
+      "forms": [
+        "Чайковский"
+      ],
+      "lines": [
+        "sputnik-cap001:191"
+      ]
+    },
+    {
+      "ru": "читальный",
+      "count": 4,
+      "forms": [
+        "читальный"
+      ],
+      "lines": [
+        "sputnik-cap002:144",
+        "sputnik-cap002:236",
+        "sputnik-cap002:352",
+        "sputnik-cap002:364"
+      ]
+    },
+    {
+      "ru": "читательский",
+      "count": 2,
+      "forms": [
+        "читательский"
+      ],
+      "lines": [
+        "sputnik-cap002:246",
+        "sputnik-cap002:353"
+      ]
+    },
+    {
+      "ru": "что",
+      "count": 22,
+      "forms": [
+        "Что",
+        "что"
+      ],
+      "lines": [
+        "sputnik-cap002:37",
+        "sputnik-cap002:37",
+        "sputnik-cap002:38",
+        "sputnik-cap002:38",
+        "sputnik-cap002:39",
+        "sputnik-cap002:39",
+        "sputnik-cap002:40",
+        "sputnik-cap002:40"
+      ]
+    },
+    {
+      "ru": "шухов",
+      "count": 1,
+      "forms": [
+        "Шухов"
+      ],
+      "lines": [
+        "sputnik-cap001:184"
+      ]
+    },
+    {
+      "ru": "эмтэ",
+      "count": 1,
+      "forms": [
+        "эМТэ"
+      ],
+      "lines": [
+        "sputnik-cap002:301"
+      ]
+    },
+    {
+      "ru": "энергомашиностроения",
+      "count": 1,
+      "forms": [
+        "энергомашиностроения"
+      ],
+      "lines": [
+        "sputnik-cap002:313"
+      ]
+    },
+    {
+      "ru": "эрка",
+      "count": 1,
+      "forms": [
+        "эРКа"
+      ],
+      "lines": [
+        "sputnik-cap002:298"
+      ]
+    },
+    {
+      "ru": "эсэм",
+      "count": 1,
+      "forms": [
+        "эСэМ"
+      ],
+      "lines": [
+        "sputnik-cap002:309"
+      ]
+    },
+    {
+      "ru": "это",
+      "count": 138,
+      "forms": [
+        "Это",
+        "это"
+      ],
+      "lines": [
+        "sputnik-cap001:200",
+        "sputnik-cap001:200",
+        "sputnik-cap001:201",
+        "sputnik-cap001:252",
+        "sputnik-cap001:252",
+        "sputnik-cap001:252",
+        "sputnik-cap001:252",
+        "sputnik-cap001:259"
+      ]
+    },
+    {
+      "ru": "этоинтересно",
+      "count": 1,
+      "forms": [
+        "Этоинтересно"
+      ],
+      "lines": [
+        "sputnik-cap002:441"
+      ]
+    },
+    {
+      "ru": "юра",
+      "count": 2,
+      "forms": [
+        "Юра"
+      ],
+      "lines": [
+        "sputnik-cap001:381",
+        "sputnik-cap001:418"
+      ]
+    },
+    {
+      "ru": "юрий",
+      "count": 1,
+      "forms": [
+        "Юрий"
+      ],
+      "lines": [
+        "sputnik-cap001:532"
+      ]
+    },
+    {
+      "ru": "язык",
+      "count": 1,
+      "forms": [
+        "язык"
+      ],
+      "lines": [
+        "sputnik-cap002:158"
+      ]
+    },
+    {
+      "ru": "языка",
+      "count": 5,
+      "forms": [
+        "языка"
+      ],
+      "lines": [
+        "sputnik-cap002:158",
+        "sputnik-cap002:159",
+        "sputnik-cap002:161",
+        "sputnik-cap002:176",
+        "sputnik-cap002:177"
+      ]
+    }
+  ],
+  "excluded_summary": {
+    "это": 185,
+    "задание": 86,
+    "и": 79,
+    "а": 68,
+    "зовут": 66,
+    "как": 47,
+    "в": 36,
+    "б": 35,
+    "я": 26,
+    "прочитайте": 23,
+    "урок": 20,
+    "её": 19,
+    "диалоги": 19,
+    "диалог": 18,
+    "на": 18,
+    "используйте": 17,
+    "его": 17,
+    "имя": 16,
+    "меня": 16,
+    "студент": 16,
+    "род": 15,
+    "слова": 15,
+    "существительное": 15,
+    "прилагательное": 15,
+    "местоимение": 15,
+    "аудитория": 15,
+    "текст": 13,
+    "кто": 13,
+    "преподаватель": 13,
+    "вас": 12,
+    "пожалуйста": 11,
+    "модель": 11,
+    "их": 11,
+    "деканат": 11,
+    "тут": 11,
+    "слушайте": 10,
+    "добрый": 10,
+    "имён": 10,
+    "существительных": 10,
+    "ответьте": 10
+  },
+  "total_included": 313,
+  "total_excluded_tokens": 1871
+}

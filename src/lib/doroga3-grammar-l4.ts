@@ -624,12 +624,12 @@ export const B3L4_MODULE: DorogaModule = {
       title: { es: "Превосходная: «самый + прил. | прил. + -ейший/-айший | наи- + irreg.»", en: "Superlative: «самый + adj | adj + -ейший/-айший | наи- + irreg.»" },
       patternRu: "{ самый + прил. (concordado) } | { прил. + -ейший (tras сонор.) / -айший (tras ж/ш/щ/ч + mutación) } | { наи- + irreg. (наилучший, наихудший) }",
       pattern: {
-        es: "Tres vías para el superlativo: (a) compuesta con «самый» + adjetivo concordado en género/número/caso (la más frecuente, habla y prensa); (b) simple con sufijo -ейший (tras сонorantes: важнейший, новейший) o -айший con mutación tras ж/ш/щ/ч (богатейший т→щ, величайший к→ч, строжайший г→ж, высочайший к→ч) — registro literario/solemne; (c) prefijo наи- sobre los irregulares (наилучший, наихудший, наименьший, наибольший) — registro solemne.",
+        es: "Tres vías para el superlativo: (a) compuesta con «самый» + adjetivo concordado en género/número/caso (la más frecuente, habla y prensa); (b) simple con sufijo -ейший (tras sonorantes: важнейший, новейший) o -айший con mutación tras ж/ш/щ/ч (богатейший т→щ, величайший к→ч, строжайший г→ж, высочайший к→ч) — registro literario/solemne; (c) prefijo наи- sobre los irregulares (наилучший, наихудший, наименьший, наибольший) — registro solemne.",
         en: "Three routes for the superlative: (a) compound with «самый» + agreed adjective (most frequent); (b) simple with suffix -ейший or -айший with mutation after ж/ш/щ/ч (literary); (c) prefix наи- on irregulars (solemn).",
       },
       slots: [
         { es: "самый + прил. (concordado): самый важный / самая красивая / самое высокое / самые известные", en: "самый + adj (agreed): самый важный / самая красивая / самое высокое" },
-        { es: "-ейший (tras сонorantes): важнейший, новейший, сильнейший, интереснейший, красивейший", en: "-ейший: важнейший, новейший, сильнейший, красивейший" },
+        { es: "-ейший (tras sonorantes): важнейший, новейший, сильнейший, интереснейший, красивейший", en: "-ейший: важнейший, новейший, сильнейший, красивейший" },
         { es: "-айший (tras ж/ш/щ/ч + mutación): богатейший (т→щ), величайший (к→ч), строжайший (г→ж), тишайший (х→ш), высочайший (к→ч), кратчайший", en: "-айший with mutation: богатейший, величайший, строжайший, высочайший" },
         { es: "наи- + irreg.: наилучший (хороший), наихудший (плохой), наименьший (маленький), наибольший (большой)", en: "наи- + irreg.: наилучший, наихудший, наименьший, наибольший" },
         { es: "variante formal: наиболее / наименее + прил. (наиболее важный, наименее известный)", en: "formal variant: наиболее / наименее + adj" },
@@ -1060,7 +1060,7 @@ export const B3L4_MODULE: DorogaModule = {
       {
         id: "ex-mixed",
         title: { es: "Integración: чем...тем..., proverbios, краткая solo, biografía de Ломоносов", en: "Integration: чем...тем..., proverbs, short-only, Lomonosov biography" },
-        desc: { es: "Correlativa, proverbios comparativos, adjetivos solo-kраткая (рад, должен, нужен), síntesis del урок.", en: "Correlative, comparative proverbs, short-only adjectives, lesson synthesis." },
+        desc: { es: "Correlativa, proverbios comparativos, adjetivos solo en forma breve (рад, должен, нужен), síntesis del урок.", en: "Correlative, comparative proverbs, short-only adjectives, lesson synthesis." },
         items: [
           {
             kind: "choice", id: "ex-mi-c1",
@@ -1125,7 +1125,7 @@ export const B3L4_MODULE: DorogaModule = {
       { id: "t1", difficulty: "easy", category: "comparative",
         prompt: { es: "Сравнительная simple (-ее): «новый → ___».", en: "Simple comparative (-ее): «новый → ___»." },
         answer: "новее",
-        trap: { es: "-ее tras сонorante: «новый → новее» (sin mutación).", en: "-ее after sonorant: «новее»." } },
+        trap: { es: "-ее tras sonorante: «новый → новее» (sin mutación).", en: "-ее after sonorant: «новее»." } },
       { id: "t2", difficulty: "easy", category: "comparative",
         prompt: { es: "Сравн. simple con mutación к→ч: «лёгкий → ___».", en: "Comparative with mutation к→ч: «лёгкий → ___»." },
         answer: "легче",
@@ -1183,7 +1183,7 @@ export const B3L4_MODULE: DorogaModule = {
       { id: "t15", difficulty: "medium", category: "superlative",
         prompt: { es: "Превосх. simple -ейший: «важный → ___».", en: "Superlative simple -ейший: «важный → ___»." },
         answer: "важнейший",
-        trap: { es: "-ейший tras сонorante (н): «важнейший» (registro literario).", en: "-ейший after sonorant: «важнейший»." } },
+        trap: { es: "-ейший tras sonorante (н): «важнейший» (registro literario).", en: "-ейший after sonorant: «важнейший»." } },
       { id: "t16", difficulty: "medium", category: "superlative",
         prompt: { es: "Превосх. simple -айший con mutación к→ч: «великий → ___».", en: "Superlative -айший with mutation к→ч: «великий → ___»." },
         answer: "величайший",
@@ -1265,7 +1265,7 @@ export const B3L4_MODULE: DorogaModule = {
       { id: "t35", difficulty: "hard", category: "superlative",
         prompt: { es: "Превосх. simple del libro: «старый → ___ университет» (МГУ — el más antiguo).", en: "Superlative from the book: «старый → ___ университет»." },
         answer: "старейший",
-        trap: { es: "-ый tras сонorante (р) → -ейший: «старейший». El libro: «МГУ считается старейшим российским университетом».", en: "-ый after sonorant → -ейший: «старейший»." } },
+        trap: { es: "-ый tras sonorante (р) → -ейший: «старейший». El libro: «МГУ считается старейшим российским университетом».", en: "-ый after sonorant → -ейший: «старейший»." } },
     ],
   },
 };

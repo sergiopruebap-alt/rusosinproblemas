@@ -135,7 +135,7 @@ export const B3L1_MODULE: DorogaModule = {
           { tag: { es: "tiempos -ся", en: "-ся tenses" }, text: { es: "presente: изучается; pasado: изучался (m)/изучалась (f)/изучалось (n)/изучались (pl); futuro: будет изучаться.", en: "present: изучается; past: изучался/изучалась/изучалось/изучались; future: будет изучаться." } },
           { tag: { es: "agente Т.(5)", en: "agent instr.(5)" }, text: { es: "«студентом», «преподавателями», «им» (он→им), «ею» (она→ею), «ими» (они→ими). Puede omitirse si no importa.", en: "«студентом», «преподавателями», «им» (он→им). May be omitted if irrelevant." } },
           { tag: { es: "valor: proceso", en: "value: process" }, text: { es: "НСВ pasiva = acción en curso/habitual: «строится новая станция» (se está construyendo), «выбирается раз в 4 года» (se elige cada 4 años).", en: "НСВ passive = ongoing/habitual action: «строится новая станция», «выбирается раз в 4 года»." } },
-          { tag: { es: "orden", en: "word order" }, text: { es: "«что? изучается кем?» o «кем? изучается что?» — ambas órdenes válidas; la пасiva prefiere paciente primero.", en: "«что? изучается кем?» or «кем? изучается что?» — both valid; passive prefers patient first." } },
+          { tag: { es: "orden", en: "word order" }, text: { es: "«что? изучается кем?» o «кем? изучается что?» — ambas órdenes válidas; la pasiva prefiere paciente primero.", en: "«что? изучается кем?» or «кем? изучается что?» — both valid; passive prefers patient first." } },
         ],
       },
       rule: {
@@ -228,7 +228,7 @@ export const B3L1_MODULE: DorogaModule = {
       },
       table: {
         caption: {
-          es: "Таблица 3 · Pasiva НСВ sin agente (агente irrelevante/desconocido/general)",
+          es: "Таблица 3 · Pasiva НСВ sin agente (agente irrelevante/desconocido/general)",
           en: "Table 3 · Agentless imperfective passive (irrelevant/unknown/general agent)",
         },
         headers: [
@@ -295,7 +295,7 @@ export const B3L1_MODULE: DorogaModule = {
           { tag: { es: "formación -ён/-ен", en: "formation -ён/-ен" }, text: { es: "-ить → -ён(-ённ)/-ен: решить→решён, изучить→изучен, построить→построен.", en: "-ить → -ён/-ен: решить→решён, изучить→изучен, построить→построен." } },
           { tag: { es: "formación -т", en: "formation -т" }, text: { es: "-ыть/-нуть(consonante) → -т: открыть→открыт, забыть→забыт, убить→убит, принять→принят.", en: "-ыть/consonant → -т: открыть→открыт, забыть→забыт, принять→принят." } },
           { tag: { es: "género/número", en: "gender/number" }, text: { es: "m: основан; f: основана; n: основано; pl: основаны. Concuerda con el paciente (И.(1)).", en: "m: основан; f: основана; n: основано; pl: основаны. Agrees with the patient (nom.(1))." } },
-          { tag: { es: "tiempo", en: "tense" }, text: { es: "pasado: был основан (m)/была основана (f)/было основано (n)/были основаны (pl); futuro: будет построен; presente-resultado: построен (sin быtb).", en: "past: был основан; future: будет построен; present-result: построен (no быtb)." } },
+          { tag: { es: "tiempo", en: "tense" }, text: { es: "pasado: был основан (m)/была основана (f)/было основано (n)/были основаны (pl); futuro: будет построен; presente-resultado: построен (sin быть).", en: "past: был основан; future: будет построен; present-result: построен (no быть)." } },
         ],
       },
       rule: {
@@ -551,7 +551,7 @@ export const B3L1_MODULE: DorogaModule = {
       title: { es: "Пассив СВ: «что?(1) + был/будет + краткое причастие + кем?(5)» (resultado)", en: "Perfective passive: «что?(1) + был/будет + short participle + кем?(5)» (result)" },
       patternRu: "{ что? (1) } + { был / будет / ∅ } + { краткое причастие -н/-ён/-т } + { кем? (5) }",
       pattern: {
-        es: "{paciente (И.(1))} + {был/была/было/были o будет/будут o nada} + {причастio breve -н/-ён/-т concordado} + {agente Т.(5), omitible}",
+        es: "{paciente (И.(1))} + {был/была/было/были o будет/будут o nada} + {participio breve -н/-ён/-т concordado} + {agente Т.(5), omitible}",
         en: "{patient (nom.(1))} + {был/будет/∅} + {short participle -н/-ён/-т agreeing} + {agent instr.(5), omittable}",
       },
       slots: [
@@ -753,7 +753,7 @@ export const B3L1_MODULE: DorogaModule = {
             kind: "fill", id: "ex-pn-f1",
             ruTemplate: "Коллекция картин собиралась ___ долгие годы. (он → Т.(5))",
             answer: "им",
-            hint: { es: "агente → Т.(5): он→им, она→ею, они→ими.", en: "agent → instr.(5): он→им." },
+            hint: { es: "agente → Т.(5): он→им, она→ею, они→ими.", en: "agent → instr.(5): он→им." },
             options: ["им", "его", "он", "ими"],
           },
           {
@@ -777,7 +777,7 @@ export const B3L1_MODULE: DorogaModule = {
             es: "En Moscú se construye una nueva estación de metro.",
             answer: "В Москве строится новая станция метро.",
             accept: ["в москве строится новая станция метро", "в москве строится новая станция метро."],
-            hint: { es: "Pasiva НСV sin agente: «строится» (-ся) + paciente И.(1).", en: "Agentless imperfective passive: «строится» + patient nom.(1)." },
+            hint: { es: "Pasiva НСВ sin agente: «строится» (-ся) + paciente И.(1).", en: "Agentless imperfective passive: «строится» + patient nom.(1)." },
           },
           {
             kind: "order", id: "ex-pn-o1",

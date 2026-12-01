@@ -33,13 +33,16 @@ import {
   Headphones,
   RotateCcw,
   Volume2,
+  ChevronDown,
 } from "lucide-react";
 import { useTTS } from "@/hooks/use-tts";
 import { VoiceInput } from "@/components/shared/voice-input";
+import { PlayButton } from "@/components/shared/play-button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSrs } from "@/lib/store";
 import { useLang, t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -50,8 +53,8 @@ import {
   subtestQuestionCount,
   flattenSubtest,
   samplePool,
-  samplePoolAvoiding,
   shuffledPool,
+  buildSimulacroSession,
   chunkPool,
   getBlockCount,
   blockRangeLabel,
@@ -71,6 +74,10 @@ import {
 
 // Кириллические метки вариантов (как в официальной матрице ТРКИ).
 const CYR_LABELS = ["А", "Б", "В", "Г", "Д", "Е"];
+
+// Versión del contrato del simulacro oficial (Fase 1). Cambia cuando
+// cambian cuotas, IDs o composición: las sesiones antiguas se descartan.
+const TRKI_SESSION_CONFIG_VERSION = 1;
 
 // Mapa de iconos por tema (deriveTopic devuelve el nombre; aquí lo resolvemos).
 const TOPIC_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -129,15 +136,17 @@ function fmtClock(sec: number): string {
 }
 
 // Построить сессию вопросов для субтеста:
-//  Симулакро → случайная выборка simulacroCount из пула (перемешано).
-//  Тренировка → весь пул (перемешано).
-function buildSession(subtest: TrkiSubtest, mode: Mode, excludeIds: string[] = []): SessionQuestion[] {
-  const pool: TrkiQuestion[] =
-    subtest.pool ?? flattenSubtest(subtest).map((f) => ({ ...f }));
+//  Симулакро → Variante 2 oficial, cuotas por parte y orden del PDF (Fase 1).
+//  Тренировка → banco etiquetado, orden de partes estable.
+function buildSession(
+  subtest: TrkiSubtest,
+  mode: Mode,
+  excludeIds: string[] = [],
+): SessionQuestion[] {
   const base =
     mode === "simulacro"
-      ? samplePoolAvoiding(pool, subtest.simulacroCount ?? Math.min(70, pool.length), excludeIds)
-      : shuffledPool(pool);
+      ? buildSimulacroSession(subtest, excludeIds)
+      : shuffledPool(subtest.pool ?? flattenSubtest(subtest).map((f) => ({ ...f })));
   return base.map((q) => ({ ...q, shuffledOptions: shuffleArr(q.options) }));
 }
 
@@ -238,16 +247,20 @@ function ListeningPlayer({ text, lang }: { text: string; lang: "es" | "en" }) {
       </div>
       {error && (
         <p className="text-[11px] text-rose-300/80">
-          {lang === "es"
-            ? "No se pudo generar el audio. Pulsa «Escuchar» para reintentar."
-            : "Couldn't generate audio. Press «Listen» to retry."}
+          {error === "AUTOPLAY_BLOCKED"
+            ? lang === "es"
+              ? "El navegador bloqueó la reproducción automática. Pulsa «Escuchar» para oírlo."
+              : "The browser blocked autoplay. Press «Listen» to hear it."
+            : lang === "es"
+              ? "No se pudo generar el audio. Pulsa «Escuchar» para reintentar."
+              : "Couldn't generate audio. Press «Listen» to retry."}
         </p>
       )}
     </div>
   );
 }
 
-export function TrkiExamRunner() {
+export function TrkiExamRunner({ initialLevel = "A1" }: { initialLevel?: TrkiLevel }) {
   const { lang } = useLang();
   const {
     recordGame,
@@ -258,12 +271,23 @@ export function TrkiExamRunner() {
     clearTrkiExamSession,
     trkiTrainingBlocks,
     markTrainingBlockCompleted,
+    gameStats,
+    recordGameAttempt,
   } = useSrs();
+
+  // Preguntas del banco que el usuario ya ha visto/estudiado (gameStats "trki").
+  const studiedIds = useMemo(
+    () => new Set(gameStats.trki?.practicedItemIds ?? []),
+    [gameStats],
+  );
+  function markStudied(questionId: string, correct: boolean) {
+    recordGameAttempt("trki", questionId, correct);
+  }
 
   const [phase, setPhase] = useState<Phase>("menu");
   const [mode, setMode] = useState<Mode>("simulacro");
-  const [level, setLevel] = useState<TrkiLevel>("A1");
-  const [variant, setVariant] = useState<number>(1);
+  const [level, setLevel] = useState<TrkiLevel>(initialLevel);
+  const [variant, setVariant] = useState<number>(2);
   const [queue, setQueue] = useState<TrkiSubtest[]>([]);
   const [sessions, setSessions] = useState<SessionQuestion[][]>([]);
   const [curSt, setCurSt] = useState(0);
@@ -275,6 +299,7 @@ export function TrkiExamRunner() {
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [trainingFeedback, setTrainingFeedback] = useState<"correct" | "incorrect" | null>(null);
   const [hasResume, setHasResume] = useState(false);
+  const [resumeNotice, setResumeNotice] = useState<string | null>(null);
   const [wrongCount, setWrongCount] = useState(0);
   // Métricas positivas en vivo (Тренировка): aciertos y racha actual.
   const [correctCount, setCorrectCount] = useState(0);
@@ -282,6 +307,21 @@ export function TrkiExamRunner() {
   const [bestStreak, setBestStreak] = useState(0);
   // Bloque de Тренировка activo (0-based). -1 = no hay bloque (simulacro).
   const [trainingBlockIdx, setTrainingBlockIdx] = useState<number>(-1);
+  // UI del menú: texto legal plegado y matriz de respuestas desplegable.
+  const [showMenuDetails, setShowMenuDetails] = useState(false);
+  const [showMatrix, setShowMatrix] = useState(false);
+
+  // Accesos directos del menú: al cambiar el nivel solicitado volvemos al
+  // menú de ese nivel (el `key` del componente también fuerza el remontaje).
+  useEffect(() => {
+    setLevel(initialLevel);
+    setPhase("menu");
+  }, [initialLevel]);
+
+  // La matriz se cierra al cambiar de fase (evita quedar abierta al terminar).
+  useEffect(() => {
+    setShowMatrix(false);
+  }, [phase]);
 
   const lv = getTrkiLevel(level);
   const currentSubtest = queue[curSt];
@@ -320,9 +360,11 @@ export function TrkiExamRunner() {
         answers,
         timeLeftSec: timeLeft,
         phase: "running",
+        configVersion: TRKI_SESSION_CONFIG_VERSION,
+        itemIdsBySubtest: sessions.map((sess) => sess.map((qq) => qq.id)),
       });
     }
-  }, [phase, mode, level, variant, queue, curSt, curQ, answers, timeLeft, saveTrkiExamSession]);
+  }, [phase, mode, level, variant, queue, sessions, curSt, curQ, answers, timeLeft, saveTrkiExamSession]);
 
   // ----- ТАЙМЕР (Симулакро) -----
   useEffect(() => {
@@ -489,7 +531,7 @@ export function TrkiExamRunner() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // Симулакро Чтение: solo el субтест de lectura, muestra oficial (30 min).
+  // Симулакро Чтение: solo el субтест de lectura, muestra oficial (40 min).
   function startReadingSimulacro(l: TrkiLevel, v: number, subtest: TrkiSubtest) {
     clearTrkiExamSession();
     setHasResume(false);
@@ -515,19 +557,50 @@ export function TrkiExamRunner() {
     if (!trkiExamSession) return;
     const s = trkiExamSession;
     const subs = availableSubtests(s.level, s.variant).filter((st) => s.subtestIds.includes(st.id));
-    if (subs.length === 0) {
+    const discard = (msg: string) => {
       clearTrkiExamSession();
       setHasResume(false);
+      setResumeNotice(msg);
+    };
+    if (subs.length === 0) {
+      discard(lang === "es"
+        ? "La sesión guardada ya no es compatible. Se descartó; empieza un simulacro nuevo."
+        : "The saved session is no longer compatible. It was discarded; start a new simulacro.");
       return;
     }
+    const ids = s.itemIdsBySubtest;
+    if (s.configVersion !== TRKI_SESSION_CONFIG_VERSION || !ids || ids.length !== subs.length) {
+      discard(lang === "es"
+        ? "La sesión guardada pertenece al banco anterior. Se descartó; empieza un simulacro nuevo."
+        : "The saved session belongs to the old bank. It was discarded; start a new simulacro.");
+      return;
+    }
+    // Reconstruye la MISMA sesión: ids guardados en orden, opciones barajadas de nuevo.
+    const byId = new Map(
+      subs.flatMap((sub) => sub.pool ?? flattenSubtest(sub).map((f) => ({ ...f })))
+        .map((qq) => [qq.id, qq] as const),
+    );
+    const rebuilt = ids.map((list) =>
+      list
+        .map((id) => byId.get(id))
+        .filter((qq): qq is TrkiQuestion => Boolean(qq))
+        .map((qq) => ({ ...qq, shuffledOptions: shuffleArr(qq.options) })),
+    );
+    if (rebuilt.some((sess, i) => sess.length !== ids[i].length)) {
+      discard(lang === "es"
+        ? "Faltan preguntas de la sesión guardada. Se descartó; empieza un simulacro nuevo."
+        : "Some questions from the saved session are missing. It was discarded; start a new simulacro.");
+      return;
+    }
+    setResumeNotice(null);
     setMode(s.mode);
     setReadingModule(null);
     setLevel(s.level);
     setVariant(s.variant);
     setQueue(subs);
-    setSessions(subs.map((sub) => buildSession(sub, s.mode)));
+    setSessions(rebuilt);
     setCurSt(Math.min(s.currentSubtestIdx, subs.length - 1));
-    setCurQ(s.currentQIdx);
+    setCurQ(Math.min(s.currentQIdx, Math.max(0, rebuilt[Math.min(s.currentSubtestIdx, subs.length - 1)].length - 1)));
     setAnswers(s.answers);
     setTimeLeft(s.timeLeftSec);
     setTrainingFeedback(null);
@@ -545,6 +618,8 @@ export function TrkiExamRunner() {
     if (!q) return;
     if (mode === "training" && trainingFeedback) return;
     setAnswers((a) => ({ ...a, [q.id]: opt }));
+    // Toda respuesta (también en simulacro) pasa a formar parte del banco estudiado.
+    markStudied(q.id, opt === q.answer);
   }
 
   // ПИСЬМО — autoevaluación: el usuario compara su texto con el modelo
@@ -556,6 +631,7 @@ export function TrkiExamRunner() {
     if (mode === "training" && trainingFeedback) return;
     const val = correct ? q.answer : (writingDraft || "__no__");
     setAnswers((a) => ({ ...a, [q.id]: val }));
+    markStudied(q.id, correct);
     if (mode !== "training") return;
     setTrainingFeedback(correct ? "correct" : "incorrect");
     if (correct) {
@@ -587,6 +663,7 @@ export function TrkiExamRunner() {
     if (mode === "training" && trainingFeedback) return;
     const val = isCorrect ? q.answer : transcript;
     setAnswers((a) => ({ ...a, [q.id]: val }));
+    markStudied(q.id, isCorrect);
     if (mode !== "training") return;
     setTrainingFeedback(isCorrect ? "correct" : "incorrect");
     if (isCorrect) {
@@ -642,6 +719,7 @@ export function TrkiExamRunner() {
   function nextQuestion() {
     if (!q) return;
     if (mode === "training") setTrainingFeedback(null);
+    setShowMatrix(false);
     if (curQ + 1 < currentSession.length) {
       setCurQ((i) => i + 1);
     } else if (curSt + 1 < queue.length) {
@@ -654,12 +732,22 @@ export function TrkiExamRunner() {
   }
 
   function prevQuestion() {
+    setShowMatrix(false);
     if (curQ > 0) setCurQ((i) => i - 1);
   }
 
   function goToQuestion(idx: number) {
     if (mode === "training" && trainingFeedback) setTrainingFeedback(null);
     setCurQ(idx);
+    setShowMatrix(false);
+  }
+
+  // Salto entre субтесты desde la matriz del симулакро.
+  function goToSubtest(stIdx: number, qIdx = 0) {
+    setCurSt(stIdx);
+    setCurQ(qIdx);
+    setShowMatrix(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function backToMenu() {
@@ -754,6 +842,18 @@ export function TrkiExamRunner() {
   //  МЕНЮ
   // ============================================================
   if (phase === "menu") {
+    const levelStats = (l: (typeof TRKI_LEVELS)[number]) => {
+      const subs = l.variants[0]?.subtests ?? [];
+      return {
+        sim: subs.reduce((n, s) => n + (s.simulacroCount ?? 0), 0),
+        min: subs.reduce((n, s) => n + s.timeLimitMin, 0),
+        pool: subs.reduce((n, s) => n + (s.pool?.length ?? subtestQuestionCount(s)), 0),
+      };
+    };
+    const menuDetailText =
+      lang === "es"
+        ? "Preparación ТРКИ basada en los materiales abiertos del СПбГУ / «Златоуст». Cada nivel tiene su propio симулакро oficial de la Variante 2: A1 (ТЭУ) 124 заданий / 160 min, A2 (ТБУ) 160 / 205, B1 (ТРКИ-I) 221 / 265 y B2 (ТРКИ-II) 218 / 285, en el orden del PDF, con las cuotas de cada parte. El entrenamiento usa 947 ítems en A1, 820 en A2, 881 en B1 y 878 en B2 (150 ejercicios inspirados en los PDF por cada subtest de Чтение, Аудирование, Письмо y Говорение, NO oficiales) y no entra en el examen. Umbral 66%. Письмо / Говорение se autoevalúan; no sustituye al examen oficial."
+        : "TRKI preparation based on open SPbSU / Zlatoust materials. Each level has its own official Variant 2 simulacro: A1 (TEU) 124 tasks / 160 min, A2 (TBU) 160 / 205, B1 (TRKI-I) 221 / 265 and B2 (TRKI-II) 218 / 285, in PDF order with each part's quota. Training uses 947 items in A1, 820 in A2, 881 in B1 and 878 in B2 (150 PDF-inspired exercises per Reading, Listening, Writing and Speaking subtest, not official) and never enters the exam. Threshold 66%. Writing / Speaking are self-assessed; it does not replace the official exam.";
     return (
       <div className="space-y-6 animate-fade-in">
         <Card className="overflow-hidden glass-elevated border-white/[0.08] glow-soft">
@@ -770,11 +870,24 @@ export function TrkiExamRunner() {
                 <CardTitle className="font-serif text-2xl md:text-3xl text-gradient-light">
                   ТРКИ · {lang === "es" ? "Экзамены" : "Exams"}
                 </CardTitle>
-                <CardDescription className="text-base mt-1.5">
+                <CardDescription className="text-sm mt-1.5">
                   {lang === "es"
-                    ? "Симулятор официального государственного экзамена ТРКИ (СПбГУ). Формат, время и порог 66% — как на реальном экзамене. Вопросы из СПбГУ (Вариант 1 + 2) + Спутник v1.0 + оригинальный банк. Каждый симулакро — nueva muestra aleatoria que evita repetir las preguntas del intento anterior."
-                    : "Simulator of the official state TRKI exam (SPbSU). Format, timing and 66% threshold — as in the real exam. Questions from SPbSU (Variant 1 + 2) + Sputnik v1.0 + original bank. Each simulacro is a new random sample that avoids repeating the questions from the previous attempt."}
+                    ? "Материалы СПбГУ / «Златоуст» · Вариант 2 официальный · порог 66%. La práctica NO oficial no entra en el симулакро."
+                    : "SPbSU / Zlatoust materials · official Variant 2 · 66% threshold. Practice (not official) never enters the simulacro."}
                 </CardDescription>
+                <button
+                  onClick={() => setShowMenuDetails((v) => !v)}
+                  className="mt-2 inline-flex items-center gap-1 text-[11px] text-amber-300/80 hover:text-amber-200"
+                  aria-expanded={showMenuDetails}
+                >
+                  <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", showMenuDetails && "rotate-180")} />
+                  {lang === "es" ? "Ver detalle" : "See details"}
+                </button>
+                {showMenuDetails && (
+                  <p className="mt-2 text-xs text-zinc-400 leading-relaxed whitespace-pre-line max-w-3xl">
+                    {menuDetailText}
+                  </p>
+                )}
               </div>
             </div>
           </CardHeader>
@@ -817,57 +930,63 @@ export function TrkiExamRunner() {
             <Trophy className="h-5 w-5 text-amber-400" />
             {lang === "es" ? "Выберите уровень" : "Choose level"}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="flex flex-wrap gap-2">
             {TRKI_LEVELS.map((l) => {
+              const stats = levelStats(l);
               const active = level === l.level && l.available;
-              const poolCount = l.variants.reduce(
-                (n, vv) => n + vv.subtests.reduce((m, s) => m + (s.pool?.length ?? subtestQuestionCount(s)), 0),
-                0
-              );
               return (
                 <button
                   key={l.level}
                   onClick={() => l.available && setLevel(l.level)}
                   disabled={!l.available}
                   className={cn(
-                    "text-left rounded-xl glass border p-4 transition-all",
+                    "min-w-[150px] rounded-lg glass border px-3 py-2 text-left transition-all",
                     active
                       ? "border-amber-500/40 bg-amber-500/[0.1] glow-soft"
                       : l.available
-                      ? "border-white/[0.08] hover:border-amber-500/30 hover:bg-white/[0.04] cursor-pointer"
+                      ? "border-white/[0.08] hover:border-amber-500/30 hover:bg-white/[0.04]"
                       : "border-white/[0.04] opacity-50 cursor-not-allowed"
                   )}
                 >
-                  <div className="flex items-center justify-between mb-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-serif text-xl font-bold text-gradient-light">{l.level}</span>
-                      <Badge variant="outline" className="border-white/10 bg-white/[0.05] text-zinc-400 text-[10px]">
-                        {l.cefrCode}
-                      </Badge>
-                    </div>
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="font-serif text-base font-bold text-zinc-100">{l.level}</span>
                     {!l.available ? (
-                      <Badge variant="outline" className="border-zinc-500/20 bg-zinc-500/10 text-zinc-500 text-[10px]">
-                        <Lock className="h-3 w-3 mr-1" />
-                        {lang === "es" ? "Скоро" : "Soon"}
-                      </Badge>
+                      <span className="text-[9px] text-zinc-500 flex items-center gap-0.5">
+                        <Lock className="h-2.5 w-2.5" /> {lang === "es" ? "Скоро" : "Soon"}
+                      </span>
                     ) : (
-                      <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-[10px]">
-                        <BookOpen className="h-3 w-3 mr-1" />
-                        {poolCount} {lang === "es" ? "вопросов" : "questions"}
-                      </Badge>
+                      <span className="text-[9px] text-zinc-500">{l.cefrCode}</span>
                     )}
-                  </div>
-                  <div className="text-xs text-zinc-400 leading-relaxed">
-                    {lang === "es" ? l.descEs : l.descEn}
-                  </div>
+                  </span>
+                  <span className="block text-[10px] text-zinc-500 mt-0.5">
+                    {stats.sim} {lang === "es" ? "заданий" : "tasks"} / {stats.min} {lang === "es" ? "мин" : "min"}
+                    {" · "}
+                    {stats.pool} {lang === "es" ? "ítems" : "items"}
+                  </span>
                 </button>
               );
             })}
           </div>
+          {lv && (
+            <div className="mt-3 rounded-lg glass border border-white/[0.08] px-3 py-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-zinc-400">
+              <span className="text-zinc-200 font-medium">{lang === "es" ? lv.titleEs : lv.titleEn}</span>
+              <span>{lv.cefrCode}</span>
+              <span>{levelStats(lv).pool} {lang === "es" ? "ítems etiquetados" : "labelled items"}</span>
+              <span>{levelStats(lv).sim} {lang === "es" ? "заданий" : "tasks"} / {levelStats(lv).min} {lang === "es" ? "мин" : "min"}</span>
+              <span className="text-emerald-300/80">66%</span>
+            </div>
+          )}
         </div>
+
+        {resumeNotice && (
+          <div className="rounded-lg border border-amber-500/30 bg-amber-500/[0.07] px-3 py-2 text-[11px] text-amber-200/90">
+            {resumeNotice}
+          </div>
+        )}
 
         {lv?.available && (
           <ModePanel
+            key={`${level}-${variant}`}
             level={level}
             variant={variant}
             onVariant={setVariant}
@@ -893,9 +1012,11 @@ export function TrkiExamRunner() {
       return (
         <ReadingTextsRunner
           questions={currentSession}
+          level={level}
           lang={lang}
           onExit={backToMenu}
           onRetry={() => startReadingModule(level, variant, currentSubtest, "texts")}
+          onRecord={markStudied}
         />
       );
     }
@@ -908,6 +1029,7 @@ export function TrkiExamRunner() {
 
     return (
       <div className="space-y-4 animate-fade-in">
+        <div className="sticky top-2 z-30 space-y-2 rounded-xl border border-white/[0.07] bg-zinc-950/90 p-2.5 shadow-xl backdrop-blur-xl">
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div className="min-w-0">
             <h2 className="font-serif text-xl md:text-2xl font-bold flex items-center gap-2 text-gradient-light">
@@ -944,6 +1066,17 @@ export function TrkiExamRunner() {
                 {fmtClock(timeLeft)}
               </div>
             )}
+            {mode === "simulacro" && (
+              <Button variant="outline" size="sm" onClick={() => setShowMatrix((v) => !v)} aria-expanded={showMatrix}
+                className={cn(
+                  "bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:text-amber-300",
+                  showMatrix && "border-amber-500/40 bg-amber-500/10 text-amber-200"
+                )}>
+                <ListChecks className="h-3.5 w-3.5 mr-1" />
+                {lang === "es" ? "Матрица" : "Matrix"}
+                <span className="ml-1.5 text-[10px] text-zinc-500">{answered}/{totalQ}</span>
+              </Button>
+            )}
             <Button variant="outline" size="sm" onClick={backToMenu}
               className="bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:text-amber-300 hover:border-amber-500/30">
               <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {lang === "es" ? "Меню" : "Menu"}
@@ -952,6 +1085,67 @@ export function TrkiExamRunner() {
         </div>
 
         <Progress value={progressVal} className="h-1.5 progress-premium bg-white/[0.06]" />
+
+        {showMatrix && mode === "simulacro" && (
+          <div className="rounded-lg border border-white/[0.08] bg-white/[0.03] p-3 shadow-inner">
+            <div className="mb-2 flex items-center justify-between gap-2 flex-wrap">
+              <span className="text-[11px] text-zinc-400">
+                {lang === "es" ? "Respondidas / actual / pendientes" : "Answered / current / pending"}
+              </span>
+              <span className="flex items-center gap-2.5 text-[10px] text-zinc-500">
+                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm border border-emerald-500/40 bg-emerald-500/20" />{lang === "es" ? "respondida" : "answered"}</span>
+                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm border border-amber-400/60 bg-amber-500/25" />{lang === "es" ? "actual" : "current"}</span>
+              </span>
+            </div>
+            <div className="max-h-[42vh] space-y-3 overflow-y-auto pr-1">
+              {queue.map((st, stIdx) => {
+                const sess = sessions[stIdx] ?? [];
+                const stAnswered = sess.filter((f) => answers[f.id]).length;
+                return (
+                  <div key={`${st.id}-${stIdx}`}>
+                    <button
+                      onClick={() => goToSubtest(stIdx)}
+                      className={cn(
+                        "flex w-full items-center justify-between gap-2 rounded-md px-1.5 py-1 text-left text-[11px] transition-colors",
+                        stIdx === curSt ? "text-amber-200" : "text-zinc-400 hover:text-zinc-200"
+                      )}
+                    >
+                      <span className="flex items-center gap-1.5">
+                        <span className="font-mono text-[10px] text-zinc-600">{stIdx + 1}</span>
+                        {lang === "es" ? st.titleEs : st.titleEn}
+                      </span>
+                      <span className="font-mono text-[10px] text-zinc-500">{stAnswered}/{sess.length}</span>
+                    </button>
+                    <div className="mt-1 grid grid-cols-[repeat(auto-fill,minmax(26px,1fr))] gap-1">
+                      {sess.map((f, qIdx) => {
+                        const isCurrent = stIdx === curSt && qIdx === curQ;
+                        const isAnswered = Boolean(answers[f.id]);
+                        return (
+                          <button
+                            key={f.id}
+                            onClick={() => goToSubtest(stIdx, qIdx)}
+                            title={`${lang === "es" ? st.titleEs : st.titleEn} · ${qIdx + 1}`}
+                            className={cn(
+                              "h-6 rounded border font-mono text-[10px] transition-colors",
+                              isCurrent
+                                ? "border-amber-400/60 bg-amber-500/25 text-amber-100"
+                                : isAnswered
+                                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20"
+                                : "border-white/10 bg-white/[0.04] text-zinc-500 hover:border-amber-500/30 hover:text-amber-200"
+                            )}
+                          >
+                            {qIdx + 1}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+        </div>
 
         <Card className="glass-elevated border-white/[0.08] glow-soft overflow-hidden">
           <div className="h-1 bg-gradient-to-r from-amber-400 via-sky-500 to-violet-500" />
@@ -1002,14 +1196,14 @@ export function TrkiExamRunner() {
                 )}
                 {/* Pregunta al pasaje (en Чтение Часть 1-2 basta la instrucción de la parte) */}
                 {q.questionText && (
-                  <div className="font-serif text-lg text-amber-200/90 leading-relaxed">
+                  <div className="font-serif text-lg text-amber-200/90 leading-relaxed whitespace-pre-line">
                     {q.questionText}
                   </div>
                 )}
               </div>
             ) : (
               <div className="rounded-lg glass-strong border border-white/[0.06] p-3">
-                <div className="font-serif text-lg text-zinc-100 leading-relaxed">
+                <div className="font-serif text-lg text-zinc-100 leading-relaxed whitespace-pre-line">
                   {renderContext(q.context)}
                 </div>
                 {showTranslations && mode === "training" && (
@@ -1087,11 +1281,19 @@ export function TrkiExamRunner() {
                     </div>
                   </div>
                 )}
+                <div className="flex justify-center">
+                  <PlayButton
+                    text={q.answer}
+                    variant="pill"
+                    labelEs={q.part === 1 ? "Escuchar pronunciación" : "Escuchar modelo"}
+                    labelEn={q.part === 1 ? "Listen to pronunciation" : "Listen to model"}
+                  />
+                </div>
                 <div className="rounded-lg glass-strong border border-amber-500/15 p-4 flex flex-col items-center gap-2">
                   <div className="text-[10px] uppercase tracking-label text-amber-300/80">
                     {lang === "es" ? "Говорите en voz alta" : "Speak aloud"}
                   </div>
-                  <VoiceInput target={q.answer} onResult={onVoiceResult} resetKey={q.id} />
+                  <VoiceInput target={q.answer} onResult={onVoiceResult} resetKey={q.id} allowSelfAssessment />
                 </div>
               </div>
             ) : (
@@ -1174,7 +1376,7 @@ export function TrkiExamRunner() {
                     )}
                     {/* Explicación SIEMPRE visible en Тренировка (no gated por subtítulos):
                         por qué la opción correcta lo es y por qué los distractores fallan. */}
-                    <div className="text-zinc-300 leading-relaxed pt-1">
+                    <div className="text-zinc-300 leading-relaxed pt-1 whitespace-pre-line">
                       <span className="text-zinc-500 text-xs uppercase tracking-label">
                         {lang === "es" ? "Объяснение" : "Explanation"}:{" "}
                       </span>
@@ -1387,10 +1589,11 @@ export function TrkiExamRunner() {
   // ============================================================
   if (phase === "results") {
     const tot = totalScore();
-    const allPassed = queue.every((s, i) => subtestScore(s, i).passed);
-    const anyFailed = queue.some((s, i) => !subtestScore(s, i).passed);
-    const subFailed = queue.filter((s, i) => !subtestScore(s, i).passed).length;
-    const certificate = allPassed && queue.length >= 1;
+    const scores = queue.map((s, i) => ({ s, ...subtestScore(s, i) }));
+    const lowScores = scores.filter((sc) => sc.pct < 66);
+    const tolerated = lowScores.length === 1 && lowScores[0].pct >= 60;
+    const failedCount = lowScores.filter((sc) => sc.pct < 60).length;
+    const simulacroPassed = scores.length > 0 && failedCount === 0 && (lowScores.length === 0 || tolerated);
 
     return (
       <Card className="text-center py-8 glass-elevated border-white/[0.08] glow-soft-lg animate-scale-in overflow-hidden relative">
@@ -1398,28 +1601,28 @@ export function TrkiExamRunner() {
         <CardContent className="pt-6 space-y-4 relative">
           <div className={cn(
             "inline-flex h-20 w-20 items-center justify-center rounded-full mx-auto border backdrop-blur-sm animate-pulse-glow",
-            certificate ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+            simulacroPassed ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
             : "bg-amber-500/15 text-amber-400 border-amber-500/30"
           )}>
-            {certificate ? <Award className="h-10 w-10" /> : <Trophy className="h-10 w-10" />}
+            {simulacroPassed ? <Award className="h-10 w-10" /> : <Trophy className="h-10 w-10" />}
           </div>
 
           <div>
             <h3 className="font-serif text-2xl md:text-3xl font-bold mb-1 text-gradient-light">
-              {certificate
-                ? (lang === "es" ? "Сертификат получен" : "Certificate obtained")
-                : anyFailed
-                ? (lang === "es" ? "Экзамен не сдан" : "Exam not passed")
+              {simulacroPassed
+                ? (lang === "es" ? "Симулакро сдан" : "Simulacro passed")
+                : failedCount > 0
+                ? (lang === "es" ? "Симулакро не сдан" : "Simulacro not passed")
                 : (lang === "es" ? "Готово" : "Done")}
             </h3>
             <p className="text-zinc-400 text-sm">
-              {certificate
+              {simulacroPassed
                 ? (lang === "es"
-                    ? `${level} · Все доступные субтесты сданы (≥66%). Полный сертификат ТРКИ требует 5 субтестов — остальные скоро.`
-                    : `${level} · All available subtests passed (≥66%). Full TRKI certificate requires 5 subtests — the rest coming soon.`)
+                    ? `${level} · ${tolerated ? "Четыре субтеста ≥66%, один 60–65% — результат положительный. " : "Все субтесты ≥66%. "}Это практика: официальный сертификат выдаёт только экзаменационный центр.`
+                    : `${level} · ${tolerated ? "Four subtests ≥66%, one 60–65% — result is positive. " : "All subtests ≥66%. "}This is practice: the official certificate is issued only by the exam centre.`)
                 : (lang === "es"
-                    ? `${subFailed} ${subFailed === 1 ? "субтест не сдан" : "субтеста не сдано"}. Порог: 66% по каждому субтесту.`
-                    : `${subFailed} subtest${subFailed === 1 ? "" : "s"} failed. Threshold: 66% per subtest.`)}
+                    ? `${failedCount} ${failedCount === 1 ? "субтест" : "субтеста"} ниже 60%. Порог: 66% по каждому (допускается 60% в одном).`
+                    : `${failedCount} subtest${failedCount === 1 ? "" : "s"} below 60%. Threshold: 66% per subtest (60% tolerated in one).`)}
             </p>
           </div>
 
@@ -1439,16 +1642,29 @@ export function TrkiExamRunner() {
                     </span>
                     <Badge variant="outline" className={cn(
                       "text-[10px]",
-                      sc.passed
+                      sc.pct >= 66
                         ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                        : sc.pct >= 60
+                        ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
                         : "border-rose-500/30 bg-rose-500/10 text-rose-300"
                     )}>
-                      {sc.passed ? (lang === "es" ? "Сдан" : "Passed") : (lang === "es" ? "Не сдан" : "Failed")}
+                      {sc.pct >= 66
+                        ? (lang === "es" ? "Сдан" : "Passed")
+                        : sc.pct >= 60
+                        ? "60–65%"
+                        : (lang === "es" ? "Не сдан" : "Failed")}
                     </Badge>
                   </div>
                   <div className="flex items-center justify-between text-xs text-zinc-400">
                     <span>{sc.correct}/{sc.total}</span>
-                    <span className={sc.passed ? "text-emerald-300 font-semibold" : "text-rose-300 font-semibold"}>
+                    <span className={cn(
+                      "font-semibold",
+                      sc.pct >= 66
+                        ? "text-emerald-300"
+                        : sc.pct >= 60
+                        ? "text-amber-300"
+                        : "text-rose-300"
+                    )}>
                       {sc.pct}%
                     </span>
                   </div>
@@ -1520,7 +1736,7 @@ export function TrkiExamRunner() {
                       {i + 1}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <div className="font-serif text-sm text-zinc-100 leading-relaxed">
+                      <div className="font-serif text-sm text-zinc-100 leading-relaxed whitespace-pre-line">
                         {renderContext(sq.context)}
                       </div>
                       <div className="text-[10px] text-zinc-500 mt-0.5">
@@ -1556,7 +1772,7 @@ export function TrkiExamRunner() {
                   </div>
 
                   {/* Explicación SIEMPRE visible en el repaso (modo estudio). */}
-                  <div className="pl-8 text-xs text-zinc-400 leading-relaxed border-l-2 border-amber-500/20 ml-1">
+                  <div className="pl-8 text-xs text-zinc-400 leading-relaxed border-l-2 border-amber-500/20 ml-1 whitespace-pre-line">
                     <span className="text-zinc-500 uppercase tracking-label">
                       {lang === "es" ? "Объяснение" : "Explanation"}:{" "}
                     </span>
@@ -1588,14 +1804,18 @@ export function TrkiExamRunner() {
 // ============================================================
 function ReadingTextsRunner({
   questions,
+  level,
   lang,
   onExit,
   onRetry,
+  onRecord,
 }: {
   questions: SessionQuestion[];
+  level: TrkiLevel;
   lang: "es" | "en";
   onExit: () => void;
   onRetry: () => void;
+  onRecord: (questionId: string, correct: boolean) => void;
 }) {
   const units = useMemo(() => groupTextUnits(questions), [questions]);
   const [unitIdx, setUnitIdx] = useState(0);
@@ -1641,7 +1861,9 @@ function ReadingTextsRunner({
     let runStreak = streak;
     for (const q of unitQs) {
       const chosen = q.shuffledOptions[sel[q.id]];
-      if (chosen === q.answer) {
+      const isCorrect = chosen === q.answer;
+      onRecord(q.id, isCorrect);
+      if (isCorrect) {
         correct++;
         runStreak++;
       } else {
@@ -1731,7 +1953,7 @@ function ReadingTextsRunner({
         <div className="min-w-0">
           <h2 className="font-serif text-xl md:text-2xl font-bold flex items-center gap-2 text-gradient-light">
             <GraduationCap className="h-5 w-5 text-amber-400" />
-            A1 · {lang === "es" ? "Comprensión lectora · Тексты" : "Reading · Texts"}
+            {level} · {lang === "es" ? "Comprensión lectora · Тексты" : "Reading · Texts"}
           </h2>
           <p className="text-xs text-zinc-400 mt-0.5 flex items-center gap-2 flex-wrap">
             <Badge variant="outline" className="text-[10px] border-sky-500/30 bg-sky-500/10 text-sky-300">
@@ -1796,7 +2018,7 @@ function ReadingTextsRunner({
                 <div className="flex items-start gap-2">
                   <span className="font-mono text-xs font-bold text-sky-300/80 mt-0.5 shrink-0">{qi + 1}.</span>
                   {q.questionText && (
-                    <div className="font-serif text-[15px] md:text-base text-amber-200/90 leading-relaxed flex-1">
+                    <div className="font-serif text-[15px] md:text-base text-amber-200/90 leading-relaxed flex-1 whitespace-pre-line">
                       {q.questionText}
                     </div>
                   )}
@@ -1851,7 +2073,7 @@ function ReadingTextsRunner({
                         ? (lang === "es" ? "✓ Correcto" : "✓ Correct")
                         : (lang === "es" ? "✗ Respuesta correcta: " : "✗ Correct answer: ") + q.answer}
                     </div>
-                    <div className="text-zinc-400 leading-relaxed">
+                    <div className="text-zinc-400 leading-relaxed whitespace-pre-line">
                       {lang === "es" ? q.explanation : q.explanationEn}
                     </div>
                   </div>
@@ -1924,14 +2146,16 @@ function ReadingModulePanel({
               <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{subtest.timeLimitMin} {lang === "es" ? "мин" : "min"}</span>
             </div>
           </div>
-          <Button
-            onClick={onStartSimulacro}
-            size="sm"
-            className="btn-amber border-transparent hover:btn-amber"
-          >
-            <Trophy className="h-3.5 w-3.5 mr-1" />
-            {lang === "es" ? "Симулакро Чтение" : "Reading Simulacro"}
-          </Button>
+          <div className="flex items-center gap-2 flex-wrap">
+            <Button
+              onClick={onStartSimulacro}
+              size="sm"
+              className="btn-amber border-transparent hover:btn-amber"
+            >
+              <Trophy className="h-3.5 w-3.5 mr-1" />
+              {lang === "es" ? "Симулакро Чтение" : "Reading Simulacro"}
+            </Button>
+          </div>
         </div>
 
         {/* 3 sub-módulos por tipo de tarea */}
@@ -1995,14 +2219,14 @@ function ModePanel({
 }) {
   const lv = getTrkiLevel(level)!;
   const v = lv.variants.find((vv) => vv.variant === variant) ?? lv.variants[0];
+  const subs = v?.subtests ?? [];
+  const [tab, setTab] = useState<"simulacro" | "training">("simulacro");
+  const [activeSub, setActiveSub] = useState(subs[0]?.id ?? "");
   if (!v) return null;
-  const subs = v.subtests;
   const poolTotal = subs.reduce((n, s) => n + (s.pool?.length ?? subtestQuestionCount(s)), 0);
-  const simCount = subs.reduce(
-    (n, s) => n + (s.simulacroCount ?? Math.min(70, s.pool?.length ?? subtestQuestionCount(s))),
-    0
-  );
   const totalMin = subs.reduce((n, s) => n + s.timeLimitMin, 0);
+  // El simulacro no depende del banco de práctica: usa la Variante 2 oficial.
+  const simCount = subs.reduce((n, s) => n + (s.simulacroCount ?? 0), 0);
 
   return (
     <div className="space-y-4">
@@ -2026,6 +2250,16 @@ function ModePanel({
         </div>
       )}
 
+      <Tabs value={tab} onValueChange={(val) => setTab(val as "simulacro" | "training")}>
+        <TabsList className="glass border-white/[0.08] p-1 grid w-full grid-cols-2">
+          <TabsTrigger value="simulacro" className="text-xs md:text-sm data-[state=active]:bg-rose-500/15 data-[state=active]:text-rose-200 text-zinc-400 rounded-md transition-all">
+            <Trophy className="h-3.5 w-3.5 mr-1" /> {lang === "es" ? "Симулакро" : "Simulacro"}
+          </TabsTrigger>
+          <TabsTrigger value="training" className="text-xs md:text-sm data-[state=active]:bg-sky-500/15 data-[state=active]:text-sky-200 text-zinc-400 rounded-md transition-all">
+            <Sparkles className="h-3.5 w-3.5 mr-1" /> {lang === "es" ? "Тренировка" : "Training"}
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="simulacro" className="mt-4">
       <Card className="glass border-rose-500/25 overflow-hidden">
         <div className="h-1 bg-gradient-to-r from-rose-400 via-amber-500 to-violet-500" />
         <CardContent className="pt-5">
@@ -2039,19 +2273,31 @@ function ModePanel({
                   {lang === "es" ? "Симулакро" : "Simulacro"}
                 </h3>
                 <Badge variant="outline" className="border-rose-500/30 bg-rose-500/10 text-rose-300 text-[10px]">
-                  {lang === "es" ? "Полный экзамен" : "Full exam"}
+                  {lang === "es" ? `Variante ${v.variant} oficial · ${level}` : `Official Variant ${v.variant} · ${level}`}
                 </Badge>
               </div>
               <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
                 {lang === "es"
-                  ? `Случайная выборка ${simCount} из банка ${poolTotal} вопросов, с таймером (${totalMin} мин), без обратной связи. Порог: 66%. Cada simulacro — otras preguntas, otro orden y otras posiciones de variantes, sin repetir las del intento anterior. Se guarda automáticamente: puedes salir y reanudar donde lo dejaste.`
-                  : `Random sample of ${simCount} from a bank of ${poolTotal} questions, timed (${totalMin} min), no feedback. Threshold: 66%. Each simulacro — different questions, order and option positions, with no repeat vs the previous attempt. Auto-saved: you can leave and resume where you left off.`}
+                  ? `${simCount} заданий · ${totalMin} мин · 66% por субтест (60% en uno si los otros cuatro llegan a 66%). Sin feedback, con temporizador y autoguardado. Письмо / Говорение se autoevalúan; claves orientativas, el PDF no publica solucionario. El banco NO oficial no entra aquí.`
+                  : `${simCount} tasks · ${totalMin} min · 66% per subtest (60% in one if the other four reach 66%). No feedback, timed and auto-saved. Writing / Speaking are self-assessed; keys are orientative, the PDF has no answer key. The not-official bank is excluded.`}
               </p>
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                {subs.map((s, i) => (
+                  <span key={s.id} className="flex items-center gap-1.5">
+                    <span className="rounded-full border border-rose-500/20 bg-rose-500/[0.06] px-2 py-0.5 text-[10px] text-rose-200/90">
+                      {lang === "es" ? s.titleEs : s.titleEn}
+                      <span className="ml-1 text-zinc-500">{s.simulacroCount}/{s.timeLimitMin}</span>
+                    </span>
+                    {i < subs.length - 1 && <ArrowRight className="h-3 w-3 text-zinc-600" />}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
+
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-3 text-[11px] text-zinc-500">
-              <span className="flex items-center gap-1"><ListChecks className="h-3 w-3" />{simCount}/{poolTotal} {lang === "es" ? "случайных" : "random"}</span>
+              <span className="flex items-center gap-1"><ListChecks className="h-3 w-3" />{simCount} {lang === "es" ? "заданий" : "tasks"}</span>
               <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{totalMin} {lang === "es" ? "мин" : "min"}</span>
               <span className="flex items-center gap-1"><Award className="h-3 w-3" />66%</span>
             </div>
@@ -2062,7 +2308,9 @@ function ModePanel({
           </div>
         </CardContent>
       </Card>
+      </TabsContent>
 
+      <TabsContent value="training" className="mt-4">
       {/* ===== ТРЕНИРОВКА POR BLOQUES DE 20 ===== */}
       <div>
         <h3 className="font-serif text-base font-semibold text-zinc-200 mb-1 flex items-center gap-2">
@@ -2071,11 +2319,34 @@ function ModePanel({
         </h3>
         <p className="text-xs text-zinc-400 mb-3 leading-relaxed">
           {lang === "es"
-            ? `El banco de ${poolTotal} preguntas se reparte en bloques de ${TRAINING_BLOCK_SIZE} (etapas cortas, completables en una sentada). Cada respuesta muestra al instante la explicación: por qué la opción correcta lo es y por qué la que elegiste falla. Al terminar un bloque se registra tu progreso hacia las ${poolTotal}; no hay autoguardado de posición dentro del bloque — si sales a mitad, ese bloque se reinicia, pero los bloques ya terminados quedan marcados.`
-            : `The bank of ${poolTotal} questions is split into blocks of ${TRAINING_BLOCK_SIZE} (short stages, doable in one sitting). Each answer instantly shows the explanation: why the correct option is correct and why the one you chose fails. Finishing a block records your progress toward ${poolTotal}; there is no in-block position auto-save — if you leave midway, that block restarts, but already-finished blocks stay marked.`}
+            ? `Banco etiquetado de ${poolTotal} ítems (oficiales de la Variante 2 y 150 ejercicios inspirados en los PDF por subtest de Чтение, Аудирование, Письмо y Говорение, NO oficiales). Se reparte en bloques de ${TRAINING_BLOCK_SIZE}; cada respuesta muestra la explicación. Estos bloques NO entran en el симулакро. No hay autoguardado dentro del bloque: los ya terminados quedan marcados.`
+            : `Labelled bank of ${poolTotal} items (official Variant 2 and 150 PDF-inspired exercises per Reading, Listening, Writing and Speaking subtest, not official), split into blocks of ${TRAINING_BLOCK_SIZE}. Every answer shows its explanation. These blocks never enter the simulacro. No in-block auto-save; finished blocks stay marked.`}
         </p>
-        <div className="space-y-3">
+        <div className="flex flex-wrap gap-1.5 mb-3">
           {subs.map((s) => {
+            const blockKey = `${level}:${variant}:${s.id}`;
+            const blockCount = getBlockCount(s.pool ?? []);
+            const done = trainingBlocks[blockKey]?.completed.length ?? 0;
+            const active = s.id === activeSub;
+            return (
+              <button
+                key={s.id}
+                onClick={() => setActiveSub(s.id)}
+                className={cn(
+                  "rounded-full border px-2.5 py-1 text-[11px] transition-colors",
+                  active
+                    ? "border-sky-500/40 bg-sky-500/15 text-sky-200"
+                    : "border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:text-sky-300 hover:bg-sky-500/[0.06]"
+                )}
+              >
+                {lang === "es" ? s.titleEs : s.titleEn}
+                <span className="ml-1 text-[9px] text-zinc-500">{done}/{blockCount}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="space-y-3">
+          {subs.filter((s) => s.id === activeSub).map((s) => {
             const pool = s.pool ?? [];
             const pcount = pool.length;
             const blockCount = getBlockCount(pool);
@@ -2114,18 +2385,20 @@ function ModePanel({
                         </span>
                       </div>
                     </div>
-                    {nextIncomplete !== undefined && (
-                      <Button
-                        onClick={() => onStartTraining(s, nextIncomplete)}
-                        size="sm"
-                        className="btn-amber border-transparent hover:btn-amber"
-                      >
-                        <Sparkles className="h-3.5 w-3.5 mr-1" />
-                        {completed.length === 0
-                          ? (lang === "es" ? "Empezar bloque 1" : "Start block 1")
-                          : (lang === "es" ? `Continuar · bloque ${nextIncomplete + 1}` : `Continue · block ${nextIncomplete + 1}`)}
-                      </Button>
-                    )}
+                    <div className="flex items-center gap-2 flex-wrap">
+                      {nextIncomplete !== undefined && (
+                        <Button
+                          onClick={() => onStartTraining(s, nextIncomplete)}
+                          size="sm"
+                          className="btn-amber border-transparent hover:btn-amber"
+                        >
+                          <Sparkles className="h-3.5 w-3.5 mr-1" />
+                          {completed.length === 0
+                            ? (lang === "es" ? "Empezar bloque 1" : "Start block 1")
+                            : (lang === "es" ? `Continuar · bloque ${nextIncomplete + 1}` : `Continue · block ${nextIncomplete + 1}`)}
+                        </Button>
+                      )}
+                    </div>
                   </div>
 
                   {/* Grid de bloques */}
@@ -2191,6 +2464,8 @@ function ModePanel({
           })}
         </div>
       </div>
+      </TabsContent>
+      </Tabs>
     </div>
   );
 }

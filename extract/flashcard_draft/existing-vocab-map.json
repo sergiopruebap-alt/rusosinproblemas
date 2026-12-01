@@ -1,0 +1,240 @@
+{
+  "друг": {
+    "ru": "друг",
+    "translation": "amigo",
+    "gender": "m",
+    "category": "Personas",
+    "lemma": "друг"
+  },
+  "друга": {
+    "ru": "друга",
+    "translation": "amigo",
+    "gender": "m",
+    "category": "Personas",
+    "lemma": "друг"
+  },
+  "другу": {
+    "ru": "другу",
+    "translation": "amigo",
+    "gender": "m",
+    "category": "Personas",
+    "lemma": "друг"
+  },
+  "мама": {
+    "ru": "мама",
+    "translation": "mamá",
+    "gender": "f",
+    "category": "Personas",
+    "lemma": "мама"
+  },
+  "бабушка": {
+    "ru": "бабушка",
+    "translation": "abuela",
+    "gender": "f",
+    "category": "Personas",
+    "lemma": "бабушка"
+  },
+  "тетради": {
+    "ru": "тетради",
+    "translation": "cuaderno",
+    "gender": "f",
+    "category": "Estudio",
+    "lemma": "тетрадь"
+  },
+  "урок": {
+    "ru": "урок",
+    "translation": "clase / lección",
+    "gender": "m",
+    "category": "Estudio",
+    "lemma": "урок"
+  },
+  "слово": {
+    "ru": "слово",
+    "translation": "palabra",
+    "gender": "n",
+    "category": "Estudio",
+    "lemma": "слово"
+  },
+  "слова": {
+    "ru": "слова",
+    "translation": "palabra",
+    "gender": "n",
+    "category": "Estudio",
+    "lemma": "слово"
+  },
+  "москва": {
+    "ru": "Москва",
+    "translation": "Moscú",
+    "gender": "f",
+    "category": "Lugares",
+    "lemma": "Москва"
+  },
+  "школа": {
+    "ru": "школа",
+    "translation": "escuela",
+    "gender": "f",
+    "category": "Lugares",
+    "lemma": "школа"
+  },
+  "город": {
+    "ru": "город",
+    "translation": "ciudad",
+    "gender": "m",
+    "category": "Lugares",
+    "lemma": "город"
+  },
+  "города": {
+    "ru": "города",
+    "translation": "ciudad",
+    "gender": "m",
+    "category": "Lugares",
+    "lemma": "город"
+  },
+  "дом": {
+    "ru": "дом",
+    "translation": "casa / edificio",
+    "gender": "m",
+    "category": "Lugares",
+    "lemma": "дом"
+  },
+  "дома": {
+    "ru": "дома",
+    "translation": "casa / edificio",
+    "gender": "m",
+    "category": "Lugares",
+    "lemma": "дом"
+  },
+  "суп": {
+    "ru": "суп",
+    "translation": "sopa",
+    "gender": "m",
+    "category": "Comida",
+    "lemma": "суп"
+  },
+  "папа": {
+    "ru": "папа",
+    "translation": "papá",
+    "gender": "m",
+    "category": "Familia",
+    "lemma": "папа"
+  },
+  "сын": {
+    "ru": "сын",
+    "translation": "hijo",
+    "gender": "m",
+    "category": "Familia",
+    "lemma": "сын"
+  },
+  "автобус": {
+    "ru": "автобус",
+    "translation": "autobús",
+    "gender": "m",
+    "category": "Transporte",
+    "lemma": "автобус"
+  },
+  "машина": {
+    "ru": "машина",
+    "translation": "coche",
+    "gender": "f",
+    "category": "Transporte",
+    "lemma": "машина"
+  },
+  "парк": {
+    "ru": "парк",
+    "translation": "parque",
+    "gender": "m",
+    "category": "Lugares",
+    "lemma": "парк"
+  },
+  "молоко": {
+    "ru": "молоко",
+    "translation": "leche",
+    "gender": "n",
+    "category": "Comida",
+    "lemma": "молоко"
+  },
+  "сыр": {
+    "ru": "сыр",
+    "translation": "queso",
+    "gender": "m",
+    "category": "Comida",
+    "lemma": "сыр"
+  },
+  "сок": {
+    "ru": "сок",
+    "translation": "zumo",
+    "gender": "m",
+    "category": "Comida",
+    "lemma": "сок"
+  },
+  "яблоко": {
+    "ru": "яблоко",
+    "translation": "manzana",
+    "gender": "n",
+    "category": "Comida",
+    "lemma": "яблоко"
+  },
+  "торт": {
+    "ru": "торт",
+    "translation": "pastel / tarta",
+    "gender": "m",
+    "category": "Comida",
+    "lemma": "торт"
+  },
+  "утром": {
+    "ru": "утром",
+    "translation": "mañana",
+    "gender": "n",
+    "category": "Tiempo",
+    "lemma": "утро"
+  },
+  "журнал": {
+    "ru": "журнал",
+    "translation": "revista",
+    "gender": "m",
+    "category": "Estudio",
+    "lemma": "журнал"
+  },
+  "карандаш": {
+    "ru": "карандаш",
+    "translation": "lápiz",
+    "gender": "m",
+    "category": "Estudio",
+    "lemma": "карандаш"
+  },
+  "собака": {
+    "ru": "собака",
+    "translation": "perro",
+    "gender": "f",
+    "category": "Animales",
+    "lemma": "собака"
+  },
+  "кот": {
+    "ru": "кот",
+    "translation": "gato",
+    "gender": "m",
+    "category": "Animales",
+    "lemma": "кот"
+  },
+  "шапка": {
+    "ru": "шапка",
+    "translation": "gorro / sombrero",
+    "gender": "f",
+    "category": "Ropa",
+    "lemma": "шапка"
+  },
+  "шарф": {
+    "ru": "шарф",
+    "translation": "bufanda",
+    "gender": "m",
+    "category": "Ropa",
+    "lemma": "шарф"
+  },
+  "клуб": {
+    "ru": "клуб",
+    "translation": "club",
+    "gender": "m",
+    "category": "Lugares",
+    "lemma": "клуб"
+  }
+}

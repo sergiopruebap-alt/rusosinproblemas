@@ -1,0 +1,22 @@
+# Весенние воды
+- id: a2-vesennie-vody
+- level: A2
+- genre: poesía
+- author: Ф. И. Тютчев
+- source: https://ru.wikisource.org/wiki/Весенние_воды_(Тютчев)/ПСС_2002_(СО)
+- license: Dominio público
+- note: texto original íntegro; solo se ha limpiado el marcado wiki y se ha redistribuido en párrafos.
+
+Еще в полях белеет снег, А воды уж весной шумят —
+
+Бегут и будят сонный брег, Бегут и блещут и гласят —
+
+Они гласят во все концы: «Весна идет, весна идет!
+
+Мы молодой весны гонцы, Она нас выслала вперед».
+
+Весна идет, весна идет!
+
+И тихих, теплых майских дней Румяный, светлый хоровод
+
+Толпится весело за ней!

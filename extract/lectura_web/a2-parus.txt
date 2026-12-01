@@ -1,0 +1,20 @@
+# Парус
+- id: a2-parus
+- level: A2
+- genre: poesía
+- author: М. Ю. Лермонтов
+- source: https://ru.wikisource.org/wiki/%D0%9F%D0%B0%D1%80%D1%83%D1%81_(%D0%9B%D0%B5%D1%80%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%B2)
+- license: Dominio público
+- note: texto original íntegro; solo se ha limpiado el marcado wiki y se ha redistribuido en párrafos.
+
+Парус Белеет парус одинокой В тумане моря голубом!.. Что ищет он в стране далекой?
+
+Что кинул он в краю родном?.. Играют волны — ветер свищет, И мачта гнется и скрыпит...
+
+Увы! он счастия не ищет, И не от счастия бежит!
+
+Под ним струя светлей лазури, Над ним луч солнца золотой...
+
+А он, мятежный, просит бури, Как будто в бурях есть покой!
+
+1832

@@ -1,7 +1,7 @@
 // ============================================================
 //  ТРКИ A1 · БАНК ВОПРОСОВ «Лексика. Грамматика» — ВАРИАНТ 2
 //  Источник: «Тесты по русскому языку: А1. Открытые экзаменационные
-//  материалы СПбГУ» (Златoust, 2023), Вариант 2 — 70 заданий, 6 частей.
+//  материалы СПбГУ» (Златоуст, 2023), Вариант 2 — 70 заданий, 6 частей.
 //  Вопросы транскрибированы дословно; ключи и объяснения составлены
 //  экспертом по РКИ (материалы публикуют вопросы, но не ключи).
 //  Формат: А/Б/В/Г (или А/Б/В, или А/Б).
@@ -122,7 +122,7 @@ export const A1_REAL_V2_POOL: TrkiQuestion[] = [
     contextEs: "Quiero ir … él en otoño.",
     contextEn: "I want to go … him in autumn.",
     options: ["в", "на", "к", "с"], answer: "к",
-    explanation: "«к нему» (датivo) = hacia/a él. «к» + dativo de persona = movimiento hacia.",
+    explanation: "«к нему» (дательный) = hacia/a él. «к» + дательный падеж = movimiento hacia.",
     explanationEn: "«к нему» (dative) = to him. «к» + dative of person = movement toward." },
 
   // ===== ЧАСТЬ 2 (задания 17–23) — каждый вопрос, 3 опции (род/согласование) =====
@@ -189,7 +189,7 @@ export const A1_REAL_V2_POOL: TrkiQuestion[] = [
     contextEs: "Vania ayudó a … a abrir la puerta.",
     contextEn: "Vanya helped … open the door.",
     options: ["соседке", "соседку", "соседка"], answer: "соседке",
-    explanation: "«помочь» + датivo → соседке (a la vecina).",
+    explanation: "«помочь» + дательный → соседке (a la vecina).",
     explanationEn: "«помочь» + dative → соседке (to the neighbor)." },
   { id: "a1-v2-026", part: 3,
     context: "Отец Максима работает … .",

@@ -1,6 +1,7 @@
 // ============================================================
 //  ТРКИ ТЭУ/А1 · СУБТЕСТ «ГОВОРЕНИЕ» (Expresión oral)
-//  2 части · 12 заданий · 15 минут · producción oral.
+//  Banco de práctica: 2 части · 12 заданий · producción oral.
+//  Variante oficial А1: 3 задания · 20 минут.
 //  Banco original de autor — nivel A1.
 //
 //  Cada tarea lleva `taskType: "speaking"`, `context` = consigna

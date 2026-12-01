@@ -959,7 +959,7 @@ export const DIALOGUE_TASKS_B2: DialogueTask[] = [
     options: ["читал", "прочитал", "читаю", "прочитаю"],
     optionsEs: ["leía (НСВ, pasado)", "leí / terminé (СВ, pasado)", "leo (НСВ, presente)", "leeré / terminaré (СВ, futuro)"],
     answer: 0,
-    explanation: "Acción de fondo en curso cuando ocurre otra → НСV «читал». «прочитал» (СВ) no encajaría con «cuando ella llegó».",
+    explanation: "Acción de fondo en curso cuando ocurre otra → НСВ «читал». «прочитал» (СВ) no encajaría con «cuando ella llegó».",
   },
   {
     id: "b2-dg9",

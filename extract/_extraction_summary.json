@@ -1,0 +1,82 @@
+[
+  {
+    "folder": "trki-a1-oficial",
+    "label": "ТРКИ A1 — Открытые экзаменационные материалы СПбГУ",
+    "source_file": "Тесты по русскому языку_ А1_ Открытые экзаменационные-СПб.pdf",
+    "pages": 117,
+    "chars": 96649,
+    "empty_pages": 0,
+    "short_pages": 0
+  },
+  {
+    "folder": "trki-a2-oficial",
+    "label": "ТРКИ A2 — Открытые экзаменационные материалы СПбГУ",
+    "source_file": "Тесты по русскому языку_ А2_ Открытые экзаменационные-СПб.pdf",
+    "pages": 132,
+    "chars": 124888,
+    "empty_pages": 0,
+    "short_pages": 1
+  },
+  {
+    "folder": "trki-b1-oficial",
+    "label": "ТРКИ B1 — Открытые экзаменационные материалы СПбГУ",
+    "source_file": "Тесты по русскому языку_ В1_ Открытые экзаменационные-СПб.pdf",
+    "pages": 140,
+    "chars": 152949,
+    "empty_pages": 1,
+    "short_pages": 0
+  },
+  {
+    "folder": "trki-b2-oficial",
+    "label": "ТРКИ B2 — Открытые экзаменационные материалы СПбГУ (2-й уровень)",
+    "source_file": "Тесты по русскому языку_ В2_ второй уровень_ открытые-СПб.pdf",
+    "pages": 156,
+    "chars": 166298,
+    "empty_pages": 0,
+    "short_pages": 0
+  },
+  {
+    "folder": "trenirovochnye-1",
+    "label": "Тренировочные тесты по РКИ I",
+    "source_file": "Тренировочные тесты по русскому языку как иностранному_ I.pdf",
+    "pages": 121,
+    "chars": 139573,
+    "empty_pages": 0,
+    "short_pages": 0
+  },
+  {
+    "folder": "trenirovochnye-2",
+    "label": "Тренировочные тесты по РКИ II",
+    "source_file": "Тренировочные тесты по русскому языку как иностранному_ II.pdf",
+    "pages": 140,
+    "chars": 157319,
+    "empty_pages": 0,
+    "short_pages": 0
+  },
+  {
+    "folder": "grammaticheskiy-trening",
+    "label": "Грамматический тренинг. Практикум (Коверина М.С.)",
+    "source_file": "Грамматический тренинг. Практикум Коверина М.С.pdf",
+    "pages": 167,
+    "chars": 370019,
+    "empty_pages": 0,
+    "short_pages": 0
+  },
+  {
+    "folder": "glagoly-1000-az",
+    "label": "1000 глаголов русского языка с переводом на азербайджанский (Глаголы.pdf)",
+    "source_file": "Глаголы.pdf",
+    "pages": 20,
+    "chars": 32292,
+    "empty_pages": 0,
+    "short_pages": 0
+  },
+  {
+    "folder": "sputnik_full",
+    "label": "Спутник v1.0 (МГТУ Бауман) — libro completo",
+    "source_file": "Спутник.pdf",
+    "pages": 464,
+    "chars": 614896,
+    "lessons": 26
+  }
+]

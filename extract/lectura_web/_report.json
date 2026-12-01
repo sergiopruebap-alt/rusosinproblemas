@@ -1,0 +1,18 @@
+[
+  {
+    "id": "a1-kurochka",
+    "level": "A1",
+    "ok": true,
+    "title": "Народные русские сказки (Афанасьев)/Курочка",
+    "chars": 2284,
+    "paragraphs": 10
+  },
+  {
+    "id": "a1-strekoza",
+    "level": "A1",
+    "ok": true,
+    "title": "Стрекоза и Муравей (Крылов)",
+    "chars": 4377,
+    "paragraphs": 12
+  }
+]

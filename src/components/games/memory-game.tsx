@@ -566,6 +566,7 @@ export function MemoryGame({ stageId, onExit }: Props) {
                     target={currentPhrase.ru}
                     onResult={submitVoice}
                     resetKey={`${currentPhrase.ru}-${phaseIdx}-${phraseIdx}`}
+                    allowSelfAssessment
                   />
                 ) : (
                   <>

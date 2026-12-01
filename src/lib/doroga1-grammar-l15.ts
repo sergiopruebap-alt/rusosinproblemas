@@ -401,7 +401,7 @@ export const L15_MODULE: DorogaModule = {
       },
       table: {
         caption: {
-          es: "Coneсtivos A1: subordinantes (con coma) y coordinantes",
+          es: "Conectivos A1: subordinantes (con coma) y coordinantes",
           en: "A1 connectives: subordinators (with comma) and coordinators",
         },
         headers: [

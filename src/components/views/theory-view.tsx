@@ -37,6 +37,7 @@ import { HighlightText, HighlightEnding } from "@/components/shared/highlight";
 import { PlayButton } from "@/components/shared/play-button";
 import { useLang, t, type Lang } from "@/lib/i18n";
 import { pickCase } from "@/lib/i18n-data";
+import { caseIndexMeta, caseIndexName, caseIndexTag } from "@/lib/case-index-labels";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -81,7 +82,7 @@ export function TheoryView({ caseId, onSelectCase, initialTab, scrollAnchor }: P
     <div className="space-y-6 animate-fade-in">
       {/* Selector de caso */}
       <div className="flex flex-wrap gap-2">
-        {CASES.map((c, i) => (
+        {CASES.map((c) => (
           <button
             key={c.id}
             onClick={() => onSelectCase(c.id)}
@@ -92,8 +93,8 @@ export function TheoryView({ caseId, onSelectCase, initialTab, scrollAnchor }: P
                 : "bg-white/[0.04] text-zinc-400 border-white/[0.08] hover:border-amber-500/30 hover:text-zinc-100"
             )}
           >
-            <span className="font-serif text-base">{i + 1}</span>
-            <span>{pickCase(c, lang).name.replace(lang === "es" ? "Caso " : " Case", "")}</span>
+            <span className="font-mono text-[11px]">{caseIndexTag(c)}</span>
+            <span>{caseIndexName(c)}</span>
           </button>
         ))}
       </div>
@@ -105,7 +106,7 @@ export function TheoryView({ caseId, onSelectCase, initialTab, scrollAnchor }: P
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
               <Badge variant="outline" className={cn("mb-2 border", colorBadge(caso.id))}>
-                {t("caseOf", lang)} {idx + 1} {t("of6", lang)}
+                {caseIndexMeta(caso).number} · {caseIndexMeta(caso).abbr} · {t("caseOf", lang)} {idx + 1} {t("of6", lang)}
               </Badge>
               <CardTitle className="font-serif text-2xl md:text-4xl text-gradient-light">
                 {caso.nameRu}

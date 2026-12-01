@@ -85,7 +85,7 @@ export function PlayButton({
           error && "text-rose-400 hover:bg-rose-500/15 hover:border-rose-500/30",
           className
         )}
-        title={error ? error : "Escuchar"}
+        title={error === "AUTOPLAY_BLOCKED" ? "Pulsa para escuchar" : error ? error : "Escuchar"}
       >
         {loading
           ? <Loader2 className={cn(iconSize, "animate-spin")} />
@@ -110,7 +110,7 @@ export function PlayButton({
         size === "sm" ? "h-6 w-6" : size === "lg" ? "h-9 w-9" : "h-8 w-8",
         className
       )}
-      title={error ? error : (labelEs ?? "Escuchar")}
+      title={error === "AUTOPLAY_BLOCKED" ? "Pulsa para escuchar" : error ? error : (labelEs ?? "Escuchar")}
       aria-label={labelEn ?? labelEs ?? "Listen"}
     >
       {loading

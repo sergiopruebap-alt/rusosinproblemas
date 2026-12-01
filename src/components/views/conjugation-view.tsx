@@ -60,6 +60,21 @@ function classLabelRu(cls: ConjClass): string {
   return "↯";
 }
 
+const CLASS_ORDER: ConjClass[] = [1, 2, "irregular"];
+
+function classRank(cls: ConjClass): number {
+  if (cls === 1) return 0;
+  if (cls === 2) return 1;
+  return 2;
+}
+
+function compareVerbsInBook(a: ConjugationVerb, b: ConjugationVerb): number {
+  if (a.lesson !== b.lesson) return a.lesson - b.lesson;
+  const rank = classRank(a.cls) - classRank(b.cls);
+  if (rank !== 0) return rank;
+  return a.infinitive.localeCompare(b.infinitive, "ru");
+}
+
 export function ConjugationView() {
   const { lang } = useLang();
   const T = CONJUGATION_THEORY;
@@ -116,27 +131,12 @@ export function ConjugationView() {
             </div>
           </div>
 
-          {/* Verbos de Дорога 1, por clase */}
-          <div>
-            <h2 className="font-semibold text-xl flex items-center gap-2 mb-1">
-              <BookOpen className="h-5 w-5" style={{ color: C1.accent }} />
-              {lang === "es" ? "Verbos de Дорога в Россию 1" : "Verbs of Дорога в Россию 1"}
-            </h2>
-            <p className="text-[#6b6b6b] text-sm mb-4">
-              {lang === "es"
-                ? "Los verbos elementales agrupados por conjugación, con sus seis formas de presente y notas de mutación cuando las hay."
-                : "The elementary verbs grouped by conjugation, with their six present forms and mutation notes where relevant."}
-            </p>
-            <div className="space-y-6">
-              {([1, 2, "irregular"] as ConjClass[]).map((cls) => {
-                const verbs = T.verbs.filter((v) => v.cls === cls);
-                if (!verbs.length) return null;
-                return (
-                  <VerbGroup key={cls} cls={cls} verbs={verbs} lang={lang} />
-                );
-              })}
-            </div>
-          </div>
+          {/* Verbos por libro: Дорога 1, 2 y 3 */}
+          {([1, 2, 3] as const).map((book) => {
+            const bookVerbs = T.verbs.filter((v) => v.book === book);
+            if (!bookVerbs.length) return null;
+            return <BookVerbSection key={book} book={book} verbs={bookVerbs} lang={lang} />;
+          })}
 
           {/* Irregulares (resumen) */}
           <div id="conj-irregular">
@@ -146,8 +146,8 @@ export function ConjugationView() {
             </h2>
             <p className="text-[#6b6b6b] text-sm mb-4">
               {lang === "es"
-                ? "Los verbos que no siguen un paradigma limpio. Conviene tenerlos a mano."
-                : "Verbs that don't follow a clean paradigm. Handy to keep close."}
+                ? "Lista de referencia de verbos irregulares y defectivos; no es el inventario de lecciones."
+                : "Reference list of irregular and defective verbs; it is not the lesson inventory."}
             </p>
             <div className="grid sm:grid-cols-2 gap-3">
               {T.irregulars.map((ir) => (
@@ -317,6 +317,89 @@ function VerbRow({
           {lang === "es" ? v.note.es : v.note.en}
         </p>
       )}
+    </div>
+  );
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+ * Sección de verbos por libro — «Дорога в Россию 1/2/3», cada una con
+ * sus verbos agrupados por clase (I, II, irregulares).
+ * ──────────────────────────────────────────────────────────────────────── */
+const BOOK_META: Record<
+  1 | 2 | 3,
+  { ru: string; levelEs: string; levelEn: string; descEs: string; descEn: string }
+> = {
+  1: {
+    ru: "Дорога в Россию 1",
+    levelEs: "A1 · элементарный",
+    levelEn: "A1 · elementary",
+    descEs:
+      "Verbos enseñados en las lecciones incluidas del libro 1, con la lección 9 recuperada del libro completo. Se muestran por урок y clase, con sus seis formas y notas de mutación cuando las hay.",
+    descEn:
+      "Verbs taught in the included lessons of Book 1, with lesson 9 recovered from the full-book PDF. Shown by lesson and class, with six forms and mutation notes where relevant.",
+  },
+  2: {
+    ru: "Дорога в Россию 2",
+    levelEs: "A2/B1 · базовый",
+    levelEn: "A2/B1 · basic",
+    descEs:
+      "Verbos enseñados en los уроки 1–6 del libro 2; la lección 7 es prueba y no aporta verbos nuevos. Se muestran por урок y clase. Los СВ usan las seis formas como futuro simple.",
+    descEn:
+      "Verbs taught in lessons 1–6 of Book 2; lesson 7 is a test and adds no new verbs. Shown by lesson and class. Perfective verbs use the six forms as simple future.",
+  },
+  3: {
+    ru: "Дорога в Россию 3",
+    levelEs: "B2 · сертификационный",
+    levelEn: "B2 · certification",
+    descEs:
+      "Verbos enseñados en los уроки 1–9 del libro 3; CAP 010-TEST queda excluido como prueba. Se muestran por урок y clase. No se incluyen verbos que aparecen solo en lecturas o ejercicios.",
+    descEn:
+      "Verbs taught in lessons 1–9 of Book 3; CAP 010-TEST is excluded as a test. Shown by lesson and class. Verbs found only in readings or exercises are not included.",
+  },
+};
+
+function BookVerbSection({
+  book,
+  verbs,
+  lang,
+}: {
+  book: 1 | 2 | 3;
+  verbs: ConjugationVerb[];
+  lang: "es" | "en";
+}) {
+  const meta = BOOK_META[book];
+  const ordered = [...verbs].sort(compareVerbsInBook);
+  const lessons = Array.from(new Set(ordered.map((v) => v.lesson))).sort((a, b) => a - b);
+  return (
+    <div id={`conj-book-${book}`}>
+      <h2 className="font-semibold text-xl flex items-center gap-2 mb-1">
+        <BookOpen className="h-5 w-5" style={{ color: C1.accent }} />
+        {lang === "es" ? `Verbos de ${meta.ru} ` : `Verbs of ${meta.ru} `}
+        <span
+          className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+          style={{ background: C1.tint, border: `1px solid ${C1.border}`, color: C1.badgeText }}
+        >
+          {lang === "es" ? meta.levelEs : meta.levelEn}
+        </span>
+      </h2>
+      <p className="text-[#6b6b6b] text-sm mb-4">{lang === "es" ? meta.descEs : meta.descEn}</p>
+      <div className="space-y-6">
+        {lessons.map((lesson) => {
+          const lessonVerbs = ordered.filter((v) => v.lesson === lesson);
+          return (
+            <div key={lesson} className="space-y-4">
+              <h3 className="text-sm font-semibold text-[#2b2b2b] border-b border-[#e5e3df] pb-1">
+                {lang === "es" ? `Урок ${lesson} · Lección ${lesson}` : `Урок ${lesson} · Lesson ${lesson}`}
+              </h3>
+              {CLASS_ORDER.map((cls) => {
+                const clsVerbs = lessonVerbs.filter((v) => v.cls === cls);
+                if (!clsVerbs.length) return null;
+                return <VerbGroup key={`${lesson}-${cls}`} cls={cls} verbs={clsVerbs} lang={lang} />;
+              })}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

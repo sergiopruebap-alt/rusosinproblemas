@@ -3,7 +3,7 @@
 //  Данные экзаменов по уровням (A1 / A2 / B1 / B2) и субтестам.
 //  Формат воспроизводит официальный ТРКИ (СПбГУ / «Златоуст»).
 //  Вопросы A1 — транскрибированы из открытых экзаменационных
-//  материалов СПбГУ (Вариант 1) + оригинальный банк автора.
+//  материалов СПбГУ (Варианты 1 и 2) + оригинальный банк автора.
 //
 //  Порог сдачи официального ТРКИ: 66% по каждому субтесту.
 //  Сертификат выдаётся, если все субтесты ≥ 66% (или 4 ≥ 66% + 1 ≥ 60%).
@@ -13,9 +13,149 @@ import { A1_REAL_V1_POOL } from "@/lib/trki-a1-bank";
 import { A1_REAL_V2_POOL } from "@/lib/trki-a1-bank-v2";
 import { A1_SPUTNIK_POOL } from "@/lib/trki-a1-bank-sputnik";
 import { A1_READING_POOL } from "@/lib/trki-a1-reading-bank";
+import { A1_READING_V2_POOL } from "@/lib/trki-a1-reading-bank-v2";
 import { A1_LISTENING_POOL } from "@/lib/trki-a1-listening-bank";
+import { A1_LISTENING_V2_POOL } from "@/lib/trki-a1-listening-bank-v2";
 import { A1_WRITING_POOL } from "@/lib/trki-a1-writing-bank";
 import { A1_SPEAKING_POOL } from "@/lib/trki-a1-speaking-bank";
+import { A1_SPEAKING_V2_POOL } from "@/lib/trki-a1-speaking-bank-v2";
+import { A1_READING_PRACTICE_EXTRA_POOL } from "@/lib/trki-a1-reading-practice-extra";
+import { A1_LISTENING_PRACTICE_EXTRA_POOL } from "@/lib/trki-a1-listening-practice-extra";
+import { A1_WRITING_PRACTICE_EXTRA_POOL } from "@/lib/trki-a1-writing-practice-extra";
+import { A1_SPEAKING_PRACTICE_EXTRA_POOL } from "@/lib/trki-a1-speaking-practice-extra";
+import { A2_OFFICIAL_V2 } from "@/lib/trki-a2-official-v2";
+import { A2_GRAMMAR_PRACTICE_POOL } from "@/lib/trki-a2-grammar-practice";
+import { A2_READING_PRACTICE_EXTRA_POOL } from "@/lib/trki-a2-reading-practice-extra";
+import { A2_LISTENING_PRACTICE_EXTRA_POOL } from "@/lib/trki-a2-listening-practice-extra";
+import { A2_WRITING_PRACTICE_EXTRA_POOL } from "@/lib/trki-a2-writing-practice-extra";
+import { A2_SPEAKING_PRACTICE_EXTRA_POOL } from "@/lib/trki-a2-speaking-practice-extra";
+import { B1_OFFICIAL_V2 } from "@/lib/trki-b1-official-v2";
+import { B1_GRAMMAR_PRACTICE_POOL } from "@/lib/trki-b1-grammar-practice";
+import { B1_READING_PRACTICE_EXTRA_POOL } from "@/lib/trki-b1-reading-practice-extra";
+import { B1_LISTENING_PRACTICE_EXTRA_POOL } from "@/lib/trki-b1-listening-practice-extra";
+import { B1_WRITING_PRACTICE_EXTRA_POOL } from "@/lib/trki-b1-writing-practice-extra";
+import { B1_SPEAKING_PRACTICE_EXTRA_POOL } from "@/lib/trki-b1-speaking-practice-extra";
+import { B2_OFFICIAL_V2 } from "@/lib/trki-b2-official-v2";
+import { B2_GRAMMAR_PRACTICE_POOL } from "@/lib/trki-b2-grammar-practice";
+import { B2_READING_PRACTICE_EXTRA_POOL } from "@/lib/trki-b2-reading-practice-extra";
+import { B2_LISTENING_PRACTICE_EXTRA_POOL } from "@/lib/trki-b2-listening-practice-extra";
+import { B2_WRITING_PRACTICE_EXTRA_POOL } from "@/lib/trki-b2-writing-practice-extra";
+import { B2_SPEAKING_PRACTICE_EXTRA_POOL } from "@/lib/trki-b2-speaking-practice-extra";
+
+const byPart = (a: TrkiQuestion, b: TrkiQuestion) => (a.part ?? 0) - (b.part ?? 0);
+
+// Procedencia obligatoria: el simulacro oficial solo lee `officialPool`.
+// La práctica inspirada en el PDF queda marcada y nunca entra en el examen.
+interface TagOpts {
+  prefix: string;
+  kind: "official" | "practice";
+  variant?: 1 | 2;
+  answerKeySource: "expert" | "pdf-matrix";
+  sourcePage?: number;
+}
+function tagPool(pool: TrkiQuestion[], opts: TagOpts): TrkiQuestion[] {
+  return pool.map((q, idx) => ({
+    ...q,
+    id: `a1-${opts.prefix}-${String(idx + 1).padStart(3, "0")}`,
+    originalId: q.id,
+    sourceKind: opts.kind,
+    variant: opts.variant,
+    answerKeySource: opts.answerKeySource,
+    sourcePage: opts.sourcePage,
+  }));
+}
+
+// Variante 2 — única fuente del simulacro oficial A1 (Fase 1).
+const A1_OFFICIAL_V2: Record<string, TrkiQuestion[]> = {
+  grammar: tagPool(A1_REAL_V2_POOL, { prefix: "of-v2-g", kind: "official", variant: 2, answerKeySource: "expert" }),
+  reading: tagPool(A1_READING_V2_POOL, { prefix: "of-v2-rd", kind: "official", variant: 2, answerKeySource: "expert" }),
+  listening: tagPool(A1_LISTENING_V2_POOL, { prefix: "of-v2-l", kind: "official", variant: 2, answerKeySource: "expert" }),
+  writing: tagPool(A1_WRITING_POOL.filter((q) => q.id === "a1-w-011"), { prefix: "of-v2-w", kind: "official", variant: 2, answerKeySource: "expert", sourcePage: 70 }),
+  speaking: tagPool(A1_SPEAKING_V2_POOL, { prefix: "of-v2-s", kind: "official", variant: 2, answerKeySource: "expert", sourcePage: 74 }),
+};
+
+// Banco de práctica (V1, Спутник, originales y 150 ítems extra por subtest).
+// Los cuatro pools `*_PRACTICE_EXTRA` son práctica inspirada en los PDF:
+// llevan `sourceKind: "practice"` y NUNCA alimentan `officialPool`.
+const A1_PRACTICE: Record<string, TrkiQuestion[]> = {
+  grammar: [
+    ...tagPool(A1_REAL_V1_POOL, { prefix: "of-v1-g", kind: "official", variant: 1, answerKeySource: "expert" }),
+    ...tagPool(A1_SPUTNIK_POOL, { prefix: "pr-sp", kind: "practice", answerKeySource: "expert" }),
+  ],
+  reading: [
+    ...tagPool(A1_READING_POOL, { prefix: "of-v1-rd", kind: "official", variant: 1, answerKeySource: "expert" }),
+    ...tagPool(A1_READING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-rd", kind: "practice", answerKeySource: "expert" }),
+  ],
+  listening: [
+    ...tagPool(A1_LISTENING_POOL, { prefix: "pr-l", kind: "practice", answerKeySource: "expert" }),
+    ...tagPool(A1_LISTENING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-l", kind: "practice", answerKeySource: "expert" }),
+  ],
+  writing: [
+    ...tagPool(A1_WRITING_POOL.filter((q) => q.id !== "a1-w-011"), { prefix: "pr-w", kind: "practice", answerKeySource: "expert" }),
+    ...tagPool(A1_WRITING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-w", kind: "practice", answerKeySource: "expert" }),
+  ],
+  speaking: [
+    ...tagPool(A1_SPEAKING_POOL, { prefix: "pr-s", kind: "practice", answerKeySource: "expert" }),
+    ...tagPool(A1_SPEAKING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-s", kind: "practice", answerKeySource: "expert" }),
+  ],
+};
+
+const A1_READING_ALL_POOL: TrkiQuestion[] = [...A1_OFFICIAL_V2.reading, ...A1_PRACTICE.reading].sort(byPart);
+const A1_LISTENING_ALL_POOL: TrkiQuestion[] = [...A1_OFFICIAL_V2.listening, ...A1_PRACTICE.listening].sort(byPart);
+const A1_WRITING_ALL_POOL: TrkiQuestion[] = [...A1_OFFICIAL_V2.writing, ...A1_PRACTICE.writing].sort(byPart);
+const A1_SPEAKING_ALL_POOL: TrkiQuestion[] = [...A1_OFFICIAL_V2.speaking, ...A1_PRACTICE.speaking].sort(byPart);
+
+// ============================================================
+//  A2 · ТБУ/А2 — Variante 2 del PDF СПбГУ/Златоуст (2020).
+//  Mismo contrato que A1: `officialPool` es la ÚNICA fuente del
+//  симулакро; la práctica inspirada en el PDF queda marcada y
+//  nunca entra en el examen oficial.
+// ============================================================
+interface A2TagOpts {
+  prefix: string;
+  kind: "official" | "practice";
+  variant?: 1 | 2;
+  answerKeySource: "expert" | "pdf-matrix";
+  sourcePage?: number;
+}
+function tagA2(pool: TrkiQuestion[], opts: A2TagOpts): TrkiQuestion[] {
+  return pool.map((q, idx) => ({
+    ...q,
+    id: `a2-${opts.prefix}-${String(idx + 1).padStart(3, "0")}`,
+    originalId: q.id,
+    sourceKind: opts.kind,
+    variant: opts.variant,
+    answerKeySource: opts.answerKeySource,
+    sourcePage: opts.sourcePage,
+  }));
+}
+
+const A2_OFFICIAL_BY_ID = (prefix: string) =>
+  A2_OFFICIAL_V2.filter((q) => q.id.startsWith(`a2-of-v2-${prefix}-`));
+
+const A2_OFFICIAL_V2_POOLS: Record<string, TrkiQuestion[]> = {
+  grammar: tagA2(A2_OFFICIAL_BY_ID("g"), { prefix: "of-v2-g", kind: "official", variant: 2, answerKeySource: "expert", sourcePage: 61 }),
+  reading: tagA2(A2_OFFICIAL_BY_ID("rd"), { prefix: "of-v2-rd", kind: "official", variant: 2, answerKeySource: "expert", sourcePage: 49 }),
+  listening: tagA2(A2_OFFICIAL_BY_ID("l"), { prefix: "of-v2-l", kind: "official", variant: 2, answerKeySource: "expert", sourcePage: 73 }),
+  writing: tagA2(A2_OFFICIAL_BY_ID("w"), { prefix: "of-v2-w", kind: "official", variant: 2, answerKeySource: "expert", sourcePage: 81 }),
+  speaking: tagA2(A2_OFFICIAL_BY_ID("s"), { prefix: "of-v2-s", kind: "official", variant: 2, answerKeySource: "expert", sourcePage: 85 }),
+};
+
+// Práctica A2: la Variante 2 NO se reutiliza aquí. Los 150 ítems
+// extra por subtest son «práctica inspirada en el PDF, NO oficial».
+const A2_PRACTICE: Record<string, TrkiQuestion[]> = {
+  grammar: tagA2(A2_GRAMMAR_PRACTICE_POOL, { prefix: "pr-g", kind: "practice", answerKeySource: "expert" }),
+  reading: tagA2(A2_READING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-rd", kind: "practice", answerKeySource: "expert" }),
+  listening: tagA2(A2_LISTENING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-l", kind: "practice", answerKeySource: "expert" }),
+  writing: tagA2(A2_WRITING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-w", kind: "practice", answerKeySource: "expert" }),
+  speaking: tagA2(A2_SPEAKING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-s", kind: "practice", answerKeySource: "expert" }),
+};
+
+const A2_GRAMMAR_ALL_POOL: TrkiQuestion[] = [...A2_OFFICIAL_V2_POOLS.grammar, ...A2_PRACTICE.grammar].sort(byPart);
+const A2_READING_ALL_POOL: TrkiQuestion[] = [...A2_OFFICIAL_V2_POOLS.reading, ...A2_PRACTICE.reading].sort(byPart);
+const A2_LISTENING_ALL_POOL: TrkiQuestion[] = [...A2_OFFICIAL_V2_POOLS.listening, ...A2_PRACTICE.listening].sort(byPart);
+const A2_WRITING_ALL_POOL: TrkiQuestion[] = [...A2_OFFICIAL_V2_POOLS.writing, ...A2_PRACTICE.writing].sort(byPart);
+const A2_SPEAKING_ALL_POOL: TrkiQuestion[] = [...A2_OFFICIAL_V2_POOLS.speaking, ...A2_PRACTICE.speaking].sort(byPart);
 
 export type TrkiLevel = "A1" | "A2" | "B1" | "B2";
 export type TrkiSubtestId = "grammar" | "reading" | "listening" | "writing" | "speaking";
@@ -55,6 +195,15 @@ export interface TrkiQuestion {
   // decir; la gradúa VoiceInput (Web Speech API, ru-RU) por similitud.
   taskType?: "mc" | "writing" | "speaking";
   checklist?: { es: string; en: string }[];
+  // ---- PROCEDENCIA (Fase 1) ----
+  // `id` es único en todo el producto. `originalId` conserva el ID del banco
+  // de origen para poder migrar/auditar respuestas antiguas.
+  originalId?: string;
+  sourceKind?: "official" | "practice";
+  variant?: 1 | 2;
+  // Las matrices del PDF están vacías: las claves son derivadas por experto.
+  answerKeySource?: "expert" | "pdf-matrix";
+  sourcePage?: number;
 }
 
 // ============================================================
@@ -163,6 +312,9 @@ const LISTENING_TOPIC_BY_PART: Record<number, TrkiTopic> = {
   1: { key: "listening-dialogue", es: "Диалог · Comprensión oral", en: "Listening: dialogue", icon: "Headphones" },
   2: { key: "listening-notices", es: "Объявления · Anuncios orales", en: "Listening: notices", icon: "Megaphone" },
   3: { key: "listening-text", es: "Монолог · Texto oral", en: "Listening: short text", icon: "Volume2" },
+  // Partes 4–5 del ТБУ/А2: диалог с заданиями и сообщение/объявление.
+  4: { key: "listening-dialogue", es: "Диалог · Comprensión oral", en: "Listening: dialogue", icon: "Headphones" },
+  5: { key: "listening-notices", es: "Сообщение · Anuncio oral", en: "Listening: announcement", icon: "Megaphone" },
 };
 
 // ============================================================
@@ -302,6 +454,17 @@ export interface TrkiSubtestPart {
   questions: TrkiQuestion[];
 }
 
+// Распределение заданий по частям ОФИЦИАЛЬНОГО варианта (СПбГУ, ТЭУ/А1).
+// Симулаacro повторяет это распределение, а не берёт n случайных вопросов:
+//   Чтение 4+4+4+8+10=30 · Лексика.Грамматика 16+7+19+12+8+8=70
+//   Аудирование 4+4+6+6=20 · Письмо 1 · Говорение 3
+export interface TrkiOfficialPart {
+  part: number;
+  count: number;
+  // Si el banco tiene la tarea oficial del PDF, se prefiere sobre la práctica.
+  preferredIds?: string[];
+}
+
 export interface TrkiSubtest {
   id: TrkiSubtestId;
   title: string;            // ru «Лексика. Грамматика»
@@ -313,10 +476,13 @@ export interface TrkiSubtest {
   passingPct: number;       // 66
   parts: TrkiSubtestPart[];
   // ===== БАНК ВОПРОСОВ (pool-based) =====
-  // Полный банк вопросов уровня. «Симулакро» берёт случайную выборку
-  // simulacroCount из pool (каждый раз другую), «Тренировка» проходит весь pool.
-  pool?: TrkiQuestion[];
-  simulacroCount?: number;  // сколько вопросов брать в «Симулакро» (45 для A1)
+  // Полный банк вопросов уровня, отсортированный по официальным частям.
+  // «Симулакро» берёт officialParts (estructura real del examen), «Тренировка»
+  // проходит весь pool en orden de partes, sin mezclar las fuentes.
+  pool?: TrkiQuestion[];             // entrenamiento (oficial V2 + práctica, etiquetado)
+  officialPool?: TrkiQuestion[];     // ÚNICA fuente permitida en el симулакро oficial
+  simulacroCount?: number;           // заданий en el «Симулакро» (como en el examen)
+  officialParts?: TrkiOfficialPart[]; // квоты по частям oficiales
 }
 
 export interface TrkiVariant {
@@ -339,9 +505,9 @@ export interface TrkiLevelInfo {
 
 // ============================================================
 //  A1 — Лексика. Грамматика (Вариант 1)
-//  6 частей · 42 задания · ~30 минут
-//  Грамматический минимум ТРКИ ТЭУ/А1: падежи (ном./ген./акуз./дат./твор./предл.),
-//  род и согласование, спряжение глаголов (1 и 2 спр.), числительные, constructions.
+//  6 частей · 70 заданий · 40 минут (данные СПбГУ, 2023)
+//  Грамматический минимум ТРКИ ТЭУ/А1: падежи (ном./ген./акк./дат./твор./предл.),
+//  род и согласование, спряжение глаголов (1 и 2 спр.), числительные, конструкции.
 // ============================================================
 
 const A1_GRAMMAR_SUBTEST: TrkiSubtest = {
@@ -350,11 +516,15 @@ const A1_GRAMMAR_SUBTEST: TrkiSubtest = {
   titleEs: "Léxico. Gramática",
   titleEn: "Vocabulary. Grammar",
   descEs:
-    "Субтест oficial del ТРКИ ТЭУ/A1 (СПбГУ). 6 частей, 40 минут. Formato oficial: А/Б/В/Г. Banco de 211 preguntas: СПб А1 Вариант 1 (70) + Вариант 2 (70) + Спутник v1.0 A1 (29) + 42 originales. Симулакро muestrea 45 aleatorias, sin repetir respecto al intento anterior; Тренировка recorre las 211.",
+    "Субтест oficial del ТРКИ ТЭУ/A1 (СПбГУ): 6 partes, 70 заданий, 40 minutos, formato А/Б/В/Г. El симулакро reproduce las cuotas oficiales 16+7+19+12+8+8 y evita repetir el intento anterior. Banco de 211 preguntas: Variante 1 (70) + Variante 2 (70) + Спутник A1 (29) + 42 originales, ordenadas por parte.",
   descEn:
-    "Official TRKI TEU/A1 subtest (SPbSU). 6 parts, 40 minutes. Official format: А/Б/В/Г. Bank of 211 questions: SPb A1 Variant 1 (70) + Variant 2 (70) + Sputnik v1.0 A1 (29) + 42 original. Simulacro samples 45 random, with no repeat vs the previous attempt; Training runs all 211.",
+    "Official TRKI TEU/A1 subtest (SPbSU): 6 parts, 70 tasks, 40 minutes, format А/Б/В/Г. The simulacro reproduces the official quotas 16+7+19+12+8+8 and avoids repeating the previous attempt. Bank of 211 questions: Variant 1 (70) + Variant 2 (70) + Sputnik A1 (29) + 42 original, ordered by part.",
   timeLimitMin: 40,
   passingPct: 66,
+  officialParts: [
+    { part: 1, count: 16 }, { part: 2, count: 7 }, { part: 3, count: 19 },
+    { part: 4, count: 12 }, { part: 5, count: 8 }, { part: 6, count: 8 },
+  ],
   parts: [
     // ---------- ЧАСТЬ 1: Спряжение глаголов в настоящем времени ----------
     {
@@ -911,83 +1081,99 @@ const A1_GRAMMAR_SUBTEST: TrkiSubtest = {
   ],
 };
 
+// Las 42 preguntas originales viven en `parts`; se etiquetan como práctica
+// aquí, después de declarar el субтест, para que tengan ID único.
+A1_PRACTICE.grammar.push(
+  ...tagPool(
+    A1_GRAMMAR_SUBTEST.parts.flatMap((part, idx) =>
+      part.questions.map((qq) => ({ ...qq, part: qq.part ?? idx + 1 })),
+    ),
+    { prefix: "pr-g", kind: "practice", answerKeySource: "expert" },
+  ),
+);
+
 // ============================================================
 //  БАНК ВОПРОСОВ A1 «Лексика. Грамматика»
 //  Объединяет 42 оригинальных вопроса (из parts выше) + 70 реальных
 //  Вопросы: СПбГУ А1 Вариант 1 (70) + Вариант 2 (70) + Спутник v1.0
 //  A1 — УРОК 2,7,8,9 (29) + оригинальный банк автора (42) = 211 вопросов.
-//  «Симулакро» берёт случайную выборку 45 из этого пула, SIN repetir
-//  respecto al intento anterior (cada «Повторить» da otras preguntas);
-//  «Тренировка» проходит весь пул (211).
+//  «Симулакро» берёт 70 заданий по квотам официальных частей, SIN repetir
+//  respecto al intento anterior (cada «Повторить» da otros);
+//  «Тренировка» recorre el banco ordenado por parte (211).
 // ============================================================
 export const A1_GRAMMAR_POOL: TrkiQuestion[] = [
-  ...A1_REAL_V1_POOL,
-  ...A1_REAL_V2_POOL,
-  ...A1_SPUTNIK_POOL,
-  ...A1_GRAMMAR_SUBTEST.parts.flatMap((p) => p.questions),
-];
+  ...A1_OFFICIAL_V2.grammar,
+  ...A1_PRACTICE.grammar,
+].sort(byPart);
+A1_GRAMMAR_SUBTEST.officialPool = A1_OFFICIAL_V2.grammar;
 A1_GRAMMAR_SUBTEST.pool = A1_GRAMMAR_POOL;
-A1_GRAMMAR_SUBTEST.simulacroCount = 45;
+A1_GRAMMAR_SUBTEST.simulacroCount = 70;
 
 // ============================================================
 //  СУБТЕСТ «ЧТЕНИЕ» (Comprensión lectora) — ТРКИ ТЭУ/А1
-//  5 частей · 30 заданий · 30 минут · formato А/Б/В (3 opciones).
-//  Variante 1 oficial (СПбГУ). Banco: trki-a1-reading-bank.ts.
+//  5 частей · 30 заданий · 40 минут · formato А/Б/В (3 opciones).
+//  Banco: Variante 1 oficial + Variante 2 oficial (СПбГУ, Златоуст 2023).
+//  210 ítems en total; el симулакро toma 30 como en la variante oficial.
 // ============================================================
 const A1_READING_SUBTEST: TrkiSubtest = {
   id: "reading",
   title: "Чтение",
   titleEs: "Comprensión lectora",
   titleEn: "Reading",
-  descEs:
-    "Субтест oficial del ТРКИ ТЭУ/A1 (СПбГУ). 5 частей, 30 минут. Formato oficial: А/Б/В. Banco: Variante 1 oficial (30 preguntas). Часть 1: pregunta→respuesta lógica; Часть 2: anuncio→interpretación; Часть 3: artículo→tema; Часть 4-5: texto largo→comprensión. Симулакро: 30 preguntas en 30 min; Тренировка recorre las 30 en 2 bloques (1-20, 21-30).",
-  descEn:
-    "Official TRKI TEU/A1 subtest (SPbSU). 5 parts, 30 minutes. Official format: А/Б/В. Bank: official Variant 1 (30 questions). Part 1: question→logical answer; Part 2: notice→interpretation; Part 3: article→topic; Part 4-5: long text→comprehension. Simulacro: 30 questions in 30 min; Training runs all 30 in 2 blocks (1-20, 21-30).",
-  timeLimitMin: 30,
+  descEs: "Субтест del ТРКИ ТЭУ/A1 (СПбГУ, 2023): 5 partes, 30 заданий, 40 minutos. El симулакро usa SOLO la Variante 2 oficial y sus cuotas 4+4+4+8+10. Parte 1: pregunta→respuesta; Parte 2: anuncio; Parte 3: artículo→tema; Partes 4–5: texto largo.\n\nEntrenamiento: 210 ítems etiquetados (30 oficiales V2, 30 oficiales V1 y 150 de práctica inspirada en los PDF, NO oficiales), ordenados por parte.",
+  descEn: "TRKI TEU/A1 subtest (SPbSU, 2023): 5 parts, 30 tasks, 40 minutes. The simulacro uses ONLY official Variant 2 with quotas 4+4+4+8+10. Part 1: question→answer; Part 2: notice; Part 3: article→topic; Parts 4–5: long text.\n\nTraining: 210 labelled items (30 official V2, 30 official V1 and 150 PDF-inspired practice, not official), ordered by part.",
+  timeLimitMin: 40,
   passingPct: 66,
+  officialParts: [
+    { part: 1, count: 4 }, { part: 2, count: 4 }, { part: 3, count: 4 },
+    { part: 4, count: 8 }, { part: 5, count: 10 },
+  ],
   parts: [
     {
       instruction: "Прочитайте вопросы. Найдите логический ответ (А, Б, В).",
       instructionEs: "Lee las preguntas. Encuentra la respuesta lógica (А, Б, В).",
       instructionEn: "Read the questions. Find the logical answer (А, Б, В).",
-      questions: A1_READING_POOL.filter((q) => q.part === 1),
+      questions: A1_READING_ALL_POOL.filter((q) => q.part === 1),
     },
     {
       instruction: "Прочитайте объявление и выполните задание после него.",
       instructionEs: "Lee el anuncio y realiza la tarea que viene después.",
       instructionEn: "Read the notice and do the task after it.",
-      questions: A1_READING_POOL.filter((q) => q.part === 2),
+      questions: A1_READING_ALL_POOL.filter((q) => q.part === 2),
     },
     {
       instruction: "Прочитайте фрагменты статей и выполните задания.",
       instructionEs: "Lee los fragmentos de artículos y realiza las tareas.",
       instructionEn: "Read the article fragments and do the tasks.",
-      questions: A1_READING_POOL.filter((q) => q.part === 3),
+      questions: A1_READING_ALL_POOL.filter((q) => q.part === 3),
     },
     {
       instruction: "Прочитайте текст и выполните задания.",
       instructionEs: "Lee el texto y realiza las tareas.",
       instructionEn: "Read the text and do the tasks.",
-      questions: A1_READING_POOL.filter((q) => q.part === 4),
+      questions: A1_READING_ALL_POOL.filter((q) => q.part === 4),
     },
     {
       instruction: "Прочитайте текст и выполните задания.",
       instructionEs: "Lee el texto y realiza las tareas.",
       instructionEn: "Read the text and do the tasks.",
-      questions: A1_READING_POOL.filter((q) => q.part === 5),
+      questions: A1_READING_ALL_POOL.filter((q) => q.part === 5),
     },
   ],
-  pool: A1_READING_POOL,
+  officialPool: A1_OFFICIAL_V2.reading,
+  pool: A1_READING_ALL_POOL,
   simulacroCount: 30,
 };
 
 // ============================================================
 //  СУБТЕСТ «АУДИРОВАНИЕ» (Comprensión auditiva) — ТРКИ ТЭУ/А1
-//  3 части · 30 заданий · 30 минут · formato А/Б/В (3 opciones).
-//  Banco: trki-a1-listening-bank.ts (30 preguntas originales A1).
-//  Часть 1: диálogos; Часть 2: anuncios; Часть 3: textos cortos.
+//  Variante oficial: 4 части · 20 заданий · 30 минут · formato А/Б/В.
+//  Banco: práctica original (30 tareas, 3 partes) + Variante 2 oficial
+//  (20 tareas, 4 partes, con guion del propio PDF) + 150 tareas extra
+//  inspiradas en los PDF (NO oficiales, solo entrenamiento).
+//  Partes 1–2: диалоги/высказывания; parte 3: диалог; parte 4: сообщение.
 //  El pasaje se REPRODUCE por TTS (no se muestra durante el test).
-//  Симулакро: 30 preguntas en 30 min; Тренировка recorre las 30.
+//  Симулакро: 20 preguntas en 30 min; Тренировка recorre las 200 del banco.
 // ============================================================
 const A1_LISTENING_SUBTEST: TrkiSubtest = {
   id: "listening",
@@ -995,40 +1181,52 @@ const A1_LISTENING_SUBTEST: TrkiSubtest = {
   titleEs: "Comprensión auditiva",
   titleEn: "Listening",
   descEs:
-    "Субтест oficial del ТРКИ ТЭУ/A1 (СПбГУ). 3 части, 30 минут. Formato oficial: А/Б/В. Banco: 30 preguntas originales A1. Часть 1: diálogos; Часть 2: anuncios; Часть 3: textos cortos. El pasaje se reproduce por TTS (no se muestra durante el test). Симулакро: 30 preguntas en 30 min; Тренировка recorre las 30 en 2 bloques.",
+    "Субтест del ТРКИ ТЭУ/А1 (СПбГУ): 4 partes, 20 заданий, 30 минут. El симулакро usa SOLO la Variante 2 oficial (cuotas 4+4+6+6, guion del PDF por TTS, sin transcripción). Entrenamiento: 200 tareas etiquetadas (20 oficiales V2, 30 de práctica original y 150 inspiradas en los PDF, NO oficiales), ordenadas por parte.",
   descEn:
-    "Official TRKI TEU/A1 subtest (SPbSU). 3 parts, 30 minutes. Official format: А/Б/В. Bank: 30 original A1 questions. Part 1: dialogues; Part 2: notices; Part 3: short texts. The passage is played via TTS (not shown during the test). Simulacro: 30 questions in 30 min; Training runs all 30 in 2 blocks.",
+    "TRKI TEU/A1 subtest (SPbSU): 4 parts, 20 tasks, 30 minutes. The simulacro uses ONLY official Variant 2 (quotas 4+4+6+6, PDF script via TTS, no transcript). Training: 200 labelled tasks (20 official V2, 30 original practice and 150 PDF-inspired, not official), ordered by part.",
   timeLimitMin: 30,
   passingPct: 66,
+  officialParts: [
+    { part: 1, count: 4 }, { part: 2, count: 4 },
+    { part: 3, count: 6 }, { part: 4, count: 6 },
+  ],
   parts: [
     {
       instruction: "Послушайте диалог и ответьте на вопрос (А, Б, В).",
       instructionEs: "Escucha el diálogo y responde la pregunta (А, Б, В).",
       instructionEn: "Listen to the dialogue and answer the question (А, Б, В).",
-      questions: A1_LISTENING_POOL.filter((q) => q.part === 1),
+      questions: A1_LISTENING_ALL_POOL.filter((q) => q.part === 1),
     },
     {
       instruction: "Послушайте объявление и выполните задание.",
       instructionEs: "Escucha el anuncio y realiza la tarea.",
       instructionEn: "Listen to the notice and do the task.",
-      questions: A1_LISTENING_POOL.filter((q) => q.part === 2),
+      questions: A1_LISTENING_ALL_POOL.filter((q) => q.part === 2),
     },
     {
       instruction: "Послушайте текст и выполните задания.",
       instructionEs: "Escucha el texto y realiza las tareas.",
       instructionEn: "Listen to the text and do the tasks.",
-      questions: A1_LISTENING_POOL.filter((q) => q.part === 3),
+      questions: A1_LISTENING_ALL_POOL.filter((q) => q.part === 3),
+    },
+    {
+      instruction: "Послушайте сообщение и выполните задания (Вариант 2).",
+      instructionEs: "Escucha el mensaje y realiza las tareas (Variante 2).",
+      instructionEn: "Listen to the message and do the tasks (Variant 2).",
+      questions: A1_LISTENING_ALL_POOL.filter((q) => q.part === 4),
     },
   ],
-  pool: A1_LISTENING_POOL,
-  simulacroCount: 30,
+  officialPool: A1_OFFICIAL_V2.listening,
+  pool: A1_LISTENING_ALL_POOL,
+  simulacroCount: 20,
 };
 
 // ============================================================
 //  СУБТЕСТ «ПИСЬМО» (Expresión escrita) — ТРКИ ТЭУ/А1
-//  2 части · 10 заданий · 30 минут · producción libre (no А/Б/В).
-//  Banco: trki-a1-writing-bank.ts (10 tareas originales A1).
-//  Часть 1: анкета (datos personales); Часть 2: текст corto.
+//  Variante oficial: 1 задание · 30 минут · producción libre (no А/Б/В).
+//  Banco de práctica: trki-a1-writing-bank.ts (10 tareas A1 en 2 partes)
+//  + 150 tareas extra inspiradas en los PDF (NO oficiales).
+//  Parte 1: анкета (datos personales); Parte 2: текст corto.
 //  Sin LLM de corrección: el usuario escribe, revela la respuesta
 //  modelo (образец) y se autoevalúa con el checklist.
 // ============================================================
@@ -1038,34 +1236,39 @@ const A1_WRITING_SUBTEST: TrkiSubtest = {
   titleEs: "Expresión escrita",
   titleEn: "Writing",
   descEs:
-    "Субтест oficial del ТРКИ ТЭУ/A1 (СПбГУ). 2 части, 30 минут. Producción libre (no А/Б/В). Часть 1: анкета (datos personales); Часть 2: текст corto (5–7 frases). El usuario escribe su respuesta, revela la respuesta modelo (образец) y se autoevalúa con el checklist de criterios. Симулакро: 6 tareas en 30 min; Тренировка recorre las 10.",
+    "Субтест del ТРКИ ТЭУ/А1 (СПбГУ): 1 задание, 30 минут, producción libre. El симулакро usa SOLO la carta oficial de la Variante 2 (>=12 frases) con modelo y checklist; es autoevaluación, no nota oficial. Entrenamiento: 161 tareas etiquetadas en 2 partes (1 oficial V2, 10 originales y 150 inspiradas en los PDF, NO oficiales); autoevaluación con modelo y checklist.",
   descEn:
-    "Official TRKI TEU/A1 subtest (SPbSU). 2 parts, 30 minutes. Free production (not А/Б/В). Part 1: form (personal data); Part 2: short text (5–7 sentences). The user writes their answer, reveals the model answer (образец) and self-assesses with the criteria checklist. Simulacro: 6 tasks in 30 min; Training runs all 10.",
+    "TRKI TEU/A1 subtest (SPbSU): 1 task, 30 minutes, free production. The simulacro uses ONLY the official Variant 2 letter (>=12 sentences) with model and checklist; it is self-assessment, not an official score. Training: 161 labelled tasks in 2 parts (1 official V2, 10 original and 150 PDF-inspired, not official); self-assessment with model and checklist.",
   timeLimitMin: 30,
   passingPct: 66,
+  officialParts: [
+    { part: 2, count: 1, preferredIds: ["a1-of-v2-w-001"] },
+  ],
   parts: [
     {
       instruction: "Заполните анкету. Напишите ответы на вопросы.",
       instructionEs: "Rellena el formulario. Escribe las respuestas.",
       instructionEn: "Fill in the form. Write your answers.",
-      questions: A1_WRITING_POOL.filter((q) => q.part === 1),
+      questions: A1_WRITING_ALL_POOL.filter((q) => q.part === 1),
     },
     {
       instruction: "Напишите небольшой текст (5–7 предложений) на заданную тему.",
       instructionEs: "Escribe un texto corto (5–7 frases) sobre el tema propuesto.",
       instructionEn: "Write a short text (5–7 sentences) on the given topic.",
-      questions: A1_WRITING_POOL.filter((q) => q.part === 2),
+      questions: A1_WRITING_ALL_POOL.filter((q) => q.part === 2),
     },
   ],
-  pool: A1_WRITING_POOL,
-  simulacroCount: 6,
+  officialPool: A1_OFFICIAL_V2.writing,
+  pool: A1_WRITING_ALL_POOL,
+  simulacroCount: 1,
 };
 
 // ============================================================
 //  СУБТЕСТ «ГОВОРЕНИЕ» (Expresión oral) — ТРКИ ТЭУ/А1
-//  2 части · 12 заданий · 15 минут · producción oral.
-//  Banco: trki-a1-speaking-bank.ts (12 tareas originales A1).
-//  Часть 1: чтение вслух; Часть 2: ответьте на вопрос.
+//  Variante oficial: 3 задания · 20 минут · producción oral.
+//  Banco de práctica: trki-a1-speaking-bank.ts (12 tareas A1 en 2 partes)
+//  + 150 tareas extra inspiradas en los PDF (NO oficiales).
+//  Parte 1: чтение вслух; Parte 2: ответьте на вопрос.
 //  `answer` = frase objetivo; la gradúa VoiceInput (Web Speech
 //  API, ru-RU) comparando la transcripción con la frase objetivo.
 // ============================================================
@@ -1075,29 +1278,705 @@ const A1_SPEAKING_SUBTEST: TrkiSubtest = {
   titleEs: "Expresión oral",
   titleEn: "Speaking",
   descEs:
-    "Субтест oficial del ТРКИ ТЭУ/A1 (СПбГУ). 2 части, 15 минут. Producción oral. Часть 1: чтение вслух (leer en voz alta); Часть 2: ответьте (responder). El usuario dice la frase objetivo en voz alta; VoiceInput (Web Speech API, ru-RU) transcribe y compara con el modelo → auto-evaluación. Симулакро: 8 tareas en 15 min; Тренировка recorre las 12.",
+    "Субтест del ТРКИ ТЭУ/А1 (СПбГУ): 3 задания, 20 минут, producción oral. El симулакро usa SOLO las 3 tareas oficiales de la Variante 2 (diálogo 1–5, situaciones 6–10 y монолог 10–12 frases); VoiceInput (ru-RU) da autoevaluación, no nota oficial. Entrenamiento: 165 tareas etiquetadas en 3 partes (3 oficiales V2, 12 originales y 150 inspiradas en los PDF, NO oficiales); autoevaluación con modelo y checklist.",
   descEn:
-    "Official TRKI TEU/A1 subtest (SPbSU). 2 parts, 15 minutes. Oral production. Part 1: read aloud; Part 2: answer. The user says the target phrase aloud; VoiceInput (Web Speech API, ru-RU) transcribes and compares with the model → auto-grading. Simulacro: 8 tasks in 15 min; Training runs all 12.",
-  timeLimitMin: 15,
+    "TRKI TEU/A1 subtest (SPbSU): 3 tasks, 20 minutes, oral production. The simulacro uses ONLY the 3 official Variant 2 tasks (dialogue 1–5, situations 6–10 and a 10–12 sentence monologue); VoiceInput (ru-RU) gives self-assessment, not an official score. Training: 165 labelled tasks in 3 parts (3 official V2, 12 original and 150 PDF-inspired, not official); self-assessment with model and checklist.",
+  timeLimitMin: 20,
   passingPct: 66,
+  officialParts: [
+    { part: 1, count: 1 },
+    { part: 2, count: 1 },
+    { part: 3, count: 1 },
+  ],
   parts: [
     {
       instruction: "Прочитайте вслух следующие фразы.",
       instructionEs: "Lee en voz alta las siguientes frases.",
       instructionEn: "Read the following phrases aloud.",
-      questions: A1_SPEAKING_POOL.filter((q) => q.part === 1),
+      questions: A1_SPEAKING_ALL_POOL.filter((q) => q.part === 1),
     },
     {
       instruction: "Ответьте на вопросы устно.",
       instructionEs: "Responde a las preguntas en voz alta.",
       instructionEn: "Answer the questions aloud.",
-      questions: A1_SPEAKING_POOL.filter((q) => q.part === 2),
+      questions: A1_SPEAKING_ALL_POOL.filter((q) => q.part === 2),
+    },
+    {
+      instruction: "Подготовьте сообщение и расскажите его устно (10–12 предложений).",
+      instructionEs: "Prepara un mensaje y expónlo en voz alta (10–12 frases).",
+      instructionEn: "Prepare a talk and say it aloud (10–12 sentences).",
+      questions: A1_SPEAKING_ALL_POOL.filter((q) => q.part === 3),
     },
   ],
-  pool: A1_SPEAKING_POOL,
-  simulacroCount: 8,
+  officialPool: A1_OFFICIAL_V2.speaking,
+  pool: A1_SPEAKING_ALL_POOL,
+  simulacroCount: 3,
 };
 
+// ============================================================
+//  A2 · ТБУ/А2 — субтесты del PDF СПбГУ/Златоуст, Вариант 2.
+//  Cuotas oficiales del PDF: Чтение 5+5+15+5=30 (50 min),
+//  Лексика.Грамматика 29+30+12+13+16=100 (50 min),
+//  Аудирование 5+4+4+6+6=25 (30 min), Письмо 2 (50 min),
+//  Говорение 3 (25 min). Total 160 заданий / 205 min.
+//  `officialPool` = SOLO Variante 2; la práctica inspirada en el
+//  PDF (150 ítems por subtest excepto gramática) queda en `pool`.
+// ============================================================
+
+const A2_GRAMMAR_SUBTEST: TrkiSubtest = {
+  id: "grammar",
+  title: "Лексика. Грамматика",
+  titleEs: "Léxico. Gramática",
+  titleEn: "Vocabulary. Grammar",
+  descEs:
+    "Субтест oficial del ТРКИ ТБУ/A2 (СПбГУ/Златоуст): 5 partes, 100 заданий, 50 minutos, formato А/Б/В/Г. El симулакро usa SOLO la Variante 2 y sus cuotas 29+30+12+13+16. Entrenamiento: 160 ítems etiquetados (100 oficiales V2 y 60 de práctica inspirada en el PDF, NO oficiales), ordenados por parte. Las claves son orientativas: las matrices del PDF están vacías.",
+  descEn:
+    "Official TRKI TBU/A2 subtest (SPbSU/Zlatoust): 5 parts, 100 tasks, 50 minutes, format А/Б/В/Г. The simulacro uses ONLY Variant 2 with quotas 29+30+12+13+16. Training: 160 labelled items (100 official V2 and 60 PDF-inspired practice, not official), ordered by part. Keys are orientative: the PDF matrices are empty.",
+  timeLimitMin: 50,
+  passingPct: 66,
+  officialParts: [
+    { part: 1, count: 29 }, { part: 2, count: 30 }, { part: 3, count: 12 },
+    { part: 4, count: 13 }, { part: 5, count: 16 },
+  ],
+  parts: [
+    {
+      instruction: "Прочитайте пары предложений. Выберите один вариант ответа. Задания 1–29.",
+      instructionEs: "Lee las parejas de frases. Elige una opción. Tareas 1–29.",
+      instructionEn: "Read the sentence pairs. Choose one option. Tasks 1–29.",
+      questions: A2_GRAMMAR_ALL_POOL.filter((q) => q.part === 1),
+    },
+    {
+      instruction: "Выберите один вариант ответа. Задания 30–59.",
+      instructionEs: "Elige una opción. Tareas 30–59.",
+      instructionEn: "Choose one option. Tasks 30–59.",
+      questions: A2_GRAMMAR_ALL_POOL.filter((q) => q.part === 2),
+    },
+    {
+      instruction: "Прочитайте текст. Выберите один вариант ответа. Задания 60–71.",
+      instructionEs: "Lee el texto. Elige una opción. Tareas 60–71.",
+      instructionEn: "Read the text. Choose one option. Tasks 60–71.",
+      questions: A2_GRAMMAR_ALL_POOL.filter((q) => q.part === 3),
+    },
+    {
+      instruction: "Прочитайте текст. Выберите один вариант ответа. Задания 72–84.",
+      instructionEs: "Lee el texto. Elige una opción. Tareas 72–84.",
+      instructionEn: "Read the text. Choose one option. Tasks 72–84.",
+      questions: A2_GRAMMAR_ALL_POOL.filter((q) => q.part === 4),
+    },
+    {
+      instruction: "Прочитайте диалоги. Выберите один вариант ответа. Задания 85–100.",
+      instructionEs: "Lee los diálogos. Elige una opción. Tareas 85–100.",
+      instructionEn: "Read the dialogues. Choose one option. Tasks 85–100.",
+      questions: A2_GRAMMAR_ALL_POOL.filter((q) => q.part === 5),
+    },
+  ],
+  officialPool: A2_OFFICIAL_V2_POOLS.grammar,
+  pool: A2_GRAMMAR_ALL_POOL,
+  simulacroCount: 100,
+};
+
+const A2_READING_SUBTEST: TrkiSubtest = {
+  id: "reading",
+  title: "Чтение",
+  titleEs: "Comprensión lectora",
+  titleEn: "Reading",
+  descEs:
+    "Субтест del ТРКИ ТБУ/A2 (СПбГУ/Златоуст): 4 partes, 30 заданий, 50 minutos. El симулакро usa SOLO la Variante 2 oficial y sus cuotas 5+5+15+5. Entrenamiento: 180 ítems etiquetados (30 oficiales V2 y 150 de práctica inspirada en los PDF, NO oficiales), ordenados por parte.",
+  descEn:
+    "TRKI TBU/A2 subtest (SPbSU/Zlatoust): 4 parts, 30 tasks, 50 minutes. The simulacro uses ONLY official Variant 2 with quotas 5+5+15+5. Training: 180 labelled items (30 official V2 and 150 PDF-inspired practice, not official), ordered by part.",
+  timeLimitMin: 50,
+  passingPct: 66,
+  officialParts: [
+    { part: 1, count: 5 }, { part: 2, count: 5 },
+    { part: 3, count: 15 }, { part: 4, count: 5 },
+  ],
+  parts: [
+    {
+      instruction: "Прочитайте фрагменты. Выберите логическое продолжение. Задания 1–5.",
+      instructionEs: "Lee los fragmentos. Elige la continuación lógica. Tareas 1–5.",
+      instructionEn: "Read the fragments. Choose the logical continuation. Tasks 1–5.",
+      questions: A2_READING_ALL_POOL.filter((q) => q.part === 1),
+    },
+    {
+      instruction: "Прочитайте тексты. Выберите соответствующий вариант. Задания 6–10.",
+      instructionEs: "Lee los textos. Elige la opción correspondiente. Tareas 6–10.",
+      instructionEn: "Read the texts. Choose the matching option. Tasks 6–10.",
+      questions: A2_READING_ALL_POOL.filter((q) => q.part === 2),
+    },
+    {
+      instruction: "Прочитайте текст и выполните задания. Задания 11–25.",
+      instructionEs: "Lee el texto y realiza las tareas. Tareas 11–25.",
+      instructionEn: "Read the text and do the tasks. Tasks 11–25.",
+      questions: A2_READING_ALL_POOL.filter((q) => q.part === 3),
+    },
+    {
+      instruction: "Прочитайте текст и выполните задания. Задания 26–30.",
+      instructionEs: "Lee el texto y realiza las tareas. Tareas 26–30.",
+      instructionEn: "Read the text and do the tasks. Tasks 26–30.",
+      questions: A2_READING_ALL_POOL.filter((q) => q.part === 4),
+    },
+  ],
+  officialPool: A2_OFFICIAL_V2_POOLS.reading,
+  pool: A2_READING_ALL_POOL,
+  simulacroCount: 30,
+};
+
+const A2_LISTENING_SUBTEST: TrkiSubtest = {
+  id: "listening",
+  title: "Аудирование",
+  titleEs: "Comprensión auditiva",
+  titleEn: "Listening",
+  descEs:
+    "Субтест del ТРКИ ТБУ/A2 (СПбГУ/Златоуст): 5 partes, 25 заданий, 30 минут. El симулакро usa SOLO la Variante 2 oficial (cuotas 5+4+4+6+6, guion del PDF por TTS, sin transcripción). Entrenamiento: 175 tareas etiquetadas (25 oficiales V2 y 150 inspiradas en los PDF, NO oficiales), ordenadas por parte.",
+  descEn:
+    "TRKI TBU/A2 subtest (SPbSU/Zlatoust): 5 parts, 25 tasks, 30 minutes. The simulacro uses ONLY official Variant 2 (quotas 5+4+4+6+6, PDF script via TTS, no transcript). Training: 175 labelled tasks (25 official V2 and 150 PDF-inspired, not official), ordered by part.",
+  timeLimitMin: 30,
+  passingPct: 66,
+  officialParts: [
+    { part: 1, count: 5 }, { part: 2, count: 4 }, { part: 3, count: 4 },
+    { part: 4, count: 6 }, { part: 5, count: 6 },
+  ],
+  parts: [
+    {
+      instruction: "Прослушайте сообщения. Выберите соответствующий вариант. Задания 1–5.",
+      instructionEs: "Escucha los mensajes. Elige la opción correspondiente. Tareas 1–5.",
+      instructionEn: "Listen to the messages. Choose the matching option. Tasks 1–5.",
+      questions: A2_LISTENING_ALL_POOL.filter((q) => q.part === 1),
+    },
+    {
+      instruction: "Прослушайте диалоги и выполните задания. Задания 6–9.",
+      instructionEs: "Escucha los diálogos y realiza las tareas. Tareas 6–9.",
+      instructionEn: "Listen to the dialogues and do the tasks. Tasks 6–9.",
+      questions: A2_LISTENING_ALL_POOL.filter((q) => q.part === 2),
+    },
+    {
+      instruction: "Прослушайте диалоги и выполните задания. Задания 10–13.",
+      instructionEs: "Escucha los diálogos y realiza las tareas. Tareas 10–13.",
+      instructionEn: "Listen to the dialogues and do the tasks. Tasks 10–13.",
+      questions: A2_LISTENING_ALL_POOL.filter((q) => q.part === 3),
+    },
+    {
+      instruction: "Прослушайте диалог и выполните задания. Задания 14–19.",
+      instructionEs: "Escucha el diálogo y realiza las tareas. Tareas 14–19.",
+      instructionEn: "Listen to the dialogue and do the tasks. Tasks 14–19.",
+      questions: A2_LISTENING_ALL_POOL.filter((q) => q.part === 4),
+    },
+    {
+      instruction: "Прослушайте сообщение и выполните задания. Задания 20–25.",
+      instructionEs: "Escucha el mensaje y realiza las tareas. Tareas 20–25.",
+      instructionEn: "Listen to the message and do the tasks. Tasks 20–25.",
+      questions: A2_LISTENING_ALL_POOL.filter((q) => q.part === 5),
+    },
+  ],
+  officialPool: A2_OFFICIAL_V2_POOLS.listening,
+  pool: A2_LISTENING_ALL_POOL,
+  simulacroCount: 25,
+};
+
+const A2_WRITING_SUBTEST: TrkiSubtest = {
+  id: "writing",
+  title: "Письмо",
+  titleEs: "Expresión escrita",
+  titleEn: "Writing",
+  descEs:
+    "Субтест del ТРКИ ТБУ/A2 (СПбГУ/Златоуст): 2 задания, 50 minutos, producción libre. El симулакро usa SOLO las 2 tareas oficiales de la Variante 2 (carta sobre deporte ≥12 frases y mensaje sobre entradas de concierto ≥5 frases), con modelo y checklist; es autoevaluación, no nota oficial. Entrenamiento: 152 tareas etiquetadas en 2 partes (2 oficiales V2 y 150 inspiradas en los PDF, NO oficiales).",
+  descEn:
+    "TRKI TBU/A2 subtest (SPbSU/Zlatoust): 2 tasks, 50 minutes, free production. The simulacro uses ONLY the 2 official Variant 2 tasks (letter about a sport ≥12 sentences and message about concert tickets ≥5 sentences), with model and checklist; it is self-assessment, not an official score. Training: 152 labelled tasks in 2 parts (2 official V2 and 150 PDF-inspired, not official).",
+  timeLimitMin: 50,
+  passingPct: 66,
+  officialParts: [
+    { part: 1, count: 1 }, { part: 2, count: 1 },
+  ],
+  parts: [
+    {
+      instruction: "Напишите письмо другу о любимом виде спорта (не менее 12 предложений).",
+      instructionEs: "Escribe una carta a un amigo sobre tu deporte favorito (mínimo 12 frases).",
+      instructionEn: "Write a letter to a friend about your favourite sport (at least 12 sentences).",
+      questions: A2_WRITING_ALL_POOL.filter((q) => q.part === 1),
+    },
+    {
+      instruction: "Напишите сообщение о концерте: дата, время и место (не менее 5 предложений).",
+      instructionEs: "Escribe un mensaje sobre un concierto: fecha, hora y lugar (mínimo 5 frases).",
+      instructionEn: "Write a message about a concert: date, time and place (at least 5 sentences).",
+      questions: A2_WRITING_ALL_POOL.filter((q) => q.part === 2),
+    },
+  ],
+  officialPool: A2_OFFICIAL_V2_POOLS.writing,
+  pool: A2_WRITING_ALL_POOL,
+  simulacroCount: 2,
+};
+
+const A2_SPEAKING_SUBTEST: TrkiSubtest = {
+  id: "speaking",
+  title: "Говорение",
+  titleEs: "Expresión oral",
+  titleEn: "Speaking",
+  descEs:
+    "Субтест del ТРКИ ТБУ/A2 (СПбГУ/Златоуст): 3 задания, 25 минут, producción oral. El симулакро usa SOLO las 3 tareas oficiales de la Variante 2 (диалог 1–5, ситуациях 6–10 y монолог «Изучение иностранных языков» 12–15 frases); VoiceInput (ru-RU) da autoevaluación, no nota oficial. Entrenamiento: 153 tareas etiquetadas en 3 partes (3 oficiales V2 y 150 inspiradas en los PDF, NO oficiales).",
+  descEn:
+    "TRKI TBU/A2 subtest (SPbSU/Zlatoust): 3 tasks, 25 minutes, oral production. The simulacro uses ONLY the 3 official Variant 2 tasks (dialogue 1–5, situations 6–10 and a 12–15 sentence monologue on «Studying foreign languages»); VoiceInput (ru-RU) gives self-assessment, not an official score. Training: 153 labelled tasks in 3 parts (3 official V2 and 150 PDF-inspired, not official).",
+  timeLimitMin: 25,
+  passingPct: 66,
+  officialParts: [
+    { part: 1, count: 1 }, { part: 2, count: 1 }, { part: 3, count: 1 },
+  ],
+  parts: [
+    {
+      instruction: "Примите участие в диалоге: страна, город, профессия, выходные, животное (задания 1–5).",
+      instructionEs: "Participa en el diálogo: país, ciudad, profesión, fin de semana, mascota (tareas 1–5).",
+      instructionEn: "Take part in the dialogue: country, city, profession, weekend, pet (tasks 1–5).",
+      questions: A2_SPEAKING_ALL_POOL.filter((q) => q.part === 1),
+    },
+    {
+      instruction: "Начните диалог в пяти ситуациях (задания 6–10).",
+      instructionEs: "Inicia el diálogo en cinco situaciones (tareas 6–10).",
+      instructionEn: "Start the dialogue in five situations (tasks 6–10).",
+      questions: A2_SPEAKING_ALL_POOL.filter((q) => q.part === 2),
+    },
+    {
+      instruction: "Подготовьте сообщение «Изучение иностранных языков» (12–15 предложений).",
+      instructionEs: "Prepara un mensaje sobre «El estudio de idiomas extranjeros» (12–15 frases).",
+      instructionEn: "Prepare a talk on «Studying foreign languages» (12–15 sentences).",
+      questions: A2_SPEAKING_ALL_POOL.filter((q) => q.part === 3),
+    },
+  ],
+  officialPool: A2_OFFICIAL_V2_POOLS.speaking,
+  pool: A2_SPEAKING_ALL_POOL,
+  simulacroCount: 3,
+};
+
+// ============================================================
+//  B1 / B2 · ТРКИ-I/II — Variante 2 de los PDF СПбГУ/Златоуст.
+//  Mismo contrato que A1/A2: `officialPool` es la ÚNICA fuente del
+//  симулакро; la práctica inspirada en el PDF queda marcada y nunca
+//  entra en el examen oficial. Las «КОНТРОЛЬНЫЕ МАТРИЦЫ» de estos
+//  PDF están vacías → `answerKeySource: "expert"`.
+// ============================================================
+interface BTagOpts {
+  prefix: string;
+  kind: "official" | "practice";
+  variant?: 1 | 2;
+  answerKeySource: "expert" | "pdf-matrix";
+  sourcePage?: number;
+}
+function tagB(level: "B1" | "B2", pool: TrkiQuestion[], opts: BTagOpts): TrkiQuestion[] {
+  const low = level.toLowerCase();
+  return pool.map((q, idx) => ({
+    ...q,
+    id: q.id.startsWith(`${low}-`) ? q.id : `${low}-${opts.prefix}-${String(idx + 1).padStart(3, "0")}`,
+    originalId: q.id,
+    sourceKind: opts.kind,
+    variant: opts.variant,
+    answerKeySource: opts.answerKeySource,
+    sourcePage: opts.sourcePage,
+  }));
+}
+
+const B1_OFFICIAL_V2_POOLS: Record<string, TrkiQuestion[]> = (() => {
+  const by = (prefix: string) => B1_OFFICIAL_V2.filter((q) => q.id.startsWith(`b1-of-v2-${prefix}-`));
+  const tag = (prefix: string, pool: TrkiQuestion[], sourcePage: number) =>
+    tagB("B1", pool, { prefix: `of-v2-${prefix}`, kind: "official", variant: 2, answerKeySource: "expert", sourcePage });
+  return {
+    grammar: tag("g", by("g"), 61),
+    reading: tag("rd", by("rd"), 54),
+    listening: tag("l", by("l"), 82),
+    writing: tag("w", by("w"), 87),
+    speaking: tag("s", by("s"), 87),
+  };
+})();
+
+const B2_OFFICIAL_V2_POOLS: Record<string, TrkiQuestion[]> = (() => {
+  const by = (prefix: string) => B2_OFFICIAL_V2.filter((q) => q.id.startsWith(`b2-of-v2-${prefix}-`));
+  const tag = (prefix: string, pool: TrkiQuestion[], sourcePage: number) =>
+    tagB("B2", pool, { prefix: `of-v2-${prefix}`, kind: "official", variant: 2, answerKeySource: "expert", sourcePage });
+  return {
+    grammar: tag("g", by("g"), 70),
+    reading: tag("rd", by("rd"), 61),
+    listening: tag("l", by("l"), 97),
+    writing: tag("w", by("w"), 108),
+    speaking: tag("s", by("s"), 111),
+  };
+})();
+
+const B1_PRACTICE: Record<string, TrkiQuestion[]> = {
+  grammar: tagB("B1", B1_GRAMMAR_PRACTICE_POOL, { prefix: "pr-g", kind: "practice", answerKeySource: "expert" }),
+  reading: tagB("B1", B1_READING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-rd", kind: "practice", answerKeySource: "expert" }),
+  listening: tagB("B1", B1_LISTENING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-l", kind: "practice", answerKeySource: "expert" }),
+  writing: tagB("B1", B1_WRITING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-w", kind: "practice", answerKeySource: "expert" }),
+  speaking: tagB("B1", B1_SPEAKING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-s", kind: "practice", answerKeySource: "expert" }),
+};
+
+const B2_PRACTICE: Record<string, TrkiQuestion[]> = {
+  grammar: tagB("B2", B2_GRAMMAR_PRACTICE_POOL, { prefix: "pr-g", kind: "practice", answerKeySource: "expert" }),
+  reading: tagB("B2", B2_READING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-rd", kind: "practice", answerKeySource: "expert" }),
+  listening: tagB("B2", B2_LISTENING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-l", kind: "practice", answerKeySource: "expert" }),
+  writing: tagB("B2", B2_WRITING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-w", kind: "practice", answerKeySource: "expert" }),
+  speaking: tagB("B2", B2_SPEAKING_PRACTICE_EXTRA_POOL, { prefix: "pr-x-s", kind: "practice", answerKeySource: "expert" }),
+};
+
+const B1_GRAMMAR_ALL_POOL = [...B1_OFFICIAL_V2_POOLS.grammar, ...B1_PRACTICE.grammar].sort(byPart);
+const B1_READING_ALL_POOL = [...B1_OFFICIAL_V2_POOLS.reading, ...B1_PRACTICE.reading].sort(byPart);
+const B1_LISTENING_ALL_POOL = [...B1_OFFICIAL_V2_POOLS.listening, ...B1_PRACTICE.listening].sort(byPart);
+const B1_WRITING_ALL_POOL = [...B1_OFFICIAL_V2_POOLS.writing, ...B1_PRACTICE.writing].sort(byPart);
+const B1_SPEAKING_ALL_POOL = [...B1_OFFICIAL_V2_POOLS.speaking, ...B1_PRACTICE.speaking].sort(byPart);
+const B2_GRAMMAR_ALL_POOL = [...B2_OFFICIAL_V2_POOLS.grammar, ...B2_PRACTICE.grammar].sort(byPart);
+const B2_READING_ALL_POOL = [...B2_OFFICIAL_V2_POOLS.reading, ...B2_PRACTICE.reading].sort(byPart);
+const B2_LISTENING_ALL_POOL = [...B2_OFFICIAL_V2_POOLS.listening, ...B2_PRACTICE.listening].sort(byPart);
+const B2_WRITING_ALL_POOL = [...B2_OFFICIAL_V2_POOLS.writing, ...B2_PRACTICE.writing].sort(byPart);
+const B2_SPEAKING_ALL_POOL = [...B2_OFFICIAL_V2_POOLS.speaking, ...B2_PRACTICE.speaking].sort(byPart);
+
+// ---------- B1 · ТРКИ-I (221 заданий / 265 мин) ----------
+const B1_GRAMMAR_SUBTEST: TrkiSubtest = {
+  id: "grammar",
+  title: "Лексика. Грамматика",
+  titleEs: "Léxico. Gramática",
+  titleEn: "Vocabulary. Grammar",
+  descEs: "Субтест oficial del ТРКИ-I/B1 (СПбГУ/Златоуст, Вариант 2): 4 partes, 165 заданий, 60 minutos. El симулакро usa SOLO la Variante 2 con cuotas 25+52+51+37. Entrenamiento: 225 ítems etiquetados (165 oficiales V2 y 60 de práctica inspirada en el PDF, NO oficiales).\n\nClaves orientativas: las matrices del PDF están vacías.",
+  descEn: "Official TRKI-I/B1 subtest (SPbSU/Zlatoust, Variant 2): 4 parts, 165 tasks, 60 minutes. The simulacro uses ONLY Variant 2 with quotas 25+52+51+37. Training: 225 labelled items (165 official V2 and 60 PDF-inspired practice, not official).\n\nKeys are orientative: the PDF matrices are empty.",
+  timeLimitMin: 60,
+  passingPct: 66,
+  officialParts: [
+    { part: 1, count: 25 }, { part: 2, count: 52 },
+    { part: 3, count: 51 }, { part: 4, count: 37 },
+  ],
+  parts: [1, 2, 3, 4].map((part) => ({
+    instruction: `Выберите один вариант ответа. Часть ${part}.`,
+    instructionEs: `Elige una opción. Parte ${part}.`,
+    instructionEn: `Choose one option. Part ${part}.`,
+    questions: B1_GRAMMAR_ALL_POOL.filter((q) => q.part === part),
+  })),
+  officialPool: B1_OFFICIAL_V2_POOLS.grammar,
+  pool: B1_GRAMMAR_ALL_POOL,
+  simulacroCount: 165,
+};
+
+const B1_READING_SUBTEST: TrkiSubtest = {
+  id: "reading",
+  title: "Чтение",
+  titleEs: "Comprensión lectora",
+  titleEn: "Reading",
+  descEs:
+    "Субтест del ТРКИ-I/B1 (СПбГУ/Златоуст, Вариант 2): 3 partes, 20 заданий, 50 minutos. El симулакро usa SOLO la Variante 2 oficial (cuotas 6+10+4). Entrenamiento: 170 ítems etiquetados (20 oficiales V2 y 150 inspirados en los PDF, NO oficiales), ordenados por parte.",
+  descEn:
+    "TRKI-I/B1 subtest (SPbSU/Zlatoust, Variant 2): 3 parts, 20 tasks, 50 minutes. The simulacro uses ONLY official Variant 2 (quotas 6+10+4). Training: 170 labelled items (20 official V2 and 150 PDF-inspired, not official), ordered by part.",
+  timeLimitMin: 50,
+  passingPct: 66,
+  officialParts: [
+    { part: 1, count: 6 }, { part: 2, count: 10 }, { part: 3, count: 4 },
+  ],
+  parts: [
+    {
+      instruction: "Прочитайте фрагменты. Выберите логическое продолжение. Задания 1–6.",
+      instructionEs: "Lee los fragmentos. Elige la continuación lógica. Tareas 1–6.",
+      instructionEn: "Read the fragments. Choose the logical continuation. Tasks 1–6.",
+      questions: B1_READING_ALL_POOL.filter((q) => q.part === 1),
+    },
+    {
+      instruction: "Прочитайте текст. Выберите соответствующий вариант. Задания 7–16.",
+      instructionEs: "Lee el texto. Elige la opción correspondiente. Tareas 7–16.",
+      instructionEn: "Read the text. Choose the matching option. Tasks 7–16.",
+      questions: B1_READING_ALL_POOL.filter((q) => q.part === 2),
+    },
+    {
+      instruction: "Прочитайте текст и выполните задания. Задания 17–20.",
+      instructionEs: "Lee el texto y realiza las tareas. Tareas 17–20.",
+      instructionEn: "Read the text and do the tasks. Tasks 17–20.",
+      questions: B1_READING_ALL_POOL.filter((q) => q.part === 3),
+    },
+  ],
+  officialPool: B1_OFFICIAL_V2_POOLS.reading,
+  pool: B1_READING_ALL_POOL,
+  simulacroCount: 20,
+};
+
+const B1_LISTENING_SUBTEST: TrkiSubtest = {
+  id: "listening",
+  title: "Аудирование",
+  titleEs: "Comprensión auditiva",
+  titleEn: "Listening",
+  descEs:
+    "Субтест del ТРКИ-I/B1 (СПбГУ/Златоуст, Вариант 2): 6 текстов, 30 заданий, 35 минут. El симулакро usa SOLO la Variante 2 oficial (5 preguntas por texto, guion del PDF por TTS, sin transcripción). Entrenamiento: 180 tareas etiquetadas (30 oficiales V2 y 150 inspiradas en los PDF, NO oficiales).",
+  descEn:
+    "TRKI-I/B1 subtest (SPbSU/Zlatoust, Variant 2): 6 texts, 30 tasks, 35 minutes. The simulacro uses ONLY official Variant 2 (5 questions per text, PDF script via TTS, no transcript). Training: 180 labelled tasks (30 official V2 and 150 PDF-inspired, not official).",
+  timeLimitMin: 35,
+  passingPct: 66,
+  officialParts: [1, 2, 3, 4, 5, 6].map((part) => ({ part, count: 5 })),
+  parts: [1, 2, 3, 4, 5, 6].map((part) => ({
+    instruction: `Прослушайте текст ${part} и выполните задания ${(part - 1) * 5 + 1}–${part * 5}.`,
+    instructionEs: `Escucha el texto ${part} y realiza las tareas ${(part - 1) * 5 + 1}–${part * 5}.`,
+    instructionEn: `Listen to text ${part} and do tasks ${(part - 1) * 5 + 1}–${part * 5}.`,
+    questions: B1_LISTENING_ALL_POOL.filter((q) => q.part === part),
+  })),
+  officialPool: B1_OFFICIAL_V2_POOLS.listening,
+  pool: B1_LISTENING_ALL_POOL,
+  simulacroCount: 30,
+};
+
+const B1_WRITING_SUBTEST: TrkiSubtest = {
+  id: "writing",
+  title: "Письмо",
+  titleEs: "Expresión escrita",
+  titleEn: "Writing",
+  descEs:
+    "Субтест del ТРКИ-I/B1 (СПбГУ/Златоуст, Вариант 2): 2 tareas, 60 minutos, producción libre con modelo y checklist. Es autoevaluación, no nota oficial. Entrenamiento: 152 tareas etiquetadas (2 oficiales V2 y 150 inspiradas en los PDF, NO oficiales).",
+  descEn:
+    "TRKI-I/B1 subtest (SPbSU/Zlatoust, Variant 2): 2 tasks, 60 minutes, free production with model and checklist. Self-assessment, not an official score. Training: 152 labelled tasks (2 official V2 and 150 PDF-inspired, not official).",
+  timeLimitMin: 60,
+  passingPct: 66,
+  officialParts: [{ part: 1, count: 1 }, { part: 2, count: 1 }],
+  parts: [
+    {
+      instruction: "Напишите комментарий в блог о взаимоотношениях людей в современном обществе.",
+      instructionEs: "Escribe un comentario en un blog sobre las relaciones humanas en la sociedad actual.",
+      instructionEn: "Write a blog comment about human relationships in modern society.",
+      questions: B1_WRITING_ALL_POOL.filter((q) => q.part === 1),
+    },
+    {
+      instruction: "Напишите письмо другу о климате вашей страны и о том, что взять с собой.",
+      instructionEs: "Escribe una carta a un amigo sobre el clima de tu país y qué llevar.",
+      instructionEn: "Write a letter to a friend about your country's climate and what to bring.",
+      questions: B1_WRITING_ALL_POOL.filter((q) => q.part === 2),
+    },
+  ],
+  officialPool: B1_OFFICIAL_V2_POOLS.writing,
+  pool: B1_WRITING_ALL_POOL,
+  simulacroCount: 2,
+};
+
+const B1_SPEAKING_SUBTEST: TrkiSubtest = {
+  id: "speaking",
+  title: "Говорение",
+  titleEs: "Expresión oral",
+  titleEn: "Speaking",
+  descEs:
+    "Субтест del ТРКИ-I/B1 (СПбГУ/Златоуст, Вариант 2): 4 задания, 60 минут. VoiceInput (ru-RU) ofrece autoevaluación, no nota oficial. Entrenamiento: 154 tareas etiquetadas (4 oficiales V2 y 150 inspiradas en los PDF, NO oficiales).",
+  descEn:
+    "TRKI-I/B1 subtest (SPbSU/Zlatoust, Variant 2): 4 tasks, 60 minutes. VoiceInput (ru-RU) gives self-assessment, not an official score. Training: 154 labelled tasks (4 official V2 and 150 PDF-inspired, not official).",
+  timeLimitMin: 60,
+  passingPct: 66,
+  officialParts: [1, 2, 3, 4].map((part) => ({ part, count: 1 })),
+  parts: [
+    {
+      instruction: "Примите участие в диалоге с тестером (задание 1).",
+      instructionEs: "Participa en un diálogo con el examinador (tarea 1).",
+      instructionEn: "Take part in a dialogue with the examiner (task 1).",
+      questions: B1_SPEAKING_ALL_POOL.filter((q) => q.part === 1),
+    },
+    {
+      instruction: "Примите участие в пяти диалогах (задание 2).",
+      instructionEs: "Participa en cinco diálogos (tarea 2).",
+      instructionEn: "Take part in five dialogues (task 2).",
+      questions: B1_SPEAKING_ALL_POOL.filter((q) => q.part === 2),
+    },
+    {
+      instruction: "Кратко передайте содержание прочитанного рассказа (задание 3).",
+      instructionEs: "Resume brevemente el relato leído (tarea 3).",
+      instructionEn: "Briefly retell the story you read (task 3).",
+      questions: B1_SPEAKING_ALL_POOL.filter((q) => q.part === 3),
+    },
+    {
+      instruction: "Подготовьте сообщение «Моя одежда» (задание 4).",
+      instructionEs: "Prepara una charla sobre «Mi ropa» (tarea 4).",
+      instructionEn: "Prepare a talk on «My clothes» (task 4).",
+      questions: B1_SPEAKING_ALL_POOL.filter((q) => q.part === 4),
+    },
+  ],
+  officialPool: B1_OFFICIAL_V2_POOLS.speaking,
+  pool: B1_SPEAKING_ALL_POOL,
+  simulacroCount: 4,
+};
+
+// ---------- B2 · ТРКИ-II (218 заданий / 285 мин) ----------
+const B2_GRAMMAR_SUBTEST: TrkiSubtest = {
+  id: "grammar",
+  title: "Лексика. Грамматика",
+  titleEs: "Léxico. Gramática",
+  titleEn: "Vocabulary. Grammar",
+  descEs: "Субтест oficial del ТРКИ-II/B2 (СПбГУ/Златоуст, Вариант 2): 6 частей, 150 заданий, 90 минут. El симулакро usa SOLO la Variante 2 con cuotas de 25 por parte. Entrenamiento: 210 ítems etiquetados (150 oficiales V2 y 60 de práctica inspirada en el PDF, NO oficiales).\n\nClaves orientativas: las matrices del PDF están vacías.",
+  descEn: "Official TRKI-II/B2 subtest (SPbSU/Zlatoust, Variant 2): 6 parts, 150 tasks, 90 minutes. The simulacro uses ONLY Variant 2 with 25 tasks per part. Training: 210 labelled items (150 official V2 and 60 PDF-inspired practice, not official).\n\nKeys are orientative: the PDF matrices are empty.",
+  timeLimitMin: 90,
+  passingPct: 66,
+  officialParts: [1, 2, 3, 4, 5, 6].map((part) => ({ part, count: 25 })),
+  parts: [1, 2, 3, 4, 5, 6].map((part) => ({
+    instruction: `Выберите один вариант ответа. Часть ${part}.`,
+    instructionEs: `Elige una opción. Parte ${part}.`,
+    instructionEn: `Choose one option. Part ${part}.`,
+    questions: B2_GRAMMAR_ALL_POOL.filter((q) => q.part === part),
+  })),
+  officialPool: B2_OFFICIAL_V2_POOLS.grammar,
+  pool: B2_GRAMMAR_ALL_POOL,
+  simulacroCount: 150,
+};
+
+const B2_READING_SUBTEST: TrkiSubtest = {
+  id: "reading",
+  title: "Чтение",
+  titleEs: "Comprensión lectora",
+  titleEn: "Reading",
+  descEs:
+    "Субтест del ТРКИ-II/B2 (СПбГУ/Златоуст, Вариант 2): 3 текста, 25 заданий, 60 minutos. El симулакро usa SOLO la Variante 2 oficial (cuotas 8+7+10). Entrenamiento: 175 ítems etiquetados (25 oficiales V2 y 150 inspirados en los PDF, NO oficiales), ordenados por parte.",
+  descEn:
+    "TRKI-II/B2 subtest (SPbSU/Zlatoust, Variant 2): 3 texts, 25 tasks, 60 minutes. The simulacro uses ONLY official Variant 2 (quotas 8+7+10). Training: 175 labelled items (25 official V2 and 150 PDF-inspired, not official), ordered by part.",
+  timeLimitMin: 60,
+  passingPct: 66,
+  officialParts: [
+    { part: 1, count: 8 }, { part: 2, count: 7 }, { part: 3, count: 10 },
+  ],
+  parts: [
+    {
+      instruction: "Прочитайте тексты 1–2 и выполните задания 1–8.",
+      instructionEs: "Lee los textos 1–2 y realiza las tareas 1–8.",
+      instructionEn: "Read texts 1–2 and do tasks 1–8.",
+      questions: B2_READING_ALL_POOL.filter((q) => q.part === 1),
+    },
+    {
+      instruction: "Прочитайте текст и выполните задания 9–15.",
+      instructionEs: "Lee el texto y realiza las tareas 9–15.",
+      instructionEn: "Read the text and do tasks 9–15.",
+      questions: B2_READING_ALL_POOL.filter((q) => q.part === 2),
+    },
+    {
+      instruction: "Прочитайте текст 3 и выполните задания 16–25.",
+      instructionEs: "Lee el texto 3 y realiza las tareas 16–25.",
+      instructionEn: "Read text 3 and do tasks 16–25.",
+      questions: B2_READING_ALL_POOL.filter((q) => q.part === 3),
+    },
+  ],
+  officialPool: B2_OFFICIAL_V2_POOLS.reading,
+  pool: B2_READING_ALL_POOL,
+  simulacroCount: 25,
+};
+
+const B2_LISTENING_SUBTEST: TrkiSubtest = {
+  id: "listening",
+  title: "Аудирование",
+  titleEs: "Comprensión auditiva",
+  titleEn: "Listening",
+  descEs:
+    "Субтест del ТРКИ-II/B2 (СПбГУ/Златоуст, Вариант 2): 5 текстов, 25 заданий, 35 минут. El симулакро usa SOLO la Variante 2 oficial (5 preguntas por texto, guion del PDF por TTS, sin transcripción). Entrenamiento: 175 tareas etiquetadas (25 oficiales V2 y 150 inspiradas en los PDF, NO oficiales).",
+  descEn:
+    "TRKI-II/B2 subtest (SPbSU/Zlatoust, Variant 2): 5 texts, 25 tasks, 35 minutes. The simulacro uses ONLY official Variant 2 (5 questions per text, PDF script via TTS, no transcript). Training: 175 labelled tasks (25 official V2 and 150 PDF-inspired, not official).",
+  timeLimitMin: 35,
+  passingPct: 66,
+  officialParts: [1, 2, 3, 4, 5].map((part) => ({ part, count: 5 })),
+  parts: [1, 2, 3, 4, 5].map((part) => ({
+    instruction: `Прослушайте текст ${part} и выполните задания ${(part - 1) * 5 + 1}–${part * 5}.`,
+    instructionEs: `Escucha el texto ${part} y realiza las tareas ${(part - 1) * 5 + 1}–${part * 5}.`,
+    instructionEn: `Listen to text ${part} and do tasks ${(part - 1) * 5 + 1}–${part * 5}.`,
+    questions: B2_LISTENING_ALL_POOL.filter((q) => q.part === part),
+  })),
+  officialPool: B2_OFFICIAL_V2_POOLS.listening,
+  pool: B2_LISTENING_ALL_POOL,
+  simulacroCount: 25,
+};
+
+const B2_WRITING_SUBTEST: TrkiSubtest = {
+  id: "writing",
+  title: "Письмо",
+  titleEs: "Expresión escrita",
+  titleEn: "Writing",
+  descEs:
+    "Субтест del ТРКИ-II/B2 (СПбГУ/Златоуст, Вариант 2): 3 tareas, 55 minutos, producción libre con modelo y checklist. Es autoevaluación, no nota oficial. Entrenamiento: 153 tareas etiquetadas (3 oficiales V2 y 150 inspiradas en los PDF, NO oficiales).",
+  descEn:
+    "TRKI-II/B2 subtest (SPbSU/Zlatoust, Variant 2): 3 tasks, 55 minutes, free production with model and checklist. Self-assessment, not an official score. Training: 153 labelled tasks (3 official V2 and 150 PDF-inspired, not official).",
+  timeLimitMin: 55,
+  passingPct: 66,
+  officialParts: [
+    { part: 1, count: 1 }, { part: 2, count: 1 }, { part: 3, count: 1 },
+  ],
+  parts: [
+    {
+      instruction: "Напишите личное письмо рекомендательного характера (50–70 слов).",
+      instructionEs: "Escribe una carta personal de recomendación (50–70 palabras).",
+      instructionEn: "Write a personal letter of recommendation (50–70 words).",
+      questions: B2_WRITING_ALL_POOL.filter((q) => q.part === 1),
+    },
+    {
+      instruction: "Напишите деловое письмо коллегам о командировке (30–50 слов).",
+      instructionEs: "Escribe una carta comercial a tus colegas sobre un viaje de trabajo (30–50 palabras).",
+      instructionEn: "Write a business letter to colleagues about a work trip (30–50 words).",
+      questions: B2_WRITING_ALL_POOL.filter((q) => q.part === 2),
+    },
+    {
+      instruction: "Напишите письмо другу с характеристикой знакомого (100–150 слов).",
+      instructionEs: "Escribe a un amigo describiendo a un conocido (100–150 palabras).",
+      instructionEn: "Write to a friend describing an acquaintance (100–150 words).",
+      questions: B2_WRITING_ALL_POOL.filter((q) => q.part === 3),
+    },
+  ],
+  officialPool: B2_OFFICIAL_V2_POOLS.writing,
+  pool: B2_WRITING_ALL_POOL,
+  simulacroCount: 3,
+};
+
+const B2_SPEAKING_SUBTEST: TrkiSubtest = {
+  id: "speaking",
+  title: "Говорение",
+  titleEs: "Expresión oral",
+  titleEn: "Speaking",
+  descEs:
+    "Субтест del ТРКИ-II/B2 (СПбГУ/Златоуст, Вариант 2): 15 заданий en 6 bloques (4+4+4+1+1+1), 45 минут. VoiceInput (ru-RU) ofrece autoevaluación, no nota oficial. Entrenamiento: 165 tareas etiquetadas (15 oficiales V2 y 150 inspiradas en los PDF, NO oficiales).",
+  descEn:
+    "TRKI-II/B2 subtest (SPbSU/Zlatoust, Variant 2): 15 tasks in 6 blocks (4+4+4+1+1+1), 45 minutes. VoiceInput (ru-RU) gives self-assessment, not an official score. Training: 165 labelled tasks (15 official V2 and 150 PDF-inspired, not official).",
+  timeLimitMin: 45,
+  passingPct: 66,
+  officialParts: [
+    { part: 1, count: 4 }, { part: 2, count: 4 }, { part: 3, count: 4 },
+    { part: 4, count: 1 }, { part: 5, count: 1 }, { part: 6, count: 1 },
+  ],
+  parts: [1, 2, 3, 4, 5, 6].map((part) => ({
+    instruction: `Выполните задания по ситуации. Блок ${part}.`,
+    instructionEs: `Realiza las tareas según la situación. Bloque ${part}.`,
+    instructionEn: `Do the tasks for the situation. Block ${part}.`,
+    questions: B2_SPEAKING_ALL_POOL.filter((q) => q.part === part),
+  })),
+  officialPool: B2_OFFICIAL_V2_POOLS.speaking,
+  pool: B2_SPEAKING_ALL_POOL,
+  simulacroCount: 15,
+};
+
+
+// ============================================================
+//  CONSTRUCTOR OFICIAL (Fase 1)
+//  Una sola variante, en el orden del PDF y con sus cuotas por parte.
+//  Nunca toma ítems del banco de entrenamiento: `officialPool` es la
+//  única fuente. Si una parte no tiene stock, se usa esa misma parte
+//  sin excluir el intento anterior antes que mezclar práctica.
+// ============================================================
+export function buildOfficialSession(
+  subtest: TrkiSubtest,
+  excludeIds: string[] = [],
+): TrkiQuestion[] {
+  const official = subtest.officialPool ?? [];
+  const quotas = subtest.officialParts ?? [];
+  if (official.length === 0 || quotas.length === 0) return [];
+  const ex = new Set(excludeIds);
+  const out: TrkiQuestion[] = [];
+  for (const quota of quotas) {
+    const inPart = official.filter((qq) => (qq.part ?? 0) === quota.part);
+    const preferred = (quota.preferredIds ?? [])
+      .map((id) => inPart.find((qq) => qq.id === id))
+      .filter((qq): qq is TrkiQuestion => Boolean(qq));
+    const preferredIds = new Set(preferred.map((qq) => qq.id));
+    const ordered = [...preferred, ...inPart.filter((qq) => !preferredIds.has(qq.id))];
+    const fresh = ordered.filter((qq) => !ex.has(qq.id));
+    out.push(...(fresh.length >= quota.count ? fresh : ordered).slice(0, quota.count));
+  }
+  return out;
+}
+
+// Punto de entrada único del motor para el modo «Симулакро».
+// Los niveles sin `officialPool` conservan el muestreo anterior.
+export function buildSimulacroSession(
+  subtest: TrkiSubtest,
+  excludeIds: string[] = [],
+): TrkiQuestion[] {
+  if (subtest.officialPool && subtest.officialPool.length > 0) {
+    return buildOfficialSession(subtest, excludeIds);
+  }
+  const pool = subtest.pool ?? flattenSubtest(subtest).map((f) => ({ ...f }));
+  return samplePoolAvoiding(pool, subtest.simulacroCount ?? Math.min(70, pool.length), excludeIds);
+}
 
 // Случайная выборка n вопросов из пула (без повторов), порядок перемешан.
 export function samplePool(pool: TrkiQuestion[], n: number): TrkiQuestion[] {
@@ -1111,7 +1990,7 @@ export function samplePool(pool: TrkiQuestion[], n: number): TrkiQuestion[] {
 
 // Выборка n вопросов, избегая id из excludeIds — чтобы «Повторить» не давал
 // те же вопросы, что в предыдущей попытке. Si quedan menos disponibles que n,
-// se completa con el resto (caso muy raro con 211 preguntas).
+// se completa con el resto (caso raro con el banco de práctica ampliado).
 export function samplePoolAvoiding(
   pool: TrkiQuestion[],
   n: number,
@@ -1172,8 +2051,7 @@ export function blockRangeLabel(pool: TrkiQuestion[], blockIdx: number): { from:
 
 // ============================================================
 //  РЕЕСТР УРОВНЕЙ ТРКИ
-//  Сейчас доступен только A1 (Вариант 1, субтест «Лексика. Грамматика»).
-//  A2 / B1 / B2 — «скоро»: добавляются аналогично.
+//  Disponibles los cuatro niveles (A1, A2, B1, B2), todos con la Variante 2 oficial.
 // ============================================================
 
 export const TRKI_LEVELS: TrkiLevelInfo[] = [
@@ -1182,17 +2060,15 @@ export const TRKI_LEVELS: TrkiLevelInfo[] = [
     cefrCode: "ТЭУ/А1",
     titleEs: "A1 · ТЭУ — Elemental",
     titleEn: "A1 · TEU — Elementary",
-    descEs:
-      "Nivel elemental del ТРКИ. Certificado ТЭУ/А1 (válido 5 años). 5 субтестов: Лексика.Грамматика, Чтение, Аудирование, Письмо, Говорение. Disponibles: los 5 субтестов (Вариант 1). Письмо se autoevalúa contra el modelo; Говорение se auto-gradúa con Web Speech API.",
-    descEn:
-      "Elementary TRKI level. TEU/A1 certificate (valid 5 years). 5 subtests: Vocabulary.Grammar, Reading, Listening, Writing, Speaking. Available: all 5 subtests (Variant 1). Writing is self-assessed against the model; Speaking is auto-graded with the Web Speech API.",
+    descEs: "Nivel elemental del ТРКИ. Certificado ТЭУ/А1 (válido 5 años). Симулакро oficial: Variante 2 del PDF СПбГУ/Златоуст, 124 заданий y 160 min en el orden Чтение (30/40), Лексика.Грамматика (70/40), Аудирование (20/30), Письмо (1/30), Говорение (3/20), con las cuotas de cada parte.\n\nLa práctica por categoría usa 947 ítems etiquetados (211 Лексика.Грамматика, 210 Чтение, 200 Аудирование, 161 Письмо, 165 Говорение; 150 ejercicios inspirados en los PDF por cada uno de los cuatro últimos, NO oficiales) y nunca entra en el симулакро. Las claves son orientativas: las matrices del PDF están vacías. Umbral 66% (60% en uno si los otros cuatro llegan a 66%).\n\nПисьмо/Говорение se autoevalúan.",
+    descEn: "Elementary TRKI level. TEU/A1 certificate (valid 5 years). Official simulacro: SPbSU/Zlatoust PDF Variant 2, 124 tasks and 160 min in the order Reading (30/40), Vocabulary.Grammar (70/40), Listening (20/30), Writing (1/30), Speaking (3/20), with each part's quota.\n\nCategory practice uses 947 labelled items (211 Vocabulary.Grammar, 210 Reading, 200 Listening, 161 Writing, 165 Speaking; 150 PDF-inspired exercises for each of the last four, not official) and never enters the simulacro. Keys are orientative: the PDF answer matrices are empty. Threshold 66% per subtest (60% tolerated in one if the other four reach 66%).\n\nWriting/Speaking are self-assessed.",
     available: true,
     variants: [
       {
-        variant: 1,
-        labelEs: "Вариант 1",
-        labelEn: "Variant 1",
-        subtests: [A1_GRAMMAR_SUBTEST, A1_READING_SUBTEST, A1_LISTENING_SUBTEST, A1_WRITING_SUBTEST, A1_SPEAKING_SUBTEST],
+        variant: 2,
+        labelEs: "Вариант 2 · oficial",
+        labelEn: "Variant 2 · official",
+        subtests: [A1_READING_SUBTEST, A1_GRAMMAR_SUBTEST, A1_LISTENING_SUBTEST, A1_WRITING_SUBTEST, A1_SPEAKING_SUBTEST],
       },
     ],
   },
@@ -1201,30 +2077,51 @@ export const TRKI_LEVELS: TrkiLevelInfo[] = [
     cefrCode: "ТБУ/А2",
     titleEs: "A2 · ТБУ — Básico",
     titleEn: "A2 · TBU — Basic",
-    descEs: "Nivel básico del ТРКИ. Próximamente.",
-    descEn: "Basic TRKI level. Coming soon.",
-    available: false,
-    variants: [],
+    descEs: "Nivel básico del ТРКИ (ТБУ/А2). Симулакро oficial: Variante 2 del PDF СПбГУ/Златоуст, 160 заданий y 205 min en el orden Чтение (30/50), Лексика.Грамматика (100/50), Аудирование (25/30), Письмо (2/50), Говорение (3/25), con las cuotas de cada parte. La práctica por categoría usa 820 ítems etiquetados (160 Лексика.Грамматика, 180 Чтение, 175 Аудирование, 152 Письмо, 153 Говорение; 150 ejercicios inspirados en los PDF por cada uno de los cuatro últimos, NO oficiales) y nunca entra en el симулакро.\n\nLas claves son orientativas: las matrices del PDF están vacías. Umbral 66% (60% en uno si los otros cuatro llegan a 66%). Certificado sin caducidad.\n\nПисьмо/Говорение se autoevalúan.",
+    descEn: "Basic TRKI level (TBU/A2). Official simulacro: SPbSU/Zlatoust PDF Variant 2, 160 tasks and 205 min in the order Reading (30/50), Vocabulary.Grammar (100/50), Listening (25/30), Writing (2/50), Speaking (3/25), with each part's quota. Category practice uses 820 labelled items (160 Vocabulary.Grammar, 180 Reading, 175 Listening, 152 Writing, 153 Speaking; 150 PDF-inspired exercises for each of the last four, not official) and never enters the simulacro.\n\nKeys are orientative: the PDF answer matrices are empty. Threshold 66% per subtest (60% tolerated in one if the other four reach 66%). Certificate valid indefinitely.\n\nWriting/Speaking are self-assessed.",
+    available: true,
+    variants: [
+      {
+        variant: 2,
+        labelEs: "Вариант 2 · oficial",
+        labelEn: "Variant 2 · official",
+        subtests: [A2_READING_SUBTEST, A2_GRAMMAR_SUBTEST, A2_LISTENING_SUBTEST, A2_WRITING_SUBTEST, A2_SPEAKING_SUBTEST],
+      },
+    ],
   },
   {
     level: "B1",
     cefrCode: "ТРКИ-I/B1",
     titleEs: "B1 · ТРКИ-I — Certificación I",
     titleEn: "B1 · TRKI-I — Certification I",
-    descEs: "Primer nivel de certificación ТРКИ. Próximamente.",
-    descEn: "First TRKI certification level. Coming soon.",
-    available: false,
-    variants: [],
+    descEs: "Primer nivel de certificación (ТРКИ-I/B1). Симулакро oficial: Variante 2 del PDF СПбГУ/Златоуст, 221 заданий y 265 min en el orden Чтение (20/50), Лексика.Грамматика (165/60), Аудирование (30/35), Письмо (2/60), Говорение (4/60), con las cuotas de cada parte. La práctica por categoría usa 881 ítems etiquetados (225 Лексика.Грамматика, 170 Чтение, 180 Аудирование, 152 Письмо, 154 Говорение; 150 ejercicios inspirados en los PDF por cada uno de los cuatro últimos, NO oficiales) y nunca entra en el симулакро.\n\nLas claves son orientativas: las matrices del PDF están vacías. Umbral 66% (60% en uno si los otros cuatro llegan a 66%). Certificado sin caducidad.\n\nПисьмо/Говорение se autoevalúan.",
+    descEn: "First TRKI certification level (TRKI-I/B1). Official simulacro: SPbSU/Zlatoust PDF Variant 2, 221 tasks and 265 min in the order Reading (20/50), Vocabulary.Grammar (165/60), Listening (30/35), Writing (2/60), Speaking (4/60), with each part's quota. Category practice uses 881 labelled items (225 Vocabulary.Grammar, 170 Reading, 180 Listening, 152 Writing, 154 Speaking; 150 PDF-inspired exercises for each of the last four, not official) and never enters the simulacro.\n\nKeys are orientative: the PDF answer matrices are empty. Threshold 66% per subtest (60% tolerated in one if the other four reach 66%). Certificate valid indefinitely.\n\nWriting/Speaking are self-assessed.",
+    available: true,
+    variants: [
+      {
+        variant: 2,
+        labelEs: "Вариант 2 · oficial",
+        labelEn: "Variant 2 · official",
+        subtests: [B1_READING_SUBTEST, B1_GRAMMAR_SUBTEST, B1_LISTENING_SUBTEST, B1_WRITING_SUBTEST, B1_SPEAKING_SUBTEST],
+      },
+    ],
   },
   {
     level: "B2",
     cefrCode: "ТРКИ-II/B2",
     titleEs: "B2 · ТРКИ-II — Certificación II",
     titleEn: "B2 · TRKI-II — Certification II",
-    descEs: "Segundo nivel de certificación ТРКИ. Próximamente.",
-    descEn: "Second TRKI certification level. Coming soon.",
-    available: false,
-    variants: [],
+    descEs: "Segundo nivel de certificación (ТРКИ-II/B2). Симулакро oficial: Variante 2 del PDF СПбГУ/Златоуст, 218 заданий y 285 min en el orden Чтение (25/60), Лексика.Грамматика (150/90), Аудирование (25/35), Письмо (3/55), Говорение (15/45), con las cuotas de cada parte. La práctica por categoría usa 878 ítems etiquetados (210 Лексика.Грамматика, 175 Чтение, 175 Аудирование, 153 Письмо, 165 Говорение; 150 ejercicios inspirados en los PDF por cada uno de los cuatro últimos, NO oficiales) y nunca entra en el симулакро.\n\nLas claves son orientativas: las matrices del PDF están vacías. Umbral 66% (60% en uno si los otros cuatro llegan a 66%). Certificado sin caducidad.\n\nПисьмо/Говорение se autoevalúan.",
+    descEn: "Second TRKI certification level (TRKI-II/B2). Official simulacro: SPbSU/Zlatoust PDF Variant 2, 218 tasks and 285 min in the order Reading (25/60), Vocabulary.Grammar (150/90), Listening (25/35), Writing (3/55), Speaking (15/45), with each part's quota. Category practice uses 878 labelled items (210 Vocabulary.Grammar, 175 Reading, 175 Listening, 153 Writing, 165 Speaking; 150 PDF-inspired exercises for each of the last four, not official) and never enters the simulacro.\n\nKeys are orientative: the PDF answer matrices are empty. Threshold 66% per subtest (60% tolerated in one if the other four reach 66%). Certificate valid indefinitely.\n\nWriting/Speaking are self-assessed.",
+    available: true,
+    variants: [
+      {
+        variant: 2,
+        labelEs: "Вариант 2 · oficial",
+        labelEn: "Variant 2 · official",
+        subtests: [B2_READING_SUBTEST, B2_GRAMMAR_SUBTEST, B2_LISTENING_SUBTEST, B2_WRITING_SUBTEST, B2_SPEAKING_SUBTEST],
+      },
+    ],
   },
 ];
 

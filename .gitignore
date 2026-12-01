@@ -63,6 +63,7 @@ __pycache__/
 scripts/tmp/
 scripts/trki-pdf/
 scripts/extracted/
+.escucha-cache/
 
 # Entregas / capturas del agente (outputs, no código fuente)
 /download/

@@ -1221,7 +1221,7 @@ export const L7_MODULE: DorogaModule = {
       },
       {
         es: "Con objetos ya descritos, el VERBO entra con dos construcciones: gustar (Мне нравится/нравятся, donde el dativo «мне» es quien siente y el verbo mira al objeto) y precio (Сколько стоит/стоят). Ambas comparten una regla mental: el verbo concuerda con la COSA, no con «мне». Por eso «мне нравятся эти цветы» aunque «мне» sea singular.",
-        en: "With objects now described, the VERB enters with two constructions: liking (Мне нравится/нравятся, where the dative 'мне' is the experiencer and the verb looks at the object) and price (Сколько стоит/стоят). Both share one mental rule: the verb agrees with the THING, not with 'мне'. Hence 'mне нравятся эти цветы' even though 'мне' is singular.",
+        en: "With objects now described, the VERB enters with two constructions: liking (Мне нравится/нравятся, where the dative 'мне' is the experiencer and the verb looks at the object) and price (Сколько стоит/стоят). Both share one mental rule: the verb agrees with the THING, not with 'мне'. Hence 'мне нравятся эти цветы' even though 'мне' is singular.",
       },
       {
         es: "Por último, dos CONECTORES pegan subordinadas debajo de lo que ya construiste: «что» añade información (qué pienso/sé) y «потому что» añade causa (por qué me gusta). El orden ruso es rígido: principal + conector + subordinada. Así llegás a la frase del libro: «Мне нравится este старый парк, потому что это мой родной город» — gustos (dativo) + demostrativo+adjetivo (concordancia) + causa (потому что), todo encadenado.",
@@ -1307,7 +1307,7 @@ export const L7_MODULE: DorogaModule = {
             en: "The noun fixes gender and number; the adjective and demonstrative copy them. Hard endings: -ый/-ая/-ое/-ые (m/f/n/pl). Spelling rule: after к, г, х, ш, щ, ж, ч → -ий/-ая/-ое/-ие (spelling), though it sounds the same.",
           },
           validation: {
-            es: "✓ Сomprueba: этот (m) / эта (f) / это (n) / эти (pl) replica exactamente las terminaciones del adjetivo. Señalar = describir.",
+            es: "✓ Comprueba: этот (m) / эта (f) / это (n) / эти (pl) replica exactamente las terminaciones del adjetivo. Señalar = describir.",
             en: "✓ Check: этот (m) / эта (f) / это (n) / эти (pl) copies exactly the adjective endings. Pointing = describing.",
           },
         },
@@ -1647,7 +1647,7 @@ export const L7_MODULE: DorogaModule = {
             es: "Me gusta este parque viejo.",
             answer: "Мне нравится этот старый парк.",
             accept: ["Мне нравится этот старый парк"],
-            hint: { es: "гusto (sg) + demostrativo (m) + adjetivo (m)", en: "like (sg) + demonstrative (m) + adjective (m)" },
+            hint: { es: "gusto (sg) + demostrativo (m) + adjetivo (m)", en: "like (sg) + demonstrative (m) + adjective (m)" },
           },
           {
             kind: "qa",

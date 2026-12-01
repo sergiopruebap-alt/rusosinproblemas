@@ -5,6 +5,9 @@ import { persist } from "zustand/middleware";
 import type { Flashcard } from "@/lib/russian-data";
 import type { TrkiLevel } from "@/lib/trki-exams";
 
+// Voz rusa elegida por defecto para TTS (Amazon Polly servida sin clave).
+const DEFAULT_TTS_VOICE = "tatyana";
+
 // ============================================================
 //  ALGORITMO SRS (Spaced Repetition System) simplificado
 //  similar a Anki: intervalo + factor de facilidad + repeticiones
@@ -57,7 +60,7 @@ interface SrsState {
   inputMode: "options" | "typing" | "voice";
   // errores registrados
   mistakes: Mistake[];
-  // voz TTS seleccionada por el usuario (default "google" — Google Translate TTS, free)
+  // voz TTS seleccionada por el usuario (default "tatyana" — Amazon Polly, free)
   ttsVoice: string;
   // velocidad TTS seleccionada por el usuario (default 0.9 — lento para aprendizaje)
   ttsSpeed: number;
@@ -96,13 +99,15 @@ interface SrsState {
     answers: Record<string, string>; // questionId → opción seleccionada
     timeLeftSec: number | null;    // tiempo restante (simulacro); null = sin timer
     phase: "running" | "results";
+    configVersion?: number;        // Fase 1 = 1; descarta sesiones del banco anterior
+    itemIdsBySubtest?: string[][]; // IDs exactos de cada sesión, en orden
   } | null;
 
   // ====== TRKI TRAINING BLOCKS — progreso por bloques de 20 ======
-  // Тренировка se entrega en bloques de 20 preguntas (no las 211 de golpe).
+  // Тренировка se entrega en bloques de 20 preguntas (no todo el banco de golpe).
   // Cada bloque es corto y se completa en una sentada → no necesita
   // autoguardado de posición. Aquí solo registramos qué bloques terminó
-  // el usuario y su mejor %, para mostrar progreso hacia las 211.
+  // el usuario y su mejor %, para mostrar el progreso por bloques.
   // Key = `${level}:${variant}:${subtestId}` → { completed: number[], bestPct: Record<blockIdx, pct> }
   trkiTrainingBlocks: Record<string, {
     completed: number[];            // índices de bloques completados (0-based)
@@ -170,6 +175,8 @@ interface SrsState {
     answers: Record<string, string>;
     timeLeftSec: number | null;
     phase: "running" | "results";
+    configVersion?: number;
+    itemIdsBySubtest?: string[][];
   }) => void;
   clearTrkiExamSession: () => void;
   // TRKI training blocks — registrar bloque completado con su mejor %
@@ -238,7 +245,7 @@ export const useSrs = create<SrsState>()(
       inputMode: "options",
       mistakes: [],
       lessonProgress: {},
-      ttsVoice: "google",
+      ttsVoice: DEFAULT_TTS_VOICE,
       ttsSpeed: 0.9,
       memoryGameProgress: {},
       grammarGameProgress: null,
@@ -607,7 +614,7 @@ export const useSrs = create<SrsState>()(
             lessonProgress: data.lessonProgress ?? {},
             showTranslations: data.showTranslations ?? false,
             inputMode: data.inputMode ?? "options",
-            ttsVoice: data.ttsVoice ?? "google",
+            ttsVoice: data.ttsVoice ?? DEFAULT_TTS_VOICE,
             ttsSpeed: data.ttsSpeed ?? 0.9,
             memoryGameProgress: data.memoryGameProgress ?? {},
             grammarGameProgress: data.grammarGameProgress ?? null,
@@ -639,7 +646,7 @@ export const useSrs = create<SrsState>()(
           gameRecords: {},
           mistakes: [],
           lessonProgress: {},
-          ttsVoice: "google",
+          ttsVoice: DEFAULT_TTS_VOICE,
           ttsSpeed: 0.9,
           memoryGameProgress: {},
           grammarGameProgress: null,
@@ -656,7 +663,19 @@ export const useSrs = create<SrsState>()(
     }),
     {
       name: "ruso-srs-store",
+      version: 1,
       skipHydration: true,
+      // La versión anterior guardaba Google como valor por defecto. Al
+      // rehidratar, migramos ese valor heredado (y los antiguos browser:)
+      // a Tatyana; cualquier otra voz elegida explícitamente se conserva.
+      migrate: (persistedState) => {
+        const state = (persistedState ?? {}) as Partial<SrsState>;
+        const voice = state.ttsVoice;
+        if (!voice || voice === "google" || voice.startsWith("browser:")) {
+          return { ...state, ttsVoice: DEFAULT_TTS_VOICE };
+        }
+        return state;
+      },
     }
   )
 );

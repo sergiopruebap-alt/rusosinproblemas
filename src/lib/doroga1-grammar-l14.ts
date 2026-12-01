@@ -266,7 +266,7 @@ export const L14_MODULE: DorogaModule = {
     {
       id: "l14-routine-time",
       ruleStructured: {
-        lead: { es: "Dos construcciones marcan la recurrencia: «каждый + nominativo» (каждый день, каждое утро, каждая недella) = cada día/mañana/semana; «по + dativo plural» (по утрам, по вечерам, по средам) = las mañanas / por la tarde / los miércoles (habitual).", en: "Two constructions mark recurrence: 'каждый + nominative' (каждый день, каждое утро, каждая неделя) = every day/morning/week; 'по + dative plural' (по утрам, по вечерам, по средам) = mornings / in the evening / Wednesdays (habitual)." },
+        lead: { es: "Dos construcciones marcan la recurrencia: «каждый + nominativo» (каждый день, каждое утро, каждая неделя) = cada día/mañana/semana; «по + dativo plural» (по утрам, по вечерам, по средам) = las mañanas / por la tarde / los miércoles (habitual).", en: "Two constructions mark recurrence: 'каждый + nominative' (каждый день, каждое утро, каждая неделя) = every day/morning/week; 'по + dative plural' (по утрам, по вечерам, по средам) = mornings / in the evening / Wednesdays (habitual)." },
         points: [
           { tag: { es: "каждый + nom.", en: "каждый + nom." }, text: { es: "Concuerda en género: каждый день (m), каждое утро (n), каждый вечер (m), каждая неделя (f), каждый год (m)", en: "Agrees in gender: каждый день (m), каждое утро (n), каждый вечер (m), каждая неделя (f), каждый год (m)" } },
           { tag: { es: "по + dat.pl", en: "по + dat.pl" }, text: { es: "Distributivo: по утрам (las mañanas), по вечерам (las tardes), по ночам (las noches), по средам (los miércoles), по понедельникам", en: "Distributive: по утрам (mornings), по вечерам (evenings), по ночам (nights), по средам (Wednesdays), по понедельникам" } },

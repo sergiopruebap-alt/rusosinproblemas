@@ -544,6 +544,7 @@ export function SpellingGame() {
                   target={target}
                   onResult={submitVoice}
                   resetKey={`${q.word.id}-${idx}`}
+                  allowSelfAssessment
                 />
               </div>
             )}

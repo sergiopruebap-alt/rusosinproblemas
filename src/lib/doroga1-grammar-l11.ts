@@ -245,7 +245,7 @@ export const L11_MODULE: DorogaModule = {
           options: ["сделал", "делал", "наделал", "выделал"],
           answer: "сделал",
           explanation: { es: "делать + с- → сделать.", en: "делать + с- → сделать." },
-          trap: { es: "Trampa: с- es un prefijo consonante solo (no «сде-» cortado). Se pronuncia «с-дé-лал».", en: "Trap: с- is a single-consonant prefix (not a mis-split 'сде-'). Pronounced 'с-дé-лал'." },
+          trap: { es: "Trampa: с- es un prefijo consonante solo (no «сде-» cortado). Se pronuncia «с-де-лал».", en: "Trap: с- is a single-consonant prefix (not a mis-split 'сде-'). Pronounced 'с-де-лал'." },
         },
         {
           prompt: { es: "Forma el СВ de «решать» (sufijo -и-).", en: "Form the СВ of 'решать' (suffix -и-)." },
@@ -573,7 +573,7 @@ export const L11_MODULE: DorogaModule = {
           ru: "Сейчас ___.",
           options: ["без четверти три", "четверть три", "без три четверти", "три без четверти"],
           answer: "без четверти три",
-          explanation: { es: "без + gen. (четверти) + hora siguiente (три): «менos cuarto para las tres».", en: "без + gen. (четверти) + next hour (три): 'a quarter to three'." },
+          explanation: { es: "без + gen. (четверти) + hora siguiente (три): «menos cuarto para las tres».", en: "без + gen. (четверти) + next hour (три): 'a quarter to three'." },
           trap: { es: "Trampa: el orden es без + minutos en gen. + hora en nom. «четверть три» no tiene sentido; «без три четверти» invierte el orden.", en: "Trap: the order is без + minutes in gen. + hour in nom. 'четверть три' makes no sense; 'без три четверти' reverses the order." },
         },
         {
@@ -1236,7 +1236,7 @@ export const L11_MODULE: DorogaModule = {
             es: "¿Qué hora es? — Menos cinco para las tres.",
             answer: "Который час? — Без пяти три.",
             accept: ["Который час? — Без пяти три", "Который час? Без пяти три", "Сколько сейчас времени? — Без пяти три"],
-            hint: { es: "без + gen. (пяти) + hora (три): «менos cinco para las tres» (2:55).", en: "без + gen. (пяти) + hour (три): 'five to three' (2:55)." },
+            hint: { es: "без + gen. (пяти) + hora (три): «menos cinco para las tres» (2:55).", en: "без + gen. (пяти) + hour (три): 'five to three' (2:55)." },
           },
           {
             kind: "qa",

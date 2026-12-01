@@ -1,6 +1,7 @@
 // ============================================================
 //  ТРКИ ТЭУ/А1 · СУБТЕСТ «АУДИРОВАНИЕ» (Comprensión auditiva)
-//  3 части · 30 заданий · 30 минут · formato А/Б/В (3 opciones).
+//  Banco de práctica: 3 части · 30 заданий · formato А/Б/В (3 opciones).
+//  Variante oficial А1: 4 части · 20 заданий · 30 минут.
 //  Banco original de autor — nivel A1 (vocabulario elemental,
 //  presente/pasado, temas cotidianos: familia, universidad,
 //  transporte, compras, tiempo, comida).
@@ -315,7 +316,7 @@ export const A1_LISTENING_POOL: TrkiQuestion[] = [
     options: ["В субботу", "В воскресенье", "В пятницу"],
     answer: "В субботу",
     explanation:
-      "El anuncio dice «В субботу в парке концерт» (el sábado hay concierto en el parque). Субботa = sábado. Domingo y viernes son distractores.",
+      "El anuncio dice «В субботу в парке концерт» (el sábado hay concierto en el parque). Суббота = sábado. Domingo y viernes son distractores.",
     explanationEn:
       "The notice says «В субботу в парке концерт» (on Saturday a concert in the park). Суббота = Saturday. Sunday and Friday are distractors.",
   },

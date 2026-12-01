@@ -1,6 +1,7 @@
 // ============================================================
 //  ТРКИ ТЭУ/А1 · СУБТЕСТ «ПИСЬМО» (Expresión escrita)
-//  2 части · 10 заданий · 30 минут · producción libre (no А/Б/В).
+//  Banco de práctica: 2 части · 10 заданий · producción libre (no А/Б/В).
+//  Variante oficial А1: 1 задание · 30 минут.
 //  Banco original de autor — nivel A1.
 //
 //  Cada tarea lleva `taskType: "writing"`, `context` = consigna (ru),
@@ -209,6 +210,33 @@ export const A1_WRITING_POOL: TrkiQuestion[] = [
       { es: "Edad", en: "Age" },
       { es: "Profesión / estudios", en: "Profession / studies" },
       { es: "Actividades compartidas", en: "Shared activities" },
+    ],
+  },
+  // ---------- TAREA OFICIAL DE LA VARIANTE 2 (СПбГУ, 2023, pág. 70) ----------
+  {
+    id: "a1-w-011",
+    part: 2,
+    taskType: "writing",
+    context: "Напишите письмо. Недавно вы купили новую квартиру. Напишите письмо вашему другу, который живёт в другой стране.\n\nРасскажите о вашей новой квартире. Напишите: где вы жили раньше; в каком районе вы купили квартиру; сколько комнат в квартире; какую мебель вы хотите купить; далеко ваш новый дом от работы/университета или нет; что есть рядом с домом; какие у вас соседи; какой у вас теперь адрес. Напишите 2–3 вопроса другу о его квартире/доме.\n\nВ вашем письме должно быть не менее 12 предложений.",
+    contextEs:
+      "Escribe una carta: has comprado una nueva vivienda. Cuenta a tu amigo que vive en otro país dónde vivías antes, en qué barrio está tu nueva casa, cuántas habitaciones tiene, qué muebles quieres comprar, si está lejos del trabajo/universidad, qué hay cerca, cómo son tus vecinos y cuál es tu nueva dirección. Hazle 2–3 preguntas sobre su casa. Mínimo 12 frases.",
+    contextEn: "Write a letter: you have just bought a new flat. Tell your friend abroad where you lived before, which district your new flat is in, how many rooms it has, which furniture you want to buy, whether it's far from work/university, what's nearby, what your neighbours are like and your new address. Ask 2–3 questions about his/her home.\n\nAt least 12 sentences.",
+    options: [],
+    answer: "Дорогой Антон! Недавно я купил новую квартиру. Раньше я жил в маленькой комнате в общежитии.\n\nСейчас я живу в новом районе, недалеко от парка. В квартире две комнаты: большая и маленькая. В большой комнате уже есть стол и шкаф.\n\nЯ хочу купить удобный диван и книжную полку. Мой дом недалеко от университета, идти десять минут. Рядом с домом есть магазин, аптека и кафе.\n\nМои соседи тихие и дружелюбные. Мой новый адрес: улица Мира, дом 15, квартира 42. Как живёшь ты?\n\nКакая у тебя квартира? Приезжай ко мне в гости! До свидания, Иван.",
+    explanation: "Consigna oficial de la Variante 2. Cada punto pedido aparece en el modelo: «раньше жил…», «в новом районе», «две комнаты», «хочу купить диван», «недалеко от университета», «рядом … магазин/аптека/кафе», «соседи тихие», «адрес…». Hay tres preguntas y más de 12 frases.\n\nSaludo «Дорогой…!» y despedida «До свидания…».",
+    explanationEn:
+      "Official Variant 2 prompt. Every bullet is covered in the model: previous home, district, rooms, furniture to buy, distance to university, nearby places, neighbours, address. It includes three questions and over 12 sentences, with a greeting and a closing phrase.",
+    checklist: [
+      { es: "Dónde vivías antes (раньше…)", en: "Where you lived before" },
+      { es: "Barrio de la nueva vivienda", en: "District of the new flat" },
+      { es: "Número de habitaciones", en: "Number of rooms" },
+      { es: "Muebles que quieres comprar", en: "Furniture you want to buy" },
+      { es: "Distancia al trabajo / universidad", en: "Distance to work / university" },
+      { es: "Qué hay cerca de casa", en: "What is near your home" },
+      { es: "Cómo son los vecinos", en: "What your neighbours are like" },
+      { es: "Nueva dirección", en: "New address" },
+      { es: "2–3 preguntas al amigo", en: "2–3 questions to your friend" },
+      { es: "Mínimo 12 frases", en: "At least 12 sentences" },
     ],
   },
 ];

@@ -155,7 +155,7 @@ export const L1_MODULE: DorogaModule = {
       ruleStructured: {
         lead: { es: "Los pronombres personales de 3.ª persona son он (él), она (ella), оно (ello, neutro) y они (ellos/ellas). El género del pronombre concuerda con el del sustantivo al que sustituyen: Иван → он, Анна → она, окно → оно.", en: "The 3rd-person personal pronouns are он (he), она (she), оно (it, neuter) and они (they). The pronoun's gender agrees with the noun it replaces: Иван → он, Анна → она, окно → оно." },
         points: [
-          { tag: { es: "он", en: "он" }, text: { es: "масculino: «Он тут» (él está aquí). Sustituye a Иван, дом, стол.", en: "masculine: 'Он тут' (he is here). Replaces Иван, дом, стол." } },
+          { tag: { es: "он", en: "он" }, text: { es: "masculino: «Он тут» (él está aquí). Sustituye a Иван, дом, стол.", en: "masculine: 'Он тут' (he is here). Replaces Иван, дом, стол." } },
           { tag: { es: "она", en: "она" }, text: { es: "femenino: «Она тут» (ella está aquí). Sustituye a Анна, книга, сумка.", en: "feminine: 'Она тут' (she is here). Replaces Анна, книга, сумка." } },
           { tag: { es: "оно", en: "оно" }, text: { es: "neutro: «Оно тут». Sustituye a окно, море (sustantivos neutros).", en: "neuter: 'Оно тут'. Replaces окно, море (neuter nouns)." } },
           { tag: { es: "они", en: "они" }, text: { es: "plural (m/f/n): «Они тут» (ellos/ellas están aquí). Sustituye a Иван и Анна.", en: "plural (m/f/n): 'Они тут' (they are here). Replaces Иван и Анна." } },

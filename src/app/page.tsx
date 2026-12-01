@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   BookOpen,
   Route,
@@ -41,7 +41,13 @@ import { LEARNING_STAGES } from "@/lib/learning-path-data";
 import { useTheme } from "next-themes";
 import { useHydratedStore } from "@/hooks/use-hydrated-store";
 import { useLang, UI, t } from "@/lib/i18n";
-import { caseName } from "@/lib/i18n-data";
+import {
+  caseChipClass,
+  caseIndexName,
+  caseIndexQuestions,
+  caseIndexTag,
+  caseIndexTooltip,
+} from "@/lib/case-index-labels";
 import {
   Accordion,
   AccordionContent,
@@ -85,9 +91,24 @@ import { MistakesView } from "@/components/views/mistakes-view";
 import { ChapterPracticeView } from "@/components/views/chapter-practice-view";
 import { DorogaPathView } from "@/components/views/doroga-path-view";
 import { ExercisesView } from "@/components/views/exercises-view";
+import { DictadoView } from "@/components/views/dictado-view";
+import { EscuchaView } from "@/components/views/escucha-view";
+import { LecturaView } from "@/components/views/lectura-view";
+import { FlashcardDraftView } from "@/components/views/flashcard-draft-view";
 import { ProgressCircle } from "@/components/shared/progress-circle";
 import { VoiceSelector } from "@/components/shared/voice-selector";
 import type { LinkTheory } from "@/lib/doroga1-grammar";
+import { TRKI_LEVELS, type TrkiLevel } from "@/lib/trki-exams";
+import { trkiIndexName, trkiIndexTooltip } from "@/lib/trki-index-labels";
+import { DOROGA1_MODULES } from "@/lib/doroga1-grammar";
+import { DOROGA2_MODULES } from "@/lib/doroga2-grammar";
+import { DOROGA3_MODULES } from "@/lib/doroga3-grammar";
+import {
+  dorogaBookClass,
+  dorogaChipClass,
+  dorogaIndexEntry,
+  dorogaIndexTooltip,
+} from "@/lib/doroga-index-titles";
 
 type ViewId =
   | "home"
@@ -98,6 +119,10 @@ type ViewId =
   | "conjugation"
   | "grammar"
   | "grammar-exam"
+  | "dictado"
+  | "escucha"
+  | "lectura"
+  | "flashcard"
   | "learning-path"
   | "memory-game"
   | "flashcards"
@@ -144,7 +169,7 @@ const GAME_ITEMS: NavItem[] = [
   { id: "game-question", labelKey: "gameQuestion", icon: Trophy },
   { id: "game-question-form", labelKey: "gameQuestionForm", icon: Trophy },
   { id: "game-match", labelKey: "gameMatch", icon: Layers },
-  { id: "game-listening", labelKey: "gameListening", icon: Headphones },
+  // "game-listening" queda sin entrada visible: Escucha sustituye esa superficie.
   { id: "game-reading-comp", labelKey: "gameReadingComp", icon: BookText },
   { id: "game-narrate", labelKey: "gameNarrate", icon: MessageSquareQuote },
   { id: "game-write", labelKey: "gameWrite", icon: PenLine },
@@ -156,8 +181,25 @@ const GAME_ITEMS: NavItem[] = [
   { id: "game-reflexive", labelKey: "gameReflexive", icon: RefreshCw },
 ];
 
+// Categorías nuevas: Dictado ya es funcional; las otras tres siguen en borrador.
+const NEW_CATEGORIES: NavItem[] = [
+  { id: "dictado", labelKey: "navDictado", icon: PenLine },
+  { id: "escucha", labelKey: "navEscucha", icon: Headphones },
+  { id: "lectura", labelKey: "navLectura", icon: BookText },
+  { id: "flashcard", labelKey: "navFlashcard", icon: Layers },
+];
+
+const GRAMMAR_MODULES = {
+  1: DOROGA1_MODULES,
+  2: DOROGA2_MODULES,
+  3: DOROGA3_MODULES,
+} as const;
+
 export default function RusoApp() {
   const [view, setView] = useState<ViewId>("doroga");
+  const [trkiLevel, setTrkiLevel] = useState<TrkiLevel>("A1");
+  const [grammarBook, setGrammarBook] = useState<1 | 2 | 3>(2);
+  const [grammarLesson, setGrammarLesson] = useState<number>(DOROGA2_MODULES[0].lesson);
   const [selectedCaseId, setSelectedCaseId] = useState<string>(CASES[0].id);
   const [selectedStageId, setSelectedStageId] = useState<number>(1);
   const [selectedLessonId, setSelectedLessonId] = useState<string>("a1-l1");
@@ -170,7 +212,12 @@ export default function RusoApp() {
   const [theoryAnchor, setTheoryAnchor] = useState<string | undefined>(undefined);
   const hydrated = useHydratedStore();
   const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, exportProgress, importProgress, memoryGameProgress, spellingStats, cards, gameStats } = useSrs();
-  const { theme, setTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
+  // next-themes resuelve el tema solo en cliente: hasta entonces pintamos
+  // el mismo marcado que el servidor para evitar hydration mismatch.
+  const [themeReady, setThemeReady] = useState(false);
+  useEffect(() => setThemeReady(true), []);
+  const themeIsDark = themeReady && resolvedTheme === "dark";
   const { lang, toggle } = useLang();
 
   const goTo = (v: ViewId, caseId?: string) => {
@@ -184,6 +231,23 @@ export default function RusoApp() {
       setTheoryAnchor(undefined);
     }
     if (v === "grammar") setReturnAnchor(undefined);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const goToGrammarLesson = (book: 1 | 2 | 3, lesson: number) => {
+    setGrammarBook(book);
+    setGrammarLesson(lesson);
+    setView("grammar");
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const goToTrki = (level: TrkiLevel) => {
+    setTrkiLevel(level);
+    setView("grammar-exam");
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -250,8 +314,24 @@ export default function RusoApp() {
   // Orden solicitado por el usuario: Casos gramaticales → Aspectos НСВ/СВ → Conjugación.
   // Aspectos y Conjugación dejan de ser entradas de nivel superior del menú
   // y pasan a ser subcategorías dentro de «Teoría», junto a los casos.
-  const theoryItems: { id: ViewId; caseId?: string; label: string }[] = [
-    ...CASES.map((c) => ({ id: "theory" as ViewId, caseId: c.id, label: caseName(c, lang) })),
+  const theoryItems: {
+    id: ViewId;
+    caseId?: string;
+    tag?: string;
+    label: string;
+    questions?: { ru: string; lang: string }[];
+    chipClass?: string;
+    tooltip?: string;
+  }[] = [
+    ...CASES.map((c) => ({
+      id: "theory" as ViewId,
+      caseId: c.id,
+      tag: caseIndexTag(c),
+      label: caseIndexName(c),
+      questions: caseIndexQuestions(c, lang),
+      chipClass: caseChipClass(c),
+      tooltip: caseIndexTooltip(c, lang),
+    })),
     { id: "aspects", label: t("navAspects", lang) },
     { id: "conjugation", label: lang === "es" ? "Conjugación" : "Conjugation" },
   ];
@@ -349,13 +429,13 @@ export default function RusoApp() {
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              onClick={() => setTheme(themeIsDark ? "light" : "dark")}
               aria-label={t("switchTheme", lang)}
               className="text-zinc-400 hover:text-amber-300 hover:bg-white/[0.06]"
               suppressHydrationWarning
             >
-              <Sun className={cn("h-4 w-4", theme === "dark" ? "hidden" : "block")} />
-              <Moon className={cn("h-4 w-4", theme === "dark" ? "block" : "hidden")} />
+              <Sun className={cn("h-4 w-4", themeIsDark ? "hidden" : "block")} />
+              <Moon className={cn("h-4 w-4", themeIsDark ? "block" : "hidden")} />
             </Button>
           </div>
         </div>
@@ -395,7 +475,7 @@ export default function RusoApp() {
                     label="Дорога в Россию"
                   />
 
-                  <Accordion type="multiple" defaultValue={["theory-acc"]}>
+                  <Accordion type="multiple" defaultValue={["theory-acc", "grammar-acc", "trki-acc"]}>
                     <AccordionItem value="theory-acc" className="border-0">
                       <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-white/[0.05] hover:no-underline data-[state=open]:bg-white/[0.05] text-zinc-300 hover:text-amber-300">
                         <span className="flex items-center gap-2">
@@ -412,149 +492,275 @@ export default function RusoApp() {
                               <button
                                 key={tItem.label}
                                 onClick={() => goTo(tItem.id, tItem.caseId)}
+                                title={tItem.tooltip}
                                 className={cn(
-                                  "w-full text-left rounded-md px-3 py-1.5 text-sm transition-all",
+                                  "w-full flex items-start gap-2 text-left rounded-md px-3 py-1.5 text-sm transition-all border",
                                   active
-                                    ? "bg-amber-500/[0.1] text-amber-300 font-medium border border-amber-500/20"
-                                    : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200 border border-transparent"
-                                )}
-                              >
-                                {tItem.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  </Accordion>
-
-                  <NavButton
-                    active={view === "grammar"}
-                    onClick={() => goTo("grammar")}
-                    icon={BookText}
-                    label={t("navGrammar", lang)}
-                  />
-
-                  <NavButton
-                    active={view === "grammar-exam"}
-                    onClick={() => goTo("grammar-exam")}
-                    icon={Trophy}
-                    label={t("navGrammarExam", lang)}
-                    badge={"TRKI"}
-                  />
-
-                  <NavButton
-                    active={view === "learning-path" || view === "memory-game"}
-                    onClick={() => goTo("learning-path")}
-                    icon={GraduationCap}
-                    label={t("navLearningPath", lang)}
-                    badge={"450"}
-                    progress={learningPathPct}
-                  />
-
-                  <NavButton
-                    active={view === "flashcards"}
-                    onClick={() => goTo("flashcards")}
-                    icon={Layers}
-                    label={t("navFlashcards", lang)}
-                    badge={t("recommended", lang)}
-                    progress={flashcardsPct}
-                  />
-
-                  <Accordion type="multiple" defaultValue={["games-acc"]}>
-                    <AccordionItem value="games-acc" className="border-0">
-                      <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-white/[0.05] hover:no-underline data-[state=open]:bg-white/[0.05] text-zinc-300 hover:text-amber-300">
-                        <span className="flex items-center gap-2">
-                          <Gamepad2 className="h-4 w-4" /> {t("navGames", lang)}
-                        </span>
-                      </AccordionTrigger>
-                      <AccordionContent className="pb-1">
-                        <div className="space-y-0.5 pl-1">
-                          {GAME_ITEMS.map((g) => {
-                            const record = hydrated ? gameRecords[g.id.replace("game-", "")] : undefined;
-                            // Map game ID → total item count for that game's content
-                            const GAME_TOTALS: Record<string, number> = {
-                              "game-spelling": VOCAB.length,           // 135
-                              "game-vocab": VOCAB.length,               // 135 (uses vocab words)
-                              "game-conjug": CONJUGATIONS.length,       // 30
-                              "game-fill": FILL_BLANKS.length,          // 49
-                              "game-order": ORDERING_SENTENCES.length,  // 45
-                              "game-case": SENTENCES.length,            // 90
-                              "game-question": SENTENCES.length,        // 90
-                              "game-aspect": ASPECT_PAIRS.length,       // 160
-                              "game-match": 15,                         // PER_ROUND * ROUNDS
-                              "game-question-form": 30,                 // question formation count
-                              "game-listening": LISTENING_TASKS.length,          // 12
-                              "game-reading-comp": READING_COMP_TEXTS.reduce((n, t) => n + t.questions.length, 0), // 18
-                              "game-narrate": NARRATE_TASKS.length,              // 8
-                              "game-write": WRITE_TASKS.length,                  // 10
-                              "game-describe": DESCRIBE_TASKS.reduce((n, t) => n + t.steps.length, 0), // 18
-                              "game-dialogue": DIALOGUE_TASKS.length,            // 12
-                              "game-picture": PICTURE_TASKS.length,              // 10
-                              "game-motion": MOTION_TASKS.length,                // 12 (Libro 2 A2)
-                              "game-aspect-context": ASPECT_TASKS.length,        // 12 (Libro 2 A2)
-                              "game-reflexive": REFLEXIVE_TASKS.length,          // 12 (Libro 2 A2)
-                            };
-                            const gameId = g.id.replace("game-", "");
-                            const totalItems = GAME_TOTALS[g.id] ?? 10;
-
-                            // Coverage % = unique items practiced / total items
-                            // For spelling: use spellingStats (dedicated tracker)
-                            // For all others: use gameStats (generic tracker)
-                            const stats = hydrated
-                              ? (g.id === "game-spelling"
-                                ? { practicedItemIds: spellingStats.practicedWordIds }
-                                : (gameStats[gameId] ?? { practicedItemIds: [] }))
-                              : { practicedItemIds: [] };
-                            const practicedCount = stats.practicedItemIds.length;
-                            const coveragePct = totalItems > 0 ? Math.round((practicedCount / totalItems) * 100) : 0;
-
-                            // Show coverage % as the progress circle for ALL games
-                            const pct = coveragePct;
-
-                            return (
-                              <button
-                                key={g.id}
-                                onClick={() => goTo(g.id)}
-                                className={cn(
-                                  "w-full flex items-center gap-2 text-left rounded-md px-3 py-1.5 text-sm transition-all border",
-                                  view === g.id
                                     ? "bg-amber-500/[0.1] text-amber-300 font-medium border-amber-500/20"
                                     : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200 border-transparent"
                                 )}
                               >
-                                <g.icon className="h-3.5 w-3.5" />
-                                <span className="flex-1">{t(g.labelKey, lang)}</span>
-                                {pct > 0 && <ProgressCircle percentage={pct} size={20} />}
+                                {tItem.tag && (
+                                  <span className="shrink-0 font-mono text-[10px] text-zinc-500 leading-5">
+                                    {tItem.tag}
+                                  </span>
+                                )}
+                                <div className="min-w-0 flex-1">
+                                  <span className="block leading-tight">{tItem.label}</span>
+                                  {tItem.questions && (
+                                    <span className="mt-1 flex flex-wrap gap-1">
+                                      {tItem.questions.map((q) => (
+                                        <span
+                                          key={q.ru}
+                                          title={q.lang}
+                                          className={cn(
+                                            "rounded-full border px-1.5 py-0.5 text-[10px] leading-tight",
+                                            tItem.chipClass
+                                          )}
+                                        >
+                                          {q.ru}
+                                        </span>
+                                      ))}
+                                    </span>
+                                  )}
+                                </div>
                               </button>
                             );
                           })}
                         </div>
                       </AccordionContent>
                     </AccordionItem>
+
+                    <AccordionItem value="grammar-acc" className="border-0">
+                      <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-white/[0.05] hover:no-underline data-[state=open]:bg-white/[0.05] text-zinc-300 hover:text-amber-300">
+                        <span className="flex items-center gap-2">
+                          <BookText className="h-4 w-4" /> {t("navGrammar", lang)}
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-1 pl-1">
+                        <Accordion type="multiple" defaultValue={["grammar-book-2"]}>
+                          {([1, 2, 3] as const).map((b) => (
+                            <AccordionItem key={b} value={`grammar-book-${b}`} className="border-0">
+                              <AccordionTrigger
+                                className={cn(
+                                  "rounded-md px-3 py-2 text-sm font-medium hover:bg-white/[0.05] hover:no-underline data-[state=open]:bg-white/[0.05]",
+                                  dorogaBookClass(b)
+                                )}
+                              >
+                                <span className="flex items-center gap-2">
+                                  <BookOpen className="h-4 w-4" /> {`Дорога в Россию ${b}`}
+                                </span>
+                              </AccordionTrigger>
+                              <AccordionContent className="pb-1">
+                                <div className="space-y-0.5 pl-1">
+                                  {GRAMMAR_MODULES[b].map((m) => {
+                                    const active =
+                                      view === "grammar" && grammarBook === b && grammarLesson === m.lesson;
+                                    const entry = dorogaIndexEntry(m);
+                                    return (
+                                      <button
+                                        key={m.id}
+                                        onClick={() => goToGrammarLesson(b, m.lesson)}
+                                        title={`${dorogaIndexTooltip(m, lang)} · ${lang === "es" ? m.urokTitleEs : m.urokTitleRu}`}
+                                        className={cn(
+                                          "w-full flex items-start gap-2 text-left rounded-md px-3 py-1.5 text-sm transition-all border",
+                                          active
+                                            ? "bg-amber-500/[0.1] text-amber-300 font-medium border-amber-500/20"
+                                            : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200 border-transparent"
+                                        )}
+                                      >
+                                        <span className="shrink-0 font-mono text-[10px] text-zinc-500 leading-5">
+                                          {lang === "es" ? `Урок ${m.lesson}` : `L${m.lesson}`}
+                                        </span>
+                                        <div className="min-w-0 flex-1">
+                                          <span className="block leading-tight">
+                                            {lang === "es" ? entry.name.es : entry.name.en}
+                                          </span>
+                                          {entry.chips.length > 0 && (
+                                            <span className="mt-1 flex flex-wrap gap-1">
+                                              {entry.chips.map((chip) => (
+                                                <span
+                                                  key={chip}
+                                                  className={cn(
+                                                    "rounded-full border px-1.5 py-0.5 text-[10px] leading-tight",
+                                                    dorogaChipClass(b)
+                                                  )}
+                                                >
+                                                  {chip}
+                                                </span>
+                                              ))}
+                                            </span>
+                                          )}
+                                        </div>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </AccordionContent>
+                            </AccordionItem>
+                          ))}
+                        </Accordion>
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="trki-acc" className="border-0">
+                      <AccordionTrigger className="rounded-md px-3 py-2 text-sm font-medium hover:bg-white/[0.05] hover:no-underline data-[state=open]:bg-white/[0.05] text-zinc-300 hover:text-amber-300">
+                        <span className="flex items-center gap-2">
+                          <Trophy className="h-4 w-4" /> {t("navGrammarExam", lang)}
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-1">
+                        <div className="space-y-0.5 pl-1">
+                          {TRKI_LEVELS.map((info) => (
+                            <button
+                              key={info.level}
+                              onClick={() => goToTrki(info.level)}
+                              title={trkiIndexTooltip(info, lang)}
+                              className={cn(
+                                "w-full flex items-start gap-2 rounded-md px-3 py-1.5 text-left text-sm transition-all border",
+                                view === "grammar-exam" && trkiLevel === info.level
+                                  ? "bg-amber-500/[0.1] text-amber-300 font-medium border-amber-500/20"
+                                  : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200 border-transparent"
+                              )}
+                            >
+                              <span className="shrink-0 font-mono text-[10px] text-zinc-500 leading-5">
+                                {info.level}
+                              </span>
+                              <span className="min-w-0 flex-1 leading-tight">
+                                {trkiIndexName(info, lang)}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
                   </Accordion>
 
-                  <NavButton
-                    active={view === "reading"}
-                    onClick={() => goTo("reading")}
-                    icon={BookText}
-                    label={t("navReading", lang)}
-                  />
+                  {/* Categorías nuevas: mismo nivel visual que Teoría / Gramática / ТРКИ. */}
+                  <div className="pt-2 space-y-0.5">
+                    {NEW_CATEGORIES.map((item) => (
+                      <button
+                        key={item.id}
+                        onClick={() => goTo(item.id)}
+                        className={cn(
+                          "w-full flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-left transition-all border",
+                          view === item.id && (item.id === "dictado" || item.id === "escucha" || item.id === "lectura")
+                            ? "bg-sky-500/[0.1] text-sky-300 border-sky-500/20"
+                            : view === item.id
+                              ? "bg-amber-500/[0.1] text-amber-300 border-amber-500/20"
+                              : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200 border-transparent"
+                        )}
+                      >
+                        <item.icon className="h-4 w-4" />
+                        <span className="flex-1">{t(item.labelKey, lang)}</span>
+                        {item.id === "flashcard" ? (
+                          <span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-1.5 py-0.5 text-[9px] font-normal text-zinc-500">
+                            {lang === "es" ? "borrador" : "draft"}
+                          </span>
+                        ) : null}
+                      </button>
+                    ))}
+                  </div>
 
-                  <NavButton
-                    active={view === "exercises"}
-                    onClick={() => goTo("exercises")}
-                    icon={FileText}
-                    label={t("navExercises", lang)}
-                  />
+                  <div className="pt-2 space-y-0.5">
+                    <NavButton
+                      active={view === "learning-path" || view === "memory-game"}
+                      onClick={() => goTo("learning-path")}
+                      icon={GraduationCap}
+                      label={t("navLearningPath", lang)}
+                      badge={"450"}
+                      progress={learningPathPct}
+                    />
+                    <NavButton
+                      active={view === "flashcards"}
+                      onClick={() => goTo("flashcards")}
+                      icon={Layers}
+                      label={t("navFlashcards", lang)}
+                      badge={t("recommended", lang)}
+                      progress={flashcardsPct}
+                    />
 
-                  <NavButton
-                    active={view === "mistakes"}
-                    onClick={() => goTo("mistakes")}
-                    icon={AlertCircle}
-                    label={t("navMistakes", lang)}
-                    badge={pendingMistakes > 0 ? `${pendingMistakes}` : undefined}
-                  />
+                    <div className="pt-2 text-[10px] uppercase tracking-label text-zinc-500 px-3">
+                      {t("navGames", lang)}
+                    </div>
+                    {GAME_ITEMS.map((g) => {
+                      const record = hydrated ? gameRecords[g.id.replace("game-", "")] : undefined;
+                      // Map game ID → total item count for that game's content
+                      const GAME_TOTALS: Record<string, number> = {
+                        "game-spelling": VOCAB.length,           // 135
+                        "game-vocab": VOCAB.length,               // 135 (uses vocab words)
+                        "game-conjug": CONJUGATIONS.length,       // 30
+                        "game-fill": FILL_BLANKS.length,          // 49
+                        "game-order": ORDERING_SENTENCES.length,  // 45
+                        "game-case": SENTENCES.length,            // 90
+                        "game-question": SENTENCES.length,        // 90
+                        "game-aspect": ASPECT_PAIRS.length,       // 160
+                        "game-match": 15,                         // PER_ROUND * ROUNDS
+                        "game-question-form": 30,                 // question formation count
+                        "game-listening": LISTENING_TASKS.length,          // 12
+                        "game-reading-comp": READING_COMP_TEXTS.reduce((n, t) => n + t.questions.length, 0), // 18
+                        "game-narrate": NARRATE_TASKS.length,              // 8
+                        "game-write": WRITE_TASKS.length,                  // 10
+                        "game-describe": DESCRIBE_TASKS.reduce((n, t) => n + t.steps.length, 0), // 18
+                        "game-dialogue": DIALOGUE_TASKS.length,            // 12
+                        "game-picture": PICTURE_TASKS.length,              // 10
+                        "game-motion": MOTION_TASKS.length,                // 12 (Libro 2 A2)
+                        "game-aspect-context": ASPECT_TASKS.length,        // 12 (Libro 2 A2)
+                        "game-reflexive": REFLEXIVE_TASKS.length,          // 12 (Libro 2 A2)
+                      };
+                      const gameId = g.id.replace("game-", "");
+                      const totalItems = GAME_TOTALS[g.id] ?? 10;
+
+                      // Coverage % = unique items practiced / total items
+                      // For spelling: use spellingStats (dedicated tracker)
+                      // For all others: use gameStats (generic tracker)
+                      const stats = hydrated
+                        ? (g.id === "game-spelling"
+                          ? { practicedItemIds: spellingStats.practicedWordIds }
+                          : (gameStats[gameId] ?? { practicedItemIds: [] }))
+                        : { practicedItemIds: [] };
+                      const practicedCount = stats.practicedItemIds.length;
+                      const coveragePct = totalItems > 0 ? Math.round((practicedCount / totalItems) * 100) : 0;
+                      const pct = coveragePct;
+
+                      return (
+                        <button
+                          key={g.id}
+                          onClick={() => goTo(g.id)}
+                          className={cn(
+                            "w-full flex items-center gap-2 text-left rounded-md px-3 py-1.5 text-sm transition-all border",
+                            view === g.id
+                              ? "bg-amber-500/[0.1] text-amber-300 font-medium border-amber-500/20"
+                              : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200 border-transparent"
+                          )}
+                        >
+                          <g.icon className="h-3.5 w-3.5" />
+                          <span className="flex-1">{t(g.labelKey, lang)}</span>
+                          {pct > 0 && <ProgressCircle percentage={pct} size={20} />}
+                        </button>
+                      );
+                    })}
+
+                    <NavButton
+                      active={view === "reading"}
+                      onClick={() => goTo("reading")}
+                      icon={BookText}
+                      label={t("navReading", lang)}
+                    />
+                    <NavButton
+                      active={view === "exercises"}
+                      onClick={() => goTo("exercises")}
+                      icon={FileText}
+                      label={t("navExercises", lang)}
+                    />
+                    <NavButton
+                      active={view === "mistakes"}
+                      onClick={() => goTo("mistakes")}
+                      icon={AlertCircle}
+                      label={t("navMistakes", lang)}
+                      badge={pendingMistakes > 0 ? `${pendingMistakes}` : undefined}
+                    />
+                  </div>
                 </>
               );
             })()}
@@ -649,8 +855,21 @@ export default function RusoApp() {
               <ConjugationView />
             </div>
           )}
-          {view === "grammar" && <GrammarView onLaunchExam={() => goTo("grammar-exam")} onLinkTheory={linkTheory} returnAnchor={returnAnchor} />}
-          {view === "grammar-exam" && <TrkiExamRunner />}
+          {view === "grammar" && (
+            <GrammarView
+              initialBook={grammarBook}
+              initialLesson={grammarLesson}
+              onSelectModule={goToGrammarLesson}
+              onLaunchExam={() => goTo("grammar-exam")}
+              onLinkTheory={linkTheory}
+              returnAnchor={returnAnchor}
+            />
+          )}
+          {view === "grammar-exam" && <TrkiExamRunner key={trkiLevel} initialLevel={trkiLevel} />}
+          {view === "dictado" && <DictadoView lang={lang} />}
+          {view === "escucha" && <EscuchaView lang={lang} />}
+          {view === "lectura" && <LecturaView lang={lang} />}
+          {view === "flashcard" && <FlashcardDraftView lang={lang} />}
           {view === "learning-path" && <LearningPathView onLaunchStage={goToStage} />}
           {view === "memory-game" && <MemoryGame stageId={selectedStageId} onExit={() => goTo("learning-path")} />}
           {view === "flashcards" && <FlashcardsView />}

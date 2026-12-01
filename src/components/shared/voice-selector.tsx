@@ -25,7 +25,7 @@ interface VoiceOption {
   id: string;
   nameRu: string;
   nameEs: string;
-  gender: "M" | "F";
+  gender: "M" | "F" | "X";
   tier: "standard" | "core" | "premium";
   descEs: string;
 }
@@ -57,7 +57,20 @@ const ZAI_VOICES: VoiceOption[] = [
 
 // Google Translate TTS (single voice, free, no API key)
 const GOOGLE_VOICES: VoiceOption[] = [
-  { id: "google", nameRu: "Google", nameEs: "Google Translate", gender: "F", tier: "standard", descEs: "Ruso nativo · gratis · sin API key · recomendada" },
+  { id: "google", nameRu: "Google", nameEs: "Google Translate", gender: "F", tier: "standard", descEs: "Ruso nativo · gratis · sin API key" },
+];
+
+// Amazon Polly servido por ttsMP3 (gratis, sin clave, voces rusas reales).
+// Maxim aporta la voz masculina que el navegador no garantizaba.
+const POLLY_VOICES: VoiceOption[] = [
+  { id: "maxim", nameRu: "Максим", nameEs: "Amazon Polly", gender: "M", tier: "standard", descEs: "Masculina rusa · gratis · sin API key" },
+  { id: "tatyana", nameRu: "Татьяна", nameEs: "Amazon Polly", gender: "F", tier: "standard", descEs: "Femenina rusa · gratis · sin API key" },
+];
+
+// Microsoft Edge TTS: voces neuronales rusas gratuitas, sin clave.
+const EDGE_VOICES: VoiceOption[] = [
+  { id: "dmitry", nameRu: "Дмитрий", nameEs: "Microsoft Edge", gender: "M", tier: "standard", descEs: "Masculina rusa neural · gratis · sin API key" },
+  { id: "svetlana", nameRu: "Светлана", nameEs: "Microsoft Edge", gender: "F", tier: "standard", descEs: "Femenina rusa neural · gratis · sin API key" },
 ];
 
 export function VoiceSelector() {
@@ -72,27 +85,30 @@ export function VoiceSelector() {
     fetch("/api/tts", { method: "GET" })
       .then((r) => r.json())
       .then((data) => {
-        if (data?.provider) {
-          setProvider(data.provider);
-          // If provider is Google and the current ttsVoice isn't "google",
-          // auto-switch to "google" (the only Google voice available)
-          if (data.provider === "google" && ttsVoice !== "google") {
-            setTtsVoice("google");
-          }
+        if (data?.provider) setProvider(data.provider);
+        const available: string[] = Array.isArray(data?.availableVoices) ? data.availableVoices : [];
+        const fallbackVoice = typeof data?.defaultVoice === "string" ? data.defaultVoice : "tatyana";
+        // Migrate stale browser voices and any voice that is no longer offered.
+        if (available.length > 0 && !available.includes(ttsVoice)) {
+          setTtsVoice(fallbackVoice);
         }
       })
       .catch(() => {})
       .finally(() => setChecking(false));
   }, [ttsVoice, setTtsVoice]);
 
-  // Pick voice list based on provider
-  const voices =
-    provider === "yandex" ? YANDEX_VOICES :
+  // Yandex/Google/ZAI define the base list; Polly and Edge are always available.
+  const baseVoices =
+    provider === "yandex" ? [...YANDEX_VOICES, ...GOOGLE_VOICES] :
     provider === "google" ? GOOGLE_VOICES :
-    ZAI_VOICES;
+    [...ZAI_VOICES, ...GOOGLE_VOICES];
+  const voices = [...baseVoices, ...POLLY_VOICES, ...EDGE_VOICES];
   const currentVoice = voices.find((v) => v.id === ttsVoice) ?? voices[0];
   const yandexActive = provider === "yandex";
   const googleActive = provider === "google";
+  const pollyActive = POLLY_VOICES.some((v) => v.id === ttsVoice);
+  const edgeActive = EDGE_VOICES.some((v) => v.id === ttsVoice);
+  const speedSupported = provider !== "google" && !pollyActive && !edgeActive && ttsVoice !== "google";
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -117,6 +133,14 @@ export function VoiceSelector() {
             <span className="text-zinc-500 uppercase tracking-label">TTS Provider</span>
             {checking ? (
               <span className="text-zinc-500">...</span>
+            ) : edgeActive ? (
+              <Badge variant="outline" className="border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-[9px] px-1.5 py-0">
+                Microsoft Edge · Ruso neural · Gratis
+              </Badge>
+            ) : pollyActive ? (
+              <Badge variant="outline" className="border-sky-500/30 bg-sky-500/10 text-sky-300 text-[9px] px-1.5 py-0">
+                Amazon Polly · Ruso nativo · Gratis
+              </Badge>
             ) : googleActive ? (
               <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-[9px] px-1.5 py-0">
                 Google · Ruso nativo · Gratis
@@ -132,7 +156,7 @@ export function VoiceSelector() {
             )}
           </div>
 
-          {!yandexActive && !googleActive && !checking && (
+          {!yandexActive && !googleActive && !pollyActive && !edgeActive && !checking && (
             <div className="rounded-md bg-amber-500/[0.06] border border-amber-500/20 p-2 text-[10px] text-amber-200/80 leading-relaxed">
               Sin conexión a Google. Para activar voces rusas premium adicionales, configura <code className="text-amber-300">YANDEX_FOLDER_ID</code> y <code className="text-amber-300">YANDEX_API_KEY</code> en <code className="text-amber-300">.env.local</code>.
             </div>
@@ -159,9 +183,9 @@ export function VoiceSelector() {
               >
                 <span className={cn(
                   "shrink-0 mt-0.5",
-                  v.gender === "F" ? "text-rose-400" : "text-sky-400"
+                  v.gender === "F" ? "text-rose-400" : v.gender === "M" ? "text-sky-400" : "text-zinc-400"
                 )}>
-                  {v.gender === "F" ? "♀" : "♂"}
+                  {v.gender === "F" ? "♀" : v.gender === "M" ? "♂" : "•"}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
@@ -192,8 +216,8 @@ export function VoiceSelector() {
             ))}
           </div>
 
-          {/* Speed slider (note: Google TTS doesn't support speed control) */}
-          {provider !== "google" && (
+          {/* Speed slider: Google, Polly and Edge endpoints do not expose speed control */}
+          {speedSupported && (
             <div className="pt-2 border-t border-white/[0.06]">
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[10px] text-zinc-500 uppercase tracking-label">
@@ -217,9 +241,9 @@ export function VoiceSelector() {
               </div>
             </div>
           )}
-          {provider === "google" && (
+          {ttsVoice === "google" && (
             <div className="pt-2 border-t border-white/[0.06] text-[10px] text-zinc-500 italic">
-              ℹ️ Google Translate TTS no soporta control de velocidad. Audio a velocidad natural.
+              ℹ️ Google Translate TTS solo ofrece una voz rusa femenina y no controla la velocidad. Para masculina, elige «Дмитрий» (Edge neural) o «Максим» (Amazon Polly).
             </div>
           )}
         </div>

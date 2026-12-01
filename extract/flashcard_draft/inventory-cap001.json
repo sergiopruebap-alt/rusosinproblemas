@@ -1,0 +1,2861 @@
+[
+  {
+    "ru": "Аа",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:5",
+      "cap002:5",
+      "cap003:5"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Алла",
+    "count": 3,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:227",
+      "cap001:253",
+      "cap003:75"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "алло",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:199",
+      "cap001:210",
+      "cap002:55",
+      "cap003:76"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Алло",
+    "count": 8,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:313",
+      "cap001:317",
+      "cap002:318",
+      "cap002:328",
+      "cap003:96",
+      "cap003:100",
+      "cap003:385",
+      "cap003:386"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Анна",
+    "count": 30,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:226",
+      "cap001:244",
+      "cap001:249",
+      "cap001:260",
+      "cap001:262",
+      "cap001:264",
+      "cap001:273",
+      "cap001:283"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "АнНа",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:270"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Антон",
+    "count": 28,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:223",
+      "cap001:249",
+      "cap001:255",
+      "cap001:264",
+      "cap001:265",
+      "cap001:268",
+      "cap001:282",
+      "cap001:290"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ап",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:67"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ат",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:136"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "бам",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:87"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Бб",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:7",
+      "cap001:75",
+      "cap002:7",
+      "cap003:5"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "бом",
+    "count": 2,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:88",
+      "cap003:58"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "бу",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:84"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "бум",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:89"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "был",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:190"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "бэ",
+    "count": 5,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:8",
+      "cap001:80",
+      "cap001:80",
+      "cap002:8",
+      "cap003:6"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ва",
+    "count": 2,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:105",
+      "cap003:57"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "вам",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:103"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Вам",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:312"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Ван",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:318",
+      "cap002:171"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Вв",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:9",
+      "cap001:91",
+      "cap002:9",
+      "cap003:5"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "вда",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:145"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "вдо",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:148"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "вду",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:149"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "вды",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:151"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "вода",
+    "count": 14,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:212",
+      "cap001:216",
+      "cap001:218",
+      "cap001:225",
+      "cap001:288",
+      "cap001:306",
+      "cap001:333",
+      "cap001:339"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Вода",
+    "count": 2,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:307",
+      "cap001:337"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "вон",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:103"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "вопросы",
+    "count": 9,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:297",
+      "cap001:303",
+      "cap001:325",
+      "cap001:334",
+      "cap001:346",
+      "cap001:346",
+      "cap002:278",
+      "cap002:353"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "вот",
+    "count": 3,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:144",
+      "cap001:216",
+      "cap003:315"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Вот",
+    "count": 19,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:218",
+      "cap002:67",
+      "cap002:156",
+      "cap002:167",
+      "cap002:168",
+      "cap002:170",
+      "cap002:172",
+      "cap003:88"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Вы",
+    "count": 3,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:103",
+      "cap003:234",
+      "cap003:248"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "вы",
+    "count": 12,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:227",
+      "cap001:342",
+      "cap002:44",
+      "cap002:55",
+      "cap002:174",
+      "cap003:193",
+      "cap003:234",
+      "cap003:290"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "выл",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:190"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "вэ",
+    "count": 5,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:10",
+      "cap001:102",
+      "cap001:102",
+      "cap002:10",
+      "cap003:6"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Гг",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:11",
+      "cap002:11",
+      "cap003:5"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Где",
+    "count": 3,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:264",
+      "cap001:264",
+      "cap001:264"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "го",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:137",
+      "cap002:75"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "гэ",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:12",
+      "cap002:12",
+      "cap003:6"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "да",
+    "count": 11,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:130",
+      "cap001:130",
+      "cap001:145",
+      "cap001:145",
+      "cap001:152",
+      "cap001:156",
+      "cap001:314",
+      "cap001:319"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Да",
+    "count": 67,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:274",
+      "cap001:274",
+      "cap001:276",
+      "cap001:276",
+      "cap001:291",
+      "cap001:291",
+      "cap001:291",
+      "cap001:291"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "дам",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:174"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "два",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:176",
+      "cap002:53"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Дд",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:13",
+      "cap001:129",
+      "cap002:13",
+      "cap003:5"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "длла",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:244"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ДО",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:131"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "до",
+    "count": 6,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:131",
+      "cap001:146",
+      "cap001:153",
+      "cap001:157",
+      "cap001:166",
+      "cap003:392"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "дом",
+    "count": 29,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:148",
+      "cap001:173",
+      "cap001:223",
+      "cap001:239",
+      "cap001:246",
+      "cap001:264",
+      "cap001:285",
+      "cap001:290"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Дом",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:290"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "дома",
+    "count": 44,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:258",
+      "cap001:261",
+      "cap001:262",
+      "cap001:275",
+      "cap001:276",
+      "cap001:276",
+      "cap001:282",
+      "cap001:284"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Домашнее",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:324",
+      "cap002:339"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Дон",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:149"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "дон",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:175"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "друг",
+    "count": 10,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:297",
+      "cap002:235",
+      "cap003:84",
+      "cap003:278",
+      "cap003:285",
+      "cap003:335",
+      "cap003:355",
+      "cap003:355"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "другу",
+    "count": 5,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:297",
+      "cap002:335",
+      "cap003:321",
+      "cap003:393",
+      "cap003:399"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "друзьям",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:303",
+      "cap002:278"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ДУ",
+    "count": 2,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:132",
+      "cap001:132"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ду",
+    "count": 3,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:147",
+      "cap001:154",
+      "cap001:158"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "дут",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:177"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ды",
+    "count": 7,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:133",
+      "cap001:133",
+      "cap001:134",
+      "cap001:151",
+      "cap001:155",
+      "cap001:159",
+      "cap002:46"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "дым",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:151"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "дэ",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:14",
+      "cap002:14",
+      "cap003:6"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Ее",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:15",
+      "cap002:15",
+      "cap003:5"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Жж",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:19",
+      "cap002:19",
+      "cap003:9",
+      "cap003:115"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "жэ",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:20",
+      "cap002:20",
+      "cap003:10"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "задайте",
+    "count": 2,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:297",
+      "cap003:364"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Задайте",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:303",
+      "cap002:278"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "задал",
+    "count": 2,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:325",
+      "cap003:366"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "задание",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:324",
+      "cap002:339",
+      "cap003:394"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Зз",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:21",
+      "cap002:21",
+      "cap002:186",
+      "cap003:11"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "знак",
+    "count": 6,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:30",
+      "cap001:30",
+      "cap002:30",
+      "cap002:30",
+      "cap003:44",
+      "cap003:48"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "зэ",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:22",
+      "cap002:22",
+      "cap003:12"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Ив",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:242",
+      "cap002:354"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Иван",
+    "count": 37,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:222",
+      "cap001:230",
+      "cap001:234",
+      "cap001:247",
+      "cap001:249",
+      "cap001:254",
+      "cap001:261",
+      "cap001:262"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Ии",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:23",
+      "cap002:23"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Инна",
+    "count": 8,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:207",
+      "cap001:247",
+      "cap001:304",
+      "cap001:305",
+      "cap001:318",
+      "cap001:320",
+      "cap001:339",
+      "cap002:57"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Йй",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:25",
+      "cap002:25",
+      "cap003:13"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ка",
+    "count": 6,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:28",
+      "cap002:28",
+      "cap002:62",
+      "cap002:62",
+      "cap002:215",
+      "cap003:16"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Как",
+    "count": 5,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:334",
+      "cap002:242",
+      "cap003:348",
+      "cap003:383",
+      "cap003:389"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Какие",
+    "count": 2,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:325",
+      "cap003:320"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Кк",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:27",
+      "cap002:27",
+      "cap002:63",
+      "cap003:15"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "краткое",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:26",
+      "cap002:26",
+      "cap003:14"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Кто",
+    "count": 12,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:250",
+      "cap002:240",
+      "cap002:250",
+      "cap002:255",
+      "cap002:319",
+      "cap002:329",
+      "cap003:91",
+      "cap003:251"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "лампа",
+    "count": 14,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:200",
+      "cap001:225",
+      "cap001:240",
+      "cap001:246",
+      "cap001:307",
+      "cap001:329",
+      "cap001:343",
+      "cap001:344"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Лампа",
+    "count": 8,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:272",
+      "cap001:295",
+      "cap001:295",
+      "cap001:306",
+      "cap001:311",
+      "cap001:339",
+      "cap002:342",
+      "cap003:208"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ли",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:320",
+      "cap002:174",
+      "cap002:335",
+      "cap003:399"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Лин",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:318",
+      "cap002:171"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Липа",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:70"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Лл",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:27",
+      "cap002:27"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "луна",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:221",
+      "cap002:57"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "лы",
+    "count": 3,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:190",
+      "cap001:190",
+      "cap001:190"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ма",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:152"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "мама",
+    "count": 20,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:208",
+      "cap001:223",
+      "cap001:230",
+      "cap001:236",
+      "cap001:238",
+      "cap001:243",
+      "cap001:248",
+      "cap001:309"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Мама",
+    "count": 3,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:295",
+      "cap001:295",
+      "cap001:344"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Мм",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:27",
+      "cap001:55",
+      "cap002:27",
+      "cap003:17"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "МО",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:153"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "мо",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:201"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "му",
+    "count": 2,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:154",
+      "cap001:202"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "мы",
+    "count": 9,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:155",
+      "cap001:226",
+      "cap001:342",
+      "cap002:47",
+      "cap002:56",
+      "cap003:242",
+      "cap003:252",
+      "cap003:298"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Мы",
+    "count": 2,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:262",
+      "cap003:275"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "мягкий",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:30",
+      "cap002:30",
+      "cap003:48"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "на",
+    "count": 20,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:156",
+      "cap001:250",
+      "cap001:263",
+      "cap001:297",
+      "cap001:334",
+      "cap001:346",
+      "cap002:159",
+      "cap002:159"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Найдите",
+    "count": 2,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:346",
+      "cap003:204"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Напишите",
+    "count": 6,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:334",
+      "cap001:341",
+      "cap001:346",
+      "cap002:340",
+      "cap002:350",
+      "cap003:396"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Нн",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:27",
+      "cap002:27",
+      "cap003:19"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "но",
+    "count": 2,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:157",
+      "cap001:201"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ну",
+    "count": 2,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:158",
+      "cap001:202"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ны",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:159"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "он",
+    "count": 22,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:214",
+      "cap001:221",
+      "cap001:235",
+      "cap001:291",
+      "cap001:294",
+      "cap001:316",
+      "cap001:326",
+      "cap001:342"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Он",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:261",
+      "cap002:252"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "она",
+    "count": 18,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:207",
+      "cap001:214",
+      "cap001:224",
+      "cap001:237",
+      "cap001:274",
+      "cap001:276",
+      "cap001:342",
+      "cap001:347"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Она",
+    "count": 6,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:260",
+      "cap001:275",
+      "cap001:310",
+      "cap001:319",
+      "cap002:254",
+      "cap003:89"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Оо",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:27",
+      "cap002:27",
+      "cap003:21"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "оот",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:150"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "оп",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:68"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "от",
+    "count": 5,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:137",
+      "cap002:215",
+      "cap002:217",
+      "cap002:229",
+      "cap002:230"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ответил",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:334",
+      "cap002:280",
+      "cap003:366"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ответы",
+    "count": 2,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:346",
+      "cap001:346"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Ответьте",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:312"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "па",
+    "count": 6,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:63",
+      "cap001:65",
+      "cap001:67",
+      "cap001:72",
+      "cap002:229",
+      "cap003:56"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "пам",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:87"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "папа",
+    "count": 16,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:69",
+      "cap001:209",
+      "cap001:224",
+      "cap001:230",
+      "cap001:238",
+      "cap001:248",
+      "cap001:309",
+      "cap001:309"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "пгь",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:143"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "первый",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:1"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ПишитеСлушайте",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:53",
+      "cap002:61"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "по",
+    "count": 9,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:64",
+      "cap001:66",
+      "cap001:68",
+      "cap002:193",
+      "cap002:278",
+      "cap002:317",
+      "cap002:341",
+      "cap003:364"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "позвонили",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:312"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Позвоните",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:320",
+      "cap002:335",
+      "cap003:393",
+      "cap003:399"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "пом",
+    "count": 2,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:88",
+      "cap003:58"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Посмотрите",
+    "count": 7,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:250",
+      "cap001:263",
+      "cap001:297",
+      "cap002:159",
+      "cap003:206",
+      "cap003:320",
+      "cap003:364"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "поставьте",
+    "count": 3,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:341",
+      "cap002:340",
+      "cap002:350"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Пп",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:27",
+      "cap002:27",
+      "cap003:23"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "предложения",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:341",
+      "cap002:350",
+      "cap003:396"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "пу",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:84"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "пум",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:89"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "пш",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:143"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "пэ",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:28",
+      "cap002:28",
+      "cap003:24"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ПЭ",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:72"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "рисунки",
+    "count": 5,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:250",
+      "cap002:159",
+      "cap002:279",
+      "cap003:193",
+      "cap003:279"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "рисунок",
+    "count": 4,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:263",
+      "cap001:297",
+      "cap003:206",
+      "cap003:320"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "РР",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:27"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Скажите",
+    "count": 4,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:250",
+      "cap001:264",
+      "cap003:286",
+      "cap003:366"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "слова",
+    "count": 9,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:341",
+      "cap002:193",
+      "cap002:340",
+      "cap002:340",
+      "cap002:350",
+      "cap003:286",
+      "cap003:289",
+      "cap003:380"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Сравните",
+    "count": 4,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:213",
+      "cap001:280",
+      "cap002:259",
+      "cap002:300"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Сс",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:27",
+      "cap002:27",
+      "cap003:27"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "та",
+    "count": 3,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:124",
+      "cap001:124",
+      "cap001:136"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "там",
+    "count": 28,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:140",
+      "cap001:174",
+      "cap001:222",
+      "cap001:256",
+      "cap001:272",
+      "cap001:290",
+      "cap001:291",
+      "cap001:295"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Там",
+    "count": 23,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:285",
+      "cap001:288",
+      "cap001:290",
+      "cap001:305",
+      "cap001:306",
+      "cap001:344",
+      "cap002:155",
+      "cap002:157"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "тва",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:176"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "твёрдый",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:30",
+      "cap002:30",
+      "cap003:44"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "то",
+    "count": 5,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:125",
+      "cap001:125",
+      "cap001:166",
+      "cap002:165",
+      "cap003:269"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "том",
+    "count": 3,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:143",
+      "cap001:173",
+      "cap003:207"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "тон",
+    "count": 2,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:143",
+      "cap001:175"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "тотут",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:142"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Тт",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:27",
+      "cap002:27",
+      "cap003:29"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ту",
+    "count": 3,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:126",
+      "cap001:126",
+      "cap001:138"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "тут",
+    "count": 24,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:177",
+      "cap001:224",
+      "cap001:257",
+      "cap001:260",
+      "cap001:262",
+      "cap001:295",
+      "cap001:295",
+      "cap001:296"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Тут",
+    "count": 15,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:307",
+      "cap002:173",
+      "cap002:215",
+      "cap002:216",
+      "cap003:88",
+      "cap003:195",
+      "cap003:196",
+      "cap003:197"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ты",
+    "count": 12,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:127",
+      "cap001:127",
+      "cap001:128",
+      "cap001:139",
+      "cap001:225",
+      "cap002:43",
+      "cap002:54",
+      "cap003:231"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ть",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:145"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "тэ",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:28",
+      "cap001:128",
+      "cap002:28",
+      "cap003:30"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ударения",
+    "count": 3,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:341",
+      "cap002:340",
+      "cap002:350"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "узнайте",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:320",
+      "cap002:335",
+      "cap003:393",
+      "cap003:399"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ут",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:138"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Уу",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:27",
+      "cap002:27",
+      "cap003:31"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "фа",
+    "count": 2,
+    "chapters": [
+      1,
+      3
+    ],
+    "lines": [
+      "cap001:105",
+      "cap003:57"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "фото",
+    "count": 10,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:211",
+      "cap001:222",
+      "cap001:331",
+      "cap001:343",
+      "cap002:235",
+      "cap003:259",
+      "cap003:304",
+      "cap003:305"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Фф",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:27",
+      "cap001:92",
+      "cap002:27",
+      "cap003:33"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "фы",
+    "count": 3,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:96",
+      "cap001:96",
+      "cap002:45"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ха",
+    "count": 6,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:30",
+      "cap002:30",
+      "cap002:88",
+      "cap002:88",
+      "cap002:92",
+      "cap003:36"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Хнна",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:274"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Хх",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:29",
+      "cap002:29",
+      "cap002:87",
+      "cap003:35"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "це",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:30"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Цц",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:29",
+      "cap002:29"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "че",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:30",
+      "cap002:30",
+      "cap003:40"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Что",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:250"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Чч",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:29",
+      "cap002:29",
+      "cap003:39"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ша",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:30",
+      "cap002:30",
+      "cap003:42"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Шш",
+    "count": 4,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:29",
+      "cap002:29",
+      "cap003:41",
+      "cap003:110"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "шь",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:142"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "ща",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:30",
+      "cap002:30",
+      "cap003:42"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Щщ",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:29",
+      "cap002:29",
+      "cap003:41"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "эль",
+    "count": 2,
+    "chapters": [
+      1,
+      2
+    ],
+    "lines": [
+      "cap001:28",
+      "cap002:28"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "эм",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:28",
+      "cap002:28",
+      "cap003:18"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "эн",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:28",
+      "cap002:28",
+      "cap003:20"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "эр",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:28",
+      "cap002:28",
+      "cap003:26"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "эс",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:28",
+      "cap002:28",
+      "cap003:28"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "эти",
+    "count": 1,
+    "chapters": [
+      1
+    ],
+    "lines": [
+      "cap001:303"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "это",
+    "count": 47,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:221",
+      "cap001:250",
+      "cap001:250",
+      "cap001:274",
+      "cap001:274",
+      "cap001:299",
+      "cap001:309",
+      "cap001:326"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Это",
+    "count": 131,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:230",
+      "cap001:230",
+      "cap001:233",
+      "cap001:242",
+      "cap001:244",
+      "cap001:246",
+      "cap001:246",
+      "cap001:247"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "эф",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:28",
+      "cap002:28",
+      "cap003:34"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Ээ",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:3",
+      "cap002:3",
+      "cap003:2"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Юю",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:3",
+      "cap002:3",
+      "cap003:2"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Яя",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:3",
+      "cap002:3",
+      "cap003:2"
+    ],
+    "reason": "léxico"
+  },
+  {
+    "ru": "Ёё",
+    "count": 3,
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "lines": [
+      "cap001:17",
+      "cap002:17",
+      "cap003:7"
+    ],
+    "reason": "léxico"
+  }
+]
