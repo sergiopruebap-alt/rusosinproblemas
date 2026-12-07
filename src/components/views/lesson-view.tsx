@@ -678,6 +678,7 @@ function MiniExam({ lesson, questions, lang, onExit, onComplete }: MiniExamProps
               disabled={!!feedback}
               autoFocus
               placeholder={lang === "es" ? "Escribe tu respuesta en ruso…" : "Type your answer in Russian…"}
+              aria-label={lang === "es" ? "Escribe tu respuesta en ruso…" : "Type your answer in Russian…"}
               className="w-full rounded-lg glass border-white/[0.08] px-3 py-2.5 font-serif text-base text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-amber-500/40 focus:ring-2 focus:ring-amber-500/15 disabled:opacity-70"
             />
           )}

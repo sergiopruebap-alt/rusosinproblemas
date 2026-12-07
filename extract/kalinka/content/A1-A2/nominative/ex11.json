@@ -1,0 +1,185 @@
+{
+  "ruleRef": "A1-A2|nominative|ex11",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p15|ex11|i1",
+      "promptRu": "большо́й: ................. заво́д, ................. кни́га, .................. мо́ре",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "большо́й заво́д, больша́я кни́га, большо́е мо́ре",
+      "acceptedAnswers": [
+        "большо́й заво́д, больша́я кни́га, большо́е мо́ре"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex11|i2",
+      "promptRu": "но́вый: ................ пальто́, ................. гита́ра, ................. блю́да",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "но́вое пальто́, но́вая гита́ра, но́вые блю́да",
+      "acceptedAnswers": [
+        "но́вое пальто́, но́вая гита́ра, но́вые блю́да"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex11|i3",
+      "promptRu": "хоро́ший: ............... фильм, ................. пе́сня, ................. лю́ди",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "хоро́ший фильм, хоро́шая пе́сня, хоро́шие лю́ди",
+      "acceptedAnswers": [
+        "хоро́ший фильм, хоро́шая пе́сня, хоро́шие лю́ди"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex11|i4",
+      "promptRu": "дорого́й: ................. ша́пка, ................. вино́, ................ сапоги́",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "дорога́я ша́пка, дорого́е вино́, дороги́е сапоги́",
+      "acceptedAnswers": [
+        "дорога́я ша́пка, дорого́е вино́, дороги́е сапоги́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex11|i5",
+      "promptRu": "маленький: ................ окно́, ................. ко́шка, ................. де́ти",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "ма́ленькое окно́, ма́ленькая ко́шка, ма́ленькие де́ти",
+      "acceptedAnswers": [
+        "ма́ленькое окно́, ма́ленькая ко́шка, ма́ленькие де́ти"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex11|i6",
+      "promptRu": "плохо́й: ................... парк, .................. маши́на, ................. дни",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "плохо́й парк, плоха́я маши́на, плохи́е дни",
+      "acceptedAnswers": [
+        "плохо́й парк, плоха́я маши́на, плохи́е дни"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex11|i7",
+      "promptRu": "коро́ткий: .................. уро́к, .................. ночь, ................. слова́",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "коро́ткий уро́к, коро́ткая ночь, коро́ткие слова́",
+      "acceptedAnswers": [
+        "коро́ткий уро́к, коро́ткая ночь, коро́ткие слова́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex11|i8",
+      "promptRu": "бе́дный: ............... страна́, ................ студе́нты, ................. сын",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "бе́дная страна́, бе́дные студе́нты, бе́дный сын",
+      "acceptedAnswers": [
+        "бе́дная страна́, бе́дные студе́нты, бе́дный сын"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex11|i9",
+      "promptRu": "вку́сный: ............... сала́ты, ................ еда́, ................. пече́нье",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "вку́сные сала́ты, вку́сная еда́, вку́сное пече́нье",
+      "acceptedAnswers": [
+        "вку́сные сала́ты, вку́сная еда́, вку́сное пече́нье"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex11|i10",
+      "promptRu": "краси́вый: ............... ю́бка, ................ у́лицы, ................. лицо́",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "краси́вая ю́бка, краси́вые у́лицы, краси́вое лицо́",
+      "acceptedAnswers": [
+        "краси́вая ю́бка, краси́вые у́лицы, краси́вое лицо́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex11|i11",
+      "promptRu": "у́мный: ............... соба́ка, ............... ма́льчик, .............. бра́тья",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "у́мная соба́ка, у́мный ма́льчик, у́мные бра́тья",
+      "acceptedAnswers": [
+        "у́мная соба́ка, у́мный ма́льчик, у́мные бра́тья"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex11|i12",
+      "promptRu": "ста́рый: .............. дом, ............... магази́ны, ............... скри́пка",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "ста́рый дом, ста́рые магази́ны, ста́рая скри́пка",
+      "acceptedAnswers": [
+        "ста́рый дом, ста́рые магази́ны, ста́рая скри́пка"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex11",
+      "verification": "unverified"
+    }
+  ]
+}

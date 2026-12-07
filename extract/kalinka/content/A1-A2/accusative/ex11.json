@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|accusative|ex11",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p37|ex11|i1",
+      "promptRu": "Как зову́т ......................... (твой друг)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "твоего́ дру́га",
+      "acceptedAnswers": [
+        "твоего́ дру́га"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex11|i2",
+      "promptRu": "Я чита́л ......................... (твоё письмо́).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "твоё письмо́",
+      "acceptedAnswers": [
+        "твоё письмо́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex11|i3",
+      "promptRu": "Он зна́ет ........................ (твои́ подру́ги).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "твои́х подру́г",
+      "acceptedAnswers": [
+        "твои́х подру́г"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex11|i4",
+      "promptRu": "Она́ рису́ет ......................... (твоя́ соба́ка).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "твою́ соба́ку",
+      "acceptedAnswers": [
+        "твою́ соба́ку"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex11|i5",
+      "promptRu": "Как зову́т ......................... (твои́ роди́тели)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "твои́х роди́телей",
+      "acceptedAnswers": [
+        "твои́х роди́телей"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex11|i6",
+      "promptRu": "Я люблю́ ......................... (твоя́ улы́бка).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "твою́ улы́бку",
+      "acceptedAnswers": [
+        "твою́ улы́бку"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex11|i7",
+      "promptRu": "В теа́тре мы ви́дели ......................... (твой дя́дя).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "твоего́ дя́дю",
+      "acceptedAnswers": [
+        "твоего́ дя́дю"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex11|i8",
+      "promptRu": "Я спра́шиваю ......................... (твои́ студе́нтки).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "твои́х студе́нток",
+      "acceptedAnswers": [
+        "твои́х студе́нток"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex11|i9",
+      "promptRu": "Мы покупа́ем ......................... (твой дом).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "твой дом",
+      "acceptedAnswers": [
+        "твой дом"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex11|i10",
+      "promptRu": "Они́ ждут ......................... (твой преподава́тель).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "твоего́ преподава́теля",
+      "acceptedAnswers": [
+        "твоего́ преподава́теля"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex11",
+      "verification": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,1478 @@
+[
+  {
+    "ruleRef": "A1-A2|accusative|ex1",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 1,
+    "titleEs": "Acusativo — Ejercicio 1",
+    "titleEn": "Accusative — Exercise 1",
+    "instructionEs": "Pon los sustantivos entre paréntesis en acusativo",
+    "instructionEn": "Put the nouns in brackets in the accusative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Femeninos -а → -у en acusativo (газета → газету); masculinos inanimados no cambian (телевизор).",
+    "focusEn": "Feminine -а → -у in the accusative (газета → газету); inanimate masculines stay unchanged (телевизор)."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex2",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 2,
+    "titleEs": "Acusativo — Ejercicio 2",
+    "titleEn": "Accusative — Exercise 2",
+    "instructionEs": "Pon los sustantivos entre paréntesis en acusativo",
+    "instructionEn": "Put the nouns in brackets in the accusative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Masculinos ANIMADOS (personas): -а/-я (брата, преподавателя) — solo los animados cambian en acusativo.",
+    "focusEn": "Animate masculines (people) take -а/-я: брата, преподавателя — only animate nouns change in the accusative."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex3",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 3,
+    "titleEs": "Acusativo — Ejercicio 3",
+    "titleEn": "Accusative — Exercise 3",
+    "instructionEs": "Pon los sustantivos entre paréntesis en acusativo",
+    "instructionEn": "Put the nouns in brackets in the accusative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Dirección con на/в: femeninos -а → -у (выставку, работу). Куда? pide acusativo.",
+    "focusEn": "Direction after на/в: feminine -а → -у (выставку, работу). Куда? requires the accusative."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex4",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 4,
+    "titleEs": "Acusativo — Ejercicio 4",
+    "titleEn": "Accusative — Exercise 4",
+    "instructionEs": "Pon los sustantivos entre paréntesis en acusativo",
+    "instructionEn": "Put the nouns in brackets in the accusative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Días de la semana en acusativo tras в: в пятницу, в понедельник (inanimados sin cambio).",
+    "focusEn": "Days of the week take the accusative after в: в пятницу, в понедельник (inanimate = unchanged)."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex5",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 5,
+    "titleEs": "Acusativo — Ejercicio 5",
+    "titleEn": "Accusative — Exercise 5",
+    "instructionEs": "Forma preguntas con las palabras de abajo",
+    "instructionEn": "Make questions using the words below",
+    "expectedItems": 9,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Las preguntas de dirección Куда? / Во что? se responden con acusativo.",
+    "focusEn": "Direction questions Куда? / Во что? are answered in the accusative."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex6",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 6,
+    "titleEs": "Acusativo — Ejercicio 6",
+    "titleEn": "Accusative — Exercise 6",
+    "instructionEs": "Pon los pronombres entre paréntesis en acusativo",
+    "instructionEn": "Put the pronouns in brackets in the accusative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Pronombres personales en acusativo: меня, тебя, его, её, нас, вас, их.",
+    "focusEn": "Personal pronouns in the accusative: меня, тебя, его, её, нас, вас, их."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex7",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 7,
+    "titleEs": "Acusativo — Ejercicio 7",
+    "titleEn": "Accusative — Exercise 7",
+    "instructionEs": "Pon los sustantivos entre paréntesis en acusativo",
+    "instructionEn": "Put the nouns in brackets in the accusative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Plural: animados → genitivo plural (инженеров, собак, подруг); inanimados = nominativo plural (журналы, слова).",
+    "focusEn": "Plural: animate → genitive plural (инженеров, собак, подруг); inanimate = nominative plural (журналы, слова)."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex8",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 8,
+    "titleEs": "Acusativo — Ejercicio 8",
+    "titleEn": "Accusative — Exercise 8",
+    "instructionEs": "Escribe el acusativo plural de las palabras de abajo",
+    "instructionEn": "Write the accusative plural of the words below",
+    "expectedItems": 20,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Acusativo plural animado = genitivo plural: -ей/-ок (кошек, матерей).",
+    "focusEn": "Animate accusative plural = genitive plural: -ей/-ок (кошек, матерей)."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex9",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 9,
+    "titleEs": "Acusativo — Ejercicio 9",
+    "titleEn": "Accusative — Exercise 9",
+    "instructionEs": "Pon los sustantivos entre paréntesis en acusativo",
+    "instructionEn": "Put the nouns in brackets in the accusative case",
+    "expectedItems": 23,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Acusativo: animados -а/-ей/-ов (журналиста, писателей, друзей); femenino -а/-я → -у/-ю (школу, пятницу); inanimados sin cambio (джинсы, молоко).",
+    "focusEn": "Accusative: animate -а/-ей/-ов (журналиста, писателей, друзей); feminine -а/-я → -у/-ю (школу, пятницу); inanimate unchanged (джинсы, молоко)."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex10",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 10,
+    "titleEs": "Acusativo — Ejercicio 10",
+    "titleEn": "Accusative — Exercise 10",
+    "instructionEs": "Pon las palabras entre paréntesis en acusativo",
+    "instructionEn": "Put the words in brackets in the accusative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Posesivos en acusativo: animado masculino → моего (моего брата); inanimado = nominativo (мой дом).",
+    "focusEn": "Possessives in the accusative: animate masculine → моего (моего брата); inanimate = nominative (мой дом)."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex11",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 11,
+    "titleEs": "Acusativo — Ejercicio 11",
+    "titleEn": "Accusative — Exercise 11",
+    "instructionEs": "Pon las palabras entre paréntesis en acusativo",
+    "instructionEn": "Put the words in brackets in the accusative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Posesivo твой en acusativo: masculino animado твоего (друга), femenino твою (собаку), animado plural твоих (подруг); neutro e inanimado sin cambio (твоё письмо, твой дом).",
+    "focusEn": "Possessive твой in the accusative: animate masculine твоего (друга), feminine твою (собаку), animate plural твоих (подруг); neuter and inanimate unchanged (твоё письмо, твой дом)."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex12",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 12,
+    "titleEs": "Acusativo — Ejercicio 12",
+    "titleEn": "Accusative — Exercise 12",
+    "instructionEs": "Pon las palabras entre paréntesis en acusativo",
+    "instructionEn": "Put the words in brackets in the accusative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Posesivo наш en acusativo: animados → нашего/наших (директора, сыновей), femenino → нашу (страну, игру); inanimados sin cambio (концерт, овощи).",
+    "focusEn": "Possessive наш in the accusative: animate → нашего/наших (директора, сыновей), feminine → нашу (страну, игру); inanimate unchanged (концерт, овощи)."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex13",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 13,
+    "titleEs": "Acusativo — Ejercicio 13",
+    "titleEn": "Accusative — Exercise 13",
+    "instructionEs": "Pon las palabras entre paréntesis en acusativo",
+    "instructionEn": "Put the words in brackets in the accusative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Animado masculino: вашего юриста; plural inanimado: ваши продукты (= nominativo plural).",
+    "focusEn": "Animate masculine: вашего юриста; inanimate plural: ваши продукты (= nominative plural)."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex14",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 14,
+    "titleEs": "Acusativo — Ejercicio 14",
+    "titleEn": "Accusative — Exercise 14",
+    "instructionEs": "Pon las palabras entre paréntesis en acusativo",
+    "instructionEn": "Put the words in brackets in the accusative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Posesivos его, её, их nunca cambian; declina la cosa: femenino -а → -у (песню, собаку), animado plural (друзей, племянников), inanimado sin cambio (журнал, концерт); на́ша → на́шу (мебель).",
+    "focusEn": "Possessives его, её, их never change; the possessed noun declines: feminine -а → -у (песню, собаку), animate plural (друзей, племянников), inanimate unchanged (журнал, концерт); на́ша → на́шу (мебель)."
+  },
+  {
+    "ruleRef": "A1-A2|accusative|ex15",
+    "book": "A1-A2",
+    "chapter": "accusative",
+    "exercise": 15,
+    "titleEs": "Acusativo — Ejercicio 15",
+    "titleEn": "Accusative — Exercise 15",
+    "instructionEs": "Encuentra un error en cada frase y corrígelo",
+    "instructionEn": "Find one mistake in every sentence and correct it",
+    "expectedItems": 10,
+    "caseIds": [
+      "accusative"
+    ],
+    "focusEs": "Corrección de acusativo: animado masculino (дедушку, твоего брата, сыновей), femenino (мою деревню, дочь), sin cambio (обувь, воскресенье), en + acusativo (в футбол, во вторник).",
+    "focusEn": "Accusative corrections: animate masculine (дедушку, твоего брата, сыновей), feminine (мою деревню, дочь), unchanged (обувь, воскресенье), в + accusative (в футбол, во вторник)."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex1",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 1,
+    "titleEs": "Dativo — Ejercicio 1",
+    "titleEn": "Dative — Exercise 1",
+    "instructionEs": "Pon los sustantivos entre paréntesis en dativo",
+    "instructionEn": "Put the nouns in brackets in the dative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "Dativo del destinario (¿a quién?): masculino/neutro -у/-ю (брату), femenino -е.",
+    "focusEn": "Dative of the recipient: masculine/neuter -у/-ю (брату), feminine -е."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex2",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 2,
+    "titleEs": "Dativo — Ejercicio 2",
+    "titleEn": "Dative — Exercise 2",
+    "instructionEs": "Pon los sustantivos entre paréntesis en dativo",
+    "instructionEn": "Put the nouns in brackets in the dative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "по + dativo (по парку) y к + dativo (к врачу) — movimiento y dirección.",
+    "focusEn": "по and к both govern the dative (по парку, к врачу)."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex3",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 3,
+    "titleEs": "Dativo — Ejercicio 3",
+    "titleEn": "Dative — Exercise 3",
+    "instructionEs": "Pon los sustantivos entre paréntesis en dativo",
+    "instructionEn": "Put the nouns in brackets in the dative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "Con нравится el que siente va en dativo: Мальчику нравится…",
+    "focusEn": "With нравится the experiencer goes in the dative: Мальчику нравится…"
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex4",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 4,
+    "titleEs": "Dativo — Ejercicio 4",
+    "titleEn": "Dative — Exercise 4",
+    "instructionEs": "Subraya la opción correcta",
+    "instructionEn": "Underline the correct option",
+    "expectedItems": 10,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "нужен/нужна/нужно concuerda con la COSA (género); la persona va en dativo (Переводчику, Мне).",
+    "focusEn": "нужен/нужна/нужно agrees with the THING; the person is in the dative (Переводчику, Мне)."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex5",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 5,
+    "titleEs": "Dativo — Ejercicio 5",
+    "titleEn": "Dative — Exercise 5",
+    "instructionEs": "Pon las palabras de abajo en dativo plural",
+    "instructionEn": "Put the words below in dative plural",
+    "expectedItems": 20,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "Dativo plural: -ам/-ям (матерям, улицам).",
+    "focusEn": "Dative plural: -ам/-ям (матерям, улицам)."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex6",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 6,
+    "titleEs": "Dativo — Ejercicio 6",
+    "titleEn": "Dative — Exercise 6",
+    "instructionEs": "Pon las palabras entre paréntesis en dativo",
+    "instructionEn": "Put the words in brackets in the dative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "дети → детям (irregular); по + dativo plural (дорогам).",
+    "focusEn": "дети → детям (irregular); по + dative plural (дорогам)."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex7",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 7,
+    "titleEs": "Dativo — Ejercicio 7",
+    "titleEn": "Dative — Exercise 7",
+    "instructionEs": "Pon los pronombres entre paréntesis en dativo",
+    "instructionEn": "Put the pronouns in brackets in the dative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "Pronombres dativos: мне, тебе (Сколько тебе лет?).",
+    "focusEn": "Dative pronouns: мне, тебе (Сколько тебе лет?)."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex8",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 8,
+    "titleEs": "Dativo — Ejercicio 8",
+    "titleEn": "Dative — Exercise 8",
+    "instructionEs": "Compón frases con las palabras de abajo",
+    "instructionEn": "Compose sentences using the words below",
+    "expectedItems": 10,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "El experiencer puede ir primero en dativo: Бабушке нравится гулять.",
+    "focusEn": "The experiencer can come first in the dative: Бабушке нравится гулять."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex9",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 9,
+    "titleEs": "Dativo — Ejercicio 9",
+    "titleEn": "Dative — Exercise 9",
+    "instructionEs": "Rellena los huecos con las preposiciones correctas",
+    "instructionEn": "Fill the gaps with the right prepositions",
+    "expectedItems": 8,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "Preposiciones que rigen dativo: по (movimiento) y к (hacia persona).",
+    "focusEn": "Prepositions governing the dative: по (movement) and к (towards a person)."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex10",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 10,
+    "titleEs": "Dativo — Ejercicio 10",
+    "titleEn": "Dative — Exercise 10",
+    "instructionEs": "Escribe la forma de dativo de los pronombres de abajo",
+    "instructionEn": "Write the dative form of the pronouns below",
+    "expectedItems": 24,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "Paradigma: я→мне, мой→моему, твой→твоему, наш→нашему, ваш→вашему.",
+    "focusEn": "Paradigm: я→мне, мой→моему, твой→твоему, наш→нашему, ваш→вашему."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex11",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 11,
+    "titleEs": "Dativo — Ejercicio 11",
+    "titleEn": "Dative — Exercise 11",
+    "instructionEs": "Pon las palabras entre paréntesis en dativo",
+    "instructionEn": "Put the words in brackets in the dative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "Posesivo мой en dativo: masculino/neutro -ому (моему другу), femenino -ей (моей подруге), plural -ым/-им (моим студентам).",
+    "focusEn": "Possessive мой in the dative: masculine/neuter -ому (моему другу), feminine -ей (моей подруге), plural -ым/-им (моим студентам)."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex12",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 12,
+    "titleEs": "Dativo — Ejercicio 12",
+    "titleEn": "Dative — Exercise 12",
+    "instructionEs": "Pon las palabras entre paréntesis en dativo",
+    "instructionEn": "Put the words in brackets in the dative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "Posesivo твой en dativo: masculino/neutro -ему (твоему пациенту), femenino -ей (твоей бабушке), plural -им/-ям (твоим студенткам).",
+    "focusEn": "Possessive твой in the dative: masculine/neuter -ему (твоему пациенту), feminine -ей (твоей бабушке), plural -им/-ям (твоим студенткам)."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex13",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 13,
+    "titleEs": "Dativo — Ejercicio 13",
+    "titleEn": "Dative — Exercise 13",
+    "instructionEs": "Pon las palabras entre paréntesis en dativo",
+    "instructionEn": "Put the words in brackets in the dative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "наш en dativo: наш/нашему (masculino), нашей (femenino), нашим (plural).",
+    "focusEn": "наш in the dative: наш/нашему (masculine), нашей (feminine), нашим (plural)."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex14",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 14,
+    "titleEs": "Dativo — Ejercicio 14",
+    "titleEn": "Dative — Exercise 14",
+    "instructionEs": "Pon las palabras entre paréntesis en dativo",
+    "instructionEn": "Put the words in brackets in the dative case",
+    "expectedItems": 10,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "Posesivo ваш en dativo: вашему (masculino/neutro), вашей (femenino), вашим (plural); especial: ваш врач → вашему врачу.",
+    "focusEn": "Possessive ваш in the dative: вашему (masculine/neuter), вашей (feminine), вашим (plural); special: ваш врач → вашему врачу."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex15",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 15,
+    "titleEs": "Dativo — Ejercicio 15",
+    "titleEn": "Dative — Exercise 15",
+    "instructionEs": "Forma preguntas con las palabras de abajo",
+    "instructionEn": "Make questions using the words below",
+    "expectedItems": 8,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "¿A quién? = Кому? — la pregunta y la respuesta van en dativo.",
+    "focusEn": "Кому? asks and answers in the dative."
+  },
+  {
+    "ruleRef": "A1-A2|dative|ex16",
+    "book": "A1-A2",
+    "chapter": "dative",
+    "exercise": 16,
+    "titleEs": "Dativo — Ejercicio 16",
+    "titleEn": "Dative — Exercise 16",
+    "instructionEs": "Encuentra un error en cada frase y corrígelo",
+    "instructionEn": "Find one mistake in every sentence and correct it",
+    "expectedItems": 10,
+    "caseIds": [
+      "dative"
+    ],
+    "focusEs": "Correcciones: se escribe по (no па); tras дарить el destinario va en dativo (сестре, no сестру).",
+    "focusEn": "Fixes: spelled по (not па); after дарить the recipient takes the dative (сестре, not сестру)."
+  },
+  {
+    "ruleRef": "A1-A2|genitive|ex1",
+    "book": "A1-A2",
+    "chapter": "genitive",
+    "exercise": 1,
+    "titleEs": "Genitivo — Ejercicio 1",
+    "titleEn": "Genitive — Exercise 1",
+    "instructionEs": "Completa las frases y haz preguntas sobre ellas",
+    "instructionEn": "Finish the sentences and ask questions to them",
+    "expectedItems": 12,
+    "caseIds": [
+      "genitive"
+    ],
+    "focusEs": "Poseer = У + genitivo + есть: У брата (есть) машина.",
+    "focusEn": "Possession = У + genitive + есть: У брата (есть) машина."
+  },
+  {
+    "ruleRef": "A1-A2|genitive|ex2",
+    "book": "A1-A2",
+    "chapter": "genitive",
+    "exercise": 2,
+    "titleEs": "Genitivo — Ejercicio 2",
+    "titleEn": "Genitive — Exercise 2",
+    "instructionEs": "Pon los sustantivos entre paréntesis en genitivo",
+    "instructionEn": "Put the nouns in brackets in the genitive case",
+    "expectedItems": 10,
+    "caseIds": [
+      "genitive"
+    ],
+    "focusEs": "Tras нет el sustantivo va en genitivo: femenino -а→-ы (ручки), masculino +а (переводчика).",
+    "focusEn": "After нет the noun takes the genitive: ж -а→-ы (ручки), masculine +а (переводчика)."
+  },
+  {
+    "ruleRef": "A1-A2|genitive|ex3",
+    "book": "A1-A2",
+    "chapter": "genitive",
+    "exercise": 3,
+    "titleEs": "Genitivo — Ejercicio 3",
+    "titleEn": "Genitive — Exercise 3",
+    "instructionEs": "Pon los sustantivos entre paréntesis en genitivo",
+    "instructionEn": "Put the nouns in brackets in the genitive case",
+    "expectedItems": 10,
+    "caseIds": [
+      "genitive"
+    ],
+    "focusEs": "Medidas + genitivo (de qué): бутылка вина, килограмм картошки.",
+    "focusEn": "Measure words + genitive: бутылка вина, килограмм картошки."
+  },
+  {
+    "ruleRef": "A1-A2|genitive|ex4",
+    "book": "A1-A2",
+    "chapter": "genitive",
+    "exercise": 4,
+    "titleEs": "Genitivo — Ejercicio 4",
+    "titleEn": "Genitive — Exercise 4",
+    "instructionEs": "Pon las palabras entre paréntesis en genitivo",
+    "instructionEn": "Put the words in brackets in the genitive case",
+    "expectedItems": 23,
+    "caseIds": [
+      "genitive"
+    ],
+    "focusEs": "2-4 → genitivo sing. (стола, внучки); 5+ → genitivo plural. (внуков). Excepción: сын → 2 сына.",
+    "focusEn": "2-4 take genitive singular (стола, внучки); 5+ genitive plural (внуков). Exception: сын → 2 сына."
+  },
+  {
+    "ruleRef": "A1-A2|genitive|ex5",
+    "book": "A1-A2",
+    "chapter": "genitive",
+    "exercise": 5,
+    "titleEs": "Genitivo — Ejercicio 5",
+    "titleEn": "Genitive — Exercise 5",
+    "instructionEs": "Pon las palabras entre paréntesis en genitivo",
+    "instructionEn": "Put the words in brackets in the genitive case",
+    "expectedItems": 10,
+    "caseIds": [
+      "genitive"
+    ],
+    "focusEs": "много/несколько + genitivo plural. (друзей, словарей); pronombres tras У: неё, меня.",
+    "focusEn": "много/несколько + genitive plural. (друзей, словарей); pronouns after У: неё, меня."
+  },
+  {
+    "ruleRef": "A1-A2|genitive|ex6",
+    "book": "A1-A2",
+    "chapter": "genitive",
+    "exercise": 6,
+    "titleEs": "Genitivo — Ejercicio 6",
+    "titleEn": "Genitive — Exercise 6",
+    "instructionEs": "Pon los sustantivos entre paréntesis en genitivo",
+    "instructionEn": "Put the nouns in brackets in the genitive case",
+    "expectedItems": 10,
+    "caseIds": [
+      "genitive"
+    ],
+    "focusEs": "из (origen) y без (carencia) rigen genitivo: из Италии, без словаря.",
+    "focusEn": "из (origin) and без (without) govern the genitive: из Италии, без словаря."
+  },
+  {
+    "ruleRef": "A1-A2|genitive|ex7",
+    "book": "A1-A2",
+    "chapter": "genitive",
+    "exercise": 7,
+    "titleEs": "Genitivo — Ejercicio 7",
+    "titleEn": "Genitive — Exercise 7",
+    "instructionEs": "Pon las palabras entre paréntesis en genitivo",
+    "instructionEn": "Put the words in brackets in the genitive case",
+    "expectedItems": 10,
+    "caseIds": [
+      "genitive"
+    ],
+    "focusEs": "Gen. plural.: masculino -ов/-ей (учебников); femenino en -ь/-ка → -ей (девушек, обуви).",
+    "focusEn": "Gen. plural.: masculine -ов/-ей (учебников); feminine in -ь/-ка → -ей (девушек, обуви)."
+  },
+  {
+    "ruleRef": "A1-A2|genitive|ex8",
+    "book": "A1-A2",
+    "chapter": "genitive",
+    "exercise": 8,
+    "titleEs": "Genitivo — Ejercicio 8",
+    "titleEn": "Genitive — Exercise 8",
+    "instructionEs": "Forma preguntas con las palabras de abajo",
+    "instructionEn": "Make questions using the words below",
+    "expectedItems": 9,
+    "caseIds": [
+      "genitive"
+    ],
+    "focusEs": "Preguntas de posesión/procedencia: Чья? y Para quién? usan genitivo (собаки, супа).",
+    "focusEn": "Possession/origin questions use the genitive (Чья? Для кого?)."
+  },
+  {
+    "ruleRef": "A1-A2|genitive|ex9",
+    "book": "A1-A2",
+    "chapter": "genitive",
+    "exercise": 9,
+    "titleEs": "Genitivo — Ejercicio 9",
+    "titleEn": "Genitive — Exercise 9",
+    "instructionEs": "Combina: la preposición correcta y la palabra entre paréntesis en genitivo",
+    "instructionEn": "Combine: right preposition and word in brackets in genitive",
+    "expectedItems": 10,
+    "caseIds": [
+      "genitive"
+    ],
+    "focusEs": "Preposiciones de tiempo/cercanía: после, около, у + genitivo.",
+    "focusEn": "Time/proximity prepositions: после, около, у + genitive."
+  },
+  {
+    "ruleRef": "A1-A2|genitive|ex10",
+    "book": "A1-A2",
+    "chapter": "genitive",
+    "exercise": 10,
+    "titleEs": "Genitivo — Ejercicio 10",
+    "titleEn": "Genitive — Exercise 10",
+    "instructionEs": "Pon las palabras entre paréntesis en genitivo",
+    "instructionEn": "Put the words in brackets in the genitive case",
+    "expectedItems": 10,
+    "caseIds": [
+      "genitive"
+    ],
+    "focusEs": "Сколько? + genitivo: incontable singular (картошки), contable plural (газет).",
+    "focusEn": "Сколько? + genitive: uncountable singular (картошки), countable plural (газет)."
+  },
+  {
+    "ruleRef": "A1-A2|genitive|ex11",
+    "book": "A1-A2",
+    "chapter": "genitive",
+    "exercise": 11,
+    "titleEs": "Genitivo — Ejercicio 11",
+    "titleEn": "Genitive — Exercise 11",
+    "instructionEs": "Pon las palabras entre paréntesis en genitivo",
+    "instructionEn": "Put the words in brackets in the genitive case",
+    "expectedItems": 23,
+    "caseIds": [
+      "genitive"
+    ],
+    "focusEs": "Posesivos en genitivo: masculino/neutro -ого/-его (моего, твоего), femenino -ой/-ей (моей), plural -их/-ых (твоих); con у, из, для, без, около, после.",
+    "focusEn": "Possessives in the genitive: masculine/neuter -ого/-его (моего, твоего), feminine -ой/-ей (моей), plural -их/-ых (твоих); with у, из, для, без, около, после."
+  },
+  {
+    "ruleRef": "A1-A2|genitive|ex12",
+    "book": "A1-A2",
+    "chapter": "genitive",
+    "exercise": 12,
+    "titleEs": "Genitivo — Ejercicio 12",
+    "titleEn": "Genitive — Exercise 12",
+    "instructionEs": "Compón frases usando el caso correcto de las palabras",
+    "instructionEn": "Compose sentences using the right case of the words",
+    "expectedItems": 5,
+    "caseIds": [
+      "genitive"
+    ],
+    "focusEs": "Síntesis: У + gen (poseedor) + нет + gen (cosa): У друга нет моей ручки.",
+    "focusEn": "Synthesis: У + gen (owner) + нет + gen (thing): У друга нет моей ручки."
+  },
+  {
+    "ruleRef": "A1-A2|genitive|ex13",
+    "book": "A1-A2",
+    "chapter": "genitive",
+    "exercise": 13,
+    "titleEs": "Genitivo — Ejercicio 13",
+    "titleEn": "Genitive — Exercise 13",
+    "instructionEs": "Encuentra un error en cada frase y corrígelo",
+    "instructionEn": "Find one mistake in every sentence and correct it",
+    "expectedItems": 10,
+    "caseIds": [
+      "genitive"
+    ],
+    "focusEs": "Correcciones: con 2 → сына (no сыновей); pronombre: У них (no У их).",
+    "focusEn": "Fixes: with 2 → сына (not сыновей); pronoun form: У них (not У их)."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex1",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 1,
+    "titleEs": "Instrumental — Ejercicio 1",
+    "titleEn": "Instrumental — Exercise 1",
+    "instructionEs": "Pon los sustantivos entre paréntesis en instrumental",
+    "instructionEn": "Put the nouns in brackets in the instrumental case",
+    "expectedItems": 10,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "Compañía: с + instrumental (другом, молоком).",
+    "focusEn": "Company: с + instrumental (другом, молоком)."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex2",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 2,
+    "titleEs": "Instrumental — Ejercicio 2",
+    "titleEn": "Instrumental — Exercise 2",
+    "instructionEs": "Pon los sustantivos entre paréntesis en instrumental",
+    "instructionEn": "Put the nouns in brackets in the instrumental case",
+    "expectedItems": 10,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "Terminaciones: masculino -ом (гидом), femenino -ой (колбасой).",
+    "focusEn": "Endings: masculine -ом (гидом), feminine -ой (колбасой)."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex3",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 3,
+    "titleEs": "Instrumental — Ejercicio 3",
+    "titleEn": "Instrumental — Exercise 3",
+    "instructionEs": "Pon los sustantivos entre paréntesis en instrumental",
+    "instructionEn": "Put the nouns in brackets in the instrumental case",
+    "expectedItems": 12,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "El instrumento va SIN с: писать ручкой, карандашом.",
+    "focusEn": "The tool takes NO с: писать ручкой, карандашом."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex4",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 4,
+    "titleEs": "Instrumental — Ejercicio 4",
+    "titleEn": "Instrumental — Exercise 4",
+    "instructionEs": "Pon los sustantivos entre paréntesis en instrumental",
+    "instructionEn": "Put the nouns in brackets in the instrumental case",
+    "expectedItems": 8,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "Profesión tras быть: инженером (masculino -ом), медсестрой (femenino -ой).",
+    "focusEn": "Profession after быть: инженером (masculine -ом), медсестрой (feminine -ой)."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex5",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 5,
+    "titleEs": "Instrumental — Ejercicio 5",
+    "titleEn": "Instrumental — Exercise 5",
+    "instructionEs": "Pon los sustantivos entre paréntesis en instrumental",
+    "instructionEn": "Put the nouns in brackets in the instrumental case",
+    "expectedItems": 10,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "под / перед + instrumental (креслом, завтраком) — posición y momento.",
+    "focusEn": "под / перед + instrumental (креслом, завтраком) — place and time."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex6",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 6,
+    "titleEs": "Instrumental — Ejercicio 6",
+    "titleEn": "Instrumental — Exercise 6",
+    "instructionEs": "Pon las palabras de abajo en instrumental plural",
+    "instructionEn": "Put the words below in instrumental plural",
+    "expectedItems": 20,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "Instr. plural: -ами/-ями (овощами); irregular -ерьми (дочерьми).",
+    "focusEn": "Instr. plural: -ами/-ями (овощами); irregular -ерьми (дочерьми)."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex7",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 7,
+    "titleEs": "Instrumental — Ejercicio 7",
+    "titleEn": "Instrumental — Exercise 7",
+    "instructionEs": "Pon los sustantivos entre paréntesis en instrumental",
+    "instructionEn": "Put the nouns in brackets in the instrumental case",
+    "expectedItems": 23,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "с + instrumental plural: -ами/-ями (овощами, подругами).",
+    "focusEn": "с + instrumental plural: -ами/-ями (овощами, подругами)."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex8",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 8,
+    "titleEs": "Instrumental — Ejercicio 8",
+    "titleEn": "Instrumental — Exercise 8",
+    "instructionEs": "Pon los pronombres entre paréntesis en instrumental",
+    "instructionEn": "Put the pronouns in brackets in the instrumental case",
+    "expectedItems": 10,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "Pronombres instrumental: тобой, нами, со мной.",
+    "focusEn": "Instrumental pronouns: тобой, нами, со мной."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex9",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 9,
+    "titleEs": "Instrumental — Ejercicio 9",
+    "titleEn": "Instrumental — Exercise 9",
+    "instructionEs": "Escribe la preposición «c» donde haga falta",
+    "instructionEn": "Write the preposition “c” where necessary",
+    "expectedItems": 10,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "Regla: instrumento SIN с (рисует карандашом); compañía CON с (с сыном).",
+    "focusEn": "Rule: tool WITHOUT с (рисует карандашом); company WITH с (с сыном)."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex10",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 10,
+    "titleEs": "Instrumental — Ejercicio 10",
+    "titleEn": "Instrumental — Exercise 10",
+    "instructionEs": "Forma preguntas con las palabras de abajo",
+    "instructionEn": "Make questions using the words below",
+    "expectedItems": 9,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "Preguntas: Чем? (instrumento) y Когда? (tiempo) en instrumental: вечером, зимой.",
+    "focusEn": "Questions Чем? (tool) and Когда? (time) use the instrumental: вечером, зимой."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex11",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 11,
+    "titleEs": "Instrumental — Ejercicio 11",
+    "titleEn": "Instrumental — Exercise 11",
+    "instructionEs": "Pon las palabras entre paréntesis en instrumental",
+    "instructionEn": "Put the words in brackets in the instrumental case",
+    "expectedItems": 10,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "Posesivo мой en instrumental: femenino -ей (моей), masculino/neutro -им (моим), plural -ими (моими); el sustantivo también cambia (подругой, отцом, дочерьми).",
+    "focusEn": "Possessive мой in the instrumental: feminine -ей (моей), masculine/neuter -им (моим), plural -ими (моими); the noun changes too (подругой, отцом, дочерьми)."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex12",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 12,
+    "titleEs": "Instrumental — Ejercicio 12",
+    "titleEn": "Instrumental — Exercise 12",
+    "instructionEs": "Pon las palabras entre paréntesis en instrumental",
+    "instructionEn": "Put the words in brackets in the instrumental case",
+    "expectedItems": 10,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "Posesivo твой en instrumental: femenino -ей (твоей), masculino/neutro -им (твоим), plural -ими (твоими); sustantivos en -ь: -ью (матерью).",
+    "focusEn": "Possessive твой in the instrumental: feminine -ей (твоей), masculine/neuter -им (твоим), plural -ими (твоими); -ь nouns: -ью (матерью)."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex13",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 13,
+    "titleEs": "Instrumental — Ejercicio 13",
+    "titleEn": "Instrumental — Exercise 13",
+    "instructionEs": "Pon las palabras entre paréntesis en instrumental",
+    "instructionEn": "Put the words in brackets in the instrumental case",
+    "expectedItems": 10,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "наш en instrumental: нашим (masculino singular), нашими (plural).",
+    "focusEn": "наш in the instrumental: нашим (masculine singular), нашими (plural)."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex14",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 14,
+    "titleEs": "Instrumental — Ejercicio 14",
+    "titleEn": "Instrumental — Exercise 14",
+    "instructionEs": "Pon las palabras entre paréntesis en instrumental",
+    "instructionEn": "Put the words in brackets in the instrumental case",
+    "expectedItems": 10,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "ваш en instrumental: вашим дедушкой, вашим гидом.",
+    "focusEn": "ваш in the instrumental: вашим дедушкой, вашим гидом."
+  },
+  {
+    "ruleRef": "A1-A2|instrumental|ex15",
+    "book": "A1-A2",
+    "chapter": "instrumental",
+    "exercise": 15,
+    "titleEs": "Instrumental — Ejercicio 15",
+    "titleEn": "Instrumental — Exercise 15",
+    "instructionEs": "Pon las palabras entre paréntesis en instrumental",
+    "instructionEn": "Put the words in brackets in the instrumental case",
+    "expectedItems": 10,
+    "caseIds": [
+      "instrumental"
+    ],
+    "focusEs": "его/их invariables; tiempo por partes del día en instrumental: днём, ночью.",
+    "focusEn": "его/их never change; time of day uses the instrumental: днём, ночью."
+  },
+  {
+    "ruleRef": "A1-A2|nominative|ex1",
+    "book": "A1-A2",
+    "chapter": "nominative",
+    "exercise": 1,
+    "titleEs": "Nominativo — Ejercicio 1",
+    "titleEn": "Nominative — Exercise 1",
+    "instructionEs": "Coloca las palabras en la columna correcta",
+    "instructionEn": "Put the words in the correct column",
+    "expectedItems": 1,
+    "caseIds": [
+      "nominative"
+    ],
+    "focusEs": "Género por terminación: consonante/-й → masculino; -а/-я → femenino; -о/-е → neutro.",
+    "focusEn": "Gender by ending: consonant/-й → masculine; -а/-я → feminine; -о/-е → neuter."
+  },
+  {
+    "ruleRef": "A1-A2|nominative|ex2",
+    "book": "A1-A2",
+    "chapter": "nominative",
+    "exercise": 2,
+    "titleEs": "Nominativo — Ejercicio 2",
+    "titleEn": "Nominative — Exercise 2",
+    "instructionEs": "Subraya la forma plural correcta",
+    "instructionEn": "Underline the correct plural form",
+    "expectedItems": 11,
+    "caseIds": [
+      "nominative"
+    ],
+    "focusEs": "Plural: masculino -ы/-и (подруги); neutro -о→-а (слова).",
+    "focusEn": "Plural: masculine -ы/-и (подруги); neuter -о→-а (слова)."
+  },
+  {
+    "ruleRef": "A1-A2|nominative|ex3",
+    "book": "A1-A2",
+    "chapter": "nominative",
+    "exercise": 3,
+    "titleEs": "Nominativo — Ejercicio 3",
+    "titleEn": "Nominative — Exercise 3",
+    "instructionEs": "Coloca las palabras en la columna correcta",
+    "instructionEn": "Put the words in the correct column",
+    "expectedItems": 1,
+    "caseIds": [
+      "nominative"
+    ],
+    "focusEs": "Animacidad (¿persona o cosa?) decide Кто?/Что? — independiente del género.",
+    "focusEn": "Animacy (person vs thing) decides Кто?/Что? — independent of gender."
+  },
+  {
+    "ruleRef": "A1-A2|nominative|ex4",
+    "book": "A1-A2",
+    "chapter": "nominative",
+    "exercise": 4,
+    "titleEs": "Nominativo — Ejercicio 4",
+    "titleEn": "Nominative — Exercise 4",
+    "instructionEs": "Escribe la forma plural de las palabras de abajo",
+    "instructionEn": "Write the plural form of the words below",
+    "expectedItems": 22,
+    "caseIds": [
+      "nominative"
+    ],
+    "focusEs": "Plural del nominativo: regular -ы/-и (машины, музеи); acento móvil (врачи́, словари́, карандаши́); fugaz (город → города, друг → друзья); irregular (-мя → -мена, мать → матери); indeclinable (кафе).",
+    "focusEn": "Nominative plural: regular -ы/-и (машины, музеи); stress shifts (врачи́, словари́, карандаши́); vowel loss (город → города, друг → друзья); irregular (-мя → -мена, мать → матери); indeclinable (кафе)."
+  },
+  {
+    "ruleRef": "A1-A2|nominative|ex5",
+    "book": "A1-A2",
+    "chapter": "nominative",
+    "exercise": 5,
+    "titleEs": "Nominativo — Ejercicio 5",
+    "titleEn": "Nominative — Exercise 5",
+    "instructionEs": "Rellena los huecos con los pronombres de abajo",
+    "instructionEn": "Fill the gaps with pronouns below",
+    "expectedItems": 8,
+    "caseIds": [
+      "nominative"
+    ],
+    "focusEs": "Pronombre según género de la cosa: он (masculino), она (femenino), оно (neutro), они (plural).",
+    "focusEn": "Pronoun matches the thing's gender: он (masculine), она (feminine), оно (neuter), они (plural)."
+  },
+  {
+    "ruleRef": "A1-A2|nominative|ex6",
+    "book": "A1-A2",
+    "chapter": "nominative",
+    "exercise": 6,
+    "titleEs": "Nominativo — Ejercicio 6",
+    "titleEn": "Nominative — Exercise 6",
+    "instructionEs": "Forma pronombres posesivos con las palabras entre paréntesis",
+    "instructionEn": "Make possessive pronouns from the words in brackets",
+    "expectedItems": 22,
+    "caseIds": [
+      "nominative"
+    ],
+    "focusEs": "El posesivo concuerda con la COSA: (я) + femenino → моё платье; (мы) + femenino → наша квартира.",
+    "focusEn": "The possessive agrees with the THING: (я) + feminine → моё платье; (мы) + feminine → наша квартира."
+  },
+  {
+    "ruleRef": "A1-A2|nominative|ex7",
+    "book": "A1-A2",
+    "chapter": "nominative",
+    "exercise": 7,
+    "titleEs": "Nominativo — Ejercicio 7",
+    "titleEn": "Nominative — Exercise 7",
+    "instructionEs": "Subraya la palabra correcta",
+    "instructionEn": "Underline the correct word",
+    "expectedItems": 10,
+    "caseIds": [
+      "nominative"
+    ],
+    "focusEs": "этот concuerda con el sustantivo: эта (femenino), этот (masculino).",
+    "focusEn": "этот agrees with the noun: эта (feminine), этот (masculine)."
+  },
+  {
+    "ruleRef": "A1-A2|nominative|ex8",
+    "book": "A1-A2",
+    "chapter": "nominative",
+    "exercise": 8,
+    "titleEs": "Nominativo — Ejercicio 8",
+    "titleEn": "Nominative — Exercise 8",
+    "instructionEs": "Pon el pronombre «э́тот» en la forma correcta",
+    "instructionEn": "Put the pronoun “э́тот” in the right form",
+    "expectedItems": 11,
+    "caseIds": [
+      "nominative"
+    ],
+    "focusEs": "этот concuerda con la cosa: этот (masculino), эта (femenino), это (neutro), эти (plural).",
+    "focusEn": "этот agrees with the noun: этот (masculine), эта (feminine), это (neuter), эти (plural)."
+  },
+  {
+    "ruleRef": "A1-A2|nominative|ex9",
+    "book": "A1-A2",
+    "chapter": "nominative",
+    "exercise": 9,
+    "titleEs": "Nominativo — Ejercicio 9",
+    "titleEn": "Nominative — Exercise 9",
+    "instructionEs": "Forma preguntas con las palabras de abajo",
+    "instructionEn": "Make questions using the words below",
+    "expectedItems": 8,
+    "caseIds": [
+      "nominative"
+    ],
+    "focusEs": "Кто? para personas (animado), Что? para cosas.",
+    "focusEn": "Кто? for people, Что? for things."
+  },
+  {
+    "ruleRef": "A1-A2|nominative|ex10",
+    "book": "A1-A2",
+    "chapter": "nominative",
+    "exercise": 10,
+    "titleEs": "Nominativo — Ejercicio 10",
+    "titleEn": "Nominative — Exercise 10",
+    "instructionEs": "Encuentra un error en cada línea",
+    "instructionEn": "Find one mistake in every line",
+    "expectedItems": 10,
+    "caseIds": [
+      "nominative"
+    ],
+    "focusEs": "Correcciones: словарь es masculino → мой словарь; пианино es neutro indeclinable.",
+    "focusEn": "Fixes: словарь is masculine → мой словарь; пианино is an indeclinable neuter."
+  },
+  {
+    "ruleRef": "A1-A2|nominative|ex11",
+    "book": "A1-A2",
+    "chapter": "nominative",
+    "exercise": 11,
+    "titleEs": "Nominativo — Ejercicio 11",
+    "titleEn": "Nominative — Exercise 11",
+    "instructionEs": "Escribe la forma correcta de los adjetivos para cada sustantivo",
+    "instructionEn": "Write the correct form of the adjectives for each noun",
+    "expectedItems": 12,
+    "caseIds": [
+      "nominative"
+    ],
+    "focusEs": "El adjetivo concuerda: -ый (masculino), -ая (femenino), -ое (neutro), -ые (plural): большой завод, большая книга.",
+    "focusEn": "Adjective agreement: -ый (masculine), -ая (feminine), -ое (neuter), -ые (plural): большой завод, большая книга."
+  },
+  {
+    "ruleRef": "A1-A2|nominative|ex12",
+    "book": "A1-A2",
+    "chapter": "nominative",
+    "exercise": 12,
+    "titleEs": "Nominativo — Ejercicio 12",
+    "titleEn": "Nominative — Exercise 12",
+    "instructionEs": "Escribe combinaciones cambiando las terminaciones de los pronombres (primera columna) y de los adjetivos (segunda columna). Hay varias soluciones posibles.",
+    "instructionEn": "Write combinations changing the endings of pronouns (first column) and adjectives (second column). Multiple solutions are possible.",
+    "expectedItems": 1,
+    "caseIds": [
+      "nominative"
+    ],
+    "focusEs": "Concordancia total posesivo + adjetivo + sustantivo en género y número.",
+    "focusEn": "Full agreement of possessive + adjective + noun in gender and number."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex1",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 1,
+    "titleEs": "Preposicional — Ejercicio 1",
+    "titleEn": "Prepositional — Exercise 1",
+    "instructionEs": "Pon los sustantivos entre paréntesis en preposicional",
+    "instructionEn": "Put the nouns in brackets in the prepositional case",
+    "expectedItems": 10,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "в + preposicional de lugar: -е (в городе, в парке).",
+    "focusEn": "в + prepositional of place: -е (в городе, в парке)."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex2",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 2,
+    "titleEs": "Preposicional — Ejercicio 2",
+    "titleEn": "Prepositional — Exercise 2",
+    "instructionEs": "Pon los sustantivos entre paréntesis en preposicional",
+    "instructionEn": "Put the nouns in brackets in the prepositional case",
+    "expectedItems": 10,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "Femeninos -а → -е (фирме, библиотеке).",
+    "focusEn": "Feminine -а → -е (фирме, библиотеке)."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex3",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 3,
+    "titleEs": "Preposicional — Ejercicio 3",
+    "titleEn": "Prepositional — Exercise 3",
+    "instructionEs": "Rellena los huecos con las preposiciones «в» o «на»",
+    "instructionEn": "Fill the gaps with the prepositions “в” or “на”",
+    "expectedItems": 10,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "на para espacios abiertos (на рынке); в para interiores (в ресторане).",
+    "focusEn": "на for open spaces (на рынке); в for enclosed ones (в ресторане)."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex4",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 4,
+    "titleEs": "Preposicional — Ejercicio 4",
+    "titleEn": "Prepositional — Exercise 4",
+    "instructionEs": "Pon los sustantivos entre paréntesis en preposicional",
+    "instructionEn": "Put the nouns in brackets in the prepositional case",
+    "expectedItems": 10,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "Meses: в + -е (в апреле, в январе).",
+    "focusEn": "Months: в + -е (в апреле, в январе)."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex5",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 5,
+    "titleEs": "Preposicional — Ejercicio 5",
+    "titleEn": "Prepositional — Exercise 5",
+    "instructionEs": "Pon los sustantivos entre paréntesis en preposicional",
+    "instructionEn": "Put the nouns in brackets in the prepositional case",
+    "expectedItems": 10,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "о/об + preposicional de tema: о политике, о работе.",
+    "focusEn": "о/об + prepositional of topic: о политике, о работе."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex6",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 6,
+    "titleEs": "Preposicional — Ejercicio 6",
+    "titleEn": "Prepositional — Exercise 6",
+    "instructionEs": "Completa las frases eligiendo la forma correcta",
+    "instructionEn": "Finish the sentences choosing the right form",
+    "expectedItems": 10,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "Excepción: masculinos con acento en la desinencia → -у: в лесу, в шкафу.",
+    "focusEn": "Exception: stressed endings give -у: в лесу, в шкафу."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex7",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 7,
+    "titleEs": "Preposicional — Ejercicio 7",
+    "titleEn": "Prepositional — Exercise 7",
+    "instructionEs": "Pon los sustantivos entre paréntesis en preposicional",
+    "instructionEn": "Put the nouns in brackets in the prepositional case",
+    "expectedItems": 10,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "Transporte: на + -е (на машине, на трамвае).",
+    "focusEn": "Transport: на + -е (на машине, на трамвае)."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex8",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 8,
+    "titleEs": "Preposicional — Ejercicio 8",
+    "titleEn": "Prepositional — Exercise 8",
+    "instructionEs": "Pon los pronombres entre paréntesis en preposicional",
+    "instructionEn": "Put the pronouns in brackets in the prepositional case",
+    "expectedItems": 10,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "Pronombres: о ней; обо мне (об → обо ante мне).",
+    "focusEn": "Pronouns: о ней; обо мне (об → обо before мне)."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex9",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 9,
+    "titleEs": "Preposicional — Ejercicio 9",
+    "titleEn": "Prepositional — Exercise 9",
+    "instructionEs": "Escribe la forma de preposicional plural de las palabras de abajo",
+    "instructionEn": "Write the prepositional plural form of the words below",
+    "expectedItems": 20,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "Preposicional plural: -ах/-ях (городах, странах).",
+    "focusEn": "Prepositional plural: -ах/-ях (городах, странах)."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex10",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 10,
+    "titleEs": "Preposicional — Ejercicio 10",
+    "titleEn": "Prepositional — Exercise 10",
+    "instructionEs": "Pon las palabras entre paréntesis en preposicional",
+    "instructionEn": "Put the words in brackets in the prepositional case",
+    "expectedItems": 10,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "En plural: в городах, в университетах.",
+    "focusEn": "Plural after в: -ах/-ях (в городах)."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex11",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 11,
+    "titleEs": "Preposicional — Ejercicio 11",
+    "titleEn": "Prepositional — Exercise 11",
+    "instructionEs": "Escribe la forma de nominativo singular de las palabras de abajo",
+    "instructionEn": "Write the nominative singular form of the words below",
+    "expectedItems": 20,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "Inversa: de preposicional plural a nominativo singular (спальня, спектакль).",
+    "focusEn": "Reverse: plural prepositional → nominative singular (спальня, спектакль)."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex12",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 12,
+    "titleEs": "Preposicional — Ejercicio 12",
+    "titleEn": "Prepositional — Exercise 12",
+    "instructionEs": "Forma preguntas con las palabras de abajo",
+    "instructionEn": "Make questions using the words below",
+    "expectedItems": 10,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "Preguntas О чём? (tema) y На чём? (transporte) en preposicional.",
+    "focusEn": "Questions О чём? (topic) and На чём? (transport) use the prepositional."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex13",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 13,
+    "titleEs": "Preposicional — Ejercicio 13",
+    "titleEn": "Prepositional — Exercise 13",
+    "instructionEs": "Escribe la forma de preposicional de los pronombres de abajo",
+    "instructionEn": "Write the prepositional form of the pronouns below",
+    "expectedItems": 20,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "Paradigma: я → мне, мой → моём, твой → твоём.",
+    "focusEn": "Paradigm: я → мне, мой → моём, твой → твоём."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex14",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 14,
+    "titleEs": "Preposicional — Ejercicio 14",
+    "titleEn": "Prepositional — Exercise 14",
+    "instructionEs": "Pon las palabras entre paréntesis en preposicional",
+    "instructionEn": "Put the words in brackets in the prepositional case",
+    "expectedItems": 10,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "Posesivos en preposicional: мой/твой/наш/ваш → -ом/-ём/-ем (моём, твоём, на́шем, ва́шем); его/её/их sin cambio; el sustantivo lleva -е, indeclinables sin cambio (пиани́но).",
+    "focusEn": "Possessives in the prepositional: мой/твой/наш/ваш → -ом/-ём/-ем (моём, твоём, на́шем, ва́шем); его/её/их unchanged; the noun takes -е, indeclinables unchanged (пиани́но)."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex15",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 15,
+    "titleEs": "Preposicional — Ejercicio 15",
+    "titleEn": "Prepositional — Exercise 15",
+    "instructionEs": "Pon las palabras entre paréntesis en preposicional",
+    "instructionEn": "Put the words in brackets in the prepositional case",
+    "expectedItems": 10,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "Raíz blanda femenino → -е; posesivo femenino -ей: в нашей стране, о моей подруге.",
+    "focusEn": "Soft-stem feminine → -е; feminine possessive -ей: в нашей стране, о моей подруге."
+  },
+  {
+    "ruleRef": "A1-A2|prepositional|ex16",
+    "book": "A1-A2",
+    "chapter": "prepositional",
+    "exercise": 16,
+    "titleEs": "Preposicional — Ejercicio 16",
+    "titleEn": "Prepositional — Exercise 16",
+    "instructionEs": "Pon las palabras entre paréntesis en preposicional",
+    "instructionEn": "Put the words in brackets in the prepositional case",
+    "expectedItems": 10,
+    "caseIds": [
+      "prepositional"
+    ],
+    "focusEs": "Plural con posesivo: на наших уроках, на моих инструментах.",
+    "focusEn": "Plural with possessives: на наших уроках, на моих инструментах."
+  },
+  {
+    "ruleRef": "A1-A2|revision|ex1",
+    "book": "A1-A2",
+    "chapter": "revision",
+    "exercise": 1,
+    "titleEs": "Repaso — Ejercicio 1",
+    "titleEn": "Revision — Exercise 1",
+    "instructionEs": "Pon los pronombres entre paréntesis en el caso correcto",
+    "instructionEn": "Put the pronouns in brackets in the proper case",
+    "expectedItems": 22,
+    "caseIds": [
+      "nominative",
+      "prepositional",
+      "accusative",
+      "dative",
+      "instrumental",
+      "genitive"
+    ],
+    "focusEs": "El pronombre se declina según el caso de la preposición: с + instrumental → с ним; ac. → нас.",
+    "focusEn": "The pronoun declines per the preposition's case: с + instrumental → с ним; accusative → нас."
+  },
+  {
+    "ruleRef": "A1-A2|revision|ex2",
+    "book": "A1-A2",
+    "chapter": "revision",
+    "exercise": 2,
+    "titleEs": "Repaso — Ejercicio 2",
+    "titleEn": "Revision — Exercise 2",
+    "instructionEs": "Pon las palabras entre paréntesis en el caso correcto",
+    "instructionEn": "Put the words in brackets in the proper case",
+    "expectedItems": 24,
+    "caseIds": [
+      "nominative",
+      "prepositional",
+      "accusative",
+      "dative",
+      "instrumental",
+      "genitive"
+    ],
+    "focusEs": "El caso lo marca el contexto: около + genitivo (аптеки); objeto de едим → ac. (рыбу).",
+    "focusEn": "Context picks the case: около + genitive (аптеки); object of едим → accusative (рыбу)."
+  },
+  {
+    "ruleRef": "A1-A2|revision|ex3",
+    "book": "A1-A2",
+    "chapter": "revision",
+    "exercise": 3,
+    "titleEs": "Repaso — Ejercicio 3",
+    "titleEn": "Revision — Exercise 3",
+    "instructionEs": "Pon las palabras entre paréntesis en el caso correcto",
+    "instructionEn": "Put the words in brackets in the proper case",
+    "expectedItems": 24,
+    "caseIds": [
+      "nominative",
+      "prepositional",
+      "accusative",
+      "dative",
+      "instrumental",
+      "genitive"
+    ],
+    "focusEs": "Repaso del plural: genitivo (переводчиков, машин, слов), dativo (детям, врачам), instrumental (помидорами, клиентами, экзаменами), preposicional (городах, людях, картинах), acusativo (друзей animado, фрукты inanimado); irregulares (братья → братьев, матери → матерям).",
+    "focusEn": "Plural review: genitive (переводчиков, машин, слов), dative (детям, врачам), instrumental (помидорами, клиентами, экзаменами), prepositional (городах, людях, картинах), accusative (друзей animate, фрукты inanimate); irregulars (братья → братьев, матери → матерям)."
+  },
+  {
+    "ruleRef": "A1-A2|revision|ex4",
+    "book": "A1-A2",
+    "chapter": "revision",
+    "exercise": 4,
+    "titleEs": "Repaso — Ejercicio 4",
+    "titleEn": "Revision — Exercise 4",
+    "instructionEs": "Pon las palabras entre paréntesis en el caso correcto",
+    "instructionEn": "Put the words in brackets in the proper case",
+    "expectedItems": 24,
+    "caseIds": [
+      "nominative",
+      "prepositional",
+      "accusative",
+      "dative",
+      "instrumental",
+      "genitive"
+    ],
+    "focusEs": "Modificadores según caso: ac. plural. animado моих друзей; У + genitivo твоего брата.",
+    "focusEn": "Modifiers follow the case: accusative plural. animate моих друзей; У + genitive твоего брата."
+  }
+]

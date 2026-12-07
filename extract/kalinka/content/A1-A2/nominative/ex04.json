@@ -1,0 +1,335 @@
+{
+  "ruleRef": "A1-A2|nominative|ex4",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p11|ex4|i1",
+      "promptRu": "дере́вня - .........................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "дере́вни",
+      "acceptedAnswers": [
+        "дере́вни"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i2",
+      "promptRu": "вре́мя - .........................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "времена",
+      "acceptedAnswers": [
+        "времена"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i3",
+      "promptRu": "го́род - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "города",
+      "acceptedAnswers": [
+        "города"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i4",
+      "promptRu": "врач - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "врачи́",
+      "acceptedAnswers": [
+        "врачи́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i5",
+      "promptRu": "студе́нт - .........................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "студе́нты",
+      "acceptedAnswers": [
+        "студе́нты"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i6",
+      "promptRu": "ко́шка - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "ко́шки",
+      "acceptedAnswers": [
+        "ко́шки"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i7",
+      "promptRu": "мать - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "ма́тери",
+      "acceptedAnswers": [
+        "ма́тери"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i8",
+      "promptRu": "друг - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "друзья́",
+      "acceptedAnswers": [
+        "друзья́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i9",
+      "promptRu": "дива́н - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "дива́ны",
+      "acceptedAnswers": [
+        "дива́ны"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i10",
+      "promptRu": "журнали́ст - ..................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "журнали́сты",
+      "acceptedAnswers": [
+        "журнали́сты"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i11",
+      "promptRu": "музе́й - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "музе́и",
+      "acceptedAnswers": [
+        "музе́и"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i12",
+      "promptRu": "маши́на - .......................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "маши́ны",
+      "acceptedAnswers": [
+        "маши́ны"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i13",
+      "promptRu": "банк - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "ба́нки",
+      "acceptedAnswers": [
+        "ба́нки"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i14",
+      "promptRu": "фами́лия - ....................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "фами́лии",
+      "acceptedAnswers": [
+        "фами́лии"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i15",
+      "promptRu": "посо́льство - .................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "посо́льства",
+      "acceptedAnswers": [
+        "посо́льства"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i16",
+      "promptRu": "тётя - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "тёти",
+      "acceptedAnswers": [
+        "тёти"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i17",
+      "promptRu": "слова́рь - ......................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "словари́",
+      "acceptedAnswers": [
+        "словари́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i18",
+      "promptRu": "каранда́ш - ...................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "карандаши́",
+      "acceptedAnswers": [
+        "карандаши́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i19",
+      "promptRu": "у́лица - .........................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "улицы",
+      "acceptedAnswers": [
+        "улицы"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i20",
+      "promptRu": "рестора́н - ....................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "рестораны",
+      "acceptedAnswers": [
+        "рестораны"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i21",
+      "promptRu": "кафе́ - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "кафе",
+      "acceptedAnswers": [
+        "кафе"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex4|i22",
+      "promptRu": "дом - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "дома",
+      "acceptedAnswers": [
+        "дома"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex4",
+      "verification": "verified"
+    }
+  ]
+}

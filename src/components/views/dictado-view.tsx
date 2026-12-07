@@ -398,7 +398,9 @@ function DictadoCatalog({
                 <p className="mt-1 text-[11px] text-amber-300/80">{t("dictLockedReason", lang)}</p>
               ) : null}
             </div>
-            <div className="flex shrink-0 flex-col gap-1.5">
+            {/* En móvil los botones bajan a su propia fila: al lado del texto dejaban el
+                título y los datos en ~150 px y se cortaban con puntos suspensivos. */}
+            <div className="flex basis-full shrink-0 flex-row flex-wrap gap-1.5 sm:basis-auto sm:flex-col">
               <Button
                 type="button"
                 size="sm"
@@ -1573,7 +1575,7 @@ function DictadoExercise({
         <button
           type="button"
           onClick={exit}
-          className="text-xs text-zinc-500 hover:text-sky-300"
+          className="tap-area text-xs text-zinc-500 hover:text-sky-300"
         >
           {fillTemplate(t("dictBreadcrumbLevel", lang), { level: text.level })}
         </button>

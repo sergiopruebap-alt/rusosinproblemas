@@ -1,0 +1,485 @@
+{
+  "ruleRef": "A1-A2|revision|ex2",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p77|ex2|i1",
+      "promptRu": "О́коло ......................... (апте́ка) есть магази́н.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "апте́ки",
+      "acceptedAnswers": [
+        "апте́ки"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i2",
+      "promptRu": "Мы ча́сто еди́м ......................... (ры́ба).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "ры́бу",
+      "acceptedAnswers": [
+        "ры́бу"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i3",
+      "promptRu": "Мать ду́мает о ......................... (сын).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "сы́не",
+      "acceptedAnswers": [
+        "сы́не"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i4",
+      "promptRu": "......................... (Тури́стка) нра́вится гуля́ть в го́роде.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "тури́стке",
+      "acceptedAnswers": [
+        "тури́стке"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i5",
+      "promptRu": "В ......................... (суббо́та) мы идём в теа́тр.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "суббо́ту",
+      "acceptedAnswers": [
+        "суббо́ту"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i6",
+      "promptRu": "Моя́ ба́бушка живёт в ......................... (дере́вня).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "дере́вне",
+      "acceptedAnswers": [
+        "дере́вне"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i7",
+      "promptRu": "Учи́тель чита́ет ......................... (журна́л).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "журна́л",
+      "acceptedAnswers": [
+        "журна́л"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i8",
+      "promptRu": "Ско́лько лет ......................... (дочь)?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "до́чери",
+      "acceptedAnswers": [
+        "до́чери"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i9",
+      "promptRu": "Я де́лаю бутербро́д с ......................... (сыр).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "сы́ром",
+      "acceptedAnswers": [
+        "сы́ром"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i10",
+      "promptRu": "За́втра она́ идёт к ......................... (подру́га).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "подру́ге",
+      "acceptedAnswers": [
+        "подру́ге"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i11",
+      "promptRu": "Я е́ду на рабо́ту на ......................... (трамва́й).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "трамва́е",
+      "acceptedAnswers": [
+        "трамва́е"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i12",
+      "promptRu": "Ты лю́бишь ......................... (брат)?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "бра́та",
+      "acceptedAnswers": [
+        "бра́та"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i13",
+      "promptRu": "У ......................... (преподава́тель) есть вопро́с.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "преподава́теля",
+      "acceptedAnswers": [
+        "преподава́теля"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i14",
+      "promptRu": "......................... (Мать) ну́жно но́вое пальто́.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "ма́тери",
+      "acceptedAnswers": [
+        "ма́тери"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i15",
+      "promptRu": "Мы смо́трим програ́мму о ......................... (Ро́ссия).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "Росси́и",
+      "acceptedAnswers": [
+        "Росси́и"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i16",
+      "promptRu": "Де́ти гуля́ют по ......................... (парк).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "па́рку",
+      "acceptedAnswers": [
+        "па́рку"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i17",
+      "promptRu": "Я покупа́ю пода́рок для ......................... (племя́нник).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "племя́нника",
+      "acceptedAnswers": [
+        "племя́нника"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i18",
+      "promptRu": "Ты идёшь в пя́тницу на ......................... (вы́ставка)?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "вы́ставку",
+      "acceptedAnswers": [
+        "вы́ставку"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i19",
+      "promptRu": "Она́ гото́вит ку́рицу с ......................... (карто́шка).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "карто́шкой",
+      "acceptedAnswers": [
+        "карто́шкой"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i20",
+      "promptRu": "Я не могу́ переводи́ть без ......................... (слова́рь).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "словаря́",
+      "acceptedAnswers": [
+        "словаря́"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i21",
+      "promptRu": "У меня́ нет ......................... (соба́ка).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "соба́ки",
+      "acceptedAnswers": [
+        "соба́ки"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i22",
+      "promptRu": "......................... (Ле́то) мы е́дем в о́тпуск.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "ле́том",
+      "acceptedAnswers": [
+        "ле́том"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i23",
+      "promptRu": "Худо́жник рису́ет ......................... (ру́чка).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "ру́чкой",
+      "acceptedAnswers": [
+        "ру́чкой"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex2|i24",
+      "promptRu": "Мой де́душка был ......................... (писа́тель).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "писа́телем",
+      "acceptedAnswers": [
+        "писа́телем"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|revision|ex2",
+      "verification": "unverified"
+    }
+  ]
+}

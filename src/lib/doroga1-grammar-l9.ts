@@ -88,7 +88,7 @@ export const L9_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige la forma (она, быть).", en: "Pick the form (она, быть)." },
+          prompt: { es: "Completa con el verbo entre paréntesis, en pasado.", en: "Complete with the verb in brackets, in the past." },
           ru: "Она ___ в театре. (быть)",
           options: ["была", "был", "было", "были"],
           answer: "была",
@@ -96,7 +96,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «был» es masculino, «было» neutro, «были» plural. El pasado cambia por el género del SUJETO, no por la persona.", en: "Trap: 'был' is masculine, 'было' neuter, 'были' plural. The past changes by the SUBJECT's gender, not by person." },
         },
         {
-          prompt: { es: "Elige la forma (мы, быть).", en: "Pick the form (мы, быть)." },
+          prompt: { es: "Completa con el verbo entre paréntesis, en pasado.", en: "Complete with the verb in brackets, in the past." },
           ru: "Мы ___ дома. (быть)",
           options: ["были", "был", "была", "было"],
           answer: "были",
@@ -104,7 +104,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: con «мы» el pasado es siempre «были», sin importar el género de los hablantes.", en: "Trap: with 'мы' the past is always 'были', regardless of the speakers' gender." },
         },
         {
-          prompt: { es: "Elige la forma (он, читать).", en: "Pick the form (он, читать)." },
+          prompt: { es: "Completa con el verbo entre paréntesis, en pasado.", en: "Complete with the verb in brackets, in the past." },
           ru: "Он ___ газету. (читать)",
           options: ["читал", "читала", "читало", "читали"],
           answer: "читал",
@@ -112,7 +112,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «читала» sería sujeto femenino. El pasado no usa las terminaciones del presente (-ает); usa -л / -ла / -ло / -ли.", en: "Trap: 'читала' would be a feminine subject. The past doesn't use present endings (-ает); it uses -л / -ла / -ло / -ли." },
         },
         {
-          prompt: { es: "Elige la forma (она, слушать).", en: "Pick the form (она, слушать)." },
+          prompt: { es: "Completa con el verbo entre paréntesis, en pasado.", en: "Complete with the verb in brackets, in the past." },
           ru: "Она ___ музыку. (слушать)",
           options: ["слушала", "слушал", "слушало", "слушали"],
           answer: "слушала",
@@ -120,15 +120,15 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «слушал» sería masculino. El final -ла marca sujeto femenino.", en: "Trap: 'слушал' would be masculine. The -ла ending marks a feminine subject." },
         },
         {
-          prompt: { es: "TRAMPA: yo, mujer — ¿cómo se dice «Я учил русский»?", en: "TRAP: I, female — how do you say 'Я учил русский'?" },
-          ru: "Я ___ русский язык. (учить, mujer)",
+          prompt: { es: "Completa: «Yo (mujer) estudié ruso».", en: "Complete: 'I (female) studied Russian'." },
+          ru: "Я ___ русский язык. (учить)",
           options: ["учила", "учил", "учило", "учили"],
           answer: "учила",
           explanation: { es: "Hablante mujer → -ла: «Я учила русский язык».", en: "Female speaker → -ла: 'Я учила русский язык'." },
           trap: { es: "TRAMPA: en pasado, «я» cambia según el género del HABLANTE: «я учил» (hombre) / «я учила» (mujer). No hay forma neutra de «yo».", en: "TRAP: in the past, 'я' changes by the SPEAKER's gender: 'я учил' (male) / 'я учила' (female). There's no gender-neutral 'I' form." },
         },
         {
-          prompt: { es: "Elige la forma (они, быть).", en: "Pick the form (они, быть)." },
+          prompt: { es: "Completa con el verbo entre paréntesis, en pasado.", en: "Complete with the verb in brackets, in the past." },
           ru: "Они ___ в кино. (быть)",
           options: ["были", "был", "была", "было"],
           answer: "были",
@@ -188,7 +188,7 @@ export const L9_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige el verbo (a pie, ahora, я).", en: "Pick the verb (on foot, now, я)." },
+          prompt: { es: "Completa con el verbo de movimiento.", en: "Complete with the motion verb." },
           ru: "Я ___ в школу. (a pie, ahora)",
           options: ["иду", "еду", "хожу", "езжу"],
           answer: "иду",
@@ -196,7 +196,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «еду» es en vehículo; «хожу» es multidireccional (hábito / ida-y-vuelta), no «ahora».", en: "Trap: 'еду' is by vehicle; 'хожу' is multidirectional (habit / round-trip), not 'now'." },
         },
         {
-          prompt: { es: "Elige el verbo (en vehículo, ahora, мы).", en: "Pick the verb (by vehicle, now, мы)." },
+          prompt: { es: "Completa con el verbo de movimiento.", en: "Complete with the motion verb." },
           ru: "Мы ___ в Москву. (en tren, ahora)",
           options: ["едем", "идём", "ездим", "ходим"],
           answer: "едем",
@@ -204,7 +204,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «идём» es a pie; «ездим» es multidireccional. Para el trayecto en curso en vehículo: едем.", en: "Trap: 'идём' is on foot; 'ездим' is multidirectional. For an underway vehicle trip: едем." },
         },
         {
-          prompt: { es: "Elige el verbo (a pie, ida y vuelta, pasado, я).", en: "Pick the verb (on foot, round trip, past, я)." },
+          prompt: { es: "Completa con el verbo de movimiento.", en: "Complete with the motion verb." },
           ru: "Вчера я ___ в кино. (a pie, y volví)",
           options: ["ходил", "ездил", "шёл", "ехал"],
           answer: "ходил",
@@ -212,7 +212,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «шёл» es unidireccional en pasado (solo la ida, en curso); «ходил» implica ida Y vuelta.", en: "Trap: 'шёл' is unidirectional in the past (only the trip there, underway); 'ходил' implies round trip." },
         },
         {
-          prompt: { es: "Elige el verbo (en vehículo, ida y vuelta, pasado, она).", en: "Pick the verb (by vehicle, round trip, past, она)." },
+          prompt: { es: "Completa con el verbo de movimiento.", en: "Complete with the motion verb." },
           ru: "Она ___ в Петербург. (en tren, y volvió)",
           options: ["ездила", "ходила", "ехала", "шла"],
           answer: "ездила",
@@ -220,7 +220,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «ехала» es unidireccional (solo la ida); «ездила» implica que volvió.", en: "Trap: 'ехала' is unidirectional (only the trip there); 'ездила' implies she came back." },
         },
         {
-          prompt: { es: "TRAMPA: hábito, a pie — ¿cómo se dice «Vamos a menudo al parque»?", en: "TRAP: habit, on foot — how to say 'We often go to the park'?" },
+          prompt: { es: "Completa: «Vamos a menudo al parque (a pie)».", en: "Complete: 'We often walk to the park'." },
           ru: "Мы часто ___ в парк.",
           options: ["ходим", "идём", "ездим", "едем"],
           answer: "ходим",
@@ -228,7 +228,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "TRAMPA: «часто» (a menudo) señala hábito → multidireccional. A pie → ходим, no «идём» (que sería un solo trayecto ahora).", en: "TRAP: 'часто' (often) signals habit → multidirectional. On foot → ходим, not 'идём' (which is a single trip now)." },
         },
         {
-          prompt: { es: "Elige el verbo (en coche, ahora, он).", en: "Pick the verb (by car, now, он)." },
+          prompt: { es: "Completa con el verbo de movimiento.", en: "Complete with the motion verb." },
           ru: "Он ___ на работу. (en coche, ahora)",
           options: ["едет", "идёт", "ездит", "ходит"],
           answer: "едет",
@@ -291,39 +291,39 @@ export const L9_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige (Куда?, школа).", en: "Pick (Куда?, школа)." },
-          ru: "Я иду ___. (Куда? школа)",
+          prompt: { es: "Completa con «escuela».", en: "Complete with 'school'." },
+          ru: "Я иду ___. (школа)",
           options: ["в школу", "в школе", "на школу", "на школе"],
           answer: "в школу",
           explanation: { es: "Dirección (Куда?) + femenino -а → -у: в школу.", en: "Direction (Куда?) + feminine -а → -у: в школу." },
           trap: { es: "Trampa: «в школе» es ubicación (Где?). Aquí es dirección: acusativo в школу.", en: "Trap: 'в школе' is location (Где?). Here it's direction: accusative в школу." },
         },
         {
-          prompt: { es: "Elige (Где?, школа).", en: "Pick (Где?, школа)." },
-          ru: "Я был ___. (Где? школа)",
+          prompt: { es: "Completa con «escuela».", en: "Complete with 'school'." },
+          ru: "Я был ___. (школа)",
           options: ["в школе", "в школу", "на школе", "на школу"],
           answer: "в школе",
           explanation: { es: "Ubicación (Где?) → preposicional: в школе.", en: "Location (Где?) → prepositional: в школе." },
           trap: { es: "Trampa: «в школу» es dirección. «Где?» pide preposicional: в школе.", en: "Trap: 'в школу' is direction. 'Где?' takes the prepositional: в школе." },
         },
         {
-          prompt: { es: "Elige (Куда?, концерт).", en: "Pick (Куда?, концерт)." },
-          ru: "Мы едем ___. (Куда? концерт)",
+          prompt: { es: "Completa con «concierto».", en: "Complete with 'concert'." },
+          ru: "Мы едем ___. (концерт)",
           options: ["на концерт", "в концерт", "на концерте", "в концерте"],
           answer: "на концерт",
           explanation: { es: "Evento → НА + acusativo: на концерт.", en: "Event → НА + accusative: на концерт." },
           trap: { es: "Trampa: los eventos llevan НА, no В. Y dirección → acusativo (на концерт), no preposicional (на концерте).", en: "Trap: events take НА, not В. And direction → accusative (на концерт), not prepositional (на концерте)." },
         },
         {
-          prompt: { es: "Elige (Куда?, выставка).", en: "Pick (Куда?, выставка)." },
-          ru: "Она идёт ___. (Куда? выставка)",
+          prompt: { es: "Completa con «exposición».", en: "Complete with 'exhibition'." },
+          ru: "Она идёт ___. (выставка)",
           options: ["на выставку", "на выставке", "в выставку", "в выставке"],
           answer: "на выставку",
           explanation: { es: "Evento + femenino -а → -у: на выставку.", en: "Event + feminine -а → -у: на выставку." },
           trap: { es: "Trampa: «на выставке» es ubicación. Dirección + femenino: на выставку.", en: "Trap: 'на выставке' is location. Direction + feminine: на выставку." },
         },
         {
-          prompt: { es: "TRAMPA: ubicación (Где?) — «Ayer estuvimos en el teatro».", en: "TRAP: location (Где?) — 'Yesterday we were at the theatre'." },
+          prompt: { es: "Completa con «teatro».", en: "Complete with 'theatre'." },
           ru: "Вчера мы были ___ (театр).",
           options: ["в театре", "в театр", "на театре", "на театр"],
           answer: "в театре",
@@ -331,8 +331,8 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "TRAMPA: «были» indica ubicación, no movimiento → preposicional (в театре), no acusativo (в театр).", en: "TRAP: 'были' signals location, not motion → prepositional (в театре), not accusative (в театр)." },
         },
         {
-          prompt: { es: "Elige (Куда?, музей).", en: "Pick (Куда?, музей)." },
-          ru: "Я еду ___. (Куда? музей)",
+          prompt: { es: "Completa con «museo».", en: "Complete with 'museum'." },
+          ru: "Я еду ___. (музей)",
           options: ["в музей", "в музее", "на музей", "на музее"],
           answer: "в музей",
           explanation: { es: "Edificio (В) + m inanimado (sin cambio) + dirección: в музей.", en: "Building (В) + inanimate m (no change) + direction: в музей." },
@@ -402,7 +402,7 @@ export const L9_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige el adverbio (por la mañana).", en: "Pick the adverb (in the morning)." },
+          prompt: { es: "Completa con el adverbio de tiempo («por la mañana»).", en: "Complete with the time adverb ('in the morning')." },
           ru: "___ я работал.",
           options: ["Утром", "Вечером", "Ночью", "Днём"],
           answer: "Утром",
@@ -410,7 +410,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «вечером» es tarde, «днём» mediodía, «ночью» noche. La mañana es утром.", en: "Trap: 'вечером' is evening, 'днём' noon, 'ночью' night. Morning is утром." },
         },
         {
-          prompt: { es: "Elige el adverbio (por la tarde).", en: "Pick the adverb (in the evening)." },
+          prompt: { es: "Completa con el adverbio de tiempo («por la tarde»).", en: "Complete with the time adverb ('in the afternoon')." },
           ru: "___ мы гуляли.",
           options: ["Вечером", "Утром", "Днём", "Ночью"],
           answer: "Вечером",
@@ -418,7 +418,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «утром» es mañana. La tarde es вечером.", en: "Trap: 'утром' is morning. The evening is вечером." },
         },
         {
-          prompt: { es: "Elige la hora (a las dos).", en: "Pick the time (at two)." },
+          prompt: { es: "Completa con la hora.", en: "Complete with the time." },
           ru: "Я был там ___ (a las dos).",
           options: ["в два часа", "в час", "два часа", "в два"],
           answer: "в два часа",
@@ -426,7 +426,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «в час» es «a la una»; «два часа» sin В no marca «a las». Hace falta В: в два часа.", en: "Trap: 'в час' is 'at one'; 'два часа' without В doesn't mean 'at'. В is needed: в два часа." },
         },
         {
-          prompt: { es: "Elige el adverbio (por la noche).", en: "Pick the adverb (at night)." },
+          prompt: { es: "Completa con el adverbio de tiempo («por la noche»).", en: "Complete with the time adverb ('at night')." },
           ru: "___ я читал.",
           options: ["Ночью", "Утром", "Днём", "Вечером"],
           answer: "Ночью",
@@ -434,7 +434,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «вечером» es tarde temprana; la noche es ночью.", en: "Trap: 'вечером' is early evening; the night is ночью." },
         },
         {
-          prompt: { es: "TRAMPA: «a la una» — ¿cómo se dice?", en: "TRAP: 'at one' — how to say it?" },
+          prompt: { es: "Completa con la hora.", en: "Complete with the time." },
           ru: "Я был там ___ (a la una).",
           options: ["в час", "в часа", "в один час", "час"],
           answer: "в час",
@@ -442,7 +442,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "TRAMPA: tras 2-4 va «часа» (в два часа), pero tras 1 va «час»: в час. No se dice «в один час».", en: "TRAP: after 2-4 goes 'часа' (в два часа), but after 1 goes 'час': в час. You don't say 'в один час'." },
         },
         {
-          prompt: { es: "Elige (por la tarde, pregunta).", en: "Pick (in the evening, question)." },
+          prompt: { es: "Completa con el adverbio de tiempo («por la tarde»).", en: "Complete with the time adverb ('in the afternoon')." },
           ru: "Что ты делал ___?",
           options: ["вечером", "утром", "ночью", "днём"],
           answer: "вечером",
@@ -503,7 +503,7 @@ export const L9_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige (быть, я hombre).", en: "Pick (быть, I male)." },
+          prompt: { es: "Completa con «быть» en pasado.", en: "Complete with 'быть' in the past." },
           ru: "Где ты ___? (hombre)",
           options: ["был", "была", "было", "были"],
           answer: "был",
@@ -511,7 +511,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «была» sería mujer. El pasado de «я» cambia por el género del hablante.", en: "Trap: 'была' would be female. The past of 'я' changes by the speaker's gender." },
         },
         {
-          prompt: { es: "Elige (быть, я mujer).", en: "Pick (быть, I female)." },
+          prompt: { es: "Completa con «быть» en pasado.", en: "Complete with 'быть' in the past." },
           ru: "Где ты ___? (mujer)",
           options: ["была", "был", "было", "были"],
           answer: "была",
@@ -519,7 +519,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «был» sería hombre. Una hablante mujer dice «я была».", en: "Trap: 'был' would be male. A female speaker says 'я была'." },
         },
         {
-          prompt: { es: "Elige el lugar (en la escuela).", en: "Pick the place (at school)." },
+          prompt: { es: "Completa con «escuela».", en: "Complete with 'school'." },
           ru: "Я был ___. (en la escuela)",
           options: ["в школе", "в школу", "на школе", "на школу"],
           answer: "в школе",
@@ -527,7 +527,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «в школу» es dirección (Куда?). Con «был» (ubicación) va preposicional: в школе.", en: "Trap: 'в школу' is direction (Куда?). With 'был' (location) goes the prepositional: в школе." },
         },
         {
-          prompt: { es: "Elige (быть, мы).", en: "Pick (быть, мы)." },
+          prompt: { es: "Completa con el verbo entre paréntesis, en pasado.", en: "Complete with the verb in brackets, in the past." },
           ru: "Мы ___ дома. (быть)",
           options: ["были", "был", "была", "было"],
           answer: "были",
@@ -535,7 +535,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «дома» no cambia el verbo. El plural «мы» siempre da «были».", en: "Trap: 'дома' doesn't change the verb. The plural 'мы' always gives 'были'." },
         },
         {
-          prompt: { es: "TRAMPA: mujer — «¿Dónde estuviste? Estuve en el cine».", en: "TRAP: female — 'Where were you? I was at the cinema'." },
+          prompt: { es: "Completa: «¿Dónde estuviste? Estuve en el cine».", en: "Complete: 'Where were you? I was at the cinema'." },
           ru: "Где ты ___? Я ___ в кино. (mujer)",
           options: ["была, была", "был, был", "были, были", "было, было"],
           answer: "была, была",
@@ -543,7 +543,7 @@ export const L9_MODULE: DorogaModule = {
           trap: { es: "TRAMPA: para una mujer, ambos verbos son «была»: «Где ты была? — Я была в кино».", en: "TRAP: for a female, both verbs are 'была': 'Где ты была? — Я была в кино'." },
         },
         {
-          prompt: { es: "Elige (быть, он).", en: "Pick (быть, он)." },
+          prompt: { es: "Completa con el verbo entre paréntesis, en pasado.", en: "Complete with the verb in brackets, in the past." },
           ru: "Где он ___? — На работе.",
           options: ["был", "была", "было", "были"],
           answer: "был",
@@ -860,7 +860,7 @@ export const L9_MODULE: DorogaModule = {
             sentence: { es: "Ella ___ en el teatro.", en: "She ___ at the theatre." },
             options: ["была", "был", "было", "были"],
             answer: "была",
-            explanation: { es: "«быть» en pasado concuerda с она (f) → была.", en: "'быть' in the past agrees with она (f) → была." },
+            explanation: { es: "«быть» en pasado concuerda с она (femenino) → была.", en: "'быть' in the past agrees with она (feminine) → была." },
           },
           {
             kind: "choice",
@@ -877,7 +877,7 @@ export const L9_MODULE: DorogaModule = {
             id: "l9-p3",
             ruTemplate: "Он ___ книгу. (читать)",
             answer: "читал",
-            hint: { es: "Pasado, sujeto él (m) → -л.", en: "Past, subject he (m) → -л." },
+            hint: { es: "Pasado, sujeto él (masculino) → -л.", en: "Past, subject he (masculine) → -л." },
             options: ["читал", "читала", "читает", "читали"],
           },
           {
@@ -886,7 +886,7 @@ export const L9_MODULE: DorogaModule = {
             sentenceRu: "Она читал музыку.",
             errorWord: "читал",
             fixWord: "читала",
-            explanation: { es: "«она» (f) → pasado en -ла: «читала», no «читал».", en: "'она' (f) → past in -ла: 'читала', not 'читал'." },
+            explanation: { es: "«она» (femenino) → pasado en -ла: «читала», no «читал».", en: "'она' (feminine) → past in -ла: 'читала', not 'читал'." },
           },
           {
             kind: "translate",
@@ -946,7 +946,7 @@ export const L9_MODULE: DorogaModule = {
             id: "l9-m4",
             ruTemplate: "Она ___ в Петербург. (ездить, pasado)",
             answer: "ездила",
-            hint: { es: "En vehículo + ida y vuelta + f → -ла.", en: "By vehicle + round trip + f → -ла." },
+            hint: { es: "En vehículo + ida y vuelta + femenino → -ла.", en: "By vehicle + round trip + feminine → -ла." },
             options: ["ездила", "ехала", "ходила", "шла"],
           },
           {
@@ -963,7 +963,7 @@ export const L9_MODULE: DorogaModule = {
             es: "Ella fue a San Petersburgo (en tren, y volvió).",
             answer: "Она ездила в Петербург.",
             accept: ["Она ездила в Петербург"],
-            hint: { es: "En vehículo + ida y vuelta → ездить, f → -ла.", en: "By vehicle + round trip → ездить, f → -ла." },
+            hint: { es: "En vehículo + ida y vuelta → ездить, femenino → -ла.", en: "By vehicle + round trip → ездить, feminine → -ла." },
           },
         ],
       },
@@ -980,7 +980,7 @@ export const L9_MODULE: DorogaModule = {
             sentence: { es: "Voy ___ (a la escuela).", en: "I'm going ___ (to school)." },
             options: ["в школу", "в школе", "на школу", "на школе"],
             answer: "в школу",
-            explanation: { es: "Dirección (Куда?) + f -а → -у: в школу.", en: "Direction (Куда?) + f -а → -у: в школу." },
+            explanation: { es: "Dirección (Куда?) + femenino -а → -у: в школу.", en: "Direction (Куда?) + feminine -а → -у: в школу." },
           },
           {
             kind: "choice",
@@ -1007,7 +1007,7 @@ export const L9_MODULE: DorogaModule = {
             id: "l9-d4",
             ruTemplate: "Она идёт ___ (выставка, Куда?).",
             answer: "на выставку",
-            hint: { es: "Evento + f -а → -у.", en: "Event + f -а → -у." },
+            hint: { es: "Evento + femenino -а → -у.", en: "Event + feminine -а → -у." },
             options: ["на выставку", "на выставке", "в выставку", "в выставке"],
           },
           {
@@ -1134,7 +1134,7 @@ export const L9_MODULE: DorogaModule = {
             sentenceRu: "Где она был?",
             errorWord: "был",
             fixWord: "была",
-            explanation: { es: "«она» (f) → была, no «был».", en: "'она' (f) → была, not 'был'." },
+            explanation: { es: "«она» (femenino) → была, no «был».", en: "'она' (feminine) → была, not 'был'." },
           },
           {
             kind: "translate",
@@ -1157,7 +1157,7 @@ export const L9_MODULE: DorogaModule = {
             es: "Ayer fui al cine (a pie, y volví) y vi una película.",
             answer: "Вчера я ходил в кино и смотрел фильм.",
             accept: ["Вчера я ходил в кино и смотрел фильм", "Я ходил в кино вчера и смотрел фильм"],
-            hint: { es: "A pie + ida y vuelta → ходил; «vi» = смотрел (pasado, m).", en: "On foot + round trip → ходил; 'saw' = смотрел (past, m)." },
+            hint: { es: "A pie + ida y vuelta → ходил; «vi» = смотрел (pasado, masculino).", en: "On foot + round trip → ходил; 'saw' = смотрел (past, masculine)." },
           },
           {
             kind: "translate",
@@ -1165,7 +1165,7 @@ export const L9_MODULE: DorogaModule = {
             es: "Mi hermana fue a Moscú (en tren, y volvió).",
             answer: "Моя сестра ездила в Москву.",
             accept: ["Моя сестра ездила в Москву", "Сестра ездила в Москву"],
-            hint: { es: "En vehículo + ida y vuelta → ездила (f); Москва → Москву (acus.).", en: "By vehicle + round trip → ездила (f); Москва → Москву (acc.)." },
+            hint: { es: "En vehículo + ida y vuelta → ездила (femenino); Москва → Москву (acusativo).", en: "By vehicle + round trip → ездила (feminine); Москва → Москву (undefined)." },
           },
           {
             kind: "order",
@@ -1187,7 +1187,7 @@ export const L9_MODULE: DorogaModule = {
             es: "Estuvimos en el museo a las dos.",
             answer: "Мы были в музее в два часа.",
             accept: ["Мы были в музее в два часа", "В два часа мы были в музее"],
-            hint: { es: "«были» + ubicación (в музее, prep.) + hora (в два часа).", en: "'были' + location (в музее, prep.) + hour (в два часа)." },
+            hint: { es: "«были» + ubicación (в музее, preposicional) + hora (в два часа).", en: "'были' + location (в музее, prepositional) + hour (в два часа)." },
           },
           {
             kind: "qa",
@@ -1239,15 +1239,15 @@ export const L9_MODULE: DorogaModule = {
       { id: "l9-q25", difficulty: "medium", category: "time", prompt: { es: "Completa: «Я был там ___» (a la una)", en: "Fill in: 'Я был там ___' (at one)" }, answer: "в час", trap: { es: "Tras 1 → час (no «часа»): в час.", en: "After 1 → час (not 'часа'): в час." } },
       { id: "l9-q26", difficulty: "medium", category: "where", prompt: { es: "Completa (mujer): «Где ты ___?»", en: "Fill in (female): 'Где ты ___?'" }, answer: "была" },
       // --- DIFÍCIL (27-35): frases multi-pieza (pasado + movimiento + dirección + tiempo) ---
-      { id: "l9-q27", difficulty: "hard", category: "past", prompt: { es: "Traduce: «Ayer yo trabajé y leí un libro.» (hombre)", en: "Translate: 'Yesterday I worked and read a book.' (male)" }, answer: "Вчера я работал и читал книгу.", accept: ["Вчера я работал и читал книгу", "Я работал вчера и читал книгу"], trap: { es: "Pasado -л (m) para ambos verbos: работал, читал; «книгу» acus. (f -а → -у).", en: "Past -л (m) for both verbs: работал, читал; 'книгу' acc. (f -а → -у)." } },
-      { id: "l9-q28", difficulty: "hard", category: "motion", prompt: { es: "Traduce: «Ayer fui al cine (a pie, y volví) y vi una película.»", en: "Translate: 'Yesterday I went to the cinema (on foot, and came back) and saw a film.'" }, answer: "Вчера я ходил в кино и смотрел фильм.", accept: ["Вчера я ходил в кино и смотрел фильм", "Я ходил в кино вчера и смотрел фильм"], trap: { es: "A pie + ida y vuelta → ходил (no «шёл»); «vi» = смотрел (pasado, m).", en: "On foot + round trip → ходил (not 'шёл'); 'saw' = смотрел (past, m)." } },
-      { id: "l9-q29", difficulty: "hard", category: "motion", prompt: { es: "Traduce: «Mi hermana fue a Moscú (en tren, y volvió).»", en: "Translate: 'My sister went to Moscow (by train, and came back).'" }, answer: "Моя сестра ездила в Москву.", accept: ["Моя сестра ездила в Москву", "Сестра ездила в Москву"], trap: { es: "En vehículo + ida y vuelta → ездила (f, -ла); Москва → Москву (acus., f -а → -у).", en: "By vehicle + round trip → ездила (f, -ла); Москва → Москву (acc., f -а → -у)." } },
-      { id: "l9-q30", difficulty: "hard", category: "dir", prompt: { es: "Traduce: «Voy a la escuela y él va al concierto.»", en: "Translate: 'I'm going to school and he's going to the concert.'" }, answer: "Я иду в школу, а он идёт на концерт.", accept: ["Я иду в школу, а он идёт на концерт", "Я иду в школу, и он идёт на концерт"], trap: { es: "Ambos a pie y en curso → иду / идёт; escuela → в школу (acc. f); concierto → на концерт (acc. evento).", en: "Both on foot and underway → иду / идёт; school → в школу (acc. f); concert → на концерт (acc. event)." } },
+      { id: "l9-q27", difficulty: "hard", category: "past", prompt: { es: "Traduce: «Ayer yo trabajé y leí un libro.» (hombre)", en: "Translate: 'Yesterday I worked and read a book.' (male)" }, answer: "Вчера я работал и читал книгу.", accept: ["Вчера я работал и читал книгу", "Я работал вчера и читал книгу"], trap: { es: "Pasado -л (masculino) para ambos verbos: работал, читал; «книгу» acusativo (femenino -а → -у).", en: "Past -л (masculine) for both verbs: работал, читал; 'книгу' undefined (feminine -а → -у)." } },
+      { id: "l9-q28", difficulty: "hard", category: "motion", prompt: { es: "Traduce: «Ayer fui al cine (a pie, y volví) y vi una película.»", en: "Translate: 'Yesterday I went to the cinema (on foot, and came back) and saw a film.'" }, answer: "Вчера я ходил в кино и смотрел фильм.", accept: ["Вчера я ходил в кино и смотрел фильм", "Я ходил в кино вчера и смотрел фильм"], trap: { es: "A pie + ida y vuelta → ходил (no «шёл»); «vi» = смотрел (pasado, masculino).", en: "On foot + round trip → ходил (not 'шёл'); 'saw' = смотрел (past, masculine)." } },
+      { id: "l9-q29", difficulty: "hard", category: "motion", prompt: { es: "Traduce: «Mi hermana fue a Moscú (en tren, y volvió).»", en: "Translate: 'My sister went to Moscow (by train, and came back).'" }, answer: "Моя сестра ездила в Москву.", accept: ["Моя сестра ездила в Москву", "Сестра ездила в Москву"], trap: { es: "En vehículo + ida y vuelta → ездила (femenino, -ла); Москва → Москву (acusativo, femenino -а → -у).", en: "By vehicle + round trip → ездила (feminine, -ла); Москва → Москву (undefined, feminine -а → -у)." } },
+      { id: "l9-q30", difficulty: "hard", category: "dir", prompt: { es: "Traduce: «Voy a la escuela y él va al concierto.»", en: "Translate: 'I'm going to school and he's going to the concert.'" }, answer: "Я иду в школу, а он идёт на концерт.", accept: ["Я иду в школу, а он идёт на концерт", "Я иду в школу, и он идёт на концерт"], trap: { es: "Ambos a pie y en curso → иду / идёт; escuela → в школу (undefined femenino); concierto → на концерт (undefined evento).", en: "Both on foot and underway → иду / идёт; school → в школу (undefined feminine); concert → на концерт (undefined event)." } },
       { id: "l9-q31", difficulty: "hard", category: "dir", prompt: { es: "Traduce: «Estuvimos en el museo y luego en el teatro.»", en: "Translate: 'We were at the museum and then at the theatre.'" }, answer: "Мы были в музее, а потом в театре.", accept: ["Мы были в музее, а потом в театре", "Мы были в музее и в театре"], trap: { es: "«были» → ubicación → preposicional: в музее, в театре (no acusativo).", en: "'были' → location → prepositional: в музее, в театре (not accusative)." } },
-      { id: "l9-q32", difficulty: "hard", category: "time", prompt: { es: "Traduce: «Por la mañana trabajé, por la tarde paseé.» (hombre)", en: "Translate: 'In the morning I worked, in the evening I walked.' (male)" }, answer: "Утром я работал, а вечером гулял.", accept: ["Утром я работал, а вечером гулял", "Утром работал, а вечером гулял"], trap: { es: "Periodos sin preposición: утром / вечером; pasado -л (m): работал, гулял.", en: "Periods without preposition: утром / вечером; past -л (m): работал, гулял." } },
-      { id: "l9-q33", difficulty: "hard", category: "where", prompt: { es: "Traduce: «¿Dónde estuviste (mujer)? — Estuve en el trabajo a las dos.»", en: "Translate: 'Where were you (female)? — I was at work at two.'" }, answer: "Где ты была? — Я была на работе в два часа.", accept: ["Где ты была? — Я была на работе в два часа", "Где ты была? Я была на работе в два часа"], trap: { es: "Mujer → была en pregunta y respuesta; «en el trabajo» = на работе (prep.); «a las dos» = в два часа.", en: "Female → была in question and answer; 'at work' = на работе (prep.); 'at two' = в два часа." } },
+      { id: "l9-q32", difficulty: "hard", category: "time", prompt: { es: "Traduce: «Por la mañana trabajé, por la tarde paseé.» (hombre)", en: "Translate: 'In the morning I worked, in the evening I walked.' (male)" }, answer: "Утром я работал, а вечером гулял.", accept: ["Утром я работал, а вечером гулял", "Утром работал, а вечером гулял"], trap: { es: "Periodos sin preposición: утром / вечером; pasado -л (masculino): работал, гулял.", en: "Periods without preposition: утром / вечером; past -л (masculine): работал, гулял." } },
+      { id: "l9-q33", difficulty: "hard", category: "where", prompt: { es: "Traduce: «¿Dónde estuviste (mujer)? — Estuve en el trabajo a las dos.»", en: "Translate: 'Where were you (female)? — I was at work at two.'" }, answer: "Где ты была? — Я была на работе в два часа.", accept: ["Где ты была? — Я была на работе в два часа", "Где ты была? Я была на работе в два часа"], trap: { es: "Mujer → была en pregunta y respuesta; «en el trabajo» = на работе (preposicional); «a las dos» = в два часа.", en: "Female → была in question and answer; 'at work' = на работе (prepositional); 'at two' = в два часа." } },
       { id: "l9-q34", difficulty: "hard", category: "order", prompt: { es: "Ordena las palabras y escribe la frase:", en: "Order the words and write the sentence:" }, answer: "Вчера я ходил в школу, а потом был дома.", accept: ["Вчера я ходил в школу, а потом был дома", "Вчера я ходил в школу а потом был дома"], words: ["Вчера", "я", "ходил", "в", "школу", "а", "потом", "был", "дома"], trap: { es: "Tiempo + sujeto + movimiento (ходил в школу) + conector (а потом) + был + дома.", en: "Time + subject + motion (ходил в школу) + connector (а потом) + был + дома." } },
-      { id: "l9-q35", difficulty: "hard", category: "past", prompt: { es: "Traduce: «Mi amigo y yo estuvimos en Petersburgo y vimos un concierto.»", en: "Translate: 'My friend and I were in Saint Petersburg and saw a concert.'" }, answer: "Мы с другом были в Петербурге и смотрели концерт.", accept: ["Мы с другом были в Петербурге и смотрели концерт"], trap: { es: "«Mi amigo y yo» = Мы с другом; «были» (plur.); «в Петербурге» (prep.); «смотрели концерт» (pasado plur., acus. m inanimado sin cambio).", en: "'My friend and I' = Мы с другом; 'были' (pl.); 'в Петербурге' (prep.); 'смотрели концерт' (past pl., inanimate m acc. no change)." } },
+      { id: "l9-q35", difficulty: "hard", category: "past", prompt: { es: "Traduce: «Mi amigo y yo estuvimos en Petersburgo y vimos un concierto.»", en: "Translate: 'My friend and I were in Saint Petersburg and saw a concert.'" }, answer: "Мы с другом были в Петербурге и смотрели концерт.", accept: ["Мы с другом были в Петербурге и смотрели концерт"], trap: { es: "«Mi amigo y yo» = Мы с другом; «были» (plur.); «в Петербурге» (preposicional); «смотрели концерт» (pasado plur., acusativo masculino inanimado sin cambio).", en: "'My friend and I' = Мы с другом; 'были' (plural.); 'в Петербурге' (prepositional); 'смотрели концерт' (past plural., inanimate masculine undefined no change)." } },
     ],
   },
 };

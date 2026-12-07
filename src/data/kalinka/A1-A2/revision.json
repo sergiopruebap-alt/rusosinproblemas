@@ -1,0 +1,2554 @@
+{
+  "book": "A1-A2",
+  "chapter": "revision",
+  "exercises": [
+    {
+      "rule": {
+        "ruleRef": "A1-A2|revision|ex1",
+        "book": "A1-A2",
+        "chapter": "revision",
+        "exercise": 1,
+        "titleEs": "Repaso — Ejercicio 1",
+        "titleEn": "Revision — Exercise 1",
+        "instructionEs": "Pon los pronombres entre paréntesis en el caso correcto",
+        "instructionEn": "Put the pronouns in brackets in the proper case",
+        "expectedItems": 22,
+        "caseIds": [
+          "nominative",
+          "prepositional",
+          "accusative",
+          "dative",
+          "instrumental",
+          "genitive"
+        ],
+        "focusEs": "El pronombre se declina según el caso de la preposición: с + instrumental → с ним; ac. → нас.",
+        "focusEn": "The pronoun declines per the preposition's case: с + instrumental → с ним; accusative → нас."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p77|ex1|i1",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то мой друг. Я разгова́риваю с ............. (он).",
+          "blankIndex": 6,
+          "keyAnswer": "ним",
+          "acceptedAnswers": [
+            "ним"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "25c3b86fd52cfb0a"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i2",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 2,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы по́мните ............. (мы)?",
+          "blankIndex": 2,
+          "keyAnswer": "нас",
+          "acceptedAnswers": [
+            "нас"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "2f0a98e5414234b7"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i3",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 3,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то на́ши де́ти. ............. (Они́) зову́т Анто́н и Ка́тя.",
+          "blankIndex": 3,
+          "keyAnswer": "их",
+          "acceptedAnswers": [
+            "их"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "6a983dac59f7161f"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i4",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 4,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Моя́ ба́бушка - пенсионе́рка. ............. (Она́) 75 лет.",
+          "blankIndex": 2,
+          "keyAnswer": "ей",
+          "acceptedAnswers": [
+            "ей"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "248168478a17610c"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i5",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 5,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты хо́чешь рабо́тать со ............. (я)?",
+          "blankIndex": 4,
+          "keyAnswer": "мной",
+          "acceptedAnswers": [
+            "мной"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "e0e7a749e399b6b5"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i6",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 6,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Как ............. (вы) зову́т?",
+          "blankIndex": 1,
+          "keyAnswer": "вас",
+          "acceptedAnswers": [
+            "вас"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "f87a99a9db8d8dcb"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i7",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 7,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ............. (ты) лет?",
+          "blankIndex": 1,
+          "keyAnswer": "тебе́",
+          "acceptedAnswers": [
+            "тебе́"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "831f080bd3f5cbca"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i8",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 8,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то изве́стный актёр. Я чита́л о ............. (он).",
+          "blankIndex": 6,
+          "keyAnswer": "нём",
+          "acceptedAnswers": [
+            "нём"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "fd9abebe5d6f6f01"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i9",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 9,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Извини́те, я не зна́ю ............. (вы).",
+          "blankIndex": 4,
+          "keyAnswer": "вас",
+          "acceptedAnswers": [
+            "вас"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "41351df7afb969f9"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i10",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 10,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............. (он) есть но́вая маши́на.",
+          "blankIndex": 1,
+          "keyAnswer": "него́",
+          "acceptedAnswers": [
+            "него́"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "d3db6b756d041c80"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i11",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 11,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то мои́ вну́ки. ............. (Они́) 5 лет.",
+          "blankIndex": 3,
+          "keyAnswer": "им",
+          "acceptedAnswers": [
+            "им"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "3de81449543908e0"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i12",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 12,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я гото́влю обе́д для ............. (вы).",
+          "blankIndex": 4,
+          "keyAnswer": "вас",
+          "acceptedAnswers": [
+            "вас"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "f1ccc71803004f14"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i13",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 13,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ба́бушка да́рит ............. (я) краси́вый шарф.",
+          "blankIndex": 2,
+          "keyAnswer": "мне",
+          "acceptedAnswers": [
+            "мне"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "6b79e5d074580c68"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i14",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 14,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то твоя́ соба́ка? Как ............. (она́) зову́т?",
+          "blankIndex": 4,
+          "keyAnswer": "её",
+          "acceptedAnswers": [
+            "её"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "970a71f9fd8fb202"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i15",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 15,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Они́ хотя́т игра́ть с ............. (мы)?",
+          "blankIndex": 4,
+          "keyAnswer": "на́ми",
+          "acceptedAnswers": [
+            "на́ми"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "6563c480b1139f2b"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i16",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 16,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ча́сто ду́маю о ............. (ты).",
+          "blankIndex": 4,
+          "keyAnswer": "тебе́",
+          "acceptedAnswers": [
+            "тебе́"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "1c68880516ae1339"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i17",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 17,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то мой каранда́ш. Я ............. (он) рису́ю.",
+          "blankIndex": 4,
+          "keyAnswer": "им",
+          "acceptedAnswers": [
+            "им"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "8f9346d1583c46b1"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i18",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 18,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............. (мы) есть большо́й дом.",
+          "blankIndex": 1,
+          "keyAnswer": "нас",
+          "acceptedAnswers": [
+            "нас"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "d04322e75a159031"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i19",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 19,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы у́жинаем с ............. (вы).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́ми",
+          "acceptedAnswers": [
+            "ва́ми"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "42e76732f62ef571"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i20",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 20,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "............. (Ты) нра́вится танцева́ть?",
+          "blankIndex": 0,
+          "keyAnswer": "тебе́",
+          "acceptedAnswers": [
+            "тебе́"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "53c9d25f145d8bcf"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i21",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 21,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то мой сын. ............. (Он) ну́жен но́вый велосипе́д.",
+          "blankIndex": 3,
+          "keyAnswer": "ему́",
+          "acceptedAnswers": [
+            "ему́"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "e4fa3bb16ae148f4"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex1|i22",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 1,
+          "itemNumber": 22,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Что ты зна́ешь обо ............. (я)?",
+          "blankIndex": 4,
+          "keyAnswer": "мне",
+          "acceptedAnswers": [
+            "мне"
+          ],
+          "ruleRef": "A1-A2|revision|ex1",
+          "verification": "unverified",
+          "sourceHash": "889b7b0c999e0bba"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|revision|ex2",
+        "book": "A1-A2",
+        "chapter": "revision",
+        "exercise": 2,
+        "titleEs": "Repaso — Ejercicio 2",
+        "titleEn": "Revision — Exercise 2",
+        "instructionEs": "Pon las palabras entre paréntesis en el caso correcto",
+        "instructionEn": "Put the words in brackets in the proper case",
+        "expectedItems": 24,
+        "caseIds": [
+          "nominative",
+          "prepositional",
+          "accusative",
+          "dative",
+          "instrumental",
+          "genitive"
+        ],
+        "focusEs": "El caso lo marca el contexto: около + genitivo (аптеки); objeto de едим → ac. (рыбу).",
+        "focusEn": "Context picks the case: около + genitive (аптеки); object of едим → accusative (рыбу)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p77|ex2|i1",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "О́коло ......................... (апте́ка) есть магази́н.",
+          "blankIndex": 1,
+          "keyAnswer": "апте́ки",
+          "acceptedAnswers": [
+            "апте́ки"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "caad16cb2e2c91de"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i2",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 2,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы ча́сто еди́м ......................... (ры́ба).",
+          "blankIndex": 3,
+          "keyAnswer": "ры́бу",
+          "acceptedAnswers": [
+            "ры́бу"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "1a19db9b662045a0"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i3",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 3,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мать ду́мает о ......................... (сын).",
+          "blankIndex": 3,
+          "keyAnswer": "сы́не",
+          "acceptedAnswers": [
+            "сы́не"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "ecdae2a8706aa236"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i4",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 4,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "......................... (Тури́стка) нра́вится гуля́ть в го́роде.",
+          "blankIndex": 0,
+          "keyAnswer": "тури́стке",
+          "acceptedAnswers": [
+            "тури́стке"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "348b4ce9fc0180bc"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i5",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 5,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ......................... (суббо́та) мы идём в теа́тр.",
+          "blankIndex": 1,
+          "keyAnswer": "суббо́ту",
+          "acceptedAnswers": [
+            "суббо́ту"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "0ee855c557057a86"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i6",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 6,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Моя́ ба́бушка живёт в ......................... (дере́вня).",
+          "blankIndex": 4,
+          "keyAnswer": "дере́вне",
+          "acceptedAnswers": [
+            "дере́вне"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "8c4fe00df46f7d63"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i7",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 7,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Учи́тель чита́ет ......................... (журна́л).",
+          "blankIndex": 2,
+          "keyAnswer": "журна́л",
+          "acceptedAnswers": [
+            "журна́л"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "f7e71e8cf6b476d2"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i8",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 8,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько лет ......................... (дочь)?",
+          "blankIndex": 2,
+          "keyAnswer": "до́чери",
+          "acceptedAnswers": [
+            "до́чери"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "04176a3160241858"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i9",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 9,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я де́лаю бутербро́д с ......................... (сыр).",
+          "blankIndex": 4,
+          "keyAnswer": "сы́ром",
+          "acceptedAnswers": [
+            "сы́ром"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "aa06d57bf9b3b6a6"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i10",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 10,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "За́втра она́ идёт к ......................... (подру́га).",
+          "blankIndex": 4,
+          "keyAnswer": "подру́ге",
+          "acceptedAnswers": [
+            "подру́ге"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "7700cfa38ba83f6d"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i11",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 11,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я е́ду на рабо́ту на ......................... (трамва́й).",
+          "blankIndex": 5,
+          "keyAnswer": "трамва́е",
+          "acceptedAnswers": [
+            "трамва́е"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "66643e01ec0ca51e"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i12",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 12,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты лю́бишь ......................... (брат)?",
+          "blankIndex": 2,
+          "keyAnswer": "бра́та",
+          "acceptedAnswers": [
+            "бра́та"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "e4a987b4b484d8ab"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i13",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 13,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ......................... (преподава́тель) есть вопро́с.",
+          "blankIndex": 1,
+          "keyAnswer": "преподава́теля",
+          "acceptedAnswers": [
+            "преподава́теля"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "c7f89908c25f4a6a"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i14",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 14,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "......................... (Мать) ну́жно но́вое пальто́.",
+          "blankIndex": 0,
+          "keyAnswer": "ма́тери",
+          "acceptedAnswers": [
+            "ма́тери"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "09f679aa4a9e362d"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i15",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 15,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы смо́трим програ́мму о ......................... (Ро́ссия).",
+          "blankIndex": 4,
+          "keyAnswer": "Росси́и",
+          "acceptedAnswers": [
+            "Росси́и"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "60fa0cd13bc14f9c"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i16",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 16,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́ти гуля́ют по ......................... (парк).",
+          "blankIndex": 3,
+          "keyAnswer": "па́рку",
+          "acceptedAnswers": [
+            "па́рку"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "d7eac0fb0e051af9"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i17",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 17,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я покупа́ю пода́рок для ......................... (племя́нник).",
+          "blankIndex": 4,
+          "keyAnswer": "племя́нника",
+          "acceptedAnswers": [
+            "племя́нника"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "460ddf6cd77502fc"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i18",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 18,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты идёшь в пя́тницу на ......................... (вы́ставка)?",
+          "blankIndex": 5,
+          "keyAnswer": "вы́ставку",
+          "acceptedAnswers": [
+            "вы́ставку"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "b1c8a8abb3cc4f7f"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i19",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 19,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ гото́вит ку́рицу с ......................... (карто́шка).",
+          "blankIndex": 4,
+          "keyAnswer": "карто́шкой",
+          "acceptedAnswers": [
+            "карто́шкой"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "a327c5c3258db983"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i20",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 20,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я не могу́ переводи́ть без ......................... (слова́рь).",
+          "blankIndex": 5,
+          "keyAnswer": "словаря́",
+          "acceptedAnswers": [
+            "словаря́"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "2afe25439783621c"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i21",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 21,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У меня́ нет ......................... (соба́ка).",
+          "blankIndex": 3,
+          "keyAnswer": "соба́ки",
+          "acceptedAnswers": [
+            "соба́ки"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "cb5b3cd670eacd3e"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i22",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 22,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "......................... (Ле́то) мы е́дем в о́тпуск.",
+          "blankIndex": 0,
+          "keyAnswer": "ле́том",
+          "acceptedAnswers": [
+            "ле́том"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "fb725d27023bd231"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i23",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 23,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Худо́жник рису́ет ......................... (ру́чка).",
+          "blankIndex": 2,
+          "keyAnswer": "ру́чкой",
+          "acceptedAnswers": [
+            "ру́чкой"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "5f826943a836744c"
+        },
+        {
+          "sourceKey": "A1-A2|p77|ex2|i24",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 77,
+          "exercise": 2,
+          "itemNumber": 24,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мой де́душка был ......................... (писа́тель).",
+          "blankIndex": 3,
+          "keyAnswer": "писа́телем",
+          "acceptedAnswers": [
+            "писа́телем"
+          ],
+          "ruleRef": "A1-A2|revision|ex2",
+          "verification": "unverified",
+          "sourceHash": "e9d094625b0370a2"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|revision|ex3",
+        "book": "A1-A2",
+        "chapter": "revision",
+        "exercise": 3,
+        "titleEs": "Repaso — Ejercicio 3",
+        "titleEn": "Revision — Exercise 3",
+        "instructionEs": "Pon las palabras entre paréntesis en el caso correcto",
+        "instructionEn": "Put the words in brackets in the proper case",
+        "expectedItems": 24,
+        "caseIds": [
+          "nominative",
+          "prepositional",
+          "accusative",
+          "dative",
+          "instrumental",
+          "genitive"
+        ],
+        "focusEs": "Repaso del plural: genitivo (переводчиков, машин, слов), dativo (детям, врачам), instrumental (помидорами, клиентами, экзаменами), preposicional (городах, людях, картинах), acusativo (друзей animado, фрукты inanimado); irregulares (братья → братьев, матери → матерям).",
+        "focusEn": "Plural review: genitive (переводчиков, машин, слов), dative (детям, врачам), instrumental (помидорами, клиентами, экзаменами), prepositional (городах, людях, картинах), accusative (друзей animate, фрукты inanimate); irregulars (братья → братьев, матери → матерям)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p79|ex3|i1",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я дарю́ пода́рок ............................. (де́ти).",
+          "blankIndex": 3,
+          "keyAnswer": "де́тям",
+          "acceptedAnswers": [
+            "де́тям"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "7b8ea72b247c48ab"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i2",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 2,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ............................. (города́) есть теа́тры и музе́и.",
+          "blankIndex": 1,
+          "keyAnswer": "города́х",
+          "acceptedAnswers": [
+            "города́х"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "ead3a33dd69baf4e"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i3",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 3,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............................. (перево́дчики) есть словари́.",
+          "blankIndex": 1,
+          "keyAnswer": "перево́дчиков",
+          "acceptedAnswers": [
+            "перево́дчиков"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "292e2c02ec803257"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i4",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 4,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ де́лает сала́т с ............................. (помидо́ры).",
+          "blankIndex": 4,
+          "keyAnswer": "помидо́рами",
+          "acceptedAnswers": [
+            "помидо́рами"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "68f3369325394687"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i5",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 5,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "На доро́ге мно́го ............................. (маши́ны).",
+          "blankIndex": 3,
+          "keyAnswer": "маши́н",
+          "acceptedAnswers": [
+            "маши́н"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "0c9fb6c8d8e4e2f8"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i6",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 6,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У меня́ есть пять ............................. (бра́тья).",
+          "blankIndex": 4,
+          "keyAnswer": "бра́тьев",
+          "acceptedAnswers": [
+            "бра́тьев"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "942adb25c064a497"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i7",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 7,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "............................. (Де́вушки) нра́вятся краси́вые ту́фли.",
+          "blankIndex": 0,
+          "keyAnswer": "де́вушкам",
+          "acceptedAnswers": [
+            "де́вушкам"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "394a7ac3815cc3fc"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i8",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 8,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Писа́тель пи́шет о ............................. (лю́ди).",
+          "blankIndex": 3,
+          "keyAnswer": "лю́дях",
+          "acceptedAnswers": [
+            "лю́дях"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "bf2076d180b7fb64"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i9",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 9,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "За́втра она́ идёт в го́сти к ............................. (роди́тели).",
+          "blankIndex": 6,
+          "keyAnswer": "роди́телям",
+          "acceptedAnswers": [
+            "роди́телям"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "ce348ec66bae6516"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i10",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 10,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я покупа́ю ............................. (фру́кты) на ры́нке.",
+          "blankIndex": 2,
+          "keyAnswer": "фру́кты",
+          "acceptedAnswers": [
+            "фру́кты"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "bc3c445842f5d5c4"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i11",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 11,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У неё нет ............................. (ко́шки).",
+          "blankIndex": 3,
+          "keyAnswer": "ко́шек",
+          "acceptedAnswers": [
+            "ко́шек"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "0e579a6e01424921"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i12",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 12,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Сыновья́ пи́шут пи́сьма ............................. (ма́тери).",
+          "blankIndex": 3,
+          "keyAnswer": "матеря́м",
+          "acceptedAnswers": [
+            "матеря́м"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "256144f35c33c19d"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i13",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 13,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Музыка́нты игра́ют на ............................. (скри́пки).",
+          "blankIndex": 3,
+          "keyAnswer": "скри́пках",
+          "acceptedAnswers": [
+            "скри́пках"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "6487e58ecd8e7de6"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i14",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 14,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ............................. (упражне́ния) есть оши́бки.",
+          "blankIndex": 1,
+          "keyAnswer": "упражне́ниях",
+          "acceptedAnswers": [
+            "упражне́ниях"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "6909d8f4ad3078d7"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i15",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 15,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я не хочу́ идти́ в кино́ без ............................. (друзья́).",
+          "blankIndex": 7,
+          "keyAnswer": "друзе́й",
+          "acceptedAnswers": [
+            "друзе́й"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "2404a8c6ece04df5"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i16",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 16,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "............................. (Врачи́) нужны́ хоро́шие лека́рства.",
+          "blankIndex": 0,
+          "keyAnswer": "врача́м",
+          "acceptedAnswers": [
+            "врача́м"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "30eae945009aff7a"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i17",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 17,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В музе́е гид расска́зывает о ............................. (карти́ны).",
+          "blankIndex": 5,
+          "keyAnswer": "карти́нах",
+          "acceptedAnswers": [
+            "карти́нах"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "83856370b5d8108e"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i18",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 18,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Бизнесме́н разгова́ривает с ............................. (клие́нты).",
+          "blankIndex": 3,
+          "keyAnswer": "клие́нтами",
+          "acceptedAnswers": [
+            "клие́нтами"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "7698e308f8ed1f3d"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i19",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 19,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Перево́дчик зна́ет мно́го ............................. (слова́).",
+          "blankIndex": 3,
+          "keyAnswer": "слов",
+          "acceptedAnswers": [
+            "слов"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "94e98a5281a4a5f4"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i20",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 20,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............................. (официа́нты) нет рабо́ты.",
+          "blankIndex": 1,
+          "keyAnswer": "официа́нтов",
+          "acceptedAnswers": [
+            "официа́нтов"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "cc6abb860fc40304"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i21",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 21,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "На сто́ле нет ............................. (конфе́ты).",
+          "blankIndex": 3,
+          "keyAnswer": "конфе́т",
+          "acceptedAnswers": [
+            "конфе́т"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "91ff67351f144fd3"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i22",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 22,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ма́ло сплю пе́ред ............................. (экза́мены).",
+          "blankIndex": 4,
+          "keyAnswer": "экза́менами",
+          "acceptedAnswers": [
+            "экза́менами"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "cb727c1f56749c97"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i23",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 23,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "............................. (Ма́льчики) нра́вится игра́ть.",
+          "blankIndex": 0,
+          "keyAnswer": "ма́льчикам",
+          "acceptedAnswers": [
+            "ма́льчикам"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "verification": "unverified",
+          "sourceHash": "0c6f12c86ee9b396"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex3|i24",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 3,
+          "itemNumber": 24,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ............................. (кварти́ры) у тебя́ есть?",
+          "blankIndex": 1,
+          "keyAnswer": "кварти́р",
+          "acceptedAnswers": [
+            "кварти́р"
+          ],
+          "ruleRef": "A1-A2|revision|ex3",
+          "noteEs": "La clave del libro trunca la respuesta en «кварти». El genitivo plural de «квартира» es «квартир» (-ы).",
+          "noteEn": "The book's answer key truncates the answer to «кварти». The genitive plural of «квартира» is «квартир» (-ы).",
+          "verification": "verified",
+          "sourceHash": "db943941775d6161"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|revision|ex4",
+        "book": "A1-A2",
+        "chapter": "revision",
+        "exercise": 4,
+        "titleEs": "Repaso — Ejercicio 4",
+        "titleEn": "Revision — Exercise 4",
+        "instructionEs": "Pon las palabras entre paréntesis en el caso correcto",
+        "instructionEn": "Put the words in brackets in the proper case",
+        "expectedItems": 24,
+        "caseIds": [
+          "nominative",
+          "prepositional",
+          "accusative",
+          "dative",
+          "instrumental",
+          "genitive"
+        ],
+        "focusEs": "Modificadores según caso: ac. plural. animado моих друзей; У + genitivo твоего брата.",
+        "focusEn": "Modifiers follow the case: accusative plural. animate моих друзей; У + genitive твоего брата."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p79|ex4|i1",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ча́сто ви́жу здесь ....................................... (мои́ друзья́).",
+          "blankIndex": 4,
+          "keyAnswer": "мои́х друзе́й",
+          "acceptedAnswers": [
+            "мои́х друзе́й"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "b407798845e4a2b9"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i2",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 2,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ....................................... (твой брат) есть де́ти?",
+          "blankIndex": 1,
+          "keyAnswer": "твоего́ бра́та",
+          "acceptedAnswers": [
+            "твоего́ бра́та"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "1776e83359c0b306"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i3",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 3,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Как зову́т ....................................... (ваш де́душка)?",
+          "blankIndex": 2,
+          "keyAnswer": "ва́шего де́душку",
+          "acceptedAnswers": [
+            "ва́шего де́душку"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "9d9e8b492ab9245c"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i4",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 4,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то пода́рок для ....................................... (его́ мать).",
+          "blankIndex": 3,
+          "keyAnswer": "его́ ма́тери",
+          "acceptedAnswers": [
+            "его́ ма́тери"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "95535469739eb9a0"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i5",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 5,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я всё зна́ю об ....................................... (их пробле́мы).",
+          "blankIndex": 4,
+          "keyAnswer": "их пробле́мах",
+          "acceptedAnswers": [
+            "их пробле́мах"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "26def8e835d39937"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i6",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 6,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "....................................... (На́ши юри́сты) нужны́ э́ти докуме́нты.",
+          "blankIndex": 0,
+          "keyAnswer": "на́шим юри́стам",
+          "acceptedAnswers": [
+            "на́шим юри́стам"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "395f891e34141481"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i7",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 7,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "За́втра я иду́ к ....................................... (ваш врач).",
+          "blankIndex": 4,
+          "keyAnswer": "ва́шему врачу́",
+          "acceptedAnswers": [
+            "ва́шему врачу́"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "48418589baf423c8"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i8",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 8,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ....................................... (её дере́вня) есть больни́ца?",
+          "blankIndex": 1,
+          "keyAnswer": "её дере́вне",
+          "acceptedAnswers": [
+            "её дере́вне"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "1da1678d122e16b7"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i9",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 9,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У меня́ нет ....................................... (твоя́ ру́чка).",
+          "blankIndex": 3,
+          "keyAnswer": "твое́й ру́чки",
+          "acceptedAnswers": [
+            "твое́й ру́чки"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "c744eb2ab464219c"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i10",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 10,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я рабо́таю без .................................... (мой компью́тер).",
+          "blankIndex": 3,
+          "keyAnswer": "моего́ компью́тера",
+          "acceptedAnswers": [
+            "моего́ компью́тера"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "a4b47be0593d1910"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i11",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 11,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "На ....................................... (на́ша у́лица) есть магази́н?",
+          "blankIndex": 1,
+          "keyAnswer": "на́шей у́лице",
+          "acceptedAnswers": [
+            "на́шей у́лице"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "d0ac779e865266b0"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i12",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 12,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "....................................... (Её дочь) 17 лет.",
+          "blankIndex": 0,
+          "keyAnswer": "её до́чери",
+          "acceptedAnswers": [
+            "её до́чери"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "231016e53e594ac5"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i13",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 13,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы разгова́риваем с ............................ (наш преподава́тель).",
+          "blankIndex": 3,
+          "keyAnswer": "на́шим преподава́телем",
+          "acceptedAnswers": [
+            "на́шим преподава́телем"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "1650e6fb304e87c6"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i14",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 14,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я чита́л мно́го ....................................... (ва́ши кни́ги).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́ших книг",
+          "acceptedAnswers": [
+            "ва́ших книг"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "6092aba67493d738"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i15",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 15,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "....................................... (Её сыновья́) нра́вится петь.",
+          "blankIndex": 0,
+          "keyAnswer": "её сыновья́м",
+          "acceptedAnswers": [
+            "её сыновья́м"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "9610a5ae3f9e42c6"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i16",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 16,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "....................................... (Мой муж) зову́т Дми́трий.",
+          "blankIndex": 0,
+          "keyAnswer": "моего́ му́жа",
+          "acceptedAnswers": [
+            "моего́ му́жа"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "ca7801993d4b132c"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i17",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 17,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я иду́ в кино́ с ....................................... (твоя́ сестра́).",
+          "blankIndex": 5,
+          "keyAnswer": "твое́й сестро́й",
+          "acceptedAnswers": [
+            "твое́й сестро́й"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "aa678dc2bfd70736"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i18",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 18,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Под ....................................... (ваш стол) лежи́т газе́та.",
+          "blankIndex": 1,
+          "keyAnswer": "ва́шим столо́м",
+          "acceptedAnswers": [
+            "ва́шим столо́м"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "faedbc21f9c047da"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i19",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 19,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы ча́сто гуля́ем по ....................................... (наш го́род).",
+          "blankIndex": 4,
+          "keyAnswer": "на́шему го́роду",
+          "acceptedAnswers": [
+            "на́шему го́роду"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "b05a8da575c2c051"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i20",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 20,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ....................................... (его́ кварти́ра) нет холоди́льника.",
+          "blankIndex": 1,
+          "keyAnswer": "его́ кварти́ре",
+          "acceptedAnswers": [
+            "его́ кварти́ре"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "fe10f1d8b1d8996d"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i21",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 21,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я никогда́ не ви́дел ....................................... (её подру́ги).",
+          "blankIndex": 4,
+          "keyAnswer": "её подру́г",
+          "acceptedAnswers": [
+            "её подру́г"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "73a778667a25448c"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i22",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 22,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы даём пода́рки ....................................... (ва́ши вну́ки).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́шим вну́кам",
+          "acceptedAnswers": [
+            "ва́шим вну́кам"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "1e15794a24cc4392"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i23",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 23,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Почему́ ты ешь ....................................... (моя́ ло́жка)?",
+          "blankIndex": 3,
+          "keyAnswer": "мое́й ло́жкой",
+          "acceptedAnswers": [
+            "мое́й ло́жкой"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "verification": "unverified",
+          "sourceHash": "3c4ce9ae03a1fe49"
+        },
+        {
+          "sourceKey": "A1-A2|p79|ex4|i24",
+          "book": "A1-A2",
+          "chapter": "revision",
+          "page": 79,
+          "exercise": 4,
+          "itemNumber": 24,
+          "caseIds": [
+            "nominative",
+            "prepositional",
+            "accusative",
+            "dative",
+            "instrumental",
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то маши́на ....................................... (ваш экономи́ст)?",
+          "blankIndex": 2,
+          "keyAnswer": "ва́шего экономи́ста",
+          "acceptedAnswers": [
+            "ва́шего экономи́ста"
+          ],
+          "ruleRef": "A1-A2|revision|ex4",
+          "noteEs": "Errata del libro: el enunciado imprime «эконими́ст». La forma correcta (y la de la clave) es «экономист»; genitivo: «вашего экономиста».",
+          "noteEn": "Misprint in the book: the prompt prints «эконими́ст». The correct form (and the key's) is «экономист»; genitive: «вашего экономиста».",
+          "verification": "verified",
+          "sourceHash": "791fcbd9ef98acca"
+        }
+      ]
+    }
+  ]
+}

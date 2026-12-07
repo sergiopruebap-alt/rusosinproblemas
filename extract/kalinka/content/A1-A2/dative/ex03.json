@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|dative|ex3",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p45|ex3|i1",
+      "promptRu": "..................... (Ма́льчик) нра́вится ката́ться на велосипе́де.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ма́льчику",
+      "acceptedAnswers": [
+        "ма́льчику"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex3|i2",
+      "promptRu": "..................... (Студе́нтка) нра́вится изуча́ть ру́сский язы́к.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "студе́нтке",
+      "acceptedAnswers": [
+        "студе́нтке"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex3|i3",
+      "promptRu": "..................... (Преподава́тель) нра́вится дава́ть уро́ки.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "преподава́телю",
+      "acceptedAnswers": [
+        "преподава́телю"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex3|i4",
+      "promptRu": "..................... (Пенсионе́р) нра́вится гуля́ть в па́рке.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "пенсионе́ру",
+      "acceptedAnswers": [
+        "пенсионе́ру"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex3|i5",
+      "promptRu": "..................... (Соба́ка) нра́вится спать на дива́не.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "соба́ке",
+      "acceptedAnswers": [
+        "соба́ке"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex3|i6",
+      "promptRu": "..................... (Писа́тель) нра́вится писа́ть расска́зы.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "писа́телю",
+      "acceptedAnswers": [
+        "писа́телю"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex3|i7",
+      "promptRu": "..................... (Худо́жник) нра́вится рисова́ть карти́ны.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "худо́жнику",
+      "acceptedAnswers": [
+        "худо́жнику"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex3|i8",
+      "promptRu": "..................... (По́вар) нра́вится гото́вить суп.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "по́вару",
+      "acceptedAnswers": [
+        "по́вару"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex3|i9",
+      "promptRu": "..................... (Тётя) нра́вится смотре́ть телеви́зор.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "тёте",
+      "acceptedAnswers": [
+        "тёте"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex3|i10",
+      "promptRu": "..................... (Де́вочка) нра́вятся ко́шки.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "де́вочке",
+      "acceptedAnswers": [
+        "де́вочке"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex3",
+      "verification": "unverified"
+    }
+  ]
+}

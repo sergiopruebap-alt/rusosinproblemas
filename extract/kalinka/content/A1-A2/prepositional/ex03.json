@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex3",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p21|ex3|i1",
+      "promptRu": "Я покупа́ю хлеб ................. ры́нке.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на",
+      "acceptedAnswers": [
+        "на"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex3|i2",
+      "promptRu": "По́вар рабо́тает ................. рестора́не.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "в",
+      "acceptedAnswers": [
+        "в"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex3|i3",
+      "promptRu": "Нож лежи́т ................. столе́.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на",
+      "acceptedAnswers": [
+        "на"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex3|i4",
+      "promptRu": "Инжене́р рабо́тает ................. заво́де.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на",
+      "acceptedAnswers": [
+        "на"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex3|i5",
+      "promptRu": "Мои́ роди́тели живу́т ................. дере́вне.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "в",
+      "acceptedAnswers": [
+        "в"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex3|i6",
+      "promptRu": "Лю́ди гуля́ют ................. па́рке.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "в",
+      "acceptedAnswers": [
+        "в"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex3|i7",
+      "promptRu": "Де́ти игра́ют ................. у́лице.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на",
+      "acceptedAnswers": [
+        "на"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex3|i8",
+      "promptRu": "................. пло́щади есть теа́тр.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на",
+      "acceptedAnswers": [
+        "на"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|prepositional|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex3|i9",
+      "promptRu": "Посо́л рабо́тает ................. посо́льстве.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "в",
+      "acceptedAnswers": [
+        "в"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex3|i10",
+      "promptRu": "Почтальо́н рабо́тает ................. по́чте.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на",
+      "acceptedAnswers": [
+        "на"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex3",
+      "verification": "unverified"
+    }
+  ]
+}

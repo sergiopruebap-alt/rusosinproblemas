@@ -1,0 +1,256 @@
+{
+  "ruleRef": "A1-A2|nominative|ex10",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p15|ex10|i1",
+      "promptRu": "мой шарф, моё вре́мя, мои́ сапоги́, моя́ слова́рь, мой чай",
+      "taskType": "correct_error",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "мой слова́рь",
+      "acceptedAnswers": [
+        "мой слова́рь"
+      ],
+      "tokens": [
+        "мой",
+        "шарф",
+        "моё",
+        "время",
+        "мои",
+        "сапоги",
+        "моя",
+        "словарь",
+        "мой",
+        "чай"
+      ],
+      "errorTokenIndex": 6,
+      "ruleRef": "A1-A2|nominative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex10|i2",
+      "promptRu": "пиани́на, дома́, моря́, сёстры, посо́льства, преподава́тели",
+      "taskType": "correct_error",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "пиани́но",
+      "acceptedAnswers": [
+        "пиани́но"
+      ],
+      "tokens": [
+        "пианина",
+        "дома",
+        "моря",
+        "сёстры",
+        "посольства",
+        "преподаватели"
+      ],
+      "errorTokenIndex": 0,
+      "ruleRef": "A1-A2|nominative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex10|i3",
+      "promptRu": "на́ши фи́льмы, на́ша му́зыка, на́ше ку́хня, наш го́род",
+      "taskType": "correct_error",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "на́ша ку́хня",
+      "acceptedAnswers": [
+        "на́ша ку́хня"
+      ],
+      "tokens": [
+        "наши",
+        "фильмы",
+        "наша",
+        "музыка",
+        "наше",
+        "кухня",
+        "наш",
+        "город"
+      ],
+      "errorTokenIndex": 4,
+      "ruleRef": "A1-A2|nominative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex10|i4",
+      "promptRu": "но́вая ру́чка, но́вый дверь, но́вое пальто́, но́вые ту́фли",
+      "taskType": "correct_error",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "но́вая дверь",
+      "acceptedAnswers": [
+        "но́вая дверь"
+      ],
+      "tokens": [
+        "новая",
+        "ручка",
+        "новый",
+        "дверь",
+        "новое",
+        "пальто",
+        "новые",
+        "туфли"
+      ],
+      "errorTokenIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex10|i5",
+      "promptRu": "студе́нты, заво́ды, кварти́ры, подру́гы, журна́лы, газе́ты",
+      "taskType": "correct_error",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "подру́ги",
+      "acceptedAnswers": [
+        "подру́ги"
+      ],
+      "tokens": [
+        "студенты",
+        "заводы",
+        "квартиры",
+        "подругы",
+        "журналы",
+        "газеты"
+      ],
+      "errorTokenIndex": 3,
+      "ruleRef": "A1-A2|nominative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex10|i6",
+      "promptRu": "твоя́ и́мя, твоя́ семья́, твоё окно́, твой дом, твои́ друзья́",
+      "taskType": "correct_error",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "твоё и́мя",
+      "acceptedAnswers": [
+        "твоё и́мя"
+      ],
+      "tokens": [
+        "твоя",
+        "имя",
+        "твоя",
+        "семья",
+        "твоё",
+        "окно",
+        "твой",
+        "дом",
+        "твои",
+        "друзья"
+      ],
+      "errorTokenIndex": 0,
+      "ruleRef": "A1-A2|nominative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex10|i7",
+      "promptRu": "бра́тья, ма́тья, друзья́, города́, дере́вья, до́чери, сыновья́",
+      "taskType": "correct_error",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "ма́тери",
+      "acceptedAnswers": [
+        "ма́тери"
+      ],
+      "tokens": [
+        "братья",
+        "матья",
+        "друзья",
+        "города",
+        "деревья",
+        "дочери",
+        "сыновья"
+      ],
+      "errorTokenIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex10|i8",
+      "promptRu": "э́тот официа́нт, э́та зима́, э́то пече́нье, э́тот ночь, э́ти лю́ди",
+      "taskType": "correct_error",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́та ночь",
+      "acceptedAnswers": [
+        "э́та ночь"
+      ],
+      "tokens": [
+        "этот",
+        "официант",
+        "эта",
+        "зима",
+        "это",
+        "печенье",
+        "этот",
+        "ночь",
+        "эти",
+        "люди"
+      ],
+      "errorTokenIndex": 6,
+      "ruleRef": "A1-A2|nominative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex10|i9",
+      "promptRu": "кака́я маши́на, како́е окно́, како́й язы́к, каки́е профе́ссия",
+      "taskType": "correct_error",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "кака́я профе́ссия",
+      "acceptedAnswers": [
+        "кака́я профе́ссия"
+      ],
+      "tokens": [
+        "какая",
+        "машина",
+        "какое",
+        "окно",
+        "какой",
+        "язык",
+        "какие",
+        "профессия"
+      ],
+      "errorTokenIndex": 6,
+      "ruleRef": "A1-A2|nominative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex10|i10",
+      "promptRu": "ваш уче́бник, ва́ша де́душка, ва́ше упраже́ние, ваш стол",
+      "taskType": "correct_error",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "ваш де́душка",
+      "acceptedAnswers": [
+        "ваш де́душка"
+      ],
+      "tokens": [
+        "ваш",
+        "учебник",
+        "ваша",
+        "дедушка",
+        "ваше",
+        "упражение",
+        "ваш",
+        "стол"
+      ],
+      "errorTokenIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex10",
+      "verification": "unverified"
+    }
+  ]
+}

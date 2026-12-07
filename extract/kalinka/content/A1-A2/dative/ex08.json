@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|dative|ex8",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p47|ex8|i1",
+      "promptRu": "Ба́бушка / нра́виться / гуля́ть --> ................................................. .",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Ба́бушке нра́вится гуля́ть.",
+      "acceptedAnswers": [
+        "Ба́бушке нра́вится гуля́ть."
+      ],
+      "modelAnswer": "Ба́бушке нра́вится гуля́ть.",
+      "ruleRef": "A1-A2|dative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex8|i2",
+      "promptRu": "Оте́ц / нра́виться / гото́вить --> ................................................... .",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Отцу́ нра́вится гото́вить.",
+      "acceptedAnswers": [
+        "Отцу́ нра́вится гото́вить."
+      ],
+      "modelAnswer": "Отцу́ нра́вится гото́вить.",
+      "ruleRef": "A1-A2|dative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex8|i3",
+      "promptRu": "Мать / нра́виться / цветы́ --> ....................................................... .",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Ма́тери нра́вятся цветы́.",
+      "acceptedAnswers": [
+        "Ма́тери нра́вятся цветы́."
+      ],
+      "modelAnswer": "Ма́тери нра́вятся цветы́.",
+      "ruleRef": "A1-A2|dative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex8|i4",
+      "promptRu": "Дочь / нра́виться / учи́ться --> ..................................................... .",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "До́чери нра́вится учи́ться.",
+      "acceptedAnswers": [
+        "До́чери нра́вится учи́ться."
+      ],
+      "modelAnswer": "До́чери нра́вится учи́ться.",
+      "ruleRef": "A1-A2|dative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex8|i5",
+      "promptRu": "Сестра́ / нра́виться / чита́ть --> ................................................... .",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Сестре́ нра́вится чита́ть.",
+      "acceptedAnswers": [
+        "Сестре́ нра́вится чита́ть."
+      ],
+      "modelAnswer": "Сестре́ нра́вится чита́ть.",
+      "ruleRef": "A1-A2|dative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex8|i6",
+      "promptRu": "Ко́шка / нра́виться / спать --> ...................................................... .",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Ко́шке нра́вится спать.",
+      "acceptedAnswers": [
+        "Ко́шке нра́вится спать."
+      ],
+      "modelAnswer": "Ко́шке нра́вится спать.",
+      "ruleRef": "A1-A2|dative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex8|i7",
+      "promptRu": "Дя́дя / нра́виться / конфе́ты --> ................................................... .",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Дя́де нра́вятся конфе́ты.",
+      "acceptedAnswers": [
+        "Дя́де нра́вятся конфе́ты."
+      ],
+      "modelAnswer": "Дя́де нра́вятся конфе́ты.",
+      "ruleRef": "A1-A2|dative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex8|i8",
+      "promptRu": "Брат / нра́виться / рабо́тать --> ................................................... .",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Бра́ту нра́вится рабо́тать.",
+      "acceptedAnswers": [
+        "Бра́ту нра́вится рабо́тать."
+      ],
+      "modelAnswer": "Бра́ту нра́вится рабо́тать.",
+      "ruleRef": "A1-A2|dative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex8|i9",
+      "promptRu": "Жена́ / нра́виться / отдаха́ть --> .................................................. .",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Жене́ нра́вится отдыха́ть.",
+      "acceptedAnswers": [
+        "Жене́ нра́вится отдыха́ть."
+      ],
+      "modelAnswer": "Жене́ нра́вится отдыха́ть.",
+      "ruleRef": "A1-A2|dative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex8|i10",
+      "promptRu": "Внук / нра́виться / видеои́гры --> ............................................... .",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Вну́ку нра́вятся видеои́гры.",
+      "acceptedAnswers": [
+        "Вну́ку нра́вятся видеои́гры."
+      ],
+      "modelAnswer": "Вну́ку нра́вятся видеои́гры.",
+      "ruleRef": "A1-A2|dative|ex8",
+      "verification": "unverified"
+    }
+  ]
+}

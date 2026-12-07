@@ -1,0 +1,305 @@
+{
+  "ruleRef": "A1-A2|accusative|ex8",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p35|ex8|i1",
+      "promptRu": "ко́шка - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ко́шек",
+      "acceptedAnswers": [
+        "ко́шек"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i2",
+      "promptRu": "мать - ................................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "матере́й",
+      "acceptedAnswers": [
+        "матере́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i3",
+      "promptRu": "брат - ................................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "бра́тьев",
+      "acceptedAnswers": [
+        "бра́тьев"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i4",
+      "promptRu": "де́душка - .........................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "де́душек",
+      "acceptedAnswers": [
+        "де́душек"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i5",
+      "promptRu": "ма́льчик - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ма́льчиков",
+      "acceptedAnswers": [
+        "ма́льчиков"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i6",
+      "promptRu": "дочь - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "дочере́й",
+      "acceptedAnswers": [
+        "дочере́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i7",
+      "promptRu": "врач - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "враче́й",
+      "acceptedAnswers": [
+        "враче́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i8",
+      "promptRu": "студе́нтка - .......................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "студе́нток",
+      "acceptedAnswers": [
+        "студе́нток"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i9",
+      "promptRu": "ба́бушка - .........................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ба́бушек",
+      "acceptedAnswers": [
+        "ба́бушек"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i10",
+      "promptRu": "сын - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "сынове́й",
+      "acceptedAnswers": [
+        "сынове́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i11",
+      "promptRu": "друг - ..................................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "друзе́й",
+      "acceptedAnswers": [
+        "друзе́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i12",
+      "promptRu": "ребёнок - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "дете́й",
+      "acceptedAnswers": [
+        "дете́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i13",
+      "promptRu": "официа́нтка - ......................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "официа́нток",
+      "acceptedAnswers": [
+        "официа́нток"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i14",
+      "promptRu": "челове́к - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "люде́й",
+      "acceptedAnswers": [
+        "люде́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i15",
+      "promptRu": "де́вушка - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "де́вушек",
+      "acceptedAnswers": [
+        "де́вушек"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i16",
+      "promptRu": "учи́тель - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "учителе́й",
+      "acceptedAnswers": [
+        "учителе́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i17",
+      "promptRu": "де́вочка - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "де́вочек",
+      "acceptedAnswers": [
+        "де́вочек"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i18",
+      "promptRu": "писа́тель - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "писа́телей",
+      "acceptedAnswers": [
+        "писа́телей"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i19",
+      "promptRu": "вну́чка - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "вну́чек",
+      "acceptedAnswers": [
+        "вну́чек"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex8|i20",
+      "promptRu": "преподава́тель - .................",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "преподава́телей",
+      "acceptedAnswers": [
+        "преподава́телей"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex8",
+      "verification": "unverified"
+    }
+  ]
+}

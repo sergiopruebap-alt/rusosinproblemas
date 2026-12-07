@@ -136,27 +136,29 @@ export function TheoryView({ caseId, onSelectCase, initialTab, scrollAnchor }: P
 
         <CardContent>
           <Tabs value={tab} onValueChange={setTab}>
-            <TabsList className="glass border-white/[0.08] p-1 grid w-full grid-cols-3 sm:grid-cols-4 lg:grid-cols-7">
-              <TabsTrigger value="usos" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
-                <BookOpen className="h-3.5 w-3.5 mr-1" /> {t("tabUsos", lang)}
+            {/* `h-auto`: en móvil son 3 filas de pestañas; con la altura fija (h-9) del componente
+                base, la 3.ª fila («Ejemplos») quedaba fuera del recuadro, bajo la primera tarjeta. */}
+            <TabsList className="glass border-white/[0.08] p-1 grid w-full grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-1 h-auto lg:h-9">
+              <TabsTrigger value="usos" className="min-h-10 sm:min-h-0 text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
+                <BookOpen className="hidden h-3.5 w-3.5 mr-1 sm:block" /> {t("tabUsos", lang)}
               </TabsTrigger>
-              <TabsTrigger value="terminaciones" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
-                <TableIcon className="h-3.5 w-3.5 mr-1" /> {t("tabEndings", lang)}
+              <TabsTrigger value="terminaciones" className="min-h-10 sm:min-h-0 text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
+                <TableIcon className="hidden h-3.5 w-3.5 mr-1 sm:block" /> {t("tabEndings", lang)}
               </TabsTrigger>
-              <TabsTrigger value="adjetivos" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
-                <Type className="h-3.5 w-3.5 mr-1" /> {t("tabAdjectives", lang)}
+              <TabsTrigger value="adjetivos" className="min-h-10 sm:min-h-0 text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
+                <Type className="hidden h-3.5 w-3.5 mr-1 sm:block" /> {t("tabAdjectives", lang)}
               </TabsTrigger>
-              <TabsTrigger value="pronombres" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
-                <Users className="h-3.5 w-3.5 mr-1" /> {t("tabPronouns", lang)}
+              <TabsTrigger value="pronombres" className="min-h-10 sm:min-h-0 text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
+                <Users className="hidden h-3.5 w-3.5 mr-1 sm:block" /> {t("tabPronouns", lang)}
               </TabsTrigger>
-              <TabsTrigger value="verbos" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
-                <ListTree className="h-3.5 w-3.5 mr-1" /> {t("tabVerbs", lang)}
+              <TabsTrigger value="verbos" className="min-h-10 sm:min-h-0 text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
+                <ListTree className="hidden h-3.5 w-3.5 mr-1 sm:block" /> {t("tabVerbs", lang)}
               </TabsTrigger>
-              <TabsTrigger value="reglas" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
-                <AlertCircle className="h-3.5 w-3.5 mr-1" /> {t("tabRules", lang)}
+              <TabsTrigger value="reglas" className="min-h-10 sm:min-h-0 text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
+                <AlertCircle className="hidden h-3.5 w-3.5 mr-1 sm:block" /> {t("tabRules", lang)}
               </TabsTrigger>
-              <TabsTrigger value="ejemplos" className="text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
-                <Quote className="h-3.5 w-3.5 mr-1" /> {t("tabExamples", lang)}
+              <TabsTrigger value="ejemplos" className="min-h-10 sm:min-h-0 text-xs md:text-sm data-[state=active]:bg-amber-500/[0.15] data-[state=active]:text-amber-300 text-zinc-400 hover:text-zinc-100 rounded-md transition-all">
+                <Quote className="hidden h-3.5 w-3.5 mr-1 sm:block" /> {t("tabExamples", lang)}
               </TabsTrigger>
             </TabsList>
 

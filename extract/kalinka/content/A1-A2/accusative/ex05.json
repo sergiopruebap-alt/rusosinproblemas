@@ -1,0 +1,140 @@
+{
+  "ruleRef": "A1-A2|accusative|ex5",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p35|ex5|i1",
+      "promptRu": "Ма́ма идёт в магази́н. ............................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "Куда́ идёт ма́ма?",
+      "acceptedAnswers": [
+        "Куда́ идёт ма́ма?"
+      ],
+      "modelAnswer": "Куда́ идёт ма́ма?",
+      "ruleRef": "A1-A2|accusative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex5|i2",
+      "promptRu": "Ма́льчики игра́ют в футбо́л. ...................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "Во что игра́ют ма́льчики?",
+      "acceptedAnswers": [
+        "Во что игра́ют ма́льчики?"
+      ],
+      "modelAnswer": "Во что игра́ют ма́льчики?",
+      "ruleRef": "A1-A2|accusative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex5|i3",
+      "promptRu": "Она́ не ест фру́кты. .................................................................. ?",
+      "taskType": "open",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "Что она́ не ест?",
+      "acceptedAnswers": [
+        "Что она́ не ест?"
+      ],
+      "modelAnswer": "Что она́ не ест?",
+      "ruleRef": "A1-A2|accusative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex5|i4",
+      "promptRu": "Я гуля́ю в па́рке в суббо́ту. ........................................................ ?",
+      "taskType": "open",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "Когда́ ты гуля́ешь в па́рке?",
+      "acceptedAnswers": [
+        "Когда́ ты гуля́ешь в па́рке?"
+      ],
+      "modelAnswer": "Когда́ ты гуля́ешь в па́рке?",
+      "ruleRef": "A1-A2|accusative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex5|i5",
+      "promptRu": "Вчера́ я смотре́л фильм. ............................................................ ?",
+      "taskType": "open",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "Что ты смотре́л вчера́?",
+      "acceptedAnswers": [
+        "Что ты смотре́л вчера́?"
+      ],
+      "modelAnswer": "Что ты смотре́л вчера́?",
+      "ruleRef": "A1-A2|accusative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex5|i6",
+      "promptRu": "Она́ лю́бит бра́та. ..................................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "Кого́ она́ лю́бит?",
+      "acceptedAnswers": [
+        "Кого́ она́ лю́бит?"
+      ],
+      "modelAnswer": "Кого́ она́ лю́бит?",
+      "ruleRef": "A1-A2|accusative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex5|i7",
+      "promptRu": "Де́душку зову́т Ива́н. ................................................................. ?",
+      "taskType": "open",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "Как зову́т де́душку?",
+      "acceptedAnswers": [
+        "Как зову́т де́душку?"
+      ],
+      "modelAnswer": "Как зову́т де́душку?",
+      "ruleRef": "A1-A2|accusative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex5|i8",
+      "promptRu": "В пя́тницу он был в Москве́. ...................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "Когда́ он был в Москве́?",
+      "acceptedAnswers": [
+        "Когда́ он был в Москве́?"
+      ],
+      "modelAnswer": "Когда́ он был в Москве́?",
+      "ruleRef": "A1-A2|accusative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex5|i9",
+      "promptRu": "По́вар гото́вит блю́до. ............................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "Что гото́вит по́вар?",
+      "acceptedAnswers": [
+        "Что гото́вит по́вар?"
+      ],
+      "modelAnswer": "Что гото́вит по́вар?",
+      "ruleRef": "A1-A2|accusative|ex5",
+      "verification": "unverified"
+    }
+  ]
+}

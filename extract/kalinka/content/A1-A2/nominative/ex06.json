@@ -1,0 +1,335 @@
+{
+  "ruleRef": "A1-A2|nominative|ex6",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p13|ex6|i1",
+      "promptRu": "(я) пла́тье - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "моё",
+      "acceptedAnswers": [
+        "моё"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i2",
+      "promptRu": "(мы) кварти́ра - ........................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "на́ша",
+      "acceptedAnswers": [
+        "на́ша"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i3",
+      "promptRu": "(она́) друзья́ - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "её",
+      "acceptedAnswers": [
+        "её"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i4",
+      "promptRu": "(они́) по́чта - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "их",
+      "acceptedAnswers": [
+        "их"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i5",
+      "promptRu": "(ты) упражне́ние - ....................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "твоё",
+      "acceptedAnswers": [
+        "твоё"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i6",
+      "promptRu": "(вы) о́тчество - .........................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "ва́ше",
+      "acceptedAnswers": [
+        "ва́ше"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i7",
+      "promptRu": "(я) парк - ..................................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "мой",
+      "acceptedAnswers": [
+        "мой"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i8",
+      "promptRu": "(ты) де́ти - ................................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "твои́",
+      "acceptedAnswers": [
+        "твои́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i9",
+      "promptRu": "(мы) кни́га - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "на́ша",
+      "acceptedAnswers": [
+        "на́ша"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i10",
+      "promptRu": "(он) ла́мпа - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "его́",
+      "acceptedAnswers": [
+        "его́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i11",
+      "promptRu": "(они́) магази́н - ......................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "их",
+      "acceptedAnswers": [
+        "их"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i12",
+      "promptRu": "(вы) газе́та - ....................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "ва́ша",
+      "acceptedAnswers": [
+        "ва́ша"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i13",
+      "promptRu": "(ты) ру́чка - .....................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "твоя́",
+      "acceptedAnswers": [
+        "твоя́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i14",
+      "promptRu": "(он) фи́льм - ....................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "его́",
+      "acceptedAnswers": [
+        "его́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i15",
+      "promptRu": "(мы) вино́ - ......................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "на́ше",
+      "acceptedAnswers": [
+        "на́ше"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i16",
+      "promptRu": "(она́) бра́тья - ..................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "её",
+      "acceptedAnswers": [
+        "её"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i17",
+      "promptRu": "(вы) рабо́та - ...................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "ва́ша",
+      "acceptedAnswers": [
+        "ва́ша"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i18",
+      "promptRu": "(они́) уро́к - .....................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "их",
+      "acceptedAnswers": [
+        "их"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i19",
+      "promptRu": "(я) шко́ла - .......................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "моя́",
+      "acceptedAnswers": [
+        "моя́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i20",
+      "promptRu": "(он) компью́тер - .............",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "его́",
+      "acceptedAnswers": [
+        "его́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i21",
+      "promptRu": "(мы) трамва́й - ................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "наш",
+      "acceptedAnswers": [
+        "наш"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex6|i22",
+      "promptRu": "(ты) зе́ркало - ..................",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "твоё",
+      "acceptedAnswers": [
+        "твоё"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex6",
+      "verification": "unverified"
+    }
+  ]
+}

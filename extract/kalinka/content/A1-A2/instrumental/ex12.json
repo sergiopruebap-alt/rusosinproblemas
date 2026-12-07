@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex12",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p63|ex12|i1",
+      "promptRu": "Ты ча́сто говори́шь с ......................... (твоя́ мать)?",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "твое́й ма́терью",
+      "acceptedAnswers": [
+        "твое́й ма́терью"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex12|i2",
+      "promptRu": "Я не могу́ есть ......................... (твоя́ ви́лка).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "твое́й ви́лкой",
+      "acceptedAnswers": [
+        "твое́й ви́лкой"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex12|i3",
+      "promptRu": "Ря́дом с ........................ (твой магази́н) бу́дет кио́ск.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "твои́м магази́ном",
+      "acceptedAnswers": [
+        "твои́м магази́ном"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex12|i4",
+      "promptRu": "Мы хо́тим быть ......................... (твои́ друзья́).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "твои́ми друзья́ми",
+      "acceptedAnswers": [
+        "твои́ми друзья́ми"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex12|i5",
+      "promptRu": "За ......................... (твоё кре́сло) лежи́т рюкза́к.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "твои́м кре́слом",
+      "acceptedAnswers": [
+        "твои́м кре́слом"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex12|i6",
+      "promptRu": "Пе́ред ......................... (твой спекта́кль) мы бы́ли в рестора́не.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "твои́м спекта́клем",
+      "acceptedAnswers": [
+        "твои́м спекта́клем"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex12|i7",
+      "promptRu": "Вчера́ я обе́дал с ......................... (твои́ сыновья́).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "твои́ми сыновья́ми",
+      "acceptedAnswers": [
+        "твои́ми сыновья́ми"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex12|i8",
+      "promptRu": "Мо́жно игра́ть с ........................ (твоя́ соба́ка)?",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "твое́й соба́кой",
+      "acceptedAnswers": [
+        "твое́й соба́кой"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex12|i9",
+      "promptRu": "Он не хо́чет быть ......................... (твой сосе́д).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "твои́м сосе́дом",
+      "acceptedAnswers": [
+        "твои́м сосе́дом"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex12|i10",
+      "promptRu": "Я бе́гаю в па́рке с ......................... (твоя́ сестра́).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "твое́й сестро́й",
+      "acceptedAnswers": [
+        "твое́й сестро́й"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex12",
+      "verification": "unverified"
+    }
+  ]
+}

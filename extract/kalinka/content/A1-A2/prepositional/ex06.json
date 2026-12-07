@@ -1,0 +1,305 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex6",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p23|ex6|i1",
+      "promptRu": "Мы гуля́ем в .................",
+      "taskType": "choice",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "лесу́",
+      "acceptedAnswers": [
+        "лесу́"
+      ],
+      "options": [
+        {
+          "value": "лесу́",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "ле́се",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|prepositional|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex6|i2",
+      "promptRu": "Футбо́лка лежи́т в .................",
+      "taskType": "choice",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "шкафу́",
+      "acceptedAnswers": [
+        "шкафу́"
+      ],
+      "options": [
+        {
+          "value": "шкафу́",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "шка́фе",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|prepositional|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex6|i3",
+      "promptRu": "Оте́ц спра́шивает о .................",
+      "taskType": "choice",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "до́чери",
+      "acceptedAnswers": [
+        "до́чери"
+      ],
+      "options": [
+        {
+          "value": "до́че",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "до́чери",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "до́чи",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|prepositional|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex6|i4",
+      "promptRu": "Тури́сты гуля́ют на .................",
+      "taskType": "choice",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "пло́щади",
+      "acceptedAnswers": [
+        "пло́щади"
+      ],
+      "options": [
+        {
+          "value": "пло́щаде",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "пло́щади",
+          "correct": true,
+          "origin": "pdf"
+        }
+      ],
+      "ruleRef": "A1-A2|prepositional|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex6|i5",
+      "promptRu": "Телеви́зор стои́т в .................",
+      "taskType": "choice",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "углу́",
+      "acceptedAnswers": [
+        "углу́"
+      ],
+      "options": [
+        {
+          "value": "углу́",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "угле́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "уго́ле",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|prepositional|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex6|i6",
+      "promptRu": "Мы смо́трим слова́ в .................",
+      "taskType": "choice",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "словаре́",
+      "acceptedAnswers": [
+        "словаре́"
+      ],
+      "options": [
+        {
+          "value": "словари́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "словаре́",
+          "correct": true,
+          "origin": "pdf"
+        }
+      ],
+      "ruleRef": "A1-A2|prepositional|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex6|i7",
+      "promptRu": "Ра́ньше он жил в .................",
+      "taskType": "choice",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "Ита́лии",
+      "acceptedAnswers": [
+        "Ита́лии"
+      ],
+      "options": [
+        {
+          "value": "Ита́лии",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "Ита́лие",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|prepositional|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex6|i8",
+      "promptRu": "Сын ча́сто ду́мает о .................",
+      "taskType": "choice",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ма́тери",
+      "acceptedAnswers": [
+        "ма́тери"
+      ],
+      "options": [
+        {
+          "value": "ма́те",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "ма́ти",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "ма́тери",
+          "correct": true,
+          "origin": "pdf"
+        }
+      ],
+      "ruleRef": "A1-A2|prepositional|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex6|i9",
+      "promptRu": "Соба́ка спит на .................",
+      "taskType": "choice",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "полу́",
+      "acceptedAnswers": [
+        "полу́"
+      ],
+      "options": [
+        {
+          "value": "полу́",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "по́ле",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "по́ли",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|prepositional|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex6|i10",
+      "promptRu": "Дя́дя отдыха́ет в .................",
+      "taskType": "choice",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "саду́",
+      "acceptedAnswers": [
+        "саду́"
+      ],
+      "options": [
+        {
+          "value": "са́де",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "саду́",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "са́ди",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|prepositional|ex6",
+      "verification": "unverified"
+    }
+  ]
+}

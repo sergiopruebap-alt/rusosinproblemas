@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   BookOpen,
   Route,
@@ -31,6 +31,8 @@ import {
   Footprints,
   Repeat,
   RefreshCw,
+  Menu,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -211,6 +213,59 @@ export default function RusoApp() {
   const [theoryTab, setTheoryTab] = useState<string | undefined>(undefined);
   const [theoryAnchor, setTheoryAnchor] = useState<string | undefined>(undefined);
   const hydrated = useHydratedStore();
+  // Menú móvil: por debajo de `lg` la barra lateral va en un cajón (por encima
+  // se apilaba entera —2.400 px— antes del contenido en cada vista).
+  const [navOpen, setNavOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const navWasOpen = useRef(false);
+  // Toda navegación cierra el cajón.
+  const showView = (v: ViewId) => {
+    setView(v);
+    setNavOpen(false);
+  };
+  useEffect(() => {
+    if (!navOpen) {
+      // Al cerrar, el foco estaba dentro del cajón (ahora oculto): vuelve al botón.
+      const active = document.activeElement;
+      if (navWasOpen.current && (active === document.body || navRef.current?.contains(active))) {
+        document.getElementById("nav-menu-button")?.focus();
+      }
+      navWasOpen.current = false;
+      return;
+    }
+    navWasOpen.current = true;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    navRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setNavOpen(false);
+        return;
+      }
+      // El Tab se mantiene dentro del cajón mientras está abierto.
+      if (e.key !== "Tab" || !navRef.current) return;
+      const items = [
+        ...navRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([type=hidden]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ].filter((el) => el.getBoundingClientRect().width > 0);
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first) return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [navOpen]);
   const { stats, gameRecords, resetAll, showTranslations, toggleTranslations, mistakes, exportProgress, importProgress, memoryGameProgress, spellingStats, cards, gameStats } = useSrs();
   const { setTheme, resolvedTheme } = useTheme();
   // next-themes resuelve el tema solo en cliente: hasta entonces pintamos
@@ -222,7 +277,7 @@ export default function RusoApp() {
 
   const goTo = (v: ViewId, caseId?: string) => {
     if (caseId) setSelectedCaseId(caseId);
-    setView(v);
+    showView(v);
     // Navegación normal (no desde un hipervínculo): limpia el retorno y los
     // anclas de deep-link, salvo que estemos entrando a la vista linkeada.
     if (v !== "theory" && v !== "aspects" && v !== "conjugation") setGrammarReturn(null);
@@ -239,7 +294,7 @@ export default function RusoApp() {
   const goToGrammarLesson = (book: 1 | 2 | 3, lesson: number) => {
     setGrammarBook(book);
     setGrammarLesson(lesson);
-    setView("grammar");
+    showView("grammar");
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -247,7 +302,7 @@ export default function RusoApp() {
 
   const goToTrki = (level: TrkiLevel) => {
     setTrkiLevel(level);
-    setView("grammar-exam");
+    showView("grammar-exam");
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -259,14 +314,14 @@ export default function RusoApp() {
     setGrammarReturn({ cardTitle: origin.cardTitle });
     setReturnAnchor(origin.anchorId);
     if (link.kind === "aspect") {
-      setView("aspects");
+      showView("aspects");
     } else if (link.kind === "conjugation") {
-      setView("conjugation");
+      showView("conjugation");
     } else {
       setSelectedCaseId(link.targetId);
       setTheoryTab(link.tab);
       setTheoryAnchor(link.anchor);
-      setView("theory");
+      showView("theory");
     }
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -275,7 +330,7 @@ export default function RusoApp() {
 
   const backToGrammar = () => {
     setGrammarReturn(null);
-    setView("grammar");
+    showView("grammar");
     // returnAnchor se conserva para que DorogaModuleView reabra la tarjeta
     // y haga scroll; se limpia al navegar manualmente a grammar vía goTo.
     if (typeof window !== "undefined") {
@@ -285,7 +340,7 @@ export default function RusoApp() {
 
   const goToStage = (stageId: number) => {
     setSelectedStageId(stageId);
-    setView("memory-game");
+    showView("memory-game");
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -293,7 +348,7 @@ export default function RusoApp() {
 
   const goToLesson = (lessonId: string) => {
     setSelectedLessonId(lessonId);
-    setView("lesson");
+    showView("lesson");
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -304,7 +359,7 @@ export default function RusoApp() {
     if (payload?.caseId) setSelectedCaseId(payload.caseId);
     if (payload?.stageId) setSelectedStageId(payload.stageId);
     // For lesson-driven navigation, we cast to ViewId
-    setView(targetView as ViewId);
+    showView(targetView as ViewId);
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -371,22 +426,35 @@ export default function RusoApp() {
       {/* Header */}
       <header className="sticky top-0 z-40 glass-strong border-b border-white/[0.06]">
         <div className="flex h-16 items-center justify-between px-4 lg:px-6">
-          <div className="flex items-center gap-3">
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl btn-amber font-serif text-xl font-bold">
+          <div className="flex min-w-0 items-center gap-3">
+            <Button
+              id="nav-menu-button"
+              variant="outline"
+              size="icon"
+              onClick={() => setNavOpen((o) => !o)}
+              className="h-10 w-10 shrink-0 border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.08] lg:hidden"
+              aria-expanded={navOpen}
+              aria-controls="app-sidebar"
+              aria-label={t("navMenu", lang)}
+            >
+              <Menu className="h-5 w-5" />
+            </Button>
+            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl btn-amber font-serif text-xl font-bold">
               <span className="relative z-10">Ру</span>
               <div className="absolute inset-0 rounded-xl opacity-30 pointer-events-none" />
             </div>
-            <div>
-              <h1 className="font-serif text-lg font-bold leading-tight text-gradient-light" suppressHydrationWarning>
+            {/* En móvil solo queda el logotipo: el título no cabe junto a los controles. */}
+            <div className="hidden min-w-0 sm:block">
+              <h1 className="font-serif text-lg font-bold leading-tight text-gradient-light truncate" suppressHydrationWarning>
                 {t("appTitle", lang)}
               </h1>
-              <p className="text-[11px] tracking-label text-zinc-500 -mt-0.5" suppressHydrationWarning>
+              <p className="text-[11px] tracking-label text-zinc-500 -mt-0.5 truncate" suppressHydrationWarning>
                 {t("appSubtitle", lang)}
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="hidden md:flex items-center gap-2 mr-2" suppressHydrationWarning>
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="hidden lg:flex items-center gap-2 mr-2" suppressHydrationWarning>
               <div className="chip glow-amber border-amber-500/20 bg-amber-500/[0.08] text-amber-300">
                 <Flame className="h-3.5 w-3.5" />
                 <span className="font-semibold">{hydrated ? stats.streak : 0}</span>
@@ -408,7 +476,7 @@ export default function RusoApp() {
               suppressHydrationWarning
             >
               {showTranslations ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-              <span className="font-semibold text-xs hidden sm:inline">
+              <span className="font-semibold text-xs hidden lg:inline">
                 {showTranslations ? t("translationsOn", lang) : t("translationsOff", lang)}
               </span>
             </Button>
@@ -442,8 +510,45 @@ export default function RusoApp() {
       </header>
 
       <div className="flex flex-1 flex-col lg:flex-row">
-        {/* Sidebar */}
-        <aside className="lg:w-72 lg:shrink-0 border-b lg:border-b-0 lg:border-r border-white/[0.06] glass">
+        {/* Fondo del cajón de navegación (solo móvil, solo abierto) */}
+        {navOpen && (
+          <div
+            className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+            onClick={() => setNavOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+        {/* Sidebar: columna fija desde `lg`; cajón a la izquierda por debajo */}
+        <aside
+          id="app-sidebar"
+          ref={navRef}
+          role={navOpen ? "dialog" : undefined}
+          aria-modal={navOpen ? true : undefined}
+          aria-label={navOpen ? t("navMenu", lang) : undefined}
+          tabIndex={navOpen ? -1 : undefined}
+          // Abierto, el cajón tapa contenido: `.glass` es semitransparente y dejaría
+          // ver la vista detrás entre los botones, así que pasa a fondo sólido.
+          style={navOpen ? { background: "var(--background)" } : undefined}
+          className={cn(
+            "border-white/[0.06] glass",
+            "lg:w-72 lg:shrink-0 lg:border-b-0 lg:border-r",
+            navOpen
+              ? "fixed inset-y-0 left-0 z-50 w-[85vw] max-w-sm overflow-y-auto border-r shadow-2xl lg:static lg:z-auto lg:block lg:w-72 lg:max-w-none lg:overflow-visible lg:border-r lg:shadow-none"
+              : "hidden lg:block",
+          )}
+        >
+          <div className="flex items-center justify-between border-b border-white/[0.06] px-3 py-1.5 lg:hidden">
+            <span className="px-1 text-sm font-medium text-zinc-200">{t("navMenu", lang)}</span>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-10 w-10 text-zinc-400 hover:text-amber-300 hover:bg-white/[0.06]"
+              aria-label={t("navClose", lang)}
+              onClick={() => setNavOpen(false)}
+            >
+              <X className="h-5 w-5" />
+            </Button>
+          </div>
           <nav className="lg:sticky lg:top-16 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto p-3 space-y-1">
             {(() => {
               // Compute progress percentages for each main category
@@ -664,14 +769,6 @@ export default function RusoApp() {
 
                   <div className="pt-2 space-y-0.5">
                     <NavButton
-                      active={view === "learning-path" || view === "memory-game"}
-                      onClick={() => goTo("learning-path")}
-                      icon={GraduationCap}
-                      label={t("navLearningPath", lang)}
-                      badge={"450"}
-                      progress={learningPathPct}
-                    />
-                    <NavButton
                       active={view === "flashcards"}
                       onClick={() => goTo("flashcards")}
                       icon={Layers}
@@ -683,6 +780,14 @@ export default function RusoApp() {
                     <div className="pt-2 text-[10px] uppercase tracking-label text-zinc-500 px-3">
                       {t("navGames", lang)}
                     </div>
+                    <NavButton
+                      active={view === "learning-path" || view === "memory-game"}
+                      onClick={() => goTo("learning-path")}
+                      icon={GraduationCap}
+                      label={t("navLearningPath", lang)}
+                      badge={"450"}
+                      progress={learningPathPct}
+                    />
                     {GAME_ITEMS.map((g) => {
                       const record = hydrated ? gameRecords[g.id.replace("game-", "")] : undefined;
                       // Map game ID → total item count for that game's content

@@ -1,0 +1,80 @@
+{
+  "ruleRef": "A1-A2|genitive|ex12",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p75|ex12|i1",
+      "promptRu": "У / твой друг / нет / моя́ ру́чка ?",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "У твоего́ дру́га нет мое́й ру́чки?",
+      "acceptedAnswers": [
+        "У твоего́ дру́га нет мое́й ру́чки?"
+      ],
+      "modelAnswer": "У твоего́ дру́га нет мое́й ру́чки?",
+      "ruleRef": "A1-A2|genitive|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex12|i2",
+      "promptRu": "Ско́лько / словари́ / есть / у / ваш перево́дчик?",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "Ско́лько словаре́й есть у ва́шего перево́дчика?",
+      "acceptedAnswers": [
+        "Ско́лько словаре́й есть у ва́шего перево́дчика?"
+      ],
+      "modelAnswer": "Ско́лько словаре́й есть у ва́шего перево́дчика?",
+      "ruleRef": "A1-A2|genitive|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex12|i3",
+      "promptRu": "У / мои́ роди́тели / есть / мно́го / друзья́ и подру́ги",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "У мои́х роди́телей есть мно́го друзе́й и подру́г.",
+      "acceptedAnswers": [
+        "У мои́х роди́телей есть мно́го друзе́й и подру́г."
+      ],
+      "modelAnswer": "У мои́х роди́телей есть мно́го друзе́й и подру́г.",
+      "ruleRef": "A1-A2|genitive|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex12|i4",
+      "promptRu": "Ско́лько / буты́лки / вино́ / ты / обы́чно /покупа́ть ?",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "Ско́лько буты́лок вина́ ты обы́чно покупа́ешь?",
+      "acceptedAnswers": [
+        "Ско́лько буты́лок вина́ ты обы́чно покупа́ешь?"
+      ],
+      "modelAnswer": "Ско́лько буты́лок вина́ ты обы́чно покупа́ешь?",
+      "ruleRef": "A1-A2|genitive|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex12|i5",
+      "promptRu": "Э́то дере́вня / наш ба́бушка и наш де́душка",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "Э́то дере́вня на́шей ба́бушки и на́шего де́душки",
+      "acceptedAnswers": [
+        "Э́то дере́вня на́шей ба́бушки и на́шего де́душки"
+      ],
+      "modelAnswer": "Э́то дере́вня на́шей ба́бушки и на́шего де́душки",
+      "ruleRef": "A1-A2|genitive|ex12",
+      "verification": "unverified"
+    }
+  ]
+}

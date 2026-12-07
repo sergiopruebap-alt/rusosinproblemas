@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|dative|ex12",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p49|ex12|i1",
+      "promptRu": "Ско́лько лет .................................... (твоя́ ба́бушка)?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твое́й ба́бушке",
+      "acceptedAnswers": [
+        "твое́й ба́бушке"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex12|i2",
+      "promptRu": ".................................... (Твой пацие́нт) ну́жно отдыха́ть.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твоему́ пацие́нту",
+      "acceptedAnswers": [
+        "твоему́ пацие́нту"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex12|i3",
+      "promptRu": "Что нра́вится .................................... (твои́ студе́нтки)?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твои́м студе́нткам",
+      "acceptedAnswers": [
+        "твои́м студе́нткам"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex12|i4",
+      "promptRu": "В пя́тницу мы идём к .................................... (твой юри́ст).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твоему́ юри́сту",
+      "acceptedAnswers": [
+        "твоему́ юри́сту"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|dative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex12|i5",
+      "promptRu": "Я даю́ ................................ (твои́ официа́нты) чаевы́е.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твои́м официа́нтам",
+      "acceptedAnswers": [
+        "твои́м официа́нтам"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex12|i6",
+      "promptRu": "Он помога́ет .................................... (твоя́ жена́).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твое́й жене́",
+      "acceptedAnswers": [
+        "твое́й жене́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex12|i7",
+      "promptRu": ".................................... (Твой инжене́р) нра́вится прое́кт?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твоему́ инжене́ру",
+      "acceptedAnswers": [
+        "твоему́ инжене́ру"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex12|i8",
+      "promptRu": "Авто́бус е́дет по .................................... (твоя́ у́лица).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твое́й у́лице",
+      "acceptedAnswers": [
+        "твое́й у́лице"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex12|i9",
+      "promptRu": ".................................... (Твой зда́ние) уже́ 100 лет.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твоему́ зда́нию",
+      "acceptedAnswers": [
+        "твоему́ зда́нию"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex12|i10",
+      "promptRu": "Я иду́ к .................................... (твои́ племя́нники).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твои́м племя́нникам",
+      "acceptedAnswers": [
+        "твои́м племя́нникам"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex12",
+      "verification": "unverified"
+    }
+  ]
+}

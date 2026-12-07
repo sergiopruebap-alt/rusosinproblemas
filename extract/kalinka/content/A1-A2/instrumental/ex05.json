@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex5",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p59|ex5|i1",
+      "promptRu": "Соба́ка сиди́т под ...................... (кре́сло).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "кре́слом",
+      "acceptedAnswers": [
+        "кре́слом"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex5|i2",
+      "promptRu": "Пе́ред ...................... (за́втрак) я принима́ю душ.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "за́втраком",
+      "acceptedAnswers": [
+        "за́втраком"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex5|i3",
+      "promptRu": "Твоя́ су́мка лежи́т за ...................... (шкаф).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "шка́фом",
+      "acceptedAnswers": [
+        "шка́фом"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex5|i4",
+      "promptRu": "Ря́дом с ..................... (апте́ка) есть магази́н.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "апте́кой",
+      "acceptedAnswers": [
+        "апте́кой"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex5|i5",
+      "promptRu": "Пе́ред ...................... (вокза́л) есть рестора́н.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "вокза́лом",
+      "acceptedAnswers": [
+        "вокза́лом"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex5|i6",
+      "promptRu": "Под ...................... (дива́н) лежи́т чемода́н.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "дива́ном",
+      "acceptedAnswers": [
+        "дива́ном"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex5|i7",
+      "promptRu": "Он сто́ит за ...................... (дверь).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "две́рью",
+      "acceptedAnswers": [
+        "две́рью"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex5|i8",
+      "promptRu": "Ря́дом с ...................... (дере́вня) есть о́зеро.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "дере́вней",
+      "acceptedAnswers": [
+        "дере́вней"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex5|i9",
+      "promptRu": "Де́ти ча́сто разгова́ривают с ...................... (мать).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ма́терью",
+      "acceptedAnswers": [
+        "ма́терью"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex5|i10",
+      "promptRu": "Стул стои́т под ...................... (стол).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "столо́м",
+      "acceptedAnswers": [
+        "столо́м"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex5",
+      "verification": "unverified"
+    }
+  ]
+}

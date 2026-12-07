@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|accusative|ex7",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p35|ex7|i1",
+      "promptRu": "Мы лю́бим чита́ть ......................... (журна́лы).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "журна́лы",
+      "acceptedAnswers": [
+        "журна́лы"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex7|i2",
+      "promptRu": "Дире́ктор ждёт ......................... (инжене́ры).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "инжене́ров",
+      "acceptedAnswers": [
+        "инжене́ров"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex7|i3",
+      "promptRu": "Де́вочка лю́бит ........................ (соба́ки).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "соба́к",
+      "acceptedAnswers": [
+        "соба́к"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex7|i4",
+      "promptRu": "Студе́нт у́чит ......................... (слова́).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "слова́",
+      "acceptedAnswers": [
+        "слова́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex7|i5",
+      "promptRu": "Мы и́щем ......................... (перево́дчики).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "перево́дчиков",
+      "acceptedAnswers": [
+        "перево́дчиков"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex7|i6",
+      "promptRu": "Ребёнок не ест ......................... (о́вощи).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "о́вощи",
+      "acceptedAnswers": [
+        "о́вощи"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex7|i7",
+      "promptRu": "Вчера́ я ви́дела ......................... (подру́ги).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "подру́г",
+      "acceptedAnswers": [
+        "подру́г"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex7|i8",
+      "promptRu": "Я слу́шаю ......................... (музыка́нты).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "музыка́нтов",
+      "acceptedAnswers": [
+        "музыка́нтов"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex7|i9",
+      "promptRu": "Они́ лю́бят пить ......................... (со́ки).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "со́ки",
+      "acceptedAnswers": [
+        "со́ки"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex7|i10",
+      "promptRu": "Де́душка лю́бит ......................... (вну́ки).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "вну́ков",
+      "acceptedAnswers": [
+        "вну́ков"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex7",
+      "verification": "unverified"
+    }
+  ]
+}

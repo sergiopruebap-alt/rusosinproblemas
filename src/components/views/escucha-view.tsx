@@ -965,10 +965,11 @@ export function EscuchaView({ lang }: EscuchaViewProps) {
             </div>
             {!showPracticeToggle && (
               <div className="min-w-[190px]">
-                <label className="block text-[10px] uppercase tracking-label text-zinc-500 mb-1">
+                <label htmlFor="escucha-voice-select" className="block text-[10px] uppercase tracking-label text-zinc-500 mb-1">
                   {t("escuchaVoice", lang)}
                 </label>
                 <select
+                  id="escucha-voice-select"
                   value={voice}
                   onChange={(event) => {
                     stopTTS();

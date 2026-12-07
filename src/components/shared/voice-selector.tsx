@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/popover";
 import { Badge } from "@/components/ui/badge";
 import { useSrs } from "@/lib/store";
+import { useLang } from "@/lib/i18n";
 import { useTTS } from "@/hooks/use-tts";
 import { cn } from "@/lib/utils";
 
@@ -74,6 +75,7 @@ const EDGE_VOICES: VoiceOption[] = [
 ];
 
 export function VoiceSelector() {
+  const { lang } = useLang();
   const { ttsVoice, setTtsVoice, ttsSpeed, setTtsSpeed } = useSrs();
   const { play } = useTTS();
   const [open, setOpen] = useState(false);
@@ -117,10 +119,13 @@ export function VoiceSelector() {
           variant="outline"
           size="sm"
           className="gap-1.5 bg-white/[0.04] border-white/10 text-zinc-200 hover:bg-white/[0.08] hover:text-amber-300 hover:border-amber-500/30 h-9"
+          // El nombre de la voz se oculta por debajo de `lg` (no cabía junto al título):
+          // el botón conserva su nombre accesible.
+          aria-label={`${lang === "es" ? "Voz" : "Voice"}: ${currentVoice?.nameRu ?? "—"}`}
           suppressHydrationWarning
         >
           <Volume2 className="h-4 w-4" />
-          <span className="text-xs font-medium hidden sm:inline">
+          <span className="text-xs font-medium hidden lg:inline">
             {currentVoice?.nameRu ?? "—"}
           </span>
           <ChevronDown className="h-3 w-3 opacity-60" />

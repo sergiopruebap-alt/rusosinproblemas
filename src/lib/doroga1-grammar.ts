@@ -533,7 +533,7 @@ export const L7_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige la forma correcta (neutro).", en: "Pick the correct form (neuter)." },
+          prompt: { es: "Completa con el sustantivo.", en: "Complete with the noun." },
           ru: "Это новое ___.",
           options: ["письмо", "письма", "письму", "письмом"],
           answer: "письмо",
@@ -547,7 +547,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Elige el adjetivo para «книга» (femenino).", en: "Pick the adjective for 'книга' (feminine)." },
+          prompt: { es: "Elige el adjetivo que concuerda.", en: "Pick the adjective that agrees." },
           ru: "Это ___ книга.",
           options: ["интересная", "интересный", "интересное", "интересные"],
           answer: "интересная",
@@ -561,7 +561,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Elige el adjetivo para «журналы» (plural).", en: "Pick the adjective for 'журналы' (plural)." },
+          prompt: { es: "Elige el adjetivo que concuerda.", en: "Pick the adjective that agrees." },
           ru: "Это ___ журналы.",
           options: ["новые", "новый", "новая", "новое"],
           answer: "новые",
@@ -575,7 +575,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Elige el adjetivo para «словарь» (masc., raíz dura).", en: "Pick the adjective for 'словарь' (masc., hard stem)." },
+          prompt: { es: "Elige el adjetivo que concuerda.", en: "Pick the adjective that agrees." },
           ru: "Это ___ словарь.",
           options: ["новый", "новая", "новое", "новые"],
           answer: "новый",
@@ -589,7 +589,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Elige el adjetivo tras «ш» (masc.).", en: "Pick the adjective after 'ш' (masc.)." },
+          prompt: { es: "Elige el adjetivo que concuerda.", en: "Pick the adjective that agrees." },
           ru: "Это ___ журнал.",
           options: ["хороший", "хорошый", "хорошая", "хорошие"],
           answer: "хороший",
@@ -603,7 +603,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Elige el adjetivo con acento en la desinencia (masc.).", en: "Pick the adjective with stress on the ending (masc.)." },
+          prompt: { es: "Elige el adjetivo que concuerda.", en: "Pick the adjective that agrees." },
           ru: "Это ___ город.",
           options: ["большой", "большый", "большая", "большие"],
           answer: "большой",
@@ -676,7 +676,7 @@ export const L7_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Señala «esta» (femenino).", en: "Point at 'this' (feminine)." },
+          prompt: { es: "Elige el demostrativo que concuerda.", en: "Pick the demonstrative that agrees." },
           ru: "Мне нравится ___ большая комната.",
           options: ["эта", "этот", "это", "эти"],
           answer: "эта",
@@ -690,7 +690,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Señala «estos» (plural).", en: "Point at 'these' (plural)." },
+          prompt: { es: "Elige el demostrativo que concuerda.", en: "Pick the demonstrative that agrees." },
           ru: "Мне нравятся ___ интересные люди.",
           options: ["эти", "этот", "эта", "это"],
           answer: "эти",
@@ -704,7 +704,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Señala «este» (masculino).", en: "Point at 'this' (masculine)." },
+          prompt: { es: "Elige el demostrativo que concuerda.", en: "Pick the demonstrative that agrees." },
           ru: "Мне нравится ___ синий карандаш.",
           options: ["этот", "эта", "это", "эти"],
           answer: "этот",
@@ -718,7 +718,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Señala «esto» (neutro).", en: "Point at 'this' (neuter)." },
+          prompt: { es: "Elige el demostrativo que concuerda.", en: "Pick the demonstrative that agrees." },
           ru: "Мне нравится ___ новое пальто.",
           options: ["это", "этот", "эта", "эти"],
           answer: "это",
@@ -732,7 +732,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Señala «esta» (femenino, chica).", en: "Point at 'this' (feminine, girl)." },
+          prompt: { es: "Elige el demostrativo que concuerda.", en: "Pick the demonstrative that agrees." },
           ru: "___ красивая девушка — моя подруга.",
           options: ["эта", "этот", "это", "эти"],
           answer: "эта",
@@ -746,7 +746,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Señala «estos» (plural, relojes).", en: "Point at 'these' (plural, watches)." },
+          prompt: { es: "Elige el demostrativo que concuerda.", en: "Pick the demonstrative that agrees." },
           ru: "Сколько стоят ___ дорогие часы?",
           options: ["эти", "этот", "эта", "это"],
           answer: "эти",
@@ -798,7 +798,7 @@ export const L7_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "¿«нравится» o «нравятся»? (una cosa)", en: "'нравится' or 'нравятся'? (one thing)" },
+          prompt: { es: "¿«нравится» o «нравятся»?", en: "'нравится' or 'нравятся'?" },
           ru: "Мне ___ этот журнал.",
           options: ["нравится", "нравятся"],
           answer: "нравится",
@@ -812,7 +812,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "¿«стоит» o «стоят»? (varias cosas)", en: "'стоит' or 'стоят'? (several things)" },
+          prompt: { es: "¿«стоит» o «стоят»?", en: "'стоит' or 'стоят'?" },
           ru: "Сколько ___ эти очки?",
           options: ["стоят", "стоит"],
           answer: "стоят",
@@ -826,7 +826,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "¿«нравится» o «нравятся»? (varias cosas)", en: "'нравится' or 'нравятся'? (several things)" },
+          prompt: { es: "¿«нравится» o «нравятся»?", en: "'нравится' or 'нравятся'?" },
           ru: "Мне ___ эти цветы.",
           options: ["нравятся", "нравится"],
           answer: "нравятся",
@@ -840,7 +840,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "¿«стоит» o «стоят»? (una cosa)", en: "'стоит' or 'стоят'? (one thing)" },
+          prompt: { es: "¿«стоит» o «стоят»?", en: "'стоит' or 'стоят'?" },
           ru: "Сколько ___ этот зонт?",
           options: ["стоит", "стоят"],
           answer: "стоит",
@@ -854,7 +854,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Completa el precio (una cosa).", en: "Complete the price (one thing)." },
+          prompt: { es: "Completa con el verbo correcto.", en: "Complete with the correct verb." },
           ru: "Этот словарь ___ 300 рублей.",
           options: ["стоит", "стоят", "нравится", "нравятся"],
           answer: "стоит",
@@ -868,7 +868,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Completa el gusto (una cosa).", en: "Complete the like (one thing)." },
+          prompt: { es: "Completa con el verbo correcto.", en: "Complete with the correct verb." },
           ru: "Мне ___ этот красивый город.",
           options: ["нравится", "нравятся", "стоит", "стоят"],
           answer: "нравится",
@@ -964,7 +964,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Completa el adjetivo (masc.).", en: "Complete the adjective (masc.)." },
+          prompt: { es: "Elige el adjetivo que concuerda.", en: "Pick the adjective that agrees." },
           ru: "Я думаю, что это ___ город.",
           options: ["красивый", "красивая", "красивое", "красивые"],
           answer: "красивый",
@@ -978,7 +978,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Completa el verbo (él vive).", en: "Complete the verb (he lives)." },
+          prompt: { es: "Completa con el verbo en presente.", en: "Complete with the verb in the present." },
           ru: "Я знаю, что Анна ___ в Москве.",
           options: ["живёт", "живу", "живёшь", "живут"],
           answer: "живёт",
@@ -1087,7 +1087,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Completa la causa (gafas caras).", en: "Complete the cause (expensive glasses)." },
+          prompt: { es: "Completa con la conjunción.", en: "Complete with the conjunction." },
           ru: "Мне не нравятся эти очки, ___ они дорогие.",
           options: ["потому что", "что", "а", "но"],
           answer: "потому что",
@@ -1101,7 +1101,7 @@ export const L7_MODULE: DorogaModule = {
           },
         },
         {
-          prompt: { es: "Completa la causa (ciudad bonita).", en: "Complete the cause (beautiful city)." },
+          prompt: { es: "Completa con la conjunción.", en: "Complete with the conjunction." },
           ru: "Анна любит Москву, ___ это красивый город.",
           options: ["потому что", "что", "а", "но"],
           answer: "потому что",
@@ -1513,7 +1513,7 @@ export const L7_MODULE: DorogaModule = {
             sentence: { es: "Este es un diccionario grande.", en: "This is a big dictionary." },
             options: ["большой", "большая", "большое", "большие"],
             answer: "большой",
-            explanation: { es: "«словарь» es m → -ой (acento en desinencia): «большой словарь».", en: "'словарь' is m → -ой (stressed ending): 'большой словарь'." },
+            explanation: { es: "«словарь» es masculino → -ой (acento en desinencia): «большой словарь».", en: "'словарь' is masculine → -ой (stressed ending): 'большой словарь'." },
           },
           {
             kind: "choice",
@@ -1523,7 +1523,7 @@ export const L7_MODULE: DorogaModule = {
             sentence: { es: "Este es un hotel grande.", en: "This is a big hotel." },
             options: ["большая", "большой", "большое", "большие"],
             answer: "большая",
-            explanation: { es: "«гостиница» es f → -ая: «большая гостиница».", en: "'гостиница' is f → -ая: 'большая гостиница'." },
+            explanation: { es: "«гостиница» es femenino → -ая: «большая гостиница».", en: "'гостиница' is feminine → -ая: 'большая гостиница'." },
           },
           {
             kind: "choice",
@@ -1533,14 +1533,14 @@ export const L7_MODULE: DorogaModule = {
             sentence: { es: "Esta es una revista buena.", en: "This is a good magazine." },
             options: ["хороший", "хорошый", "хорошая", "хорошие"],
             answer: "хороший",
-            explanation: { es: "Raíz con «ш»: el m no lleva -ый sino -ий → «хороший журнал».", en: "Stem with 'ш': m takes -ий not -ый → 'хороший журнал'." },
+            explanation: { es: "Raíz con «ш»: el masculino no lleva -ый sino -ий → «хороший журнал».", en: "Stem with 'ш': masculine takes -ий not -ый → 'хороший журнал'." },
           },
           {
             kind: "fill",
             id: "l7-f1",
-            ruTemplate: "Это нов___ дом.",
+            ruTemplate: "Это ___ дом. (nuevo)",
             answer: "новый",
-            hint: { es: "masc. sing., raíz dura", en: "masc. sg., hard stem" },
+            hint: { es: "«дом» es masculino singular: adjetivo en -ый → «новый».", en: "'дом' is masculine singular: adjective in -ый → 'новый'." },
             options: ["новый", "новая", "новое", "новые"],
           },
           {
@@ -1559,6 +1559,14 @@ export const L7_MODULE: DorogaModule = {
             gender: "m",
             gloss: { es: "parque bonito", en: "beautiful park" },
           },
+          {
+            kind: "match",
+            id: "l7-m3",
+            adjRu: "новое",
+            nounRu: "окно",
+            gender: "n",
+            gloss: { es: "ventana nueva", en: "new window" },
+          },
         ],
       },
 
@@ -1576,22 +1584,22 @@ export const L7_MODULE: DorogaModule = {
             sentence: { es: "Me gusta esta habitación grande.", en: "I like this big room." },
             options: ["эта", "этот", "это", "эти"],
             answer: "эта",
-            explanation: { es: "«комната» es f → «эта большая комната».", en: "'комната' is f → 'эта большая комната'." },
+            explanation: { es: "«комната» es femenino → «эта большая комната».", en: "'комната' is feminine → 'эта большая комната'." },
           },
           {
             kind: "fill",
             id: "l7-f5",
-            ruTemplate: "Мне нравится эт___ хорошая книга.",
+            ruTemplate: "Мне нравится ___ хорошая книга.",
             answer: "эта",
-            hint: { es: "demostrativo fem.", en: "fem. demonstrative" },
+            hint: { es: "«книга» es femenino singular → demostrativo «эта».", en: "'книга' is feminine singular → demonstrative 'эта'." },
             options: ["этот", "эта", "это", "эти"],
           },
           {
             kind: "fill",
             id: "l7-f6",
-            ruTemplate: "Мне нравятся эт___ интересные люди.",
+            ruTemplate: "Мне нравятся ___ интересные люди.",
             answer: "эти",
-            hint: { es: "demostrativo pl.", en: "pl. demonstrative" },
+            hint: { es: "«люди» es plural → demostrativo «эти».", en: "'люди' is plural → demonstrative 'эти'." },
             options: ["этот", "эта", "это", "эти"],
           },
           {
@@ -1619,7 +1627,7 @@ export const L7_MODULE: DorogaModule = {
             sentence: { es: "Me gusta esta revista.", en: "I like this magazine." },
             options: ["нравится", "нравятся"],
             answer: "нравится",
-            explanation: { es: "«журнал» sg → «нравится».", en: "'журнал' sg → 'нравится'." },
+            explanation: { es: "«журнал» singular → «нравится».", en: "'журнал' singular → 'нравится'." },
           },
           {
             kind: "choice",
@@ -1629,7 +1637,7 @@ export const L7_MODULE: DorogaModule = {
             sentence: { es: "Me gustan estas flores.", en: "I like these flowers." },
             options: ["нравятся", "нравится"],
             answer: "нравятся",
-            explanation: { es: "«цветы» pl → «нравятся».", en: "'цветы' pl → 'нравятся'." },
+            explanation: { es: "«цветы» plural → «нравятся».", en: "'цветы' plural → 'нравятся'." },
           },
           {
             kind: "choice",
@@ -1639,7 +1647,7 @@ export const L7_MODULE: DorogaModule = {
             sentence: { es: "¿Cuánto cuestan estas gafas?", en: "How much are these glasses?" },
             options: ["стоят", "стоит"],
             answer: "стоят",
-            explanation: { es: "«очки» pl → «стоят».", en: "'очки' pl → 'стоят'." },
+            explanation: { es: "«очки» plural → «стоят».", en: "'очки' plural → 'стоят'." },
           },
           {
             kind: "translate",
@@ -1647,7 +1655,7 @@ export const L7_MODULE: DorogaModule = {
             es: "Me gusta este parque viejo.",
             answer: "Мне нравится этот старый парк.",
             accept: ["Мне нравится этот старый парк"],
-            hint: { es: "gusto (sg) + demostrativo (m) + adjetivo (m)", en: "like (sg) + demonstrative (m) + adjective (m)" },
+            hint: { es: "gusto (singular) + demostrativo (masculino) + adjetivo (masculino)", en: "like (singular) + demonstrative (masculine) + adjective (masculine)" },
           },
           {
             kind: "qa",
@@ -1695,7 +1703,7 @@ export const L7_MODULE: DorogaModule = {
           {
             kind: "order",
             id: "l7-o5",
-            words: ["Мне", "нравятся", "эти", "цветы", "потому", "что", "они", "красивые"],
+            words: ["Мне", "нравятся", "эти", "цветы,", "потому", "что", "они", "красивые"],
             sentence: { es: "Me gustan estas flores porque son bonitas.", en: "I like these flowers because they're beautiful." },
           },
         ],
@@ -1710,17 +1718,17 @@ export const L7_MODULE: DorogaModule = {
           {
             kind: "fill",
             id: "l7-f2",
-            ruTemplate: "Это нов___ машина.",
+            ruTemplate: "Это ___ машина. (nuevo)",
             answer: "новая",
-            hint: { es: "fem. sing.", en: "fem. sg." },
+            hint: { es: "«машина» es femenino singular: adjetivo en -ая → «новая».", en: "'машина' is feminine singular: adjective in -ая → 'новая'." },
             options: ["новый", "новая", "новое", "новые"],
           },
           {
             kind: "fill",
             id: "l7-f4",
-            ruTemplate: "Это нов___ друзья.",
+            ruTemplate: "Это ___ друзья. (nuevos)",
             answer: "новые",
-            hint: { es: "plural", en: "plural" },
+            hint: { es: "«друзья» es plural: adjetivo en -ые → «новые».", en: "'друзья' is plural: adjective in -ые → 'новые'." },
             options: ["новый", "новая", "новое", "новые"],
           },
           {
@@ -1751,7 +1759,7 @@ export const L7_MODULE: DorogaModule = {
             es: "¿Cuánto cuestan estas matrioshkas?",
             answer: "Сколько стоят эти матрёшки?",
             accept: ["Сколько стоят эти матрёшки", "Сколько стоят эти матрешки"],
-            hint: { es: "precio pl + demostrativo pl", en: "price pl + demonstrative pl" },
+            hint: { es: "precio plural + demostrativo plural", en: "price plural + demonstrative plural" },
           },
           {
             kind: "qa",
@@ -1785,13 +1793,13 @@ export const L7_MODULE: DorogaModule = {
         id: "t1", difficulty: "easy", category: "dem",
         prompt: { es: "Escribe el demostrativo (femenino). «___ книга интересная.»", en: "Write the demonstrative (feminine). '___ книга интересная.'" },
         answer: "эта",
-        trap: { es: "«книга» es femenino (acaba en -а) → «эта», no «этот» (m) ni «это» (n).", en: "'книга' is feminine (ends in -а) → 'эта', not 'этот' (m) or 'это' (n)." },
+        trap: { es: "«книга» es femenino (acaba en -а) → «эта», no «этот» (masculino) ni «это» (neutro).", en: "'книга' is feminine (ends in -а) → 'эта', not 'этот' (masculine) or 'это' (neuter)." },
       },
       {
         id: "t2", difficulty: "easy", category: "adj",
         prompt: { es: "Escribe la terminación del adjetivo masculino. «нов___ дом»", en: "Write the masculine adjective ending. 'нов___ дом'" },
         answer: "ый",
-        trap: { es: "«дом» es m sg → -ый. No -ая (f), -ое (n) ni -ые (pl).", en: "'дом' is m sg → -ый. Not -ая (f), -ое (n), or -ые (pl)." },
+        trap: { es: "«дом» es masculino singular → -ый. No -ая (femenino), -ое (neutro) ni -ые (plural).", en: "'дом' is masculine singular → -ый. Not -ая (feminine), -ое (neuter), or -ые (plural)." },
       },
       {
         id: "t3", difficulty: "easy", category: "dem",
@@ -1809,19 +1817,19 @@ export const L7_MODULE: DorogaModule = {
         id: "t5", difficulty: "easy", category: "adj",
         prompt: { es: "Escribe el adjetivo masculino para «город». «Это ___ город.» (usa: nuevo)", en: "Write the masculine adjective for 'город'. 'Это ___ город.' (use: новый/nuevo)" },
         answer: "новый",
-        trap: { es: "«город» (m sg) → «новый» (-ый). No «новая» (f) ni «новое» (n).", en: "'город' (m sg) → 'новый' (-ый). Not 'новая' (f) or 'новое' (n)." },
+        trap: { es: "«город» (masculino singular) → «новый» (-ый). No «новая» (femenino) ni «новое» (neutro).", en: "'город' (masculine singular) → 'новый' (-ый). Not 'новая' (feminine) or 'новое' (neuter)." },
       },
       {
         id: "t6", difficulty: "easy", category: "like",
         prompt: { es: "Escribe el verbo (una cosa). «Мне ___ этот журнал.»", en: "Write the verb (one thing). 'Мне ___ этот журнал.'" },
         answer: "нравится",
-        trap: { es: "«журнал» es una cosa (sg) → «нравится». El verbo mira a la COSA, no a «мне».", en: "'журнал' is one thing (sg) → 'нравится'. The verb looks at the THING, not 'мне'." },
+        trap: { es: "«журнал» es una cosa (singular) → «нравится». El verbo mira a la COSA, no a «мне».", en: "'журнал' is one thing (singular) → 'нравится'. The verb looks at the THING, not 'мне'." },
       },
       {
         id: "t7", difficulty: "easy", category: "price",
         prompt: { es: "Escribe el verbo del precio (una cosa). «Сколько ___ этот зонт?»", en: "Write the price verb (one thing). 'Сколько ___ этот зонт?'" },
         answer: "стоит",
-        trap: { es: "«зонт» es sg → «стоит», no «стоят» (pl).", en: "'зонт' is sg → 'стоит', not 'стоят' (pl)." },
+        trap: { es: "«зонт» es singular → «стоит», no «стоят» (plural).", en: "'зонт' is singular → 'стоит', not 'стоят' (plural)." },
       },
       {
         id: "t8", difficulty: "easy", category: "like",
@@ -1859,13 +1867,13 @@ export const L7_MODULE: DorogaModule = {
       },
       {
         id: "t13", difficulty: "medium", category: "spelling",
-        prompt: { es: "Escribe el adjetivo tras «ш» (masculino, forma completa). «Это ___ журнал.» (usa: хороший = bueno)", en: "Write the adjective after 'ш' (masculine, full form). 'Это ___ журнал.' (use: хороший = good)" },
+        prompt: { es: "Escribe el adjetivo tras «ш» (masculino, forma completa). «Это ___ журнал.» («bueno»)", en: "Write the adjective after 'ш' (masculine, full form). 'Это ___ журнал.' ('good')" },
         answer: "хороший",
         trap: { es: "TRAMPA ORTOGRÁFICA: tras ш la -ый masculina se escribe -ий. «хорошый» NO existe.", en: "SPELLING TRAP: after ш the masculine -ый is written -ий. 'хорошый' does NOT exist." },
       },
       {
         id: "t14", difficulty: "medium", category: "spelling",
-        prompt: { es: "Escribe el adjetivo con acento en la desinencia (masculino, tras ш). «Это ___ город.» (usa: большой = grande)", en: "Write the adjective with stress on the ending (masculine, after ш). 'Это ___ город.' (use: большой = big)" },
+        prompt: { es: "Escribe el adjetivo con acento en la desinencia (masculino, tras ш). «Это ___ город.» («grande»)", en: "Write the adjective with stress on the ending (masculine, after ш). 'Это ___ город.' ('big')" },
         answer: "большой",
         trap: { es: "Doble regla: tras ш + acento en desinencia → -ой (no -ый, no -ий). «большый» no existe.", en: "Double rule: after ш + stress on ending → -ой (not -ый, not -ий). 'большый' doesn't exist." },
       },
@@ -1873,7 +1881,7 @@ export const L7_MODULE: DorogaModule = {
         id: "t15", difficulty: "medium", category: "dem",
         prompt: { es: "Escribe el demostrativo (masculino). «Мне нравится ___ синий карандаш.»", en: "Write the demonstrative (masculine). 'Мне нравится ___ синий карандаш.'" },
         answer: "этот",
-        trap: { es: "«карандаш» (m, acaba en -ш) → «этот». No «это» (neutro).", en: "'карандаш' (m, ends in -ш) → 'этот'. Not 'это' (neuter)." },
+        trap: { es: "«карандаш» (masculino, acaba en -ш) → «этот». No «это» (neutro).", en: "'карандаш' (masculine, ends in -ш) → 'этот'. Not 'это' (neuter)." },
       },
       {
         id: "t16", difficulty: "medium", category: "dem",
@@ -1892,35 +1900,35 @@ export const L7_MODULE: DorogaModule = {
         prompt: { es: "Traduce: «esta habitación grande» (femenino).", en: "Translate: 'this big room' (feminine)." },
         answer: "эта большая комната",
         accept: ["эта большая комната", "эта большая комната."],
-        trap: { es: "«комната» (f) → «эта» + «большая» (-ая fem) + «комната». Concuerdan los tres en fem sg.", en: "'комната' (f) → 'эта' + 'большая' (-ая fem) + 'комната'. All three agree in fem sg." },
+        trap: { es: "«комната» (femenino) → «эта» + «большая» (-ая fem) + «комната». Concuerdan los tres en fem singular.", en: "'комната' (feminine) → 'эта' + 'большая' (-ая fem) + 'комната'. All three agree in fem singular." },
       },
       {
         id: "t19", difficulty: "medium", category: "like",
         prompt: { es: "Traduce: «Me gusta este parque.»", en: "Translate: 'I like this park.'" },
         answer: "Мне нравится этот парк.",
         accept: ["мне нравится этот парк", "мне нравится этот парк."],
-        trap: { es: "«парк» (una cosa, sg) → «нравится» + «этот» (m). No «нравятся».", en: "'парк' (one thing, sg) → 'нравится' + 'этот' (m). Not 'нравятся'." },
+        trap: { es: "«парк» (una cosa, singular) → «нравится» + «этот» (masculino). No «нравятся».", en: "'парк' (one thing, singular) → 'нравится' + 'этот' (masculine). Not 'нравятся'." },
       },
       {
         id: "t20", difficulty: "medium", category: "like",
         prompt: { es: "Traduce: «Me gustan estas flores.»", en: "Translate: 'I like these flowers.'" },
         answer: "Мне нравятся эти цветы.",
         accept: ["мне нравятся эти цветы", "мне нравятся эти цветы."],
-        trap: { es: "«цветы» (varias cosas, pl) → «нравятся» + «эти». El plural es de la cosa, no de «мне».", en: "'цветы' (several things, pl) → 'нравятся' + 'эти'. The plural is of the thing, not 'мне'." },
+        trap: { es: "«цветы» (varias cosas, plural) → «нравятся» + «эти». El plural es de la cosa, no de «мне».", en: "'цветы' (several things, plural) → 'нравятся' + 'эти'. The plural is of the thing, not 'мне'." },
       },
       {
         id: "t21", difficulty: "medium", category: "price",
         prompt: { es: "Traduce: «¿Cuánto cuesta este paraguas?» (m sg)", en: "Translate: 'How much is this umbrella?' (m sg)" },
         answer: "Сколько стоит этот зонт?",
         accept: ["сколько стоит этот зонт", "сколько стоит этот зонт?"],
-        trap: { es: "«зонт» (m sg) → «стоит» + «этот». No «стоят» (pl).", en: "'зонт' (m sg) → 'стоит' + 'этот'. Not 'стоят' (pl)." },
+        trap: { es: "«зонт» (masculino singular) → «стоит» + «этот». No «стоят» (plural).", en: "'зонт' (masculine singular) → 'стоит' + 'этот'. Not 'стоят' (plural)." },
       },
       {
         id: "t22", difficulty: "medium", category: "price",
         prompt: { es: "Traduce: «¿Cuánto cuestan estos libros?» (pl)", en: "Translate: 'How much are these books?' (pl)" },
         answer: "Сколько стоят эти книги?",
         accept: ["сколько стоят эти книги", "сколько стоят эти книги?"],
-        trap: { es: "«книги» (pl) → «стоят» + «эти». No «стоит» (sg).", en: "'книги' (pl) → 'стоят' + 'эти'. Not 'стоит' (sg)." },
+        trap: { es: "«книги» (plural) → «стоят» + «эти». No «стоит» (singular).", en: "'книги' (plural) → 'стоят' + 'эти'. Not 'стоит' (singular)." },
       },
       {
         id: "t23", difficulty: "medium", category: "connector",
@@ -1932,13 +1940,13 @@ export const L7_MODULE: DorogaModule = {
         id: "t24", difficulty: "medium", category: "conjugation",
         prompt: { es: "Escribe el verbo (3ª sg, vivir). «Я знаю, что Анна ___ в Москве.»", en: "Write the verb (3rd sg, to live). 'Я знаю, что Анна ___ в Москве.'" },
         answer: "живёт",
-        trap: { es: "El sujeto de «живёт» es «Анна» (3ª sg), NO «я». «живу» sería 1ª sg (yo).", en: "The subject of 'живёт' is 'Анна' (3rd sg), NOT 'I'. 'живу' would be 1st sg (I)." },
+        trap: { es: "El sujeto de «живёт» es «Анна» (3ª singular), NO «я». «живу» sería 1ª singular (yo).", en: "The subject of 'живёт' is 'Анна' (3rd persona singular), NOT 'I'. 'живу' would be 1st persona singular (I)." },
       },
       {
         id: "t25", difficulty: "medium", category: "conjugation",
         prompt: { es: "Escribe el verbo (3ª sg, amar). «Я думаю, что Анна ___ этот город.»", en: "Write the verb (3rd sg, to love). 'Я думаю, что Анна ___ этот город.'" },
         answer: "любит",
-        trap: { es: "«любить» es II спряжение → 3ª sg «любит» (-ит). Sujeto «Анна», no «я».", en: "'любить' is II conjugation → 3rd sg 'любит' (-ит). Subject 'Анна', not 'I'." },
+        trap: { es: "«любить» es II спряжение → 3ª singular «любит» (-ит). Sujeto «Анна», no «я».", en: "'любить' is II conjugation → 3rd persona singular 'любит' (-ит). Subject 'Анна', not 'I'." },
       },
 
       // ════════════════════════════════════════════════════════════
@@ -1949,14 +1957,14 @@ export const L7_MODULE: DorogaModule = {
         prompt: { es: "Traduce: «Es un buen parque.» (masculino, usa хороший)", en: "Translate: 'It's a good park.' (masculine, use хороший)" },
         answer: "Это хороший парк.",
         accept: ["это хороший парк", "это хороший парк."],
-        trap: { es: "Tras ш en «хорош-» → -ий, no -ый. «хорошый» no existe. + «парк» (m) concuerda.", en: "After ш in 'хорош-' → -ий, not -ый. 'хорошый' doesn't exist. + 'парк' (m) agrees." },
+        trap: { es: "Tras ш en «хорош-» → -ий, no -ый. «хорошый» no existe. + «парк» (masculino) concuerda.", en: "After ш in 'хорош-' → -ий, not -ый. 'хорошый' doesn't exist. + 'парк' (masculine) agrees." },
       },
       {
         id: "t27", difficulty: "hard", category: "like",
         prompt: { es: "Traduce: «Me gustan estos libros nuevos.»", en: "Translate: 'I like these new books.'" },
         answer: "Мне нравятся эти новые книги.",
         accept: ["мне нравятся эти новые книги", "мне нравятся эти новые книги."],
-        trap: { es: "Cuatro elementos en plural: «нравятся» (cosa pl) + «эти» (dem pl) + «новые» (adj pl -ые) + «книги» (sust pl). Orden: dem + adj + sust.", en: "Four elements in plural: 'нравятся' (thing pl) + 'эти' (dem pl) + 'новые' (adj pl -ые) + 'книги' (noun pl). Order: dem + adj + noun." },
+        trap: { es: "Cuatro elementos en plural: «нравятся» (cosa plural) + «эти» (dem plural) + «новые» (adjetivo plural -ые) + «книги» (sustantivo plural). Orden: dem + adjetivo + sustantivo.", en: "Four elements in plural: 'нравятся' (thing plural) + 'эти' (dem plural) + 'новые' (adjective plural -ые) + 'книги' (noun plural). Order: dem + adjective + noun." },
       },
       {
         id: "t28", difficulty: "hard", category: "order",
@@ -1964,7 +1972,7 @@ export const L7_MODULE: DorogaModule = {
         answer: "Мне нравится этот красивый парк.",
         accept: ["мне нравится этот красивый парк", "мне нравится этот красивый парк."],
         words: ["Мне", "нравится", "этот", "красивый", "парк"],
-        trap: { es: "Orden atributivo ruso: dem + adj + sust («этот красивый парк»). El adjetivo va ANTES del sustantivo, el demostrativo antes del adjetivo.", en: "Russian attributive order: dem + adj + noun ('этот красивый парк'). The adjective goes BEFORE the noun, the demonstrative before the adjective." },
+        trap: { es: "Orden atributivo ruso: dem + adjetivo + sustantivo («этот красивый парк»). El adjetivo va ANTES del sustantivo, el demostrativo antes del adjetivo.", en: "Russian attributive order: dem + adjective + noun ('этот красивый парк'). The adjective goes BEFORE the noun, the demonstrative before the adjective." },
       },
       {
         id: "t29", difficulty: "hard", category: "connector",
@@ -1978,28 +1986,28 @@ export const L7_MODULE: DorogaModule = {
         prompt: { es: "Traduce: «Sé que me gusta esta tienda nueva.»", en: "Translate: 'I know that I like this new shop.'" },
         answer: "Я знаю, что мне нравится этот новый магазин.",
         accept: ["я знаю, что мне нравится этот новый магазин", "я знаю, что мне нравится этот новый магазин."],
-        trap: { es: "«Sé que…» → «Я знаю, что…» (verbo + conector QUÉ, no «потому что»). + «мне нравится» (cosa sg «магазин») + «этот новый магазин» (dem m + adj m + sust m).", en: "'I know that…' → 'Я знаю, что…' (verb + WHAT connector, not 'потому что'). + 'мне нравится' (thing sg 'магазин') + 'этот новый магазин' (dem m + adj m + noun m)." },
+        trap: { es: "«Sé que…» → «Я знаю, что…» (verbo + conector QUÉ, no «потому что»). + «мне нравится» (cosa singular «магазин») + «этот новый магазин» (dem masculino + adjetivo masculino + sustantivo masculino).", en: "'I know that…' → 'Я знаю, что…' (verb + WHAT connector, not 'потому что'). + 'мне нравится' (thing singular 'магазин') + 'этот новый магазин' (dem masculine + adjective masculine + noun masculine)." },
       },
       {
         id: "t31", difficulty: "hard", category: "spelling",
         prompt: { es: "Traduce: «Me gusta este buen parque.» (usa хороший)", en: "Translate: 'I like this good park.' (use хороший)" },
         answer: "Мне нравится этот хороший парк.",
         accept: ["мне нравится этот хороший парк", "мне нравится этот хороший парк."],
-        trap: { es: "Trampa doble: (1) «хороший» (-ий tras ш, no -ый). (2) «парк» (cosa sg) → «нравится» + «этот» (m).", en: "Double trap: (1) 'хороший' (-ий after ш, not -ый). (2) 'парк' (thing sg) → 'нравится' + 'этот' (m)." },
+        trap: { es: "Trampa doble: (1) «хороший» (-ий tras ш, no -ый). (2) «парк» (cosa singular) → «нравится» + «этот» (masculino).", en: "Double trap: (1) 'хороший' (-ий after ш, not -ый). (2) 'парк' (thing singular) → 'нравится' + 'этот' (masculine)." },
       },
       {
         id: "t32", difficulty: "hard", category: "price",
         prompt: { es: "Traduce: «¿Cuánto cuestan estos grandes relojes?» (часы es pluralia tantum)", en: "Translate: 'How much are these big watches?' (часы is pluralia tantum)" },
         answer: "Сколько стоят эти большие часы?",
         accept: ["сколько стоят эти большие часы", "сколько стоят эти большие часы?"],
-        trap: { es: "«часы» (pluralia tantum, pl) → «стоят» + «эти» + «большие» (-ые pl, tras ш con acento en raíz → -ие). Cuatro elementos en plural.", en: "'часы' (pluralia tantum, pl) → 'стоят' + 'эти' + 'большие' (-ые pl, after ш with root stress → -ие). Four elements in plural." },
+        trap: { es: "«часы» (pluralia tantum, plural) → «стоят» + «эти» + «большие» (-ые plural, tras ш con acento en raíz → -ие). Cuatro elementos en plural.", en: "'часы' (pluralia tantum, plural) → 'стоят' + 'эти' + 'большие' (-ые plural, after ш with root stress → -ие). Four elements in plural." },
       },
       {
         id: "t33", difficulty: "hard", category: "conjugation",
         prompt: { es: "Traduce: «Sé que Anna vive en Moscú.»", en: "Translate: 'I know that Anna lives in Moscow.'" },
         answer: "Я знаю, что Анна живёт в Москве.",
         accept: ["я знаю, что анна живёт в москве", "я знаю, что анна живёт в москве."],
-        trap: { es: "«Я знаю, что…» + sujeto de la subordinada es «Анна» (3ª sg) → «живёт» (I спряжение). «в Москве» (preposicional, locativo).", en: "'Я знаю, что…' + the subordinate's subject is 'Анна' (3rd sg) → 'живёт' (I conjugation). 'в Москве' (prepositional, locative)." },
+        trap: { es: "«Я знаю, что…» + sujeto de la subordinada es «Анна» (3ª singular) → «живёт» (I спряжение). «в Москве» (preposicional, locativo).", en: "'Я знаю, что…' + the subordinate's subject is 'Анна' (3rd persona singular) → 'живёт' (I conjugation). 'в Москве' (prepositional, locative)." },
       },
       {
         id: "t34", difficulty: "hard", category: "connector",
@@ -2013,7 +2021,7 @@ export const L7_MODULE: DorogaModule = {
         prompt: { es: "Traduce: «Sé que me gusta este parque viejo.»", en: "Translate: 'I know that I like this old park.'" },
         answer: "Я знаю, что мне нравится этот старый парк.",
         accept: ["я знаю, что мне нравится этот старый парк", "я знаю, что мне нравится этот старый парк."],
-        trap: { es: "Estructura completa del урок: «Я знаю, что» (verbo+QUÉ) + «мне нравится» (gusto sg) + «этот старый парк» (dem m + adj m + sust m). Dos conectores NO: aquí solo «что».", en: "Full lesson structure: 'Я знаю, что' (verb+WHAT) + 'мне нравится' (like sg) + 'этот старый парк' (dem m + adj m + noun m). Not two connectors: here only 'что'." },
+        trap: { es: "Estructura completa del урок: «Я знаю, что» (verbo+QUÉ) + «мне нравится» (gusto singular) + «этот старый парк» (dem masculino + adjetivo masculino + sustantivo masculino). Dos conectores NO: aquí solo «что».", en: "Full lesson structure: 'Я знаю, что' (verb+WHAT) + 'мне нравится' (like singular) + 'этот старый парк' (dem masculine + adjective masculine + noun masculine). Not two connectors: here only 'что'." },
       },
     ],
   },

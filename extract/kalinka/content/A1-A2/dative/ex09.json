@@ -1,0 +1,125 @@
+{
+  "ruleRef": "A1-A2|dative|ex9",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p49|ex9|i1",
+      "promptRu": "Тури́сты гуля́ют ......... у́лицам.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "по",
+      "acceptedAnswers": [
+        "по"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex9|i2",
+      "promptRu": "За́втра мы идём ......... данти́сту.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "к",
+      "acceptedAnswers": [
+        "к"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex9|i3",
+      "promptRu": "Кто вы ......... профе́ссии?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "по",
+      "acceptedAnswers": [
+        "по"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex9|i4",
+      "promptRu": "На рабо́те он говори́т ......... телефо́ну.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "по",
+      "acceptedAnswers": [
+        "по"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|dative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex9|i5",
+      "promptRu": "Студе́нты иду́т ......... преподава́телю.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "к",
+      "acceptedAnswers": [
+        "к"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex9|i6",
+      "promptRu": "Кто она́ ......... национа́льности?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "по",
+      "acceptedAnswers": [
+        "по"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex9|i7",
+      "promptRu": "Де́вочка идёт ......... ма́тери.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "к",
+      "acceptedAnswers": [
+        "к"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex9|i8",
+      "promptRu": "Мы смо́трим но́вости ......... телеви́зору.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "по",
+      "acceptedAnswers": [
+        "по"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex9",
+      "verification": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "ruleRef": "A1-A2|dative|ex10",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p49|ex10|i1",
+      "promptRu": "я - ................................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "мне",
+      "acceptedAnswers": [
+        "мне"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i2",
+      "promptRu": "мой - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "моему́",
+      "acceptedAnswers": [
+        "моему́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i3",
+      "promptRu": "наш - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "на́шему",
+      "acceptedAnswers": [
+        "на́шему"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i4",
+      "promptRu": "его́ - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "его́",
+      "acceptedAnswers": [
+        "его́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i5",
+      "promptRu": "он - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ему́",
+      "acceptedAnswers": [
+        "ему́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i6",
+      "promptRu": "ва́ша - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ва́шей",
+      "acceptedAnswers": [
+        "ва́шей"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i7",
+      "promptRu": "её - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "её",
+      "acceptedAnswers": [
+        "её"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i8",
+      "promptRu": "на́ши - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "на́шим",
+      "acceptedAnswers": [
+        "на́шим"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i9",
+      "promptRu": "моя́ - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "мое́й",
+      "acceptedAnswers": [
+        "мое́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i10",
+      "promptRu": "ты - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "тебе́",
+      "acceptedAnswers": [
+        "тебе́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i11",
+      "promptRu": "ва́ше - ........................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ва́шему",
+      "acceptedAnswers": [
+        "ва́шему"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i12",
+      "promptRu": "они́ - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "им",
+      "acceptedAnswers": [
+        "им"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i13",
+      "promptRu": "их - .................................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "их",
+      "acceptedAnswers": [
+        "их"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i14",
+      "promptRu": "моё - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "моему́",
+      "acceptedAnswers": [
+        "моему́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i15",
+      "promptRu": "твои́ - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твои́м",
+      "acceptedAnswers": [
+        "твои́м"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i16",
+      "promptRu": "мы - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "нам",
+      "acceptedAnswers": [
+        "нам"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i17",
+      "promptRu": "мои́ - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "мои́м",
+      "acceptedAnswers": [
+        "мои́м"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i18",
+      "promptRu": "они́ - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "им",
+      "acceptedAnswers": [
+        "им"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i19",
+      "promptRu": "твоя́ - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твое́й",
+      "acceptedAnswers": [
+        "твое́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i20",
+      "promptRu": "вы - ................................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ва́м",
+      "acceptedAnswers": [
+        "ва́м"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i21",
+      "promptRu": "твоё - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твоему́",
+      "acceptedAnswers": [
+        "твоему́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i22",
+      "promptRu": "она́ - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ей",
+      "acceptedAnswers": [
+        "ей"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i23",
+      "promptRu": "твой - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "твоему́",
+      "acceptedAnswers": [
+        "твоему́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex10|i24",
+      "promptRu": "на́ше - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "на́шему",
+      "acceptedAnswers": [
+        "на́шему"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex10",
+      "verification": "verified"
+    }
+  ]
+}

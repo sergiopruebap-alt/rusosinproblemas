@@ -1,0 +1,125 @@
+{
+  "ruleRef": "A1-A2|nominative|ex9",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p15|ex9|i1",
+      "promptRu": "Анто́н чита́ет журна́л. ............................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "Кто чита́ет журна́л?",
+      "acceptedAnswers": [
+        "Кто чита́ет журна́л?"
+      ],
+      "modelAnswer": "Кто чита́ет журна́л?",
+      "ruleRef": "A1-A2|nominative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex9|i2",
+      "promptRu": "Там лежи́т кни́га. ..................................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "Что там лежи́т?",
+      "acceptedAnswers": [
+        "Что там лежи́т?"
+      ],
+      "modelAnswer": "Что там лежи́т?",
+      "ruleRef": "A1-A2|nominative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex9|i3",
+      "promptRu": "Мой родно́й го́род - Москва́. ...................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "Како́й твой родно́й го́род?",
+      "acceptedAnswers": [
+        "Како́й твой родно́й го́род?"
+      ],
+      "modelAnswer": "Како́й твой родно́й го́род?",
+      "ruleRef": "A1-A2|nominative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex9|i4",
+      "promptRu": "Э́то у́лица Пу́шкина. ................................................................. ?",
+      "taskType": "open",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "Кака́я э́то у́лица?",
+      "acceptedAnswers": [
+        "Кака́я э́то у́лица?"
+      ],
+      "modelAnswer": "Кака́я э́то у́лица?",
+      "ruleRef": "A1-A2|nominative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex9|i5",
+      "promptRu": "Музыка́нт игра́ет о́чень хорошо́. ................................................ ?",
+      "taskType": "open",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "Кто игра́ет о́чень хорошо́?",
+      "acceptedAnswers": [
+        "Кто игра́ет о́чень хорошо́?"
+      ],
+      "modelAnswer": "Кто игра́ет о́чень хорошо́?",
+      "ruleRef": "A1-A2|nominative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex9|i6",
+      "promptRu": "Э́то о́зеро Байка́л. .................................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "Како́е э́то о́зеро?",
+      "acceptedAnswers": [
+        "Како́е э́то о́зеро?"
+      ],
+      "modelAnswer": "Како́е э́то о́зеро?",
+      "ruleRef": "A1-A2|nominative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex9|i7",
+      "promptRu": "Э́то ру́сские кни́ги. ................................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "Каки́е э́то кни́ги?",
+      "acceptedAnswers": [
+        "Каки́е э́то кни́ги?"
+      ],
+      "modelAnswer": "Каки́е э́то кни́ги?",
+      "ruleRef": "A1-A2|nominative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p15|ex9|i8",
+      "promptRu": "Телеви́зор стои́т там. ............................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "Что стои́т там?",
+      "acceptedAnswers": [
+        "Что стои́т там?"
+      ],
+      "modelAnswer": "Что стои́т там?",
+      "ruleRef": "A1-A2|nominative|ex9",
+      "verification": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex8",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p23|ex8|i1",
+      "promptRu": "Э́то моя́ жена́. Я ча́сто ду́маю о ................. (она́).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ней",
+      "acceptedAnswers": [
+        "ней"
+      ],
+      "blankIndex": 7,
+      "ruleRef": "A1-A2|prepositional|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex8|i2",
+      "promptRu": "Что ты ду́маешь обо ................. (я)?",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "мне",
+      "acceptedAnswers": [
+        "мне"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex8|i3",
+      "promptRu": "Э́тот мужчи́на спра́шивал о ................. (ты).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "тебе́",
+      "acceptedAnswers": [
+        "тебе́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex8|i4",
+      "promptRu": "Э́то у́мные соба́ки. Я чита́ла о ................. (они́).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "них",
+      "acceptedAnswers": [
+        "них"
+      ],
+      "blankIndex": 6,
+      "ruleRef": "A1-A2|prepositional|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex8|i5",
+      "promptRu": "Я ничего́ не зна́ю о ................. (он).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "нём",
+      "acceptedAnswers": [
+        "нём"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|prepositional|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex8|i6",
+      "promptRu": "Вы говори́те о ................. (мы)?",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "нас",
+      "acceptedAnswers": [
+        "нас"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex8|i7",
+      "promptRu": "Я ча́сто ду́маю о ................. (ты)!",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "тебе́",
+      "acceptedAnswers": [
+        "тебе́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex8|i8",
+      "promptRu": "Мы всё зна́ем о ................. (вы).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "вас",
+      "acceptedAnswers": [
+        "вас"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex8|i9",
+      "promptRu": "Э́то его́ подру́га. Он всегда́ говори́т о ................. (она́).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ней",
+      "acceptedAnswers": [
+        "ней"
+      ],
+      "blankIndex": 7,
+      "ruleRef": "A1-A2|prepositional|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex8|i10",
+      "promptRu": "Что ты зна́ешь о ................. (они́)?",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "них",
+      "acceptedAnswers": [
+        "них"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex8",
+      "verification": "unverified"
+    }
+  ]
+}

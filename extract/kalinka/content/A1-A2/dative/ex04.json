@@ -1,0 +1,395 @@
+{
+  "ruleRef": "A1-A2|dative|ex4",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p45|ex4|i1",
+      "promptRu": "Перево́дчику ................. слова́рь.",
+      "taskType": "choice",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ну́жен",
+      "acceptedAnswers": [
+        "ну́жен"
+      ],
+      "options": [
+        {
+          "value": "ну́жен",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "нужна́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "ну́жно",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужны́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|dative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex4|i2",
+      "promptRu": "Мне ................. футбо́лка.",
+      "taskType": "choice",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "нужна́",
+      "acceptedAnswers": [
+        "нужна́"
+      ],
+      "options": [
+        {
+          "value": "ну́жен",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужна́",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "ну́жно",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужны́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|dative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex4|i3",
+      "promptRu": "Бизнесме́ну ................. клие́нты.",
+      "taskType": "choice",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "нужны́",
+      "acceptedAnswers": [
+        "нужны́"
+      ],
+      "options": [
+        {
+          "value": "ну́жен",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужна́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "ну́жно",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужны́",
+          "correct": true,
+          "origin": "pdf"
+        }
+      ],
+      "ruleRef": "A1-A2|dative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex4|i4",
+      "promptRu": "Ему́ ................. пальто́.",
+      "taskType": "choice",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ну́жно",
+      "acceptedAnswers": [
+        "ну́жно"
+      ],
+      "options": [
+        {
+          "value": "ну́жен",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужна́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "ну́жно",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "нужны́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|dative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex4|i5",
+      "promptRu": "Врачу́ ................. лека́рства.",
+      "taskType": "choice",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "нужны́",
+      "acceptedAnswers": [
+        "нужны́"
+      ],
+      "options": [
+        {
+          "value": "ну́жен",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужна́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "ну́жно",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужны́",
+          "correct": true,
+          "origin": "pdf"
+        }
+      ],
+      "ruleRef": "A1-A2|dative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex4|i6",
+      "promptRu": "Ната́ше ................. ша́пка.",
+      "taskType": "choice",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "нужна́",
+      "acceptedAnswers": [
+        "нужна́"
+      ],
+      "options": [
+        {
+          "value": "ну́жен",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужна́",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "ну́жно",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужны́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|dative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex4|i7",
+      "promptRu": "Им ................. но́вый компью́тер.",
+      "taskType": "choice",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ну́жен",
+      "acceptedAnswers": [
+        "ну́жен"
+      ],
+      "options": [
+        {
+          "value": "ну́жен",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "нужна́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "ну́жно",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужны́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|dative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex4|i8",
+      "promptRu": "Тури́сту ................. биле́ты в теа́тр.",
+      "taskType": "choice",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "нужны́",
+      "acceptedAnswers": [
+        "нужны́"
+      ],
+      "options": [
+        {
+          "value": "ну́жен",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужна́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "ну́жно",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужны́",
+          "correct": true,
+          "origin": "pdf"
+        }
+      ],
+      "ruleRef": "A1-A2|dative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex4|i9",
+      "promptRu": "Ей ................. краси́вое пла́тье.",
+      "taskType": "choice",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ну́жно",
+      "acceptedAnswers": [
+        "ну́жно"
+      ],
+      "options": [
+        {
+          "value": "ну́жен",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужна́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "ну́жно",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "нужны́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|dative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex4|i10",
+      "promptRu": "Нам ................. маши́на.",
+      "taskType": "choice",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "нужна́",
+      "acceptedAnswers": [
+        "нужна́"
+      ],
+      "options": [
+        {
+          "value": "ну́жен",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужна́",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "ну́жно",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "нужны́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|dative|ex4",
+      "verification": "unverified"
+    }
+  ]
+}

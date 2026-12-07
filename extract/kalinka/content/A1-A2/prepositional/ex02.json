@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex2",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p21|ex2|i1",
+      "promptRu": "Мы рабо́таем в ...................... (фи́рма).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "фи́рме",
+      "acceptedAnswers": [
+        "фи́рме"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex2|i2",
+      "promptRu": "Вчера́ я был в ...................... (библиоте́ка).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "библиоте́ке",
+      "acceptedAnswers": [
+        "библиоте́ке"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex2|i3",
+      "promptRu": "Врач рабо́тает в ...................... (больни́ца).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "больни́це",
+      "acceptedAnswers": [
+        "больни́це"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex2|i4",
+      "promptRu": "Они́ живу́т в ...................... (Росси́я).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "Росси́и",
+      "acceptedAnswers": [
+        "Росси́и"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex2|i5",
+      "promptRu": "В ...................... (мо́ре) есть ры́ба.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "мо́ре",
+      "acceptedAnswers": [
+        "мо́ре"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex2|i6",
+      "promptRu": "Я за́втракаю на ...................... (ку́хня).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ку́хне",
+      "acceptedAnswers": [
+        "ку́хне"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex2|i7",
+      "promptRu": "Он отдыха́ет в ...................... (Испа́ния).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "Испа́нии",
+      "acceptedAnswers": [
+        "Испа́нии"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex2|i8",
+      "promptRu": "Твой брат живёт в ...................... (Москва́)?",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "Москве́",
+      "acceptedAnswers": [
+        "Москве́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex2|i9",
+      "promptRu": "В ...................... (упражне́ние) есть но́вое сло́во.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "упражне́нии",
+      "acceptedAnswers": [
+        "упражне́нии"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex2|i10",
+      "promptRu": "Моя́ ба́бушка живёт в ...................... (дере́вня).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "дере́вне",
+      "acceptedAnswers": [
+        "дере́вне"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex2",
+      "verification": "unverified"
+    }
+  ]
+}

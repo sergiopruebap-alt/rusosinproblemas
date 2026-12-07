@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex12",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p25|ex12|i1",
+      "promptRu": "Я чита́ю кни́гу об эконо́мике. ....................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "О чём ты чита́ешь кни́гу?",
+      "acceptedAnswers": [
+        "О чём ты чита́ешь кни́гу?"
+      ],
+      "modelAnswer": "О чём ты чита́ешь кни́гу?",
+      "ruleRef": "A1-A2|prepositional|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex12|i2",
+      "promptRu": "Де́вочка е́дет на велосипе́де. ....................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "На чём е́дет де́вочка?",
+      "acceptedAnswers": [
+        "На чём е́дет де́вочка?"
+      ],
+      "modelAnswer": "На чём е́дет де́вочка?",
+      "ruleRef": "A1-A2|prepositional|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex12|i3",
+      "promptRu": "Мы рабо́таем в посо́льстве. ......................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "Где вы рабо́таете?",
+      "acceptedAnswers": [
+        "Где вы рабо́таете?"
+      ],
+      "modelAnswer": "Где вы рабо́таете?",
+      "ruleRef": "A1-A2|prepositional|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex12|i4",
+      "promptRu": "Музыка́нт игра́ет на пиани́но. ...................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "На чём игра́ет музыка́нт?",
+      "acceptedAnswers": [
+        "На чём игра́ет музыка́нт?"
+      ],
+      "modelAnswer": "На чём игра́ет музыка́нт?",
+      "ruleRef": "A1-A2|prepositional|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex12|i5",
+      "promptRu": "Я был в Росси́и в октябре́. ........................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "Когда́ ты был в Росси́и?",
+      "acceptedAnswers": [
+        "Когда́ ты был в Росси́и?"
+      ],
+      "modelAnswer": "Когда́ ты был в Росси́и?",
+      "ruleRef": "A1-A2|prepositional|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex12|i6",
+      "promptRu": "Де́ти говоря́т о роди́телях. .......................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "О ком говоря́т де́ти?",
+      "acceptedAnswers": [
+        "О ком говоря́т де́ти?"
+      ],
+      "modelAnswer": "О ком говоря́т де́ти?",
+      "ruleRef": "A1-A2|prepositional|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex12|i7",
+      "promptRu": "Мы е́дем в теа́тр на метро́. .......................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "На чём мы е́дем в теа́тр?",
+      "acceptedAnswers": [
+        "На чём мы е́дем в теа́тр?"
+      ],
+      "modelAnswer": "На чём мы е́дем в теа́тр?",
+      "ruleRef": "A1-A2|prepositional|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex12|i8",
+      "promptRu": "В январе́ они́ не рабо́тают. .......................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "Когда́ они́ не рабо́тают?",
+      "acceptedAnswers": [
+        "Когда́ они́ не рабо́тают?"
+      ],
+      "modelAnswer": "Когда́ они́ не рабо́тают?",
+      "ruleRef": "A1-A2|prepositional|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex12|i9",
+      "promptRu": "Дире́ктор ду́мает о рабо́те. .......................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "О чём ду́мает дире́ктор?",
+      "acceptedAnswers": [
+        "О чём ду́мает дире́ктор?"
+      ],
+      "modelAnswer": "О чём ду́мает дире́ктор?",
+      "ruleRef": "A1-A2|prepositional|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex12|i10",
+      "promptRu": "Я хочу́ игра́ть на гита́ре. ............................................................ ?",
+      "taskType": "open",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "На чём ты хо́чешь игра́ть?",
+      "acceptedAnswers": [
+        "На чём ты хо́чешь игра́ть?"
+      ],
+      "modelAnswer": "На чём ты хо́чешь игра́ть?",
+      "ruleRef": "A1-A2|prepositional|ex12",
+      "verification": "unverified"
+    }
+  ]
+}

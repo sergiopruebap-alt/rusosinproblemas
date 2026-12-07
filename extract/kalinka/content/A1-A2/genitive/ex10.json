@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|genitive|ex10",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p73|ex10|i1",
+      "promptRu": "Ско́лько ......................... (карто́шка) вы хоти́те?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "карто́шки",
+      "acceptedAnswers": [
+        "карто́шки"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex10|i2",
+      "promptRu": "Ско́лько ......................... (газе́ты) ты чита́л?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "газе́т",
+      "acceptedAnswers": [
+        "газе́т"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex10|i3",
+      "promptRu": "Ско́лько ......................... (чай) он пьёт ка́ждый день?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ча́я",
+      "acceptedAnswers": [
+        "ча́я"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex10|i4",
+      "promptRu": "Ско́лько ......................... (де́ньги) ты хо́чешь?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "де́нег",
+      "acceptedAnswers": [
+        "де́нег"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex10|i5",
+      "promptRu": "Ско́лько ......................... (шокола́д) она́ ест?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "шокола́да",
+      "acceptedAnswers": [
+        "шокола́да"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex10|i6",
+      "promptRu": "Ско́лько ......................... (больни́цы) есть в го́роде?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "больни́ц",
+      "acceptedAnswers": [
+        "больни́ц"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex10|i7",
+      "promptRu": "Ско́лько ......................... (фру́кты) ты покупа́ешь?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "фру́ктов",
+      "acceptedAnswers": [
+        "фру́ктов"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex10|i8",
+      "promptRu": "Ско́лько ......................... (лю́ди) вы зна́ете?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "люде́й",
+      "acceptedAnswers": [
+        "люде́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex10|i9",
+      "promptRu": "Ско́лько ......................... (бра́тья) у него́ есть?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "бра́тьев",
+      "acceptedAnswers": [
+        "бра́тьев"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex10|i10",
+      "promptRu": "Ско́лько ......................... (врачи́) здесь рабо́тает?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "враче́й",
+      "acceptedAnswers": [
+        "враче́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex10",
+      "verification": "unverified"
+    }
+  ]
+}

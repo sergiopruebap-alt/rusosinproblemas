@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex14",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p63|ex14|i1",
+      "promptRu": "Я давно́ не у́жинал с ......................... (ваш де́душка).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ва́шим де́душкой",
+      "acceptedAnswers": [
+        "ва́шим де́душкой"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex14|i2",
+      "promptRu": "Э́тот мужчи́на бу́дет ......................... (ваш гид).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ва́шим ги́дом",
+      "acceptedAnswers": [
+        "ва́шим ги́дом"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex14|i3",
+      "promptRu": "За ........................ (ва́ша карти́на) бе́лая стена́.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ва́шей карти́ной",
+      "acceptedAnswers": [
+        "ва́шей карти́ной"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex14|i4",
+      "promptRu": "Мы уже́ говори́ли с ......................... (ваш секрета́рь).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ва́шим секретарём",
+      "acceptedAnswers": [
+        "ва́шим секретарём"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex14|i5",
+      "promptRu": "Моя́ маши́на стои́т ря́дом с ......................... (ва́ши мотоци́клы).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ва́шими мотоци́клами",
+      "acceptedAnswers": [
+        "ва́шими мотоци́клами"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex14|i6",
+      "promptRu": "Я люблю́ игра́ть с ......................... (ва́ша дочь).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ва́шей до́черью",
+      "acceptedAnswers": [
+        "ва́шей до́черью"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex14|i7",
+      "promptRu": "Под ......................... (ва́ша газе́та) лежи́т моя́ тетра́дь.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ва́шей газе́той",
+      "acceptedAnswers": [
+        "ва́шей газе́той"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex14|i8",
+      "promptRu": "Они́ пи́шут ........................ (ва́ши ру́чки).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ва́шими ру́чками",
+      "acceptedAnswers": [
+        "ва́шими ру́чками"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex14|i9",
+      "promptRu": "Я учу́сь в университе́те с ......................... (ваш племя́нник).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ва́шим племя́нником",
+      "acceptedAnswers": [
+        "ва́шим племя́нником"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex14|i10",
+      "promptRu": "Э́ти лю́ди бы́ли ......................... (ва́ши перево́дчики).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ва́шими перево́дчиками",
+      "acceptedAnswers": [
+        "ва́шими перево́дчиками"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex14",
+      "verification": "unverified"
+    }
+  ]
+}

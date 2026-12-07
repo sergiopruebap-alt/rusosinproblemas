@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|genitive|ex6",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p71|ex6|i1",
+      "promptRu": "Мои́ студе́нты из ...................... (Ита́лия).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "Ита́лии",
+      "acceptedAnswers": [
+        "Ита́лии"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex6|i2",
+      "promptRu": "Я не могу́ переводи́ть без ...................... (слова́рь).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "словаря́",
+      "acceptedAnswers": [
+        "словаря́"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|genitive|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex6|i3",
+      "promptRu": "Он покупа́ет пода́рок для ...................... (роди́тели).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "роди́телей",
+      "acceptedAnswers": [
+        "роди́телей"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex6|i4",
+      "promptRu": "На́ша шко́ла о́коло ..................... (ста́нция метро́).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ста́нции метро́",
+      "acceptedAnswers": [
+        "ста́нции метро́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex6|i5",
+      "promptRu": "У ...................... (журнали́сты) есть вопро́сы.",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "журнали́стов",
+      "acceptedAnswers": [
+        "журнали́стов"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex6|i6",
+      "promptRu": "Я е́ду в о́тпуск по́сле ...................... (экза́мены).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "экза́менов",
+      "acceptedAnswers": [
+        "экза́менов"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|genitive|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex6|i7",
+      "promptRu": "Лю́ди не мо́гут жить без ...................... (интерне́т).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "интерне́та",
+      "acceptedAnswers": [
+        "интерне́та"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|genitive|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex6|i8",
+      "promptRu": "У ...................... (учи́тель) есть кни́ги.",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "учи́теля",
+      "acceptedAnswers": [
+        "учи́теля"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex6|i9",
+      "promptRu": "Мой муж де́лает ме́бель из ...................... (де́рево).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "де́рева",
+      "acceptedAnswers": [
+        "де́рева"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|genitive|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex6|i10",
+      "promptRu": "Я гото́влю торт для ...................... (дочь).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "до́чери",
+      "acceptedAnswers": [
+        "до́чери"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex6",
+      "verification": "unverified"
+    }
+  ]
+}

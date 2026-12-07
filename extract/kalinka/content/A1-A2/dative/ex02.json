@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|dative|ex2",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p45|ex2|i1",
+      "promptRu": "Де́ти гуля́ют по ...................... (парк).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "па́рку",
+      "acceptedAnswers": [
+        "па́рку"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex2|i2",
+      "promptRu": "За́втра она́ идёт к ...................... (врач).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "врачу́",
+      "acceptedAnswers": [
+        "врачу́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|dative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex2|i3",
+      "promptRu": "Кто вы по ...................... (профе́ссия)?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "профе́ссии",
+      "acceptedAnswers": [
+        "профе́ссии"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex2|i4",
+      "promptRu": "Мои́ роди́тели смо́трят футбо́л по ...................... (телеви́зор).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "телеви́зору",
+      "acceptedAnswers": [
+        "телеви́зору"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|dative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex2|i5",
+      "promptRu": "Он по ..................... (национа́льность) не́мец.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "национа́льности",
+      "acceptedAnswers": [
+        "национа́льности"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex2|i6",
+      "promptRu": "Я иду́ в го́сти к ...................... (друг).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "дру́гу",
+      "acceptedAnswers": [
+        "дру́гу"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|dative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex2|i7",
+      "promptRu": "Моя́ сестра́ лю́бит говори́ть по ...................... (телефо́н).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "телефо́ну",
+      "acceptedAnswers": [
+        "телефо́ну"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|dative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex2|i8",
+      "promptRu": "Мы идём на обе́д к ...................... (племя́нник).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "племя́ннику",
+      "acceptedAnswers": [
+        "племя́ннику"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|dative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex2|i9",
+      "promptRu": "Тури́сты гуля́ют по ...................... (пло́щадь).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "пло́щади",
+      "acceptedAnswers": [
+        "пло́щади"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex2|i10",
+      "promptRu": "Авто́бус е́дет по ...................... (у́лица).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "у́лице",
+      "acceptedAnswers": [
+        "у́лице"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex2",
+      "verification": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|dative|ex1",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p45|ex1|i1",
+      "promptRu": "Мы да́рим пода́рок ...................... (брат).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "бра́ту",
+      "acceptedAnswers": [
+        "бра́ту"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex1|i2",
+      "promptRu": "Продаве́ц даёт де́ньги ...................... (клие́нт).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "клие́нту",
+      "acceptedAnswers": [
+        "клие́нту"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex1|i3",
+      "promptRu": "Я дарю́ ...................... (ба́бушка) шарф.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ба́бушке",
+      "acceptedAnswers": [
+        "ба́бушке"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex1|i4",
+      "promptRu": "Преподава́тель объясня́ет пра́вило ...................... (студе́нт).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "студе́нту",
+      "acceptedAnswers": [
+        "студе́нту"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex1|i5",
+      "promptRu": "Я пока́зываю ..................... (подру́га) но́вые сапоги́.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "подру́ге",
+      "acceptedAnswers": [
+        "подру́ге"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex1|i6",
+      "promptRu": "Муж да́рит ...................... (жена́) цветы́.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "жене́",
+      "acceptedAnswers": [
+        "жене́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex1|i7",
+      "promptRu": "Врач даёт лека́рство ...................... (пацие́нт).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "пацие́нту",
+      "acceptedAnswers": [
+        "пацие́нту"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex1|i8",
+      "promptRu": "Мы помога́ем ...................... (тётя) гото́вить обе́д.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "тёте",
+      "acceptedAnswers": [
+        "тёте"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex1|i9",
+      "promptRu": "Де́душка расска́зывает ...................... (внук) о жи́зни.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "вну́ку",
+      "acceptedAnswers": [
+        "вну́ку"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p45|ex1|i10",
+      "promptRu": "Мать покупа́ет ...................... (сын) конфе́ту.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "сы́ну",
+      "acceptedAnswers": [
+        "сы́ну"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex1",
+      "verification": "unverified"
+    }
+  ]
+}

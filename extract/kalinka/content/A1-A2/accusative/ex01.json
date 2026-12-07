@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|accusative|ex1",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p33|ex1|i1",
+      "promptRu": "Оте́ц чита́ет ...................... (газе́та).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "газе́ту",
+      "acceptedAnswers": [
+        "газе́ту"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex1|i2",
+      "promptRu": "Мы смо́трим ...................... (телеви́зор).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "телеви́зор",
+      "acceptedAnswers": [
+        "телеви́зор"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex1|i3",
+      "promptRu": "Де́вушка слу́шает ...................... (му́зыка).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "му́зыку",
+      "acceptedAnswers": [
+        "му́зыку"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex1|i4",
+      "promptRu": "Я де́лаю ...................... (упражне́ние).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "упражне́ние",
+      "acceptedAnswers": [
+        "упражне́ние"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex1|i5",
+      "promptRu": "Студе́нты чита́ют ...................... (кни́га).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "кни́гу",
+      "acceptedAnswers": [
+        "кни́гу"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex1|i6",
+      "promptRu": "Я покупа́ю ...................... (молоко́).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "молоко́",
+      "acceptedAnswers": [
+        "молоко́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex1|i7",
+      "promptRu": "Наш сын не лю́бит ..................... (ры́ба).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ры́бу",
+      "acceptedAnswers": [
+        "ры́бу"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex1|i8",
+      "promptRu": "Он смо́трит ...................... (фильм).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "фильм",
+      "acceptedAnswers": [
+        "фильм"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex1|i9",
+      "promptRu": "Писа́тель пи́шет ...................... (расска́з).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "расска́з",
+      "acceptedAnswers": [
+        "расска́з"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex1|i10",
+      "promptRu": "Я люблю́ ...................... (ку́рица).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ку́рицу",
+      "acceptedAnswers": [
+        "ку́рицу"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex1",
+      "verification": "unverified"
+    }
+  ]
+}

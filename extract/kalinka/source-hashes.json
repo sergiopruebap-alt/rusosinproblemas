@@ -1,0 +1,15 @@
+{
+  "books": {
+    "A1-A2": {
+      "pdf": "5b8b84d17eeb7cfe7bfc5e6d3ed91fdb05f58cf6837358e3972cb74f463a2339",
+      "items": "19b9644ba573bd539c4287f02776350e6b16649db981815ce4e5185bb63d88f3",
+      "exercises": "ea1020a0749183454059fa63ee3c2f4d7240e4c810d5b707b413c6832f0f7e73"
+    }
+  },
+  "files": {
+    "Kalinka_Tablas teoricas_Exercises cases A1_A2.pdf": "5b8b84d17eeb7cfe7bfc5e6d3ed91fdb05f58cf6837358e3972cb74f463a2339",
+    "extract/kalinka/raw/a1a2.items.jsonl": "19b9644ba573bd539c4287f02776350e6b16649db981815ce4e5185bb63d88f3",
+    "extract/kalinka/raw/a1a2.exercises.jsonl": "ea1020a0749183454059fa63ee3c2f4d7240e4c810d5b707b413c6832f0f7e73",
+    "extract/kalinka/manifest.jsonl": "51d026f7e96b28135e6dc79392137d12f3c8c9c029498e331b6d1fbf8934aba1"
+  }
+}

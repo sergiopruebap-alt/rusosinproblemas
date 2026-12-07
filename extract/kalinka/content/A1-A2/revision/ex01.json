@@ -1,0 +1,445 @@
+{
+  "ruleRef": "A1-A2|revision|ex1",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p77|ex1|i1",
+      "promptRu": "Э́то мой друг. Я разгова́риваю с ............. (он).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "ним",
+      "acceptedAnswers": [
+        "ним"
+      ],
+      "blankIndex": 6,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i2",
+      "promptRu": "Вы по́мните ............. (мы)?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "нас",
+      "acceptedAnswers": [
+        "нас"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i3",
+      "promptRu": "Э́то на́ши де́ти. ............. (Они́) зову́т Анто́н и Ка́тя.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "их",
+      "acceptedAnswers": [
+        "их"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i4",
+      "promptRu": "Моя́ ба́бушка - пенсионе́рка. ............. (Она́) 75 лет.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "ей",
+      "acceptedAnswers": [
+        "ей"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i5",
+      "promptRu": "Ты хо́чешь рабо́тать со ............. (я)?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "мной",
+      "acceptedAnswers": [
+        "мной"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i6",
+      "promptRu": "Как ............. (вы) зову́т?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "вас",
+      "acceptedAnswers": [
+        "вас"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i7",
+      "promptRu": "Ско́лько ............. (ты) лет?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "тебе́",
+      "acceptedAnswers": [
+        "тебе́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i8",
+      "promptRu": "Э́то изве́стный актёр. Я чита́л о ............. (он).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "нём",
+      "acceptedAnswers": [
+        "нём"
+      ],
+      "blankIndex": 6,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i9",
+      "promptRu": "Извини́те, я не зна́ю ............. (вы).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "вас",
+      "acceptedAnswers": [
+        "вас"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i10",
+      "promptRu": "У ............. (он) есть но́вая маши́на.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "него́",
+      "acceptedAnswers": [
+        "него́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i11",
+      "promptRu": "Э́то мои́ вну́ки. ............. (Они́) 5 лет.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "им",
+      "acceptedAnswers": [
+        "им"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i12",
+      "promptRu": "Я гото́влю обе́д для ............. (вы).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "вас",
+      "acceptedAnswers": [
+        "вас"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i13",
+      "promptRu": "Ба́бушка да́рит ............. (я) краси́вый шарф.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "мне",
+      "acceptedAnswers": [
+        "мне"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i14",
+      "promptRu": "Э́то твоя́ соба́ка? Как ............. (она́) зову́т?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "её",
+      "acceptedAnswers": [
+        "её"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i15",
+      "promptRu": "Они́ хотя́т игра́ть с ............. (мы)?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "на́ми",
+      "acceptedAnswers": [
+        "на́ми"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i16",
+      "promptRu": "Я ча́сто ду́маю о ............. (ты).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "тебе́",
+      "acceptedAnswers": [
+        "тебе́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i17",
+      "promptRu": "Э́то мой каранда́ш. Я ............. (он) рису́ю.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "им",
+      "acceptedAnswers": [
+        "им"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i18",
+      "promptRu": "У ............. (мы) есть большо́й дом.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "нас",
+      "acceptedAnswers": [
+        "нас"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i19",
+      "promptRu": "Мы у́жинаем с ............. (вы).",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "ва́ми",
+      "acceptedAnswers": [
+        "ва́ми"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i20",
+      "promptRu": "............. (Ты) нра́вится танцева́ть?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "тебе́",
+      "acceptedAnswers": [
+        "тебе́"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i21",
+      "promptRu": "Э́то мой сын. ............. (Он) ну́жен но́вый велосипе́д.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "ему́",
+      "acceptedAnswers": [
+        "ему́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p77|ex1|i22",
+      "promptRu": "Что ты зна́ешь обо ............. (я)?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative",
+        "prepositional",
+        "accusative",
+        "dative",
+        "instrumental",
+        "genitive"
+      ],
+      "keyAnswer": "мне",
+      "acceptedAnswers": [
+        "мне"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|revision|ex1",
+      "verification": "unverified"
+    }
+  ]
+}

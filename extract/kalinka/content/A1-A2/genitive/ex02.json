@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|genitive|ex2",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p69|ex2|i1",
+      "promptRu": "У меня́ нет ...................... (ру́чка).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ру́чки",
+      "acceptedAnswers": [
+        "ру́чки"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex2|i2",
+      "promptRu": "У него́ нет ...................... (перево́дчик).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "перево́дчика",
+      "acceptedAnswers": [
+        "перево́дчика"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex2|i3",
+      "promptRu": "У них не́ было ...................... (ла́мпа).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ла́мпы",
+      "acceptedAnswers": [
+        "ла́мпы"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex2|i4",
+      "promptRu": "У неё нет ..................... (маши́на).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "маши́ны",
+      "acceptedAnswers": [
+        "маши́ны"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex2|i5",
+      "promptRu": "В го́роде нет ...................... (музе́й).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "музе́я",
+      "acceptedAnswers": [
+        "музе́я"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex2|i6",
+      "promptRu": "У вас не бу́дет ...................... (экза́мен).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "экза́мена",
+      "acceptedAnswers": [
+        "экза́мена"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex2|i7",
+      "promptRu": "У тебя́ нет ...................... (слова́рь)?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "словаря́",
+      "acceptedAnswers": [
+        "словаря́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex2|i8",
+      "promptRu": "У них не́ было ...................... (пече́нье).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "пече́нья",
+      "acceptedAnswers": [
+        "пече́нья"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex2|i9",
+      "promptRu": "У неё не бу́дет ...................... (о́тпуск).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "о́тпуска",
+      "acceptedAnswers": [
+        "о́тпуска"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex2|i10",
+      "promptRu": "У нас нет ...................... (соль).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "со́ли",
+      "acceptedAnswers": [
+        "со́ли"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex2",
+      "verification": "unverified"
+    }
+  ]
+}

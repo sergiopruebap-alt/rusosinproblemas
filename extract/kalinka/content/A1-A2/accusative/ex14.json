@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|accusative|ex14",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p39|ex14|i1",
+      "promptRu": "Мы слу́шаем ......................... (его́ пе́сня).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "его́ пе́сню",
+      "acceptedAnswers": [
+        "его́ пе́сню"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex14|i2",
+      "promptRu": "Она́ чита́ет ......................... (их журна́л).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "их журна́л",
+      "acceptedAnswers": [
+        "их журна́л"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex14|i3",
+      "promptRu": "Я зна́ю ........................ (её друзья́).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "её друзе́й",
+      "acceptedAnswers": [
+        "её друзе́й"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex14|i4",
+      "promptRu": "Они́ не смо́трят ......................... (его́ програ́мма).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "его́ програ́мму",
+      "acceptedAnswers": [
+        "его́ програ́мму"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex14|i5",
+      "promptRu": "Она́ ждёт ......................... (её племя́нники).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "её племя́нников",
+      "acceptedAnswers": [
+        "её племя́нников"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex14|i6",
+      "promptRu": "Я ещё не ви́дела ......................... (их роди́тели).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "их роди́телей",
+      "acceptedAnswers": [
+        "их роди́телей"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex14|i7",
+      "promptRu": "Мы не лю́бим ......................... (её соба́ка).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "её соба́ку",
+      "acceptedAnswers": [
+        "её соба́ку"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex14|i8",
+      "promptRu": "Вы идёте на ......................... (их конце́рт)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "их конце́рт",
+      "acceptedAnswers": [
+        "их конце́рт"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex14|i9",
+      "promptRu": "Клие́нты покупа́ют ......................... (на́ша ме́бель).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "на́шу ме́бель",
+      "acceptedAnswers": [
+        "на́шу ме́бель"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex14|i10",
+      "promptRu": "Врач ждёт ......................... (его́ пацие́нт).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "его́ пацие́нта",
+      "acceptedAnswers": [
+        "его́ пацие́нта"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex14",
+      "verification": "unverified"
+    }
+  ]
+}

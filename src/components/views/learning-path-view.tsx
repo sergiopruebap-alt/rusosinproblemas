@@ -84,7 +84,7 @@ export function LearningPathView({ onLaunchStage }: Props) {
             </div>
             <div className="min-w-0 flex-1">
               <Badge variant="outline" className="border-amber-500/30 bg-amber-500/15 text-amber-300 mb-2 w-fit">
-                {lang === "es" ? "Ruta de aprendizaje" : "Learning path"}
+                {lang === "es" ? "Práctica de frases" : "Phrase practice"}
               </Badge>
               <CardTitle className="font-serif text-2xl md:text-3xl text-gradient-light">
                 {lang === "es"

@@ -91,7 +91,9 @@ export function DorogaPathView() {
               return (
                 <Card key={`${ch.book}-${ch.lesson}`} className={cn("border-white/[0.08] bg-white/[0.02]", locked && "opacity-50")}>
                   <CardContent className="p-4">
-                    <div className="flex items-start gap-4">
+                    {/* En móvil el botón baja a su propia fila (a todo el ancho): al lado
+                        dejaba el título y el foco en una columna de ~150 px. */}
+                    <div className="flex flex-wrap items-start gap-4">
                       <div className={cn(
                         "flex-shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold",
                         isDone ? "bg-emerald-500/20 text-emerald-300" : locked ? "bg-zinc-700/40 text-zinc-500" : "bg-amber-500/15 text-amber-300",
@@ -108,7 +110,7 @@ export function DorogaPathView() {
                         <p className="text-xs text-zinc-400 mt-1.5"><span className="text-zinc-500">{es ? "Foco: " : "Focus: "}</span>{ch.grammarFocusEs}</p>
                       </div>
                       <Button size="sm" disabled={locked} onClick={() => setActive(ch)}
-                        className={cn(locked ? "bg-zinc-700/40" : "bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border-amber-500/30")}>
+                        className={cn("h-10 basis-full sm:h-8 sm:basis-auto", locked ? "bg-zinc-700/40" : "bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border-amber-500/30")}>
                         {isDone ? (es ? "Repetir" : "Retry") : es ? "Empezar" : "Start"}
                         {!locked && <ArrowRight className="w-3.5 h-3.5 ml-1" />}
                       </Button>

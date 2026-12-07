@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|genitive|ex5",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p71|ex5|i1",
+      "promptRu": "У ............... (она́) есть мно́го ...................... (друзья́).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "неё, друзе́й",
+      "acceptedAnswers": [
+        "неё, друзе́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex5|i2",
+      "promptRu": "У ............... (я) есть не́сколько ...................... (словари́).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "меня́, словаре́й",
+      "acceptedAnswers": [
+        "меня́, словаре́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex5|i3",
+      "promptRu": "У ............... (ты) нет ...................... (де́ти)?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "тебя́, дете́й",
+      "acceptedAnswers": [
+        "тебя́, дете́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex5|i4",
+      "promptRu": "У ............... (он) есть килогра́мм ...................... (фру́кты).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "него́, фру́ктов",
+      "acceptedAnswers": [
+        "него́, фру́ктов"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex5|i5",
+      "promptRu": "У ............... (они́) есть пять ...................... (сыновья́).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "них, сынове́й",
+      "acceptedAnswers": [
+        "них, сынове́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex5|i6",
+      "promptRu": "У ............... (мы) есть не́сколько ...................... (перево́дчики).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "нас, перево́дчиков",
+      "acceptedAnswers": [
+        "нас, перево́дчиков"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex5|i7",
+      "promptRu": "У ............... (я) есть шесть ...................... (бутербро́ды).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "меня́, бутербро́дов",
+      "acceptedAnswers": [
+        "меня́, бутербро́дов"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex5|i8",
+      "promptRu": "У ............... (вы) есть мно́го ...................... (блю́да)?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "вас, блюд",
+      "acceptedAnswers": [
+        "вас, блюд"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex5|i9",
+      "promptRu": "У ............... (она́) есть ма́ло ...................... (хлеб).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "неё, хле́ба",
+      "acceptedAnswers": [
+        "неё, хле́ба"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex5|i10",
+      "promptRu": "У ............... (ты) есть мно́го ...................... (подру́ги)?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "тебя́, подру́г",
+      "acceptedAnswers": [
+        "тебя́, подру́г"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex5",
+      "verification": "unverified"
+    }
+  ]
+}

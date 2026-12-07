@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|genitive|ex7",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p73|ex7|i1",
+      "promptRu": "У ......................... (де́вушки) есть мно́го ...................... (о́бувь).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "де́вушек, о́буви",
+      "acceptedAnswers": [
+        "де́вушек, о́буви"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex7|i2",
+      "promptRu": "У ................. (студе́нтки) есть мно́го ...................... (уче́бники).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "студе́нток, уче́бников",
+      "acceptedAnswers": [
+        "студе́нток, уче́бников"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex7|i3",
+      "promptRu": "У ............... (официа́нтки) есть мно́го ...................... (клие́нты).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "официа́нток, клие́нтов",
+      "acceptedAnswers": [
+        "официа́нток, клие́нтов"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex7|i4",
+      "promptRu": "У ......................... (ба́бушки) есть мно́го ...................... (вну́ки).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ба́бушек, вну́ков",
+      "acceptedAnswers": [
+        "ба́бушек, вну́ков"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex7|i5",
+      "promptRu": "У ........................ (вну́чки) есть мно́го ...................... (пода́рки).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "вну́чек, пода́рков",
+      "acceptedAnswers": [
+        "вну́чек, пода́рков"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex7|i6",
+      "promptRu": "У .............................. (ко́шки) есть мно́го ...................... (ры́ба).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ко́шек, ры́бы",
+      "acceptedAnswers": [
+        "ко́шек, ры́бы"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex7|i7",
+      "promptRu": "У ......................... (де́душки) есть мно́го ...................... (вре́мя).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "де́душек, вре́мени",
+      "acceptedAnswers": [
+        "де́душек, вре́мени"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex7|i8",
+      "promptRu": "У ...................... (де́вочки) есть мно́го ...................... (игру́шки).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "де́вочек, игру́шек",
+      "acceptedAnswers": [
+        "де́вочек, игру́шек"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex7|i9",
+      "promptRu": "У ....................... (сосе́дки) есть мно́го ...................... (но́вости).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "сосе́док, новосте́й",
+      "acceptedAnswers": [
+        "сосе́док, новосте́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex7|i10",
+      "promptRu": "У .................. (мужчи́ны) есть мно́го ...................... (маши́ны).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "мужчи́н, маши́н",
+      "acceptedAnswers": [
+        "мужчи́н, маши́н"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex7",
+      "verification": "unverified"
+    }
+  ]
+}

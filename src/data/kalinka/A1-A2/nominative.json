@@ -1,0 +1,3361 @@
+{
+  "book": "A1-A2",
+  "chapter": "nominative",
+  "exercises": [
+    {
+      "rule": {
+        "ruleRef": "A1-A2|nominative|ex1",
+        "book": "A1-A2",
+        "chapter": "nominative",
+        "exercise": 1,
+        "titleEs": "Nominativo — Ejercicio 1",
+        "titleEn": "Nominative — Exercise 1",
+        "instructionEs": "Coloca las palabras en la columna correcta",
+        "instructionEn": "Put the words in the correct column",
+        "expectedItems": 1,
+        "caseIds": [
+          "nominative"
+        ],
+        "focusEs": "Género por terminación: consonante/-й → masculino; -а/-я → femenino; -о/-е → neutro.",
+        "focusEn": "Gender by ending: consonant/-й → masculine; -а/-я → feminine; -о/-е → neuter."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p11|ex1|i1",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 1,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "sort",
+          "promptRu": "Put the words in the correct column",
+          "tokens": [
+            "язы́к",
+            "суп",
+            "врач",
+            "журна́л",
+            "го́род",
+            "стул",
+            "по́вар",
+            "де́душка",
+            "геро́й",
+            "стол",
+            "музе́й",
+            "день",
+            "слова́рь",
+            "дя́дя",
+            "друг",
+            "чай",
+            "дочь",
+            "семья́",
+            "соба́ка",
+            "профе́ссия",
+            "тётя",
+            "мать",
+            "ба́бушка",
+            "дверь",
+            "соль",
+            "кни́га",
+            "ко́шка",
+            "страна́",
+            "мо́ре",
+            "пла́тье",
+            "метро́",
+            "и́мя",
+            "вре́мя",
+            "зда́ние",
+            "окно́",
+            "сло́во"
+          ],
+          "columns": [
+            "masculine",
+            "feminine",
+            "neuter"
+          ],
+          "columnByToken": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "keyAnswer": "masculine: язы́к, суп, врач, журна́л, го́род, стул, по́вар, де́душка, геро́й, стол, музе́й, день, слова́рь, дя́дя, друг, чай feminine: дочь, семья́, соба́ка, профе́ссия, тётя, мать, ба́бушка, дверь, соль, кни́га, ко́шка, страна́ neuter: мо́ре, пла́тье, метро́, и́мя, вре́мя, зда́ние, окно́, сло́во",
+          "acceptedAnswers": [
+            "masculine: язы́к, суп, врач, журна́л, го́род, стул, по́вар, де́душка, геро́й, стол, музе́й, день, слова́рь, дя́дя, друг, чай feminine: дочь, семья́, соба́ка, профе́ссия, тётя, мать, ба́бушка, дверь, соль, кни́га, ко́шка, страна́ neuter: мо́ре, пла́тье, метро́, и́мя, вре́мя, зда́ние, окно́, сло́во"
+          ],
+          "ruleRef": "A1-A2|nominative|ex1",
+          "verification": "unverified",
+          "sourceHash": "a55f4ed613763a3f"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|nominative|ex2",
+        "book": "A1-A2",
+        "chapter": "nominative",
+        "exercise": 2,
+        "titleEs": "Nominativo — Ejercicio 2",
+        "titleEn": "Nominative — Exercise 2",
+        "instructionEs": "Subraya la forma plural correcta",
+        "instructionEn": "Underline the correct plural form",
+        "expectedItems": 11,
+        "caseIds": [
+          "nominative"
+        ],
+        "focusEs": "Plural: masculino -ы/-и (подруги); neutro -о→-а (слова).",
+        "focusEn": "Plural: masculine -ы/-и (подруги); neuter -о→-а (слова)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p11|ex2|i1",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 2,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "подру́га",
+          "options": [
+            {
+              "value": "подру́гы",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "друзья́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "подру́ги",
+              "correct": true,
+              "origin": "pdf"
+            }
+          ],
+          "keyAnswer": "подру́ги",
+          "acceptedAnswers": [
+            "подру́ги"
+          ],
+          "ruleRef": "A1-A2|nominative|ex2",
+          "verification": "unverified",
+          "sourceHash": "f88691ec66a5cc45"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex2|i2",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 2,
+          "itemNumber": 2,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "сло́во",
+          "options": [
+            {
+              "value": "слова́",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "сло́вы",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "сло́ви",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "слова",
+          "acceptedAnswers": [
+            "слова"
+          ],
+          "ruleRef": "A1-A2|nominative|ex2",
+          "verification": "unverified",
+          "sourceHash": "e4ce168635b98ff3"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex2|i3",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 2,
+          "itemNumber": 3,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "сын",
+          "options": [
+            {
+              "value": "сы́ны",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "сынья́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "сыновья́",
+              "correct": true,
+              "origin": "pdf"
+            }
+          ],
+          "keyAnswer": "сыновья",
+          "acceptedAnswers": [
+            "сыновья"
+          ],
+          "ruleRef": "A1-A2|nominative|ex2",
+          "verification": "unverified",
+          "sourceHash": "305ab9d9be80851d"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex2|i4",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 2,
+          "itemNumber": 4,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "пальто́",
+          "options": [
+            {
+              "value": "пальта́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "пальто́",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "пальты́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "пальто",
+          "acceptedAnswers": [
+            "пальто"
+          ],
+          "ruleRef": "A1-A2|nominative|ex2",
+          "verification": "unverified",
+          "sourceHash": "b270020549d06776"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex2|i5",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 2,
+          "itemNumber": 5,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "де́рево",
+          "options": [
+            {
+              "value": "дере́вья",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "де́рева",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "де́ревы",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "дере́вья",
+          "acceptedAnswers": [
+            "дере́вья"
+          ],
+          "ruleRef": "A1-A2|nominative|ex2",
+          "verification": "unverified",
+          "sourceHash": "56905c2590081ea7"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex2|i6",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 2,
+          "itemNumber": 6,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "дя́дя",
+          "options": [
+            {
+              "value": "дя́ды",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "дяде́вья",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "дя́ди",
+              "correct": true,
+              "origin": "pdf"
+            }
+          ],
+          "keyAnswer": "дя́ди",
+          "acceptedAnswers": [
+            "дя́ди"
+          ],
+          "ruleRef": "A1-A2|nominative|ex2",
+          "verification": "unverified",
+          "sourceHash": "ab2cbad00a6fbb12"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex2|i7",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 2,
+          "itemNumber": 7,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "брат",
+          "options": [
+            {
+              "value": "бра́тья",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "бра́ты",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "бра́ти",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "бра́тья",
+          "acceptedAnswers": [
+            "бра́тья"
+          ],
+          "ruleRef": "A1-A2|nominative|ex2",
+          "verification": "unverified",
+          "sourceHash": "3e09fee2d982cc2b"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex2|i8",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 2,
+          "itemNumber": 8,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "сестра́",
+          "options": [
+            {
+              "value": "сестры́",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "се́стри",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "сёстры",
+          "acceptedAnswers": [
+            "сёстры"
+          ],
+          "ruleRef": "A1-A2|nominative|ex2",
+          "verification": "unverified",
+          "sourceHash": "163e8d269311f96b"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex2|i9",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 2,
+          "itemNumber": 9,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "язы́к",
+          "options": [
+            {
+              "value": "язы́кы",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "языка́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "языки́",
+              "correct": true,
+              "origin": "pdf"
+            }
+          ],
+          "keyAnswer": "языки",
+          "acceptedAnswers": [
+            "языки"
+          ],
+          "ruleRef": "A1-A2|nominative|ex2",
+          "verification": "unverified",
+          "sourceHash": "a9b7a85643d3f1d7"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex2|i10",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 2,
+          "itemNumber": 10,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "дочь",
+          "options": [
+            {
+              "value": "до́чери",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "до́чи",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "дочерья́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "до́чери",
+          "acceptedAnswers": [
+            "до́чери"
+          ],
+          "ruleRef": "A1-A2|nominative|ex2",
+          "verification": "unverified",
+          "sourceHash": "0640dd33208a3673"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex2|i11",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 2,
+          "itemNumber": 11,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "и́мя",
+          "options": [
+            {
+              "value": "и́ми",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "имена́",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "и́мы",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "имена́",
+          "acceptedAnswers": [
+            "имена́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex2",
+          "verification": "unverified",
+          "sourceHash": "7c65577d4d268e7f"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|nominative|ex3",
+        "book": "A1-A2",
+        "chapter": "nominative",
+        "exercise": 3,
+        "titleEs": "Nominativo — Ejercicio 3",
+        "titleEn": "Nominative — Exercise 3",
+        "instructionEs": "Coloca las palabras en la columna correcta",
+        "instructionEn": "Put the words in the correct column",
+        "expectedItems": 1,
+        "caseIds": [
+          "nominative"
+        ],
+        "focusEs": "Animacidad (¿persona o cosa?) decide Кто?/Что? — independiente del género.",
+        "focusEn": "Animacy (person vs thing) decides Кто?/Что? — independent of gender."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p11|ex3|i1",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 3,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "sort",
+          "promptRu": "Put the words in the correct column",
+          "tokens": [
+            "де́душка",
+            "по́вар",
+            "соба́ка",
+            "му́ха",
+            "роди́тели",
+            "президе́нт",
+            "ко́шка",
+            "жук",
+            "крокоди́л",
+            "почтальо́н",
+            "челове́к",
+            "мышь",
+            "живо́тное*",
+            "игру́шка",
+            "де́рево",
+            "насеко́мое*",
+            "шкаф",
+            "интерне́т",
+            "го́род"
+          ],
+          "columns": [
+            "animate",
+            "inanimate"
+          ],
+          "columnByToken": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "keyAnswer": "animate: де́душка, по́вар, соба́ка, му́ха, роди́тели, президе́нт, ко́шка, жук, крокоди́л, почтальо́н, челове́к, мышь inanimate: живо́тное*, игру́шка, де́рево, насеко́мое*, шкаф, интерне́т, го́род",
+          "acceptedAnswers": [
+            "animate: де́душка, по́вар, соба́ка, му́ха, роди́тели, президе́нт, ко́шка, жук, крокоди́л, почтальо́н, челове́к, мышь inanimate: живо́тное*, игру́шка, де́рево, насеко́мое*, шкаф, интерне́т, го́род"
+          ],
+          "ruleRef": "A1-A2|nominative|ex3",
+          "verification": "unverified",
+          "sourceHash": "08de3057e50f3c6f"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|nominative|ex4",
+        "book": "A1-A2",
+        "chapter": "nominative",
+        "exercise": 4,
+        "titleEs": "Nominativo — Ejercicio 4",
+        "titleEn": "Nominative — Exercise 4",
+        "instructionEs": "Escribe la forma plural de las palabras de abajo",
+        "instructionEn": "Write the plural form of the words below",
+        "expectedItems": 22,
+        "caseIds": [
+          "nominative"
+        ],
+        "focusEs": "Plural del nominativo: regular -ы/-и (машины, музеи); acento móvil (врачи́, словари́, карандаши́); fugaz (город → города, друг → друзья); irregular (-мя → -мена, мать → матери); indeclinable (кафе).",
+        "focusEn": "Nominative plural: regular -ы/-и (машины, музеи); stress shifts (врачи́, словари́, карандаши́); vowel loss (город → города, друг → друзья); irregular (-мя → -мена, мать → матери); indeclinable (кафе)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p11|ex4|i1",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "дере́вня - .........................",
+          "blankIndex": 1,
+          "keyAnswer": "дере́вни",
+          "acceptedAnswers": [
+            "дере́вни"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "unverified",
+          "sourceHash": "9c03e2b081c604b3"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i2",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 2,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "вре́мя - .........................",
+          "blankIndex": 1,
+          "keyAnswer": "времена",
+          "acceptedAnswers": [
+            "времена"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "unverified",
+          "sourceHash": "de211f17e5695716"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i3",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 3,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "го́род - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "города",
+          "acceptedAnswers": [
+            "города"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "unverified",
+          "sourceHash": "78b96439af507815"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i4",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 4,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "врач - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "врачи́",
+          "acceptedAnswers": [
+            "врачи́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "unverified",
+          "sourceHash": "8602cffd32dfc489"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i5",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 5,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "студе́нт - .........................",
+          "blankIndex": 1,
+          "keyAnswer": "студе́нты",
+          "acceptedAnswers": [
+            "студе́нты"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "unverified",
+          "sourceHash": "383466b7237008cc"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i6",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 6,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "ко́шка - ...........................",
+          "blankIndex": 1,
+          "keyAnswer": "ко́шки",
+          "acceptedAnswers": [
+            "ко́шки"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "unverified",
+          "sourceHash": "0486dae3b597ba1b"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i7",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 7,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "мать - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "ма́тери",
+          "acceptedAnswers": [
+            "ма́тери"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "unverified",
+          "sourceHash": "66e6515bb51e4e0b"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i8",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 8,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "друг - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "друзья́",
+          "acceptedAnswers": [
+            "друзья́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "unverified",
+          "sourceHash": "4adfbf006a4bb679"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i9",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 9,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "дива́н - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "дива́ны",
+          "acceptedAnswers": [
+            "дива́ны"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "unverified",
+          "sourceHash": "bde2a9fb61254ed6"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i10",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 10,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "журнали́ст - ..................",
+          "blankIndex": 1,
+          "keyAnswer": "журнали́сты",
+          "acceptedAnswers": [
+            "журнали́сты"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "unverified",
+          "sourceHash": "f8f0f1f945ad42d6"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i11",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 11,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "музе́й - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "музе́и",
+          "acceptedAnswers": [
+            "музе́и"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "unverified",
+          "sourceHash": "0113a4c8232b5e48"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i12",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 12,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "маши́на - .......................",
+          "blankIndex": 1,
+          "keyAnswer": "маши́ны",
+          "acceptedAnswers": [
+            "маши́ны"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "verified",
+          "sourceHash": "d967887a1ee6640e"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i13",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 13,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "банк - ...........................",
+          "blankIndex": 1,
+          "keyAnswer": "ба́нки",
+          "acceptedAnswers": [
+            "ба́нки"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "verified",
+          "sourceHash": "268299c470f32f3f"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i14",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 14,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "фами́лия - ....................",
+          "blankIndex": 1,
+          "keyAnswer": "фами́лии",
+          "acceptedAnswers": [
+            "фами́лии"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "verified",
+          "sourceHash": "528c9365f416fda6"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i15",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 15,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "посо́льство - .................",
+          "blankIndex": 1,
+          "keyAnswer": "посо́льства",
+          "acceptedAnswers": [
+            "посо́льства"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "verified",
+          "sourceHash": "0e4bc1e6fd390b0a"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i16",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 16,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "тётя - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "тёти",
+          "acceptedAnswers": [
+            "тёти"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "verified",
+          "sourceHash": "c9e10de2da9d3016"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i17",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 17,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "слова́рь - ......................",
+          "blankIndex": 1,
+          "keyAnswer": "словари́",
+          "acceptedAnswers": [
+            "словари́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "verified",
+          "sourceHash": "2a08cbab012d8230"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i18",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 18,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "каранда́ш - ...................",
+          "blankIndex": 1,
+          "keyAnswer": "карандаши́",
+          "acceptedAnswers": [
+            "карандаши́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "verified",
+          "sourceHash": "aa1d214226001eaf"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i19",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 19,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "у́лица - .........................",
+          "blankIndex": 1,
+          "keyAnswer": "улицы",
+          "acceptedAnswers": [
+            "улицы"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "verified",
+          "sourceHash": "50927bf2cc76c592"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i20",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 20,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "рестора́н - ....................",
+          "blankIndex": 1,
+          "keyAnswer": "рестораны",
+          "acceptedAnswers": [
+            "рестораны"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "verified",
+          "sourceHash": "217be956bdbf4367"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i21",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 21,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "кафе́ - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "кафе",
+          "acceptedAnswers": [
+            "кафе"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "verified",
+          "sourceHash": "61bd79887f267893"
+        },
+        {
+          "sourceKey": "A1-A2|p11|ex4|i22",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 11,
+          "exercise": 4,
+          "itemNumber": 22,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "дом - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "дома",
+          "acceptedAnswers": [
+            "дома"
+          ],
+          "ruleRef": "A1-A2|nominative|ex4",
+          "verification": "verified",
+          "sourceHash": "abd7b6a9cf3d420c"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|nominative|ex5",
+        "book": "A1-A2",
+        "chapter": "nominative",
+        "exercise": 5,
+        "titleEs": "Nominativo — Ejercicio 5",
+        "titleEn": "Nominative — Exercise 5",
+        "instructionEs": "Rellena los huecos con los pronombres de abajo",
+        "instructionEn": "Fill the gaps with pronouns below",
+        "expectedItems": 8,
+        "caseIds": [
+          "nominative"
+        ],
+        "focusEs": "Pronombre según género de la cosa: он (masculino), она (femenino), оно (neutro), они (plural).",
+        "focusEn": "Pronoun matches the thing's gender: он (masculine), она (feminine), оно (neuter), они (plural)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p13|ex5|i1",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 5,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то мой друг. ............ рабо́тает в рестора́не.",
+          "blankIndex": 3,
+          "keyAnswer": "он",
+          "acceptedAnswers": [
+            "он"
+          ],
+          "ruleRef": "A1-A2|nominative|ex5",
+          "verification": "unverified",
+          "sourceHash": "25cc0108c6156aa0"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex5|i2",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 5,
+          "itemNumber": 2,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то но́вое пла́тье. ............ о́чень дорого́е.",
+          "blankIndex": 3,
+          "keyAnswer": "оно́",
+          "acceptedAnswers": [
+            "оно́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex5",
+          "verification": "unverified",
+          "sourceHash": "48f648cee5a9e7d4"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex5|i3",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 5,
+          "itemNumber": 3,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "............ учу́сь в университе́те.",
+          "blankIndex": 0,
+          "keyAnswer": "я",
+          "acceptedAnswers": [
+            "я"
+          ],
+          "ruleRef": "A1-A2|nominative|ex5",
+          "verification": "unverified",
+          "sourceHash": "b83b12a2633e3ed4"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex5|i4",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 5,
+          "itemNumber": 4,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Где ............ рабо́таешь?",
+          "blankIndex": 1,
+          "keyAnswer": "ты",
+          "acceptedAnswers": [
+            "ты"
+          ],
+          "ruleRef": "A1-A2|nominative|ex5",
+          "verification": "unverified",
+          "sourceHash": "984a9cac2a78efed"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex5|i5",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 5,
+          "itemNumber": 5,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ива́н Ива́нович, кто ............ по национа́льности?",
+          "blankIndex": 3,
+          "keyAnswer": "вы",
+          "acceptedAnswers": [
+            "вы"
+          ],
+          "ruleRef": "A1-A2|nominative|ex5",
+          "verification": "unverified",
+          "sourceHash": "490b6f345de5d34e"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex5|i6",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 5,
+          "itemNumber": 6,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то моя́ подру́га Ка́тя. ............ рабо́таем вме́сте.",
+          "blankIndex": 4,
+          "keyAnswer": "мы",
+          "acceptedAnswers": [
+            "мы"
+          ],
+          "ruleRef": "A1-A2|nominative|ex5",
+          "verification": "unverified",
+          "sourceHash": "0fb2dcf444a1bec7"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex5|i7",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 5,
+          "itemNumber": 7,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то на́ши де́ти. ............ у́чатся в шко́ле.",
+          "blankIndex": 3,
+          "keyAnswer": "они́",
+          "acceptedAnswers": [
+            "они́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex5",
+          "verification": "unverified",
+          "sourceHash": "ff48be2228fea855"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex5|i8",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 5,
+          "itemNumber": 8,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то моя́ тетра́дь. ............ лежи́т на столе́.",
+          "blankIndex": 3,
+          "keyAnswer": "она́",
+          "acceptedAnswers": [
+            "она́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex5",
+          "verification": "unverified",
+          "sourceHash": "5dc7c0ab92f1b482"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|nominative|ex6",
+        "book": "A1-A2",
+        "chapter": "nominative",
+        "exercise": 6,
+        "titleEs": "Nominativo — Ejercicio 6",
+        "titleEn": "Nominative — Exercise 6",
+        "instructionEs": "Forma pronombres posesivos con las palabras entre paréntesis",
+        "instructionEn": "Make possessive pronouns from the words in brackets",
+        "expectedItems": 22,
+        "caseIds": [
+          "nominative"
+        ],
+        "focusEs": "El posesivo concuerda con la COSA: (я) + femenino → моё платье; (мы) + femenino → наша квартира.",
+        "focusEn": "The possessive agrees with the THING: (я) + feminine → моё платье; (мы) + feminine → наша квартира."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p13|ex6|i1",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(я) пла́тье - ...............................",
+          "blankIndex": 2,
+          "keyAnswer": "моё",
+          "acceptedAnswers": [
+            "моё"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "bfbd23d7cd233e01"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i2",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 2,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(мы) кварти́ра - ........................",
+          "blankIndex": 2,
+          "keyAnswer": "на́ша",
+          "acceptedAnswers": [
+            "на́ша"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "655049bd9b920eb3"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i3",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 3,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(она́) друзья́ - ...........................",
+          "blankIndex": 2,
+          "keyAnswer": "её",
+          "acceptedAnswers": [
+            "её"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "072a137b2c4b7833"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i4",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 4,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(они́) по́чта - .............................",
+          "blankIndex": 2,
+          "keyAnswer": "их",
+          "acceptedAnswers": [
+            "их"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "d35e10e53c2bf2ee"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i5",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 5,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(ты) упражне́ние - ....................",
+          "blankIndex": 2,
+          "keyAnswer": "твоё",
+          "acceptedAnswers": [
+            "твоё"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "0b6d7cc374e9f6cc"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i6",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 6,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(вы) о́тчество - .........................",
+          "blankIndex": 2,
+          "keyAnswer": "ва́ше",
+          "acceptedAnswers": [
+            "ва́ше"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "2cb1ca20c6fe7354"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i7",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 7,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(я) парк - ..................................",
+          "blankIndex": 2,
+          "keyAnswer": "мой",
+          "acceptedAnswers": [
+            "мой"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "0e48b6c367b43672"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i8",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 8,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(ты) де́ти - ................................",
+          "blankIndex": 2,
+          "keyAnswer": "твои́",
+          "acceptedAnswers": [
+            "твои́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "1210125c877a6bf5"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i9",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 9,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(мы) кни́га - ..............................",
+          "blankIndex": 2,
+          "keyAnswer": "на́ша",
+          "acceptedAnswers": [
+            "на́ша"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "4ba98213f9620131"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i10",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 10,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(он) ла́мпа - ...........................",
+          "blankIndex": 2,
+          "keyAnswer": "его́",
+          "acceptedAnswers": [
+            "его́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "46447961dc8d1c78"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i11",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 11,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(они́) магази́н - ......................",
+          "blankIndex": 2,
+          "keyAnswer": "их",
+          "acceptedAnswers": [
+            "их"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "0dcfc1913c31cfc1"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i12",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 12,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(вы) газе́та - ....................",
+          "blankIndex": 2,
+          "keyAnswer": "ва́ша",
+          "acceptedAnswers": [
+            "ва́ша"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "55a14b9640474344"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i13",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 13,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(ты) ру́чка - .....................",
+          "blankIndex": 2,
+          "keyAnswer": "твоя́",
+          "acceptedAnswers": [
+            "твоя́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "4dd5fea5c8b72f00"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i14",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 14,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(он) фи́льм - ....................",
+          "blankIndex": 2,
+          "keyAnswer": "его́",
+          "acceptedAnswers": [
+            "его́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "cfb30689446fe0fb"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i15",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 15,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(мы) вино́ - ......................",
+          "blankIndex": 2,
+          "keyAnswer": "на́ше",
+          "acceptedAnswers": [
+            "на́ше"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "e879e8d7988ccb38"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i16",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 16,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(она́) бра́тья - ..................",
+          "blankIndex": 2,
+          "keyAnswer": "её",
+          "acceptedAnswers": [
+            "её"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "c7817958a171593a"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i17",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 17,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(вы) рабо́та - ...................",
+          "blankIndex": 2,
+          "keyAnswer": "ва́ша",
+          "acceptedAnswers": [
+            "ва́ша"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "1beddb8e8758bf61"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i18",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 18,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(они́) уро́к - .....................",
+          "blankIndex": 2,
+          "keyAnswer": "их",
+          "acceptedAnswers": [
+            "их"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "b9943bf664e19978"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i19",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 19,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(я) шко́ла - .......................",
+          "blankIndex": 2,
+          "keyAnswer": "моя́",
+          "acceptedAnswers": [
+            "моя́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "ef38a9e2965c4859"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i20",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 20,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(он) компью́тер - .............",
+          "blankIndex": 2,
+          "keyAnswer": "его́",
+          "acceptedAnswers": [
+            "его́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "c004ac3a9d7d97ed"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i21",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 21,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(мы) трамва́й - ................",
+          "blankIndex": 2,
+          "keyAnswer": "наш",
+          "acceptedAnswers": [
+            "наш"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "50be13f3e627bca4"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex6|i22",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 6,
+          "itemNumber": 22,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "(ты) зе́ркало - ..................",
+          "blankIndex": 2,
+          "keyAnswer": "твоё",
+          "acceptedAnswers": [
+            "твоё"
+          ],
+          "ruleRef": "A1-A2|nominative|ex6",
+          "verification": "unverified",
+          "sourceHash": "669075cc4a4d62fa"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|nominative|ex7",
+        "book": "A1-A2",
+        "chapter": "nominative",
+        "exercise": 7,
+        "titleEs": "Nominativo — Ejercicio 7",
+        "titleEn": "Nominative — Exercise 7",
+        "instructionEs": "Subraya la palabra correcta",
+        "instructionEn": "Underline the correct word",
+        "expectedItems": 10,
+        "caseIds": [
+          "nominative"
+        ],
+        "focusEs": "этот concuerda con el sustantivo: эта (femenino), этот (masculino).",
+        "focusEn": "этот agrees with the noun: эта (feminine), этот (masculine)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p13|ex7|i1",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 7,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "................. семья́ хоро́шая.",
+          "options": [
+            {
+              "value": "Э́тот",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́та",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "э́то",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́ти",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "э́та",
+          "acceptedAnswers": [
+            "э́та"
+          ],
+          "ruleRef": "A1-A2|nominative|ex7",
+          "verification": "unverified",
+          "sourceHash": "06d3c2bf5d7b99fd"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex7|i2",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 7,
+          "itemNumber": 2,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "................. дом большо́й.",
+          "options": [
+            {
+              "value": "Э́тот",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "э́та",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́то",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́ти",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "э́тот",
+          "acceptedAnswers": [
+            "э́тот"
+          ],
+          "ruleRef": "A1-A2|nominative|ex7",
+          "verification": "unverified",
+          "sourceHash": "e3305859e509efc9"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex7|i3",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 7,
+          "itemNumber": 3,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "................. те́ксты о́чень интере́сные.",
+          "options": [
+            {
+              "value": "Э́тот",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́та",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́то",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́ти",
+              "correct": true,
+              "origin": "pdf"
+            }
+          ],
+          "keyAnswer": "э́ти",
+          "acceptedAnswers": [
+            "э́ти"
+          ],
+          "ruleRef": "A1-A2|nominative|ex7",
+          "verification": "unverified",
+          "sourceHash": "263db734beb2d1e6"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex7|i4",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 7,
+          "itemNumber": 4,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "................. де́ти ва́ши?",
+          "options": [
+            {
+              "value": "Э́тот",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́та",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́то",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́ти",
+              "correct": true,
+              "origin": "pdf"
+            }
+          ],
+          "keyAnswer": "э́ти",
+          "acceptedAnswers": [
+            "э́ти"
+          ],
+          "ruleRef": "A1-A2|nominative|ex7",
+          "verification": "unverified",
+          "sourceHash": "08d624795b3e6eee"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex7|i5",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 7,
+          "itemNumber": 5,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "................. блю́до ру́сское.",
+          "options": [
+            {
+              "value": "Э́тот",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́та",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́то",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "э́ти",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "э́то",
+          "acceptedAnswers": [
+            "э́то"
+          ],
+          "ruleRef": "A1-A2|nominative|ex7",
+          "verification": "unverified",
+          "sourceHash": "8d014b1066aa87a1"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex7|i6",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 7,
+          "itemNumber": 6,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "................. студе́нт хорошо́ говори́т по-англи́йски.",
+          "options": [
+            {
+              "value": "Э́тот",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "э́та",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́то",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́ти",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "э́тот",
+          "acceptedAnswers": [
+            "э́тот"
+          ],
+          "ruleRef": "A1-A2|nominative|ex7",
+          "verification": "unverified",
+          "sourceHash": "85da197cc174db50"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex7|i7",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 7,
+          "itemNumber": 7,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "................. джи́нсы но́вые.",
+          "options": [
+            {
+              "value": "Э́тот",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́та",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́то",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́ти",
+              "correct": true,
+              "origin": "pdf"
+            }
+          ],
+          "keyAnswer": "э́ти",
+          "acceptedAnswers": [
+            "э́ти"
+          ],
+          "ruleRef": "A1-A2|nominative|ex7",
+          "verification": "unverified",
+          "sourceHash": "4e45244bee89b64e"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex7|i8",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 7,
+          "itemNumber": 8,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "................. маши́на о́чень дорога́я.",
+          "options": [
+            {
+              "value": "Э́тот",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́та",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "э́то",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́ти",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "э́та",
+          "acceptedAnswers": [
+            "э́та"
+          ],
+          "ruleRef": "A1-A2|nominative|ex7",
+          "verification": "unverified",
+          "sourceHash": "6a49822a726c0562"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex7|i9",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 7,
+          "itemNumber": 9,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "................. же́нщина на рабо́тает здесь.",
+          "options": [
+            {
+              "value": "Э́тот",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́та",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "э́то",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́ти",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "э́та",
+          "acceptedAnswers": [
+            "э́та"
+          ],
+          "ruleRef": "A1-A2|nominative|ex7",
+          "verification": "unverified",
+          "sourceHash": "516567d8f71b4b74"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex7|i10",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 7,
+          "itemNumber": 10,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "choice",
+          "promptRu": "................. о́зеро большо́е.",
+          "options": [
+            {
+              "value": "Э́тот",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́та",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "э́то",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "э́ти",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "э́то",
+          "acceptedAnswers": [
+            "э́то"
+          ],
+          "ruleRef": "A1-A2|nominative|ex7",
+          "verification": "unverified",
+          "sourceHash": "7f333f6ac12375db"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|nominative|ex8",
+        "book": "A1-A2",
+        "chapter": "nominative",
+        "exercise": 8,
+        "titleEs": "Nominativo — Ejercicio 8",
+        "titleEn": "Nominative — Exercise 8",
+        "instructionEs": "Pon el pronombre «э́тот» en la forma correcta",
+        "instructionEn": "Put the pronoun “э́тот” in the right form",
+        "expectedItems": 11,
+        "caseIds": [
+          "nominative"
+        ],
+        "focusEs": "этот concuerda con la cosa: этот (masculino), эта (femenino), это (neutro), эти (plural).",
+        "focusEn": "этот agrees with the noun: этот (masculine), эта (feminine), это (neuter), эти (plural)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p13|ex8|i1",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 8,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "................. гита́ра но́вая.",
+          "blankIndex": 0,
+          "keyAnswer": "э́та",
+          "acceptedAnswers": [
+            "э́та"
+          ],
+          "ruleRef": "A1-A2|nominative|ex8",
+          "verification": "unverified",
+          "sourceHash": "eba3a043af062c51"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex8|i2",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 8,
+          "itemNumber": 2,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "................. мужчи́на живёт здесь.",
+          "blankIndex": 0,
+          "keyAnswer": "э́тот",
+          "acceptedAnswers": [
+            "э́тот"
+          ],
+          "ruleRef": "A1-A2|nominative|ex8",
+          "verification": "unverified",
+          "sourceHash": "beb5ffb9d657cf14"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex8|i3",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 8,
+          "itemNumber": 3,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько сто́ят ................. перча́тки?",
+          "blankIndex": 2,
+          "keyAnswer": "э́ти",
+          "acceptedAnswers": [
+            "э́ти"
+          ],
+          "ruleRef": "A1-A2|nominative|ex8",
+          "verification": "unverified",
+          "sourceHash": "b8932d094c56c054"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex8|i4",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 8,
+          "itemNumber": 4,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "................. пи́во о́чень вку́сное.",
+          "blankIndex": 0,
+          "keyAnswer": "э́то",
+          "acceptedAnswers": [
+            "э́то"
+          ],
+          "ruleRef": "A1-A2|nominative|ex8",
+          "verification": "unverified",
+          "sourceHash": "07fe50dae4f0d53f"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex8|i5",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 8,
+          "itemNumber": 5,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "................. диало́ги тру́дные и ску́чные.",
+          "blankIndex": 0,
+          "keyAnswer": "э́ти",
+          "acceptedAnswers": [
+            "э́ти"
+          ],
+          "ruleRef": "A1-A2|nominative|ex8",
+          "verification": "unverified",
+          "sourceHash": "9c7fa7a18234acd0"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex8|i6",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 8,
+          "itemNumber": 6,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Где живёт ................. журнали́ст?",
+          "blankIndex": 2,
+          "keyAnswer": "э́тот",
+          "acceptedAnswers": [
+            "э́тот"
+          ],
+          "ruleRef": "A1-A2|nominative|ex8",
+          "verification": "unverified",
+          "sourceHash": "886db7ea0225bbe3"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex8|i7",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 8,
+          "itemNumber": 7,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "................. де́вушка о́чень краси́вая.",
+          "blankIndex": 0,
+          "keyAnswer": "э́та",
+          "acceptedAnswers": [
+            "э́та"
+          ],
+          "ruleRef": "A1-A2|nominative|ex8",
+          "verification": "unverified",
+          "sourceHash": "df0b0d686c194f53"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex8|i8",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 8,
+          "itemNumber": 8,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "................. де́рево ста́рое.",
+          "blankIndex": 0,
+          "keyAnswer": "э́то",
+          "acceptedAnswers": [
+            "э́то"
+          ],
+          "ruleRef": "A1-A2|nominative|ex8",
+          "verification": "unverified",
+          "sourceHash": "165fcb2e3a492695"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex8|i9",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 8,
+          "itemNumber": 9,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Где рабо́тают ................. перево́дчики?",
+          "blankIndex": 2,
+          "keyAnswer": "э́ти",
+          "acceptedAnswers": [
+            "э́ти"
+          ],
+          "ruleRef": "A1-A2|nominative|ex8",
+          "verification": "unverified",
+          "sourceHash": "566b0ea58fd4cd0b"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex8|i10",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 8,
+          "itemNumber": 10,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "................. соба́ка о́чень у́мная.",
+          "blankIndex": 0,
+          "keyAnswer": "э́та",
+          "acceptedAnswers": [
+            "э́та"
+          ],
+          "ruleRef": "A1-A2|nominative|ex8",
+          "verification": "unverified",
+          "sourceHash": "83e6810fc80a6433"
+        },
+        {
+          "sourceKey": "A1-A2|p13|ex8|i11",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 13,
+          "exercise": 8,
+          "itemNumber": 11,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "................. язы́к тру́дный.",
+          "blankIndex": 0,
+          "keyAnswer": "э́тот",
+          "acceptedAnswers": [
+            "э́тот"
+          ],
+          "ruleRef": "A1-A2|nominative|ex8",
+          "verification": "unverified",
+          "sourceHash": "48b7cfbbce77709b"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|nominative|ex9",
+        "book": "A1-A2",
+        "chapter": "nominative",
+        "exercise": 9,
+        "titleEs": "Nominativo — Ejercicio 9",
+        "titleEn": "Nominative — Exercise 9",
+        "instructionEs": "Forma preguntas con las palabras de abajo",
+        "instructionEn": "Make questions using the words below",
+        "expectedItems": 8,
+        "caseIds": [
+          "nominative"
+        ],
+        "focusEs": "Кто? para personas (animado), Что? para cosas.",
+        "focusEn": "Кто? for people, Что? for things."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p15|ex9|i1",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 9,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "open",
+          "promptRu": "Анто́н чита́ет журна́л. ............................................................... ?",
+          "keyAnswer": "Кто чита́ет журна́л?",
+          "acceptedAnswers": [
+            "Кто чита́ет журна́л?"
+          ],
+          "modelAnswer": "Кто чита́ет журна́л?",
+          "ruleRef": "A1-A2|nominative|ex9",
+          "verification": "unverified",
+          "sourceHash": "7fac2846c7e83ab2"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex9|i2",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 9,
+          "itemNumber": 2,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "open",
+          "promptRu": "Там лежи́т кни́га. ..................................................................... ?",
+          "keyAnswer": "Что там лежи́т?",
+          "acceptedAnswers": [
+            "Что там лежи́т?"
+          ],
+          "modelAnswer": "Что там лежи́т?",
+          "ruleRef": "A1-A2|nominative|ex9",
+          "verification": "unverified",
+          "sourceHash": "dd2116bad11faf9b"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex9|i3",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 9,
+          "itemNumber": 3,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "open",
+          "promptRu": "Мой родно́й го́род - Москва́. ...................................................... ?",
+          "keyAnswer": "Како́й твой родно́й го́род?",
+          "acceptedAnswers": [
+            "Како́й твой родно́й го́род?"
+          ],
+          "modelAnswer": "Како́й твой родно́й го́род?",
+          "ruleRef": "A1-A2|nominative|ex9",
+          "verification": "unverified",
+          "sourceHash": "4972e59251a3abac"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex9|i4",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 9,
+          "itemNumber": 4,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то у́лица Пу́шкина. ................................................................. ?",
+          "keyAnswer": "Кака́я э́то у́лица?",
+          "acceptedAnswers": [
+            "Кака́я э́то у́лица?"
+          ],
+          "modelAnswer": "Кака́я э́то у́лица?",
+          "ruleRef": "A1-A2|nominative|ex9",
+          "verification": "unverified",
+          "sourceHash": "c92165893992d6f7"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex9|i5",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 9,
+          "itemNumber": 5,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "open",
+          "promptRu": "Музыка́нт игра́ет о́чень хорошо́. ................................................ ?",
+          "keyAnswer": "Кто игра́ет о́чень хорошо́?",
+          "acceptedAnswers": [
+            "Кто игра́ет о́чень хорошо́?"
+          ],
+          "modelAnswer": "Кто игра́ет о́чень хорошо́?",
+          "ruleRef": "A1-A2|nominative|ex9",
+          "verification": "unverified",
+          "sourceHash": "5366b62f5b7c3f09"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex9|i6",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 9,
+          "itemNumber": 6,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то о́зеро Байка́л. .................................................................... ?",
+          "keyAnswer": "Како́е э́то о́зеро?",
+          "acceptedAnswers": [
+            "Како́е э́то о́зеро?"
+          ],
+          "modelAnswer": "Како́е э́то о́зеро?",
+          "ruleRef": "A1-A2|nominative|ex9",
+          "verification": "unverified",
+          "sourceHash": "125d4d89b58dec4f"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex9|i7",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 9,
+          "itemNumber": 7,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то ру́сские кни́ги. ................................................................... ?",
+          "keyAnswer": "Каки́е э́то кни́ги?",
+          "acceptedAnswers": [
+            "Каки́е э́то кни́ги?"
+          ],
+          "modelAnswer": "Каки́е э́то кни́ги?",
+          "ruleRef": "A1-A2|nominative|ex9",
+          "verification": "unverified",
+          "sourceHash": "e22dfd63fd28dd4a"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex9|i8",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 9,
+          "itemNumber": 8,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "open",
+          "promptRu": "Телеви́зор стои́т там. ............................................................... ?",
+          "keyAnswer": "Что стои́т там?",
+          "acceptedAnswers": [
+            "Что стои́т там?"
+          ],
+          "modelAnswer": "Что стои́т там?",
+          "ruleRef": "A1-A2|nominative|ex9",
+          "verification": "unverified",
+          "sourceHash": "0fec42e92592967e"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|nominative|ex10",
+        "book": "A1-A2",
+        "chapter": "nominative",
+        "exercise": 10,
+        "titleEs": "Nominativo — Ejercicio 10",
+        "titleEn": "Nominative — Exercise 10",
+        "instructionEs": "Encuentra un error en cada línea",
+        "instructionEn": "Find one mistake in every line",
+        "expectedItems": 10,
+        "caseIds": [
+          "nominative"
+        ],
+        "focusEs": "Correcciones: словарь es masculino → мой словарь; пианино es neutro indeclinable.",
+        "focusEn": "Fixes: словарь is masculine → мой словарь; пианино is an indeclinable neuter."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p15|ex10|i1",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 10,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "мой шарф, моё вре́мя, мои́ сапоги́, моя́ слова́рь, мой чай",
+          "tokens": [
+            "мой",
+            "шарф",
+            "моё",
+            "время",
+            "мои",
+            "сапоги",
+            "моя",
+            "словарь",
+            "мой",
+            "чай"
+          ],
+          "errorTokenIndex": 6,
+          "keyAnswer": "мой слова́рь",
+          "acceptedAnswers": [
+            "мой слова́рь"
+          ],
+          "ruleRef": "A1-A2|nominative|ex10",
+          "verification": "unverified",
+          "sourceHash": "443401e7fcab7250"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex10|i2",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 10,
+          "itemNumber": 2,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "пиани́на, дома́, моря́, сёстры, посо́льства, преподава́тели",
+          "tokens": [
+            "пианина",
+            "дома",
+            "моря",
+            "сёстры",
+            "посольства",
+            "преподаватели"
+          ],
+          "errorTokenIndex": 0,
+          "keyAnswer": "пиани́но",
+          "acceptedAnswers": [
+            "пиани́но"
+          ],
+          "ruleRef": "A1-A2|nominative|ex10",
+          "verification": "unverified",
+          "sourceHash": "be5b88c6e2c75b60"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex10|i3",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 10,
+          "itemNumber": 3,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "на́ши фи́льмы, на́ша му́зыка, на́ше ку́хня, наш го́род",
+          "tokens": [
+            "наши",
+            "фильмы",
+            "наша",
+            "музыка",
+            "наше",
+            "кухня",
+            "наш",
+            "город"
+          ],
+          "errorTokenIndex": 4,
+          "keyAnswer": "на́ша ку́хня",
+          "acceptedAnswers": [
+            "на́ша ку́хня"
+          ],
+          "ruleRef": "A1-A2|nominative|ex10",
+          "verification": "unverified",
+          "sourceHash": "8c38f66011ea4cd3"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex10|i4",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 10,
+          "itemNumber": 4,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "но́вая ру́чка, но́вый дверь, но́вое пальто́, но́вые ту́фли",
+          "tokens": [
+            "новая",
+            "ручка",
+            "новый",
+            "дверь",
+            "новое",
+            "пальто",
+            "новые",
+            "туфли"
+          ],
+          "errorTokenIndex": 2,
+          "keyAnswer": "но́вая дверь",
+          "acceptedAnswers": [
+            "но́вая дверь"
+          ],
+          "ruleRef": "A1-A2|nominative|ex10",
+          "verification": "unverified",
+          "sourceHash": "8c5d2e8a31e963a5"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex10|i5",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 10,
+          "itemNumber": 5,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "студе́нты, заво́ды, кварти́ры, подру́гы, журна́лы, газе́ты",
+          "tokens": [
+            "студенты",
+            "заводы",
+            "квартиры",
+            "подругы",
+            "журналы",
+            "газеты"
+          ],
+          "errorTokenIndex": 3,
+          "keyAnswer": "подру́ги",
+          "acceptedAnswers": [
+            "подру́ги"
+          ],
+          "ruleRef": "A1-A2|nominative|ex10",
+          "verification": "unverified",
+          "sourceHash": "a226291d7b60c614"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex10|i6",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 10,
+          "itemNumber": 6,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "твоя́ и́мя, твоя́ семья́, твоё окно́, твой дом, твои́ друзья́",
+          "tokens": [
+            "твоя",
+            "имя",
+            "твоя",
+            "семья",
+            "твоё",
+            "окно",
+            "твой",
+            "дом",
+            "твои",
+            "друзья"
+          ],
+          "errorTokenIndex": 0,
+          "keyAnswer": "твоё и́мя",
+          "acceptedAnswers": [
+            "твоё и́мя"
+          ],
+          "ruleRef": "A1-A2|nominative|ex10",
+          "verification": "unverified",
+          "sourceHash": "1f6266666d8a0850"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex10|i7",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 10,
+          "itemNumber": 7,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "бра́тья, ма́тья, друзья́, города́, дере́вья, до́чери, сыновья́",
+          "tokens": [
+            "братья",
+            "матья",
+            "друзья",
+            "города",
+            "деревья",
+            "дочери",
+            "сыновья"
+          ],
+          "errorTokenIndex": 1,
+          "keyAnswer": "ма́тери",
+          "acceptedAnswers": [
+            "ма́тери"
+          ],
+          "ruleRef": "A1-A2|nominative|ex10",
+          "verification": "unverified",
+          "sourceHash": "349ff70ed1cb7047"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex10|i8",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 10,
+          "itemNumber": 8,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "э́тот официа́нт, э́та зима́, э́то пече́нье, э́тот ночь, э́ти лю́ди",
+          "tokens": [
+            "этот",
+            "официант",
+            "эта",
+            "зима",
+            "это",
+            "печенье",
+            "этот",
+            "ночь",
+            "эти",
+            "люди"
+          ],
+          "errorTokenIndex": 6,
+          "keyAnswer": "э́та ночь",
+          "acceptedAnswers": [
+            "э́та ночь"
+          ],
+          "ruleRef": "A1-A2|nominative|ex10",
+          "verification": "unverified",
+          "sourceHash": "aeb839cf4b725cb3"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex10|i9",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 10,
+          "itemNumber": 9,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "кака́я маши́на, како́е окно́, како́й язы́к, каки́е профе́ссия",
+          "tokens": [
+            "какая",
+            "машина",
+            "какое",
+            "окно",
+            "какой",
+            "язык",
+            "какие",
+            "профессия"
+          ],
+          "errorTokenIndex": 6,
+          "keyAnswer": "кака́я профе́ссия",
+          "acceptedAnswers": [
+            "кака́я профе́ссия"
+          ],
+          "ruleRef": "A1-A2|nominative|ex10",
+          "verification": "unverified",
+          "sourceHash": "a6efd68668ebc8d5"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex10|i10",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 10,
+          "itemNumber": 10,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "ваш уче́бник, ва́ша де́душка, ва́ше упраже́ние, ваш стол",
+          "tokens": [
+            "ваш",
+            "учебник",
+            "ваша",
+            "дедушка",
+            "ваше",
+            "упражение",
+            "ваш",
+            "стол"
+          ],
+          "errorTokenIndex": 2,
+          "keyAnswer": "ваш де́душка",
+          "acceptedAnswers": [
+            "ваш де́душка"
+          ],
+          "ruleRef": "A1-A2|nominative|ex10",
+          "verification": "unverified",
+          "sourceHash": "0b5ce050b5b81c55"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|nominative|ex11",
+        "book": "A1-A2",
+        "chapter": "nominative",
+        "exercise": 11,
+        "titleEs": "Nominativo — Ejercicio 11",
+        "titleEn": "Nominative — Exercise 11",
+        "instructionEs": "Escribe la forma correcta de los adjetivos para cada sustantivo",
+        "instructionEn": "Write the correct form of the adjectives for each noun",
+        "expectedItems": 12,
+        "caseIds": [
+          "nominative"
+        ],
+        "focusEs": "El adjetivo concuerda: -ый (masculino), -ая (femenino), -ое (neutro), -ые (plural): большой завод, большая книга.",
+        "focusEn": "Adjective agreement: -ый (masculine), -ая (feminine), -ое (neuter), -ые (plural): большой завод, большая книга."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p15|ex11|i1",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 11,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "большо́й: ................. заво́д, ................. кни́га, .................. мо́ре",
+          "blankIndex": 1,
+          "keyAnswer": "большо́й заво́д, больша́я кни́га, большо́е мо́ре",
+          "acceptedAnswers": [
+            "большо́й заво́д, больша́я кни́га, большо́е мо́ре"
+          ],
+          "ruleRef": "A1-A2|nominative|ex11",
+          "verification": "unverified",
+          "sourceHash": "53e6217200c98434"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex11|i2",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 11,
+          "itemNumber": 2,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "но́вый: ................ пальто́, ................. гита́ра, ................. блю́да",
+          "blankIndex": 1,
+          "keyAnswer": "но́вое пальто́, но́вая гита́ра, но́вые блю́да",
+          "acceptedAnswers": [
+            "но́вое пальто́, но́вая гита́ра, но́вые блю́да"
+          ],
+          "ruleRef": "A1-A2|nominative|ex11",
+          "verification": "unverified",
+          "sourceHash": "a4f3d1db6ae29418"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex11|i3",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 11,
+          "itemNumber": 3,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "хоро́ший: ............... фильм, ................. пе́сня, ................. лю́ди",
+          "blankIndex": 1,
+          "keyAnswer": "хоро́ший фильм, хоро́шая пе́сня, хоро́шие лю́ди",
+          "acceptedAnswers": [
+            "хоро́ший фильм, хоро́шая пе́сня, хоро́шие лю́ди"
+          ],
+          "ruleRef": "A1-A2|nominative|ex11",
+          "verification": "unverified",
+          "sourceHash": "49f64fe2af847793"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex11|i4",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 11,
+          "itemNumber": 4,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "дорого́й: ................. ша́пка, ................. вино́, ................ сапоги́",
+          "blankIndex": 1,
+          "keyAnswer": "дорога́я ша́пка, дорого́е вино́, дороги́е сапоги́",
+          "acceptedAnswers": [
+            "дорога́я ша́пка, дорого́е вино́, дороги́е сапоги́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex11",
+          "verification": "unverified",
+          "sourceHash": "0a95e7174cb95e0c"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex11|i5",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 11,
+          "itemNumber": 5,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "маленький: ................ окно́, ................. ко́шка, ................. де́ти",
+          "blankIndex": 1,
+          "keyAnswer": "ма́ленькое окно́, ма́ленькая ко́шка, ма́ленькие де́ти",
+          "acceptedAnswers": [
+            "ма́ленькое окно́, ма́ленькая ко́шка, ма́ленькие де́ти"
+          ],
+          "ruleRef": "A1-A2|nominative|ex11",
+          "verification": "unverified",
+          "sourceHash": "2dc1bbf1e8fcb47f"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex11|i6",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 11,
+          "itemNumber": 6,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "плохо́й: ................... парк, .................. маши́на, ................. дни",
+          "blankIndex": 1,
+          "keyAnswer": "плохо́й парк, плоха́я маши́на, плохи́е дни",
+          "acceptedAnswers": [
+            "плохо́й парк, плоха́я маши́на, плохи́е дни"
+          ],
+          "ruleRef": "A1-A2|nominative|ex11",
+          "verification": "unverified",
+          "sourceHash": "97e8b5711ee80082"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex11|i7",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 11,
+          "itemNumber": 7,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "коро́ткий: .................. уро́к, .................. ночь, ................. слова́",
+          "blankIndex": 1,
+          "keyAnswer": "коро́ткий уро́к, коро́ткая ночь, коро́ткие слова́",
+          "acceptedAnswers": [
+            "коро́ткий уро́к, коро́ткая ночь, коро́ткие слова́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex11",
+          "verification": "unverified",
+          "sourceHash": "241b76bac6e6137e"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex11|i8",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 11,
+          "itemNumber": 8,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "бе́дный: ............... страна́, ................ студе́нты, ................. сын",
+          "blankIndex": 1,
+          "keyAnswer": "бе́дная страна́, бе́дные студе́нты, бе́дный сын",
+          "acceptedAnswers": [
+            "бе́дная страна́, бе́дные студе́нты, бе́дный сын"
+          ],
+          "ruleRef": "A1-A2|nominative|ex11",
+          "verification": "unverified",
+          "sourceHash": "62e81682dfdc7d1a"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex11|i9",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 11,
+          "itemNumber": 9,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "вку́сный: ............... сала́ты, ................ еда́, ................. пече́нье",
+          "blankIndex": 1,
+          "keyAnswer": "вку́сные сала́ты, вку́сная еда́, вку́сное пече́нье",
+          "acceptedAnswers": [
+            "вку́сные сала́ты, вку́сная еда́, вку́сное пече́нье"
+          ],
+          "ruleRef": "A1-A2|nominative|ex11",
+          "verification": "unverified",
+          "sourceHash": "96d1decdf0aeeea3"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex11|i10",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 11,
+          "itemNumber": 10,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "краси́вый: ............... ю́бка, ................ у́лицы, ................. лицо́",
+          "blankIndex": 1,
+          "keyAnswer": "краси́вая ю́бка, краси́вые у́лицы, краси́вое лицо́",
+          "acceptedAnswers": [
+            "краси́вая ю́бка, краси́вые у́лицы, краси́вое лицо́"
+          ],
+          "ruleRef": "A1-A2|nominative|ex11",
+          "verification": "unverified",
+          "sourceHash": "b98f42af81651964"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex11|i11",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 11,
+          "itemNumber": 11,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "у́мный: ............... соба́ка, ............... ма́льчик, .............. бра́тья",
+          "blankIndex": 1,
+          "keyAnswer": "у́мная соба́ка, у́мный ма́льчик, у́мные бра́тья",
+          "acceptedAnswers": [
+            "у́мная соба́ка, у́мный ма́льчик, у́мные бра́тья"
+          ],
+          "ruleRef": "A1-A2|nominative|ex11",
+          "verification": "unverified",
+          "sourceHash": "ceeaa1ff6ef99ba6"
+        },
+        {
+          "sourceKey": "A1-A2|p15|ex11|i12",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 11,
+          "itemNumber": 12,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "fill",
+          "promptRu": "ста́рый: .............. дом, ............... магази́ны, ............... скри́пка",
+          "blankIndex": 1,
+          "keyAnswer": "ста́рый дом, ста́рые магази́ны, ста́рая скри́пка",
+          "acceptedAnswers": [
+            "ста́рый дом, ста́рые магази́ны, ста́рая скри́пка"
+          ],
+          "ruleRef": "A1-A2|nominative|ex11",
+          "verification": "unverified",
+          "sourceHash": "9219927f568a186d"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|nominative|ex12",
+        "book": "A1-A2",
+        "chapter": "nominative",
+        "exercise": 12,
+        "titleEs": "Nominativo — Ejercicio 12",
+        "titleEn": "Nominative — Exercise 12",
+        "instructionEs": "Escribe combinaciones cambiando las terminaciones de los pronombres (primera columna) y de los adjetivos (segunda columna). Hay varias soluciones posibles.",
+        "instructionEn": "Write combinations changing the endings of pronouns (first column) and adjectives (second column). Multiple solutions are possible.",
+        "expectedItems": 1,
+        "caseIds": [
+          "nominative"
+        ],
+        "focusEs": "Concordancia total posesivo + adjetivo + sustantivo en género y número.",
+        "focusEn": "Full agreement of possessive + adjective + noun in gender and number."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p15|ex12|i1",
+          "book": "A1-A2",
+          "chapter": "nominative",
+          "page": 15,
+          "exercise": 12,
+          "itemNumber": 1,
+          "caseIds": [
+            "nominative"
+          ],
+          "taskType": "open",
+          "promptRu": "Write combinations changing the endings of pronouns (first",
+          "keyAnswer": "Examples of combinations: моя́ родна́я дере́вня, твой ру́сский друг, наш бога́тый друг, ва́ша больша́я дере́вня, его́ интере́сная исто́рия, её ру́сская пе́сня, их ску́чное упражне́ние, наш дли́нный уро́к, наш большо́й теа́тр, etc.",
+          "acceptedAnswers": [
+            "Examples of combinations: моя́ родна́я дере́вня, твой ру́сский друг, наш бога́тый друг, ва́ша больша́я дере́вня, его́ интере́сная исто́рия, её ру́сская пе́сня, их ску́чное упражне́ние, наш дли́нный уро́к, наш большо́й теа́тр, etc."
+          ],
+          "modelAnswer": "Examples of combinations: моя́ родна́я дере́вня, твой ру́сский друг, наш бога́тый друг, ва́ша больша́я дере́вня, его́ интере́сная исто́рия, её ру́сская пе́сня, их ску́чное упражне́ние, наш дли́нный уро́к, наш большо́й теа́тр, etc.",
+          "ruleRef": "A1-A2|nominative|ex12",
+          "verification": "unverified",
+          "sourceHash": "5b209bfef7ad721b"
+        }
+      ]
+    }
+  ]
+}

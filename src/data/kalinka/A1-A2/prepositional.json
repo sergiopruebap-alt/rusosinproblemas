@@ -1,0 +1,4466 @@
+{
+  "book": "A1-A2",
+  "chapter": "prepositional",
+  "exercises": [
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex1",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 1,
+        "titleEs": "Preposicional — Ejercicio 1",
+        "titleEn": "Prepositional — Exercise 1",
+        "instructionEs": "Pon los sustantivos entre paréntesis en preposicional",
+        "instructionEn": "Put the nouns in brackets in the prepositional case",
+        "expectedItems": 10,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "в + preposicional de lugar: -е (в городе, в парке).",
+        "focusEn": "в + prepositional of place: -е (в городе, в парке)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p21|ex1|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 1,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я живу́ в ...................... (го́род).",
+          "blankIndex": 3,
+          "keyAnswer": "го́роде",
+          "acceptedAnswers": [
+            "го́роде"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex1",
+          "verification": "unverified",
+          "sourceHash": "3e20e0792a33ac02"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex1|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 1,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы гуля́ем в ...................... (парк).",
+          "blankIndex": 3,
+          "keyAnswer": "па́рке",
+          "acceptedAnswers": [
+            "па́рке"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex1",
+          "verification": "unverified",
+          "sourceHash": "64447031b96ec205"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex1|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 1,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Гид рабо́тает в ...................... (музе́й).",
+          "blankIndex": 3,
+          "keyAnswer": "музе́е",
+          "acceptedAnswers": [
+            "музе́е"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex1",
+          "verification": "unverified",
+          "sourceHash": "7efee3a43fe2805b"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex1|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 1,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты живёшь в ...................... (Ло́ндон)?",
+          "blankIndex": 3,
+          "keyAnswer": "Ло́ндоне",
+          "acceptedAnswers": [
+            "Ло́ндоне"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex1",
+          "verification": "unverified",
+          "sourceHash": "6756b0abb19e338f"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex1|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 1,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Моя́ подру́га у́чится в ...................... (университе́т).",
+          "blankIndex": 4,
+          "keyAnswer": "университе́те",
+          "acceptedAnswers": [
+            "университе́те"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex1",
+          "verification": "unverified",
+          "sourceHash": "17a339e2ba5644af"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex1|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 1,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Лю́ди отдыха́ют на ...................... (пляж).",
+          "blankIndex": 3,
+          "keyAnswer": "пля́же",
+          "acceptedAnswers": [
+            "пля́же"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex1",
+          "verification": "unverified",
+          "sourceHash": "51f4adc850b5a567"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex1|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 1,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Официа́нт рабо́тает в ...................... (рестора́н).",
+          "blankIndex": 3,
+          "keyAnswer": "рестора́не",
+          "acceptedAnswers": [
+            "рестора́не"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex1",
+          "verification": "unverified",
+          "sourceHash": "14f992739e07bce4"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex1|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 1,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я смотрю́ сло́во в ...................... (слова́рь).",
+          "blankIndex": 4,
+          "keyAnswer": "словаре́",
+          "acceptedAnswers": [
+            "словаре́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex1",
+          "verification": "unverified",
+          "sourceHash": "dda4f7f2fc49947e"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex1|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 1,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ко́шка спит на ...................... (дива́н).",
+          "blankIndex": 3,
+          "keyAnswer": "дива́не",
+          "acceptedAnswers": [
+            "дива́не"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex1",
+          "verification": "unverified",
+          "sourceHash": "cd8c41a2265e4b07"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex1|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 1,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Продаве́ц рабо́тает в ...................... (магази́н).",
+          "blankIndex": 3,
+          "keyAnswer": "магази́не",
+          "acceptedAnswers": [
+            "магази́не"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex1",
+          "verification": "unverified",
+          "sourceHash": "8a7578667fc94a2a"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex2",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 2,
+        "titleEs": "Preposicional — Ejercicio 2",
+        "titleEn": "Prepositional — Exercise 2",
+        "instructionEs": "Pon los sustantivos entre paréntesis en preposicional",
+        "instructionEn": "Put the nouns in brackets in the prepositional case",
+        "expectedItems": 10,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "Femeninos -а → -е (фирме, библиотеке).",
+        "focusEn": "Feminine -а → -е (фирме, библиотеке)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p21|ex2|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 2,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы рабо́таем в ...................... (фи́рма).",
+          "blankIndex": 3,
+          "keyAnswer": "фи́рме",
+          "acceptedAnswers": [
+            "фи́рме"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex2",
+          "verification": "unverified",
+          "sourceHash": "6766625e3d848490"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex2|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 2,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вчера́ я был в ...................... (библиоте́ка).",
+          "blankIndex": 4,
+          "keyAnswer": "библиоте́ке",
+          "acceptedAnswers": [
+            "библиоте́ке"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex2",
+          "verification": "unverified",
+          "sourceHash": "121ffb71184afc37"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex2|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 2,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Врач рабо́тает в ...................... (больни́ца).",
+          "blankIndex": 3,
+          "keyAnswer": "больни́це",
+          "acceptedAnswers": [
+            "больни́це"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex2",
+          "verification": "unverified",
+          "sourceHash": "bfe4c841034bc7b5"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex2|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 2,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Они́ живу́т в ...................... (Росси́я).",
+          "blankIndex": 3,
+          "keyAnswer": "Росси́и",
+          "acceptedAnswers": [
+            "Росси́и"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex2",
+          "verification": "unverified",
+          "sourceHash": "22f6b5925dd6328a"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex2|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 2,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ...................... (мо́ре) есть ры́ба.",
+          "blankIndex": 1,
+          "keyAnswer": "мо́ре",
+          "acceptedAnswers": [
+            "мо́ре"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex2",
+          "verification": "unverified",
+          "sourceHash": "96d45242e3e46898"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex2|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 2,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я за́втракаю на ...................... (ку́хня).",
+          "blankIndex": 3,
+          "keyAnswer": "ку́хне",
+          "acceptedAnswers": [
+            "ку́хне"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex2",
+          "verification": "unverified",
+          "sourceHash": "3b668d33beb85f4b"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex2|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 2,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он отдыха́ет в ...................... (Испа́ния).",
+          "blankIndex": 3,
+          "keyAnswer": "Испа́нии",
+          "acceptedAnswers": [
+            "Испа́нии"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex2",
+          "verification": "unverified",
+          "sourceHash": "88aab285636e8e1b"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex2|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 2,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Твой брат живёт в ...................... (Москва́)?",
+          "blankIndex": 4,
+          "keyAnswer": "Москве́",
+          "acceptedAnswers": [
+            "Москве́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex2",
+          "verification": "unverified",
+          "sourceHash": "1344a456eaa1f854"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex2|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 2,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ...................... (упражне́ние) есть но́вое сло́во.",
+          "blankIndex": 1,
+          "keyAnswer": "упражне́нии",
+          "acceptedAnswers": [
+            "упражне́нии"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex2",
+          "verification": "unverified",
+          "sourceHash": "19a8674d362849a7"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex2|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 2,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Моя́ ба́бушка живёт в ...................... (дере́вня).",
+          "blankIndex": 4,
+          "keyAnswer": "дере́вне",
+          "acceptedAnswers": [
+            "дере́вне"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex2",
+          "verification": "unverified",
+          "sourceHash": "c373a02c55babbfa"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex3",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 3,
+        "titleEs": "Preposicional — Ejercicio 3",
+        "titleEn": "Prepositional — Exercise 3",
+        "instructionEs": "Rellena los huecos con las preposiciones «в» o «на»",
+        "instructionEn": "Fill the gaps with the prepositions “в” or “на”",
+        "expectedItems": 10,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "на para espacios abiertos (на рынке); в para interiores (в ресторане).",
+        "focusEn": "на for open spaces (на рынке); в for enclosed ones (в ресторане)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p21|ex3|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 3,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я покупа́ю хлеб ................. ры́нке.",
+          "blankIndex": 3,
+          "keyAnswer": "на",
+          "acceptedAnswers": [
+            "на"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex3",
+          "verification": "unverified",
+          "sourceHash": "784003e714852a79"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex3|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 3,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "По́вар рабо́тает ................. рестора́не.",
+          "blankIndex": 2,
+          "keyAnswer": "в",
+          "acceptedAnswers": [
+            "в"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex3",
+          "verification": "unverified",
+          "sourceHash": "7f93a5c7b68e7b20"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex3|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 3,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Нож лежи́т ................. столе́.",
+          "blankIndex": 2,
+          "keyAnswer": "на",
+          "acceptedAnswers": [
+            "на"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex3",
+          "verification": "unverified",
+          "sourceHash": "b4f31f7e75692efb"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex3|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 3,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Инжене́р рабо́тает ................. заво́де.",
+          "blankIndex": 2,
+          "keyAnswer": "на",
+          "acceptedAnswers": [
+            "на"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex3",
+          "verification": "unverified",
+          "sourceHash": "743ecb02c0b06fd1"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex3|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 3,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мои́ роди́тели живу́т ................. дере́вне.",
+          "blankIndex": 3,
+          "keyAnswer": "в",
+          "acceptedAnswers": [
+            "в"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex3",
+          "verification": "unverified",
+          "sourceHash": "77f246fff0b414c2"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex3|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 3,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Лю́ди гуля́ют ................. па́рке.",
+          "blankIndex": 2,
+          "keyAnswer": "в",
+          "acceptedAnswers": [
+            "в"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex3",
+          "verification": "unverified",
+          "sourceHash": "db8b141f8d69fa6a"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex3|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 3,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́ти игра́ют ................. у́лице.",
+          "blankIndex": 2,
+          "keyAnswer": "на",
+          "acceptedAnswers": [
+            "на"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex3",
+          "verification": "unverified",
+          "sourceHash": "e306df25f9097ef2"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex3|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 3,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "................. пло́щади есть теа́тр.",
+          "blankIndex": 0,
+          "keyAnswer": "на",
+          "acceptedAnswers": [
+            "на"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex3",
+          "verification": "unverified",
+          "sourceHash": "7bb637db59e0016a"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex3|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 3,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Посо́л рабо́тает ................. посо́льстве.",
+          "blankIndex": 2,
+          "keyAnswer": "в",
+          "acceptedAnswers": [
+            "в"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex3",
+          "verification": "unverified",
+          "sourceHash": "dd54b418819fc01f"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex3|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 3,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Почтальо́н рабо́тает ................. по́чте.",
+          "blankIndex": 2,
+          "keyAnswer": "на",
+          "acceptedAnswers": [
+            "на"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex3",
+          "verification": "unverified",
+          "sourceHash": "4ae5b2cfa5112214"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex4",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 4,
+        "titleEs": "Preposicional — Ejercicio 4",
+        "titleEn": "Prepositional — Exercise 4",
+        "instructionEs": "Pon los sustantivos entre paréntesis en preposicional",
+        "instructionEn": "Put the nouns in brackets in the prepositional case",
+        "expectedItems": 10,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "Meses: в + -е (в апреле, в январе).",
+        "focusEn": "Months: в + -е (в апреле, в январе)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p21|ex4|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 4,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ была́ в Росси́и в ................. (апре́ль).",
+          "blankIndex": 5,
+          "keyAnswer": "апре́ле",
+          "acceptedAnswers": [
+            "апре́ле"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex4",
+          "verification": "unverified",
+          "sourceHash": "4963091e759cbd52"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex4|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 4,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я не рабо́тал в ................. (янва́рь).",
+          "blankIndex": 4,
+          "keyAnswer": "январе́",
+          "acceptedAnswers": [
+            "январе́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex4",
+          "verification": "unverified",
+          "sourceHash": "53f3ad97c91f36eb"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex4|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 4,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ................. (ию́ль) всегда́ хоро́шая пого́да.",
+          "blankIndex": 1,
+          "keyAnswer": "ию́ле",
+          "acceptedAnswers": [
+            "ию́ле"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex4",
+          "verification": "unverified",
+          "sourceHash": "29463efdfe436403"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex4|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 4,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы бы́ли в Москве́ в ................. (дека́брь).",
+          "blankIndex": 5,
+          "keyAnswer": "декабре́",
+          "acceptedAnswers": [
+            "декабре́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex4",
+          "verification": "unverified",
+          "sourceHash": "8752f89f969f0774"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex4|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 4,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты рабо́таешь в ................. (а́вгуст)?",
+          "blankIndex": 3,
+          "keyAnswer": "а́вгусте",
+          "acceptedAnswers": [
+            "а́вгусте"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex4",
+          "verification": "unverified",
+          "sourceHash": "43da7188fad802f6"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex4|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 4,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы у́чимся в ................. (февра́ль).",
+          "blankIndex": 3,
+          "keyAnswer": "феврале́",
+          "acceptedAnswers": [
+            "феврале́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex4",
+          "verification": "unverified",
+          "sourceHash": "01b2521e2cbc7562"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex4|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 4,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ................. (май) я отдыха́ю.",
+          "blankIndex": 1,
+          "keyAnswer": "ма́е",
+          "acceptedAnswers": [
+            "ма́е"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex4",
+          "verification": "unverified",
+          "sourceHash": "2d143ff7df3757de"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex4|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 4,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Они́ бы́ли в Герма́нии в ................. (март).",
+          "blankIndex": 5,
+          "keyAnswer": "ма́рте",
+          "acceptedAnswers": [
+            "ма́рте"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex4",
+          "verification": "unverified",
+          "sourceHash": "80c92e5ace4fe235"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex4|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 4,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ................. (ноя́брь) был экза́мен.",
+          "blankIndex": 1,
+          "keyAnswer": "ноябре́",
+          "acceptedAnswers": [
+            "ноябре́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex4",
+          "verification": "unverified",
+          "sourceHash": "0e02e6e6328f5c18"
+        },
+        {
+          "sourceKey": "A1-A2|p21|ex4|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 21,
+          "exercise": 4,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я хочу́ рабо́тать в ................. (сентя́брь).",
+          "blankIndex": 4,
+          "keyAnswer": "сентябре́",
+          "acceptedAnswers": [
+            "сентябре́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex4",
+          "verification": "unverified",
+          "sourceHash": "0dd739b9b5783fd1"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex5",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 5,
+        "titleEs": "Preposicional — Ejercicio 5",
+        "titleEn": "Prepositional — Exercise 5",
+        "instructionEs": "Pon los sustantivos entre paréntesis en preposicional",
+        "instructionEn": "Put the nouns in brackets in the prepositional case",
+        "expectedItems": 10,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "о/об + preposicional de tema: о политике, о работе.",
+        "focusEn": "о/об + prepositional of topic: о политике, о работе."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p23|ex5|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 5,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Журнали́ст пи́шет о ...................... (поли́тика).",
+          "blankIndex": 3,
+          "keyAnswer": "поли́тике",
+          "acceptedAnswers": [
+            "поли́тике"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex5",
+          "verification": "unverified",
+          "sourceHash": "99979435f293923d"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex5|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 5,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он говори́т о ...................... (рабо́та).",
+          "blankIndex": 3,
+          "keyAnswer": "рабо́те",
+          "acceptedAnswers": [
+            "рабо́те"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex5",
+          "verification": "unverified",
+          "sourceHash": "57b354c37ca88389"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex5|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 5,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ду́маю об ...................... (экза́мен).",
+          "blankIndex": 3,
+          "keyAnswer": "экза́мене",
+          "acceptedAnswers": [
+            "экза́мене"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex5",
+          "verification": "unverified",
+          "sourceHash": "7cf4f98a7136a664"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex5|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 5,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Студе́нт спра́шивает об ...................... (упражне́ние).",
+          "blankIndex": 3,
+          "keyAnswer": "упражне́нии",
+          "acceptedAnswers": [
+            "упражне́нии"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex5",
+          "verification": "unverified",
+          "sourceHash": "88c9b0cea7b87636"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex5|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 5,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́душка ду́мает о ...................... (жизнь).",
+          "blankIndex": 3,
+          "keyAnswer": "жи́зни",
+          "acceptedAnswers": [
+            "жи́зни"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex5",
+          "verification": "unverified",
+          "sourceHash": "1c0b9fbe784fb0de"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex5|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 5,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Преподава́тель расска́зывает о ...................... (культу́ра).",
+          "blankIndex": 3,
+          "keyAnswer": "культу́ре",
+          "acceptedAnswers": [
+            "культу́ре"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex5",
+          "verification": "unverified",
+          "sourceHash": "8b8c7debf95057f1"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex5|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 5,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он ду́мает об ...................... (о́тпуск).",
+          "blankIndex": 3,
+          "keyAnswer": "о́тпуске",
+          "acceptedAnswers": [
+            "о́тпуске"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex5",
+          "verification": "unverified",
+          "sourceHash": "0952a67a57e5911f"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex5|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 5,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́вушка спра́шивает о ...................... (друг).",
+          "blankIndex": 3,
+          "keyAnswer": "дру́ге",
+          "acceptedAnswers": [
+            "дру́ге"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex5",
+          "verification": "unverified",
+          "sourceHash": "8ee8a89303cb07b9"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex5|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 5,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы говори́м о ...................... (кни́га).",
+          "blankIndex": 3,
+          "keyAnswer": "кни́ге",
+          "acceptedAnswers": [
+            "кни́ге"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex5",
+          "verification": "unverified",
+          "sourceHash": "c5b2101bceaa2dd2"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex5|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 5,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ ча́сто ду́мает о ...................... (Росси́я).",
+          "blankIndex": 4,
+          "keyAnswer": "Росси́и",
+          "acceptedAnswers": [
+            "Росси́и"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex5",
+          "verification": "unverified",
+          "sourceHash": "11a71b69198ce9ce"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex6",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 6,
+        "titleEs": "Preposicional — Ejercicio 6",
+        "titleEn": "Prepositional — Exercise 6",
+        "instructionEs": "Completa las frases eligiendo la forma correcta",
+        "instructionEn": "Finish the sentences choosing the right form",
+        "expectedItems": 10,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "Excepción: masculinos con acento en la desinencia → -у: в лесу, в шкафу.",
+        "focusEn": "Exception: stressed endings give -у: в лесу, в шкафу."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p23|ex6|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 6,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "choice",
+          "promptRu": "Мы гуля́ем в .................",
+          "options": [
+            {
+              "value": "лесу́",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "ле́се",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "лесу́",
+          "acceptedAnswers": [
+            "лесу́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex6",
+          "verification": "unverified",
+          "sourceHash": "b4d8f843147b61ed"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex6|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 6,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "choice",
+          "promptRu": "Футбо́лка лежи́т в .................",
+          "options": [
+            {
+              "value": "шкафу́",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "шка́фе",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "шкафу́",
+          "acceptedAnswers": [
+            "шкафу́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex6",
+          "verification": "unverified",
+          "sourceHash": "09fe48f706c6abd8"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex6|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 6,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "choice",
+          "promptRu": "Оте́ц спра́шивает о .................",
+          "options": [
+            {
+              "value": "до́че",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "до́чери",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "до́чи",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "до́чери",
+          "acceptedAnswers": [
+            "до́чери"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex6",
+          "verification": "unverified",
+          "sourceHash": "c410943e38bc0349"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex6|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 6,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "choice",
+          "promptRu": "Тури́сты гуля́ют на .................",
+          "options": [
+            {
+              "value": "пло́щаде",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "пло́щади",
+              "correct": true,
+              "origin": "pdf"
+            }
+          ],
+          "keyAnswer": "пло́щади",
+          "acceptedAnswers": [
+            "пло́щади"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex6",
+          "verification": "unverified",
+          "sourceHash": "320be1eb11b9c63e"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex6|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 6,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "choice",
+          "promptRu": "Телеви́зор стои́т в .................",
+          "options": [
+            {
+              "value": "углу́",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "угле́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "уго́ле",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "углу́",
+          "acceptedAnswers": [
+            "углу́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex6",
+          "verification": "unverified",
+          "sourceHash": "adb3b476f8ee657a"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex6|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 6,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "choice",
+          "promptRu": "Мы смо́трим слова́ в .................",
+          "options": [
+            {
+              "value": "словари́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "словаре́",
+              "correct": true,
+              "origin": "pdf"
+            }
+          ],
+          "keyAnswer": "словаре́",
+          "acceptedAnswers": [
+            "словаре́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex6",
+          "verification": "unverified",
+          "sourceHash": "42a6dedafe904fbd"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex6|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 6,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "choice",
+          "promptRu": "Ра́ньше он жил в .................",
+          "options": [
+            {
+              "value": "Ита́лии",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "Ита́лие",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "Ита́лии",
+          "acceptedAnswers": [
+            "Ита́лии"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex6",
+          "verification": "unverified",
+          "sourceHash": "c10cd3de37b30b50"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex6|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 6,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "choice",
+          "promptRu": "Сын ча́сто ду́мает о .................",
+          "options": [
+            {
+              "value": "ма́те",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "ма́ти",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "ма́тери",
+              "correct": true,
+              "origin": "pdf"
+            }
+          ],
+          "keyAnswer": "ма́тери",
+          "acceptedAnswers": [
+            "ма́тери"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex6",
+          "verification": "unverified",
+          "sourceHash": "6316046436a82193"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex6|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 6,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "choice",
+          "promptRu": "Соба́ка спит на .................",
+          "options": [
+            {
+              "value": "полу́",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "по́ле",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "по́ли",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "полу́",
+          "acceptedAnswers": [
+            "полу́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex6",
+          "verification": "unverified",
+          "sourceHash": "9e00b19dc3683d27"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex6|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 6,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "choice",
+          "promptRu": "Дя́дя отдыха́ет в .................",
+          "options": [
+            {
+              "value": "са́де",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "саду́",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "са́ди",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "саду́",
+          "acceptedAnswers": [
+            "саду́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex6",
+          "verification": "unverified",
+          "sourceHash": "784c2aac8a89c2a6"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex7",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 7,
+        "titleEs": "Preposicional — Ejercicio 7",
+        "titleEn": "Prepositional — Exercise 7",
+        "instructionEs": "Pon los sustantivos entre paréntesis en preposicional",
+        "instructionEn": "Put the nouns in brackets in the prepositional case",
+        "expectedItems": 10,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "Transporte: на + -е (на машине, на трамвае).",
+        "focusEn": "Transport: на + -е (на машине, на трамвае)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p23|ex7|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 7,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́вушка е́дет на ...................... (маши́на).",
+          "blankIndex": 3,
+          "keyAnswer": "маши́не",
+          "acceptedAnswers": [
+            "маши́не"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex7",
+          "verification": "unverified",
+          "sourceHash": "908cdba21859e4dd"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex7|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 7,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы е́дем на ...................... (трамва́й).",
+          "blankIndex": 3,
+          "keyAnswer": "трамва́е",
+          "acceptedAnswers": [
+            "трамва́е"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex7",
+          "verification": "unverified",
+          "sourceHash": "06a318a96a948134"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex7|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 7,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мой сын хорошо́ игра́ет на ...................... (гита́ра).",
+          "blankIndex": 5,
+          "keyAnswer": "гита́ре",
+          "acceptedAnswers": [
+            "гита́ре"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex7",
+          "verification": "unverified",
+          "sourceHash": "71620dea6de91bd0"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex7|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 7,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы е́дете на ...................... (авто́бус)?",
+          "blankIndex": 3,
+          "keyAnswer": "авто́бусе",
+          "acceptedAnswers": [
+            "авто́бусе"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex7",
+          "verification": "unverified",
+          "sourceHash": "d9a8257eda367465"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex7|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 7,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Музыка́нт игра́ет на ...................... (скри́пка).",
+          "blankIndex": 3,
+          "keyAnswer": "скри́пке",
+          "acceptedAnswers": [
+            "скри́пке"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex7",
+          "verification": "unverified",
+          "sourceHash": "46215b8b87f64453"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex7|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 7,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я хочу́ игра́ть на ...................... (фле́йта).",
+          "blankIndex": 4,
+          "keyAnswer": "фле́йте",
+          "acceptedAnswers": [
+            "фле́йте"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex7",
+          "verification": "unverified",
+          "sourceHash": "188e774498092b74"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex7|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 7,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Они е́дут на ...................... (метро́).",
+          "blankIndex": 3,
+          "keyAnswer": "метро́",
+          "acceptedAnswers": [
+            "метро́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex7",
+          "verification": "unverified",
+          "sourceHash": "764a8ac7bfef9080"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex7|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 7,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ма́льчик е́дет на ...................... (велосипе́д).",
+          "blankIndex": 3,
+          "keyAnswer": "велосипе́де",
+          "acceptedAnswers": [
+            "велосипе́де"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex7",
+          "verification": "unverified",
+          "sourceHash": "43db0680814a624f"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex7|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 7,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Наш отец игра́ет на ...................... (пиани́но).",
+          "blankIndex": 4,
+          "keyAnswer": "пиани́но",
+          "acceptedAnswers": [
+            "пиани́но"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex7",
+          "verification": "unverified",
+          "sourceHash": "9e1e081e36553349"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex7|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 7,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я е́ду на ...................... (по́езд).",
+          "blankIndex": 3,
+          "keyAnswer": "по́езде",
+          "acceptedAnswers": [
+            "по́езде"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex7",
+          "verification": "unverified",
+          "sourceHash": "e9c581a82cdc74e0"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex8",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 8,
+        "titleEs": "Preposicional — Ejercicio 8",
+        "titleEn": "Prepositional — Exercise 8",
+        "instructionEs": "Pon los pronombres entre paréntesis en preposicional",
+        "instructionEn": "Put the pronouns in brackets in the prepositional case",
+        "expectedItems": 10,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "Pronombres: о ней; обо мне (об → обо ante мне).",
+        "focusEn": "Pronouns: о ней; обо мне (об → обо before мне)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p23|ex8|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 8,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то моя́ жена́. Я ча́сто ду́маю о ................. (она́).",
+          "blankIndex": 7,
+          "keyAnswer": "ней",
+          "acceptedAnswers": [
+            "ней"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex8",
+          "verification": "unverified",
+          "sourceHash": "5b285ce4bc3f21bc"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex8|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 8,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Что ты ду́маешь обо ................. (я)?",
+          "blankIndex": 4,
+          "keyAnswer": "мне",
+          "acceptedAnswers": [
+            "мне"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex8",
+          "verification": "unverified",
+          "sourceHash": "ddb5d67068698c00"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex8|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 8,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́тот мужчи́на спра́шивал о ................. (ты).",
+          "blankIndex": 4,
+          "keyAnswer": "тебе́",
+          "acceptedAnswers": [
+            "тебе́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex8",
+          "verification": "unverified",
+          "sourceHash": "3a174b8ec101381e"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex8|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 8,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то у́мные соба́ки. Я чита́ла о ................. (они́).",
+          "blankIndex": 6,
+          "keyAnswer": "них",
+          "acceptedAnswers": [
+            "них"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex8",
+          "verification": "unverified",
+          "sourceHash": "e79c223df3b77aa0"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex8|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 8,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ничего́ не зна́ю о ................. (он).",
+          "blankIndex": 5,
+          "keyAnswer": "нём",
+          "acceptedAnswers": [
+            "нём"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex8",
+          "verification": "unverified",
+          "sourceHash": "bdce7f0e8bd5f9c4"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex8|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 8,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы говори́те о ................. (мы)?",
+          "blankIndex": 3,
+          "keyAnswer": "нас",
+          "acceptedAnswers": [
+            "нас"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex8",
+          "verification": "unverified",
+          "sourceHash": "20cbe861890f4a81"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex8|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 8,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ча́сто ду́маю о ................. (ты)!",
+          "blankIndex": 4,
+          "keyAnswer": "тебе́",
+          "acceptedAnswers": [
+            "тебе́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex8",
+          "verification": "unverified",
+          "sourceHash": "f930c84e480f796b"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex8|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 8,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы всё зна́ем о ................. (вы).",
+          "blankIndex": 4,
+          "keyAnswer": "вас",
+          "acceptedAnswers": [
+            "вас"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex8",
+          "verification": "unverified",
+          "sourceHash": "03678287ac7302b3"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex8|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 8,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то его́ подру́га. Он всегда́ говори́т о ................. (она́).",
+          "blankIndex": 7,
+          "keyAnswer": "ней",
+          "acceptedAnswers": [
+            "ней"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex8",
+          "verification": "unverified",
+          "sourceHash": "585ab9bf8521090b"
+        },
+        {
+          "sourceKey": "A1-A2|p23|ex8|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 23,
+          "exercise": 8,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Что ты зна́ешь о ................. (они́)?",
+          "blankIndex": 4,
+          "keyAnswer": "них",
+          "acceptedAnswers": [
+            "них"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex8",
+          "verification": "unverified",
+          "sourceHash": "434a41e21971b41d"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex9",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 9,
+        "titleEs": "Preposicional — Ejercicio 9",
+        "titleEn": "Prepositional — Exercise 9",
+        "instructionEs": "Escribe la forma de preposicional plural de las palabras de abajo",
+        "instructionEn": "Write the prepositional plural form of the words below",
+        "expectedItems": 20,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "Preposicional plural: -ах/-ях (городах, странах).",
+        "focusEn": "Prepositional plural: -ах/-ях (городах, странах)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p25|ex9|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "го́род - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "города́х",
+          "acceptedAnswers": [
+            "города́х"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "f6746aff15586769"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "страна́ - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "стра́нах",
+          "acceptedAnswers": [
+            "стра́нах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "f1d0cb9ebbde35a7"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "дере́вня - ...........................",
+          "blankIndex": 1,
+          "keyAnswer": "деревня́х",
+          "acceptedAnswers": [
+            "деревня́х"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "4bd48be2ed4d7dab"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "шко́ла - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "шко́лах",
+          "acceptedAnswers": [
+            "шко́лах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "fd0fb425fe588406"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "конце́рт - ...........................",
+          "blankIndex": 1,
+          "keyAnswer": "конце́ртах",
+          "acceptedAnswers": [
+            "конце́ртах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "d975b06ddb061e57"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "магази́н - ...........................",
+          "blankIndex": 1,
+          "keyAnswer": "магази́нах",
+          "acceptedAnswers": [
+            "магази́нах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "a77607a30eb9c042"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "слова́рь - ...........................",
+          "blankIndex": 1,
+          "keyAnswer": "словаря́х",
+          "acceptedAnswers": [
+            "словаря́х"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "a68d3d161266decd"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "сын - ..................................",
+          "blankIndex": 1,
+          "keyAnswer": "сыновья́х",
+          "acceptedAnswers": [
+            "сыновья́х"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "ca5c7af46933fe8c"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "мужчи́на - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "мужчи́нах",
+          "acceptedAnswers": [
+            "мужчи́нах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "6a84c4a5e2ebe4c0"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "рестора́н - .......................",
+          "blankIndex": 1,
+          "keyAnswer": "рестора́нах",
+          "acceptedAnswers": [
+            "рестора́нах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "8349d4ef36d9513f"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i11",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 11,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "ко́мната - .........................",
+          "blankIndex": 1,
+          "keyAnswer": "ко́мнатах",
+          "acceptedAnswers": [
+            "ко́мнатах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "68657a7e2b0c2a63"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i12",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 12,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "тетра́дь - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "тетра́дях",
+          "acceptedAnswers": [
+            "тетра́дях"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "50bda279dac4ffe4"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i13",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 13,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "друг - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "друзья́х",
+          "acceptedAnswers": [
+            "друзья́х"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "6caf8b9639adf77c"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i14",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 14,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "окно́ - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "о́кнах",
+          "acceptedAnswers": [
+            "о́кнах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "ce7fe8cc50ea57a6"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i15",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 15,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "зима́ - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "зи́мах",
+          "acceptedAnswers": [
+            "зи́мах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "3d1d26639713c7cb"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i16",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 16,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "зе́ркало - .........................",
+          "blankIndex": 1,
+          "keyAnswer": "зеркала́х",
+          "acceptedAnswers": [
+            "зеркала́х"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "ed74ff30fc0f0f72"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i17",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 17,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "таре́лка - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "таре́лках",
+          "acceptedAnswers": [
+            "таре́лках"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "a096a94208597265"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i18",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 18,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "лес - .................................",
+          "blankIndex": 1,
+          "keyAnswer": "леса́х",
+          "acceptedAnswers": [
+            "леса́х"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "a8c2966270fec2b5"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i19",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 19,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "уро́к - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "уро́ках",
+          "acceptedAnswers": [
+            "уро́ках"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "f0285b615aabca89"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex9|i20",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 9,
+          "itemNumber": 20,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "тётя - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "тётях",
+          "acceptedAnswers": [
+            "тётях"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex9",
+          "verification": "unverified",
+          "sourceHash": "fd734e48eda34ca4"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex10",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 10,
+        "titleEs": "Preposicional — Ejercicio 10",
+        "titleEn": "Prepositional — Exercise 10",
+        "instructionEs": "Pon las palabras entre paréntesis en preposicional",
+        "instructionEn": "Put the words in brackets in the prepositional case",
+        "expectedItems": 10,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "En plural: в городах, в университетах.",
+        "focusEn": "Plural after в: -ах/-ях (в городах)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p25|ex10|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 10,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Лю́ди живу́т в ......................... (города́).",
+          "blankIndex": 3,
+          "keyAnswer": "города́х",
+          "acceptedAnswers": [
+            "города́х"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex10",
+          "verification": "unverified",
+          "sourceHash": "f4104cd1aa8c8154"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex10|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 10,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Студе́нты у́чатся в ......................... (университе́ты).",
+          "blankIndex": 3,
+          "keyAnswer": "университе́тах",
+          "acceptedAnswers": [
+            "университе́тах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex10",
+          "verification": "unverified",
+          "sourceHash": "50def3fa30395218"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex10|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 10,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ветерина́р чита́ет о ........................ (ко́шки).",
+          "blankIndex": 3,
+          "keyAnswer": "ко́шках",
+          "acceptedAnswers": [
+            "ко́шках"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex10",
+          "verification": "unverified",
+          "sourceHash": "95b5e34b73f6aa19"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex10|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 10,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Учи́тель расска́зывает о ......................... (писа́тели).",
+          "blankIndex": 3,
+          "keyAnswer": "писа́телях",
+          "acceptedAnswers": [
+            "писа́телях"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex10",
+          "verification": "unverified",
+          "sourceHash": "80351ca876f350cf"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex10|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 10,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ма́льчик ду́мает об ......................... (игру́шки).",
+          "blankIndex": 3,
+          "keyAnswer": "игру́шках",
+          "acceptedAnswers": [
+            "игру́шках"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex10",
+          "verification": "unverified",
+          "sourceHash": "232e3102ae9e82cd"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex10|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 10,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы занима́емся спо́ртом в ......................... (спортклу́бы).",
+          "blankIndex": 4,
+          "keyAnswer": "спортклу́бах",
+          "acceptedAnswers": [
+            "спортклу́бах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex10",
+          "verification": "unverified",
+          "sourceHash": "82fab4dfc182a569"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex10|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 10,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "По́вар гото́вит в ......................... (рестора́ны).",
+          "blankIndex": 3,
+          "keyAnswer": "рестора́нах",
+          "acceptedAnswers": [
+            "рестора́нах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex10",
+          "verification": "unverified",
+          "sourceHash": "3e13c4fd47d07199"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex10|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 10,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы говори́м о ......................... (бра́тья).",
+          "blankIndex": 3,
+          "keyAnswer": "бра́тьях",
+          "acceptedAnswers": [
+            "бра́тьях"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex10",
+          "verification": "unverified",
+          "sourceHash": "3d659534776289fa"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex10|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 10,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ба́бушка спра́шивает о ......................... (вну́ки).",
+          "blankIndex": 3,
+          "keyAnswer": "вну́ках",
+          "acceptedAnswers": [
+            "вну́ках"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex10",
+          "verification": "unverified",
+          "sourceHash": "1bafad474117e8a9"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex10|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 10,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́ти гуля́ют в ......................... (па́рки).",
+          "blankIndex": 3,
+          "keyAnswer": "па́рках",
+          "acceptedAnswers": [
+            "па́рках"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex10",
+          "verification": "unverified",
+          "sourceHash": "7e5e968cc4eabb61"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex11",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 11,
+        "titleEs": "Preposicional — Ejercicio 11",
+        "titleEn": "Prepositional — Exercise 11",
+        "instructionEs": "Escribe la forma de nominativo singular de las palabras de abajo",
+        "instructionEn": "Write the nominative singular form of the words below",
+        "expectedItems": 20,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "Inversa: de preposicional plural a nominativo singular (спальня, спектакль).",
+        "focusEn": "Reverse: plural prepositional → nominative singular (спальня, спектакль)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p25|ex11|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "в спа́льнях - ..........................",
+          "blankIndex": 2,
+          "keyAnswer": "спа́льня",
+          "acceptedAnswers": [
+            "спа́льня"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "8af96f1382b9e2ff"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "на спекта́клях - .....................",
+          "blankIndex": 2,
+          "keyAnswer": "спекта́кль",
+          "acceptedAnswers": [
+            "спекта́кль"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "3ed1b631312e5d0b"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "в шкафа́х - ............................",
+          "blankIndex": 2,
+          "keyAnswer": "шкаф",
+          "acceptedAnswers": [
+            "шкаф"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "b1ee3bd3fbcca113"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "на у́лицах - ...........................",
+          "blankIndex": 2,
+          "keyAnswer": "у́лица",
+          "acceptedAnswers": [
+            "у́лица"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "90ad0da79b8c750e"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "в журна́лах - .........................",
+          "blankIndex": 2,
+          "keyAnswer": "журна́л",
+          "acceptedAnswers": [
+            "журна́л"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "4a79d644669a079f"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "на крова́тях - ........................",
+          "blankIndex": 2,
+          "keyAnswer": "крова́ть",
+          "acceptedAnswers": [
+            "крова́ть"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "cc987cadd523312b"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "в кре́слах - ............................",
+          "blankIndex": 2,
+          "keyAnswer": "кре́сло",
+          "acceptedAnswers": [
+            "кре́сло"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "613e9b9d0cca8285"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "на скри́пках - ........................",
+          "blankIndex": 2,
+          "keyAnswer": "скри́пка",
+          "acceptedAnswers": [
+            "скри́пка"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "defef9ab05d60124"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "в телефо́нах - .......................",
+          "blankIndex": 2,
+          "keyAnswer": "телефо́н",
+          "acceptedAnswers": [
+            "телефо́н"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "037f6d512dba3f3e"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "в пе́снях - ...........................",
+          "blankIndex": 2,
+          "keyAnswer": "пе́сня",
+          "acceptedAnswers": [
+            "пе́сня"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "8280712a25184a57"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i11",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 11,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "о матеря́х - ......................",
+          "blankIndex": 2,
+          "keyAnswer": "мать",
+          "acceptedAnswers": [
+            "мать"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "3a87a9cb08045d2a"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i12",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 12,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "об актёрах - .....................",
+          "blankIndex": 2,
+          "keyAnswer": "актёр",
+          "acceptedAnswers": [
+            "актёр"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "7ce2447d8eb9b6ee"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i13",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 13,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "о карти́нах - .....................",
+          "blankIndex": 2,
+          "keyAnswer": "карти́на",
+          "acceptedAnswers": [
+            "карти́на"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "a7a37995e3c88940"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i14",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 14,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "о лю́дях - .........................",
+          "blankIndex": 2,
+          "keyAnswer": "челове́к",
+          "acceptedAnswers": [
+            "челове́к"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "4f02121367e79fbb"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i15",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 15,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "о дочеря́х - ......................",
+          "blankIndex": 2,
+          "keyAnswer": "дочь",
+          "acceptedAnswers": [
+            "дочь"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "97208bdae6ef14be"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i16",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 16,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "о ноча́х - .........................",
+          "blankIndex": 2,
+          "keyAnswer": "ночь",
+          "acceptedAnswers": [
+            "ночь"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "7951d6a24624143b"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i17",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 17,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "о сёстрах - .......................",
+          "blankIndex": 2,
+          "keyAnswer": "сестра́",
+          "acceptedAnswers": [
+            "сестра́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "a4bd436ebd0cb637"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i18",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 18,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "о блю́дах - .......................",
+          "blankIndex": 2,
+          "keyAnswer": "блю́до",
+          "acceptedAnswers": [
+            "блю́до"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "efbdb90a7ce2b0a0"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i19",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 19,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "о моря́х - ..........................",
+          "blankIndex": 2,
+          "keyAnswer": "мо́ре",
+          "acceptedAnswers": [
+            "мо́ре"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "aec4ae413e76ae7e"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex11|i20",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 11,
+          "itemNumber": 20,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "о зда́ниях - ......................",
+          "blankIndex": 2,
+          "keyAnswer": "зда́ние",
+          "acceptedAnswers": [
+            "зда́ние"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex11",
+          "verification": "unverified",
+          "sourceHash": "f762bcd2a2dd105f"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex12",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 12,
+        "titleEs": "Preposicional — Ejercicio 12",
+        "titleEn": "Prepositional — Exercise 12",
+        "instructionEs": "Forma preguntas con las palabras de abajo",
+        "instructionEn": "Make questions using the words below",
+        "expectedItems": 10,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "Preguntas О чём? (tema) y На чём? (transporte) en preposicional.",
+        "focusEn": "Questions О чём? (topic) and На чём? (transport) use the prepositional."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p25|ex12|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 12,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "open",
+          "promptRu": "Я чита́ю кни́гу об эконо́мике. ....................................................... ?",
+          "keyAnswer": "О чём ты чита́ешь кни́гу?",
+          "acceptedAnswers": [
+            "О чём ты чита́ешь кни́гу?"
+          ],
+          "modelAnswer": "О чём ты чита́ешь кни́гу?",
+          "ruleRef": "A1-A2|prepositional|ex12",
+          "verification": "unverified",
+          "sourceHash": "80aa46a23c0e14a3"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex12|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 12,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "open",
+          "promptRu": "Де́вочка е́дет на велосипе́де. ....................................................... ?",
+          "keyAnswer": "На чём е́дет де́вочка?",
+          "acceptedAnswers": [
+            "На чём е́дет де́вочка?"
+          ],
+          "modelAnswer": "На чём е́дет де́вочка?",
+          "ruleRef": "A1-A2|prepositional|ex12",
+          "verification": "unverified",
+          "sourceHash": "c953b41af2fea3a4"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex12|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 12,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "open",
+          "promptRu": "Мы рабо́таем в посо́льстве. ......................................................... ?",
+          "keyAnswer": "Где вы рабо́таете?",
+          "acceptedAnswers": [
+            "Где вы рабо́таете?"
+          ],
+          "modelAnswer": "Где вы рабо́таете?",
+          "ruleRef": "A1-A2|prepositional|ex12",
+          "verification": "unverified",
+          "sourceHash": "d1561d348880c2a4"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex12|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 12,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "open",
+          "promptRu": "Музыка́нт игра́ет на пиани́но. ...................................................... ?",
+          "keyAnswer": "На чём игра́ет музыка́нт?",
+          "acceptedAnswers": [
+            "На чём игра́ет музыка́нт?"
+          ],
+          "modelAnswer": "На чём игра́ет музыка́нт?",
+          "ruleRef": "A1-A2|prepositional|ex12",
+          "verification": "unverified",
+          "sourceHash": "66d6aeab47138926"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex12|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 12,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "open",
+          "promptRu": "Я был в Росси́и в октябре́. ........................................................... ?",
+          "keyAnswer": "Когда́ ты был в Росси́и?",
+          "acceptedAnswers": [
+            "Когда́ ты был в Росси́и?"
+          ],
+          "modelAnswer": "Когда́ ты был в Росси́и?",
+          "ruleRef": "A1-A2|prepositional|ex12",
+          "verification": "unverified",
+          "sourceHash": "b7494950279fcb18"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex12|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 12,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "open",
+          "promptRu": "Де́ти говоря́т о роди́телях. .......................................................... ?",
+          "keyAnswer": "О ком говоря́т де́ти?",
+          "acceptedAnswers": [
+            "О ком говоря́т де́ти?"
+          ],
+          "modelAnswer": "О ком говоря́т де́ти?",
+          "ruleRef": "A1-A2|prepositional|ex12",
+          "verification": "unverified",
+          "sourceHash": "5e0a710199248741"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex12|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 12,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "open",
+          "promptRu": "Мы е́дем в теа́тр на метро́. .......................................................... ?",
+          "keyAnswer": "На чём мы е́дем в теа́тр?",
+          "acceptedAnswers": [
+            "На чём мы е́дем в теа́тр?"
+          ],
+          "modelAnswer": "На чём мы е́дем в теа́тр?",
+          "ruleRef": "A1-A2|prepositional|ex12",
+          "verification": "unverified",
+          "sourceHash": "0b6aa1f80a15a2ac"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex12|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 12,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "open",
+          "promptRu": "В январе́ они́ не рабо́тают. .......................................................... ?",
+          "keyAnswer": "Когда́ они́ не рабо́тают?",
+          "acceptedAnswers": [
+            "Когда́ они́ не рабо́тают?"
+          ],
+          "modelAnswer": "Когда́ они́ не рабо́тают?",
+          "ruleRef": "A1-A2|prepositional|ex12",
+          "verification": "unverified",
+          "sourceHash": "c2a9e13d12aaaddd"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex12|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 12,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "open",
+          "promptRu": "Дире́ктор ду́мает о рабо́те. .......................................................... ?",
+          "keyAnswer": "О чём ду́мает дире́ктор?",
+          "acceptedAnswers": [
+            "О чём ду́мает дире́ктор?"
+          ],
+          "modelAnswer": "О чём ду́мает дире́ктор?",
+          "ruleRef": "A1-A2|prepositional|ex12",
+          "verification": "unverified",
+          "sourceHash": "412781885b47f968"
+        },
+        {
+          "sourceKey": "A1-A2|p25|ex12|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 25,
+          "exercise": 12,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "open",
+          "promptRu": "Я хочу́ игра́ть на гита́ре. ............................................................ ?",
+          "keyAnswer": "На чём ты хо́чешь игра́ть?",
+          "acceptedAnswers": [
+            "На чём ты хо́чешь игра́ть?"
+          ],
+          "modelAnswer": "На чём ты хо́чешь игра́ть?",
+          "ruleRef": "A1-A2|prepositional|ex12",
+          "verification": "unverified",
+          "sourceHash": "cf366958563dd24e"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex13",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 13,
+        "titleEs": "Preposicional — Ejercicio 13",
+        "titleEn": "Prepositional — Exercise 13",
+        "instructionEs": "Escribe la forma de preposicional de los pronombres de abajo",
+        "instructionEn": "Write the prepositional form of the pronouns below",
+        "expectedItems": 20,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "Paradigma: я → мне, мой → моём, твой → твоём.",
+        "focusEn": "Paradigm: я → мне, мой → моём, твой → твоём."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p27|ex13|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "я - ................................",
+          "blankIndex": 1,
+          "keyAnswer": "мне",
+          "acceptedAnswers": [
+            "мне"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "bc437c17c967a542"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "мой - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "моём",
+          "acceptedAnswers": [
+            "моём"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "b19abf09ae7a943c"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "наш - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "на́шем",
+          "acceptedAnswers": [
+            "на́шем"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "abf79ad37821038c"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "его́ - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "его́",
+          "acceptedAnswers": [
+            "его́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "166b63c824acc59e"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "он - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "нём",
+          "acceptedAnswers": [
+            "нём"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "3249f9e287c4054b"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "ва́ша - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "ва́шей",
+          "acceptedAnswers": [
+            "ва́шей"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "46b9d36ff449cb3b"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "её - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "её",
+          "acceptedAnswers": [
+            "её"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "fb173c6dec9e8305"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "на́ши - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "на́ших",
+          "acceptedAnswers": [
+            "на́ших"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "2b944dcf97921d93"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "моя́ - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "мое́й",
+          "acceptedAnswers": [
+            "мое́й"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "ea88f57881ec3fc9"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "ты - ...........................",
+          "blankIndex": 1,
+          "keyAnswer": "тебе́",
+          "acceptedAnswers": [
+            "тебе́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "012b18d3da4d02ce"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i11",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 11,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "их - .................................",
+          "blankIndex": 1,
+          "keyAnswer": "их",
+          "acceptedAnswers": [
+            "их"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "86e20fea8ba240e8"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i12",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 12,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "моё - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "моём",
+          "acceptedAnswers": [
+            "моём"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "5dadff181c3a8d7b"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i13",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 13,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "твои́ - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "твои́х",
+          "acceptedAnswers": [
+            "твои́х"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "c6bca692ff75b0f2"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i14",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 14,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "ва́ше - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "ва́шем",
+          "acceptedAnswers": [
+            "ва́шем"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "b82e3f239999bcbe"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i15",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 15,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "мои́ - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "мои́х",
+          "acceptedAnswers": [
+            "мои́х"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "d5947a0b5aafd074"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i16",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 16,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "они́ - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "них",
+          "acceptedAnswers": [
+            "них"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "1039d302a859946e"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i17",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 17,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "твоя́ - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "твое́й",
+          "acceptedAnswers": [
+            "твое́й"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "24cbe7a9409831a0"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i18",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 18,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "вы - ................................",
+          "blankIndex": 1,
+          "keyAnswer": "вас",
+          "acceptedAnswers": [
+            "вас"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "55b5b5dddd5dc084"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i19",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 19,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "твоё - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "твоём",
+          "acceptedAnswers": [
+            "твоём"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "64918202119342d4"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex13|i20",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 13,
+          "itemNumber": 20,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "она́ - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "ней",
+          "acceptedAnswers": [
+            "ней"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex13",
+          "verification": "unverified",
+          "sourceHash": "566d4bf9e63b5a37"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex14",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 14,
+        "titleEs": "Preposicional — Ejercicio 14",
+        "titleEn": "Prepositional — Exercise 14",
+        "instructionEs": "Pon las palabras entre paréntesis en preposicional",
+        "instructionEn": "Put the words in brackets in the prepositional case",
+        "expectedItems": 10,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "Posesivos en preposicional: мой/твой/наш/ваш → -ом/-ём/-ем (моём, твоём, на́шем, ва́шем); его/её/их sin cambio; el sustantivo lleva -е, indeclinables sin cambio (пиани́но).",
+        "focusEn": "Possessives in the prepositional: мой/твой/наш/ваш → -ом/-ём/-ем (моём, твоём, на́шем, ва́шем); его/её/их unchanged; the noun takes -е, indeclinables unchanged (пиани́но)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p27|ex14|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 14,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В .................................. (мой го́род) есть теа́тр.",
+          "blankIndex": 1,
+          "keyAnswer": "моём го́роде",
+          "acceptedAnswers": [
+            "моём го́роде"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex14",
+          "verification": "unverified",
+          "sourceHash": "099de3352845d961"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex14|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 14,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он живёт в .................................. (твой дом)?",
+          "blankIndex": 3,
+          "keyAnswer": "твоём до́ме",
+          "acceptedAnswers": [
+            "твоём до́ме"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex14",
+          "verification": "unverified",
+          "sourceHash": "1e5930f340ddac2c"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex14|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 14,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ду́маю о .................................. (наш преподава́тель).",
+          "blankIndex": 3,
+          "keyAnswer": "на́шем преподава́теле",
+          "acceptedAnswers": [
+            "на́шем преподава́теле"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex14",
+          "verification": "unverified",
+          "sourceHash": "c17338d45c7f3255"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex14|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 14,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ чита́ет об .................................. (их президе́нт).",
+          "blankIndex": 3,
+          "keyAnswer": "их президе́нте",
+          "acceptedAnswers": [
+            "их президе́нте"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex14",
+          "verification": "unverified",
+          "sourceHash": "c69acfacd9bfe8c9"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex14|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 14,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ба́бушка расска́зывает о .................................. (её внук).",
+          "blankIndex": 3,
+          "keyAnswer": "её вну́ке",
+          "acceptedAnswers": [
+            "её вну́ке"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex14",
+          "verification": "unverified",
+          "sourceHash": "082793cdb62df3a4"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex14|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 14,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мо́жно игра́ть на .................................. (твоё пиани́но)?",
+          "blankIndex": 3,
+          "keyAnswer": "твоём пиани́но",
+          "acceptedAnswers": [
+            "твоём пиани́но"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex14",
+          "verification": "unverified",
+          "sourceHash": "ec0d0701c5ae6547"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex14|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 14,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Журнали́ст пи́шет о .................................. (наш де́душка).",
+          "blankIndex": 3,
+          "keyAnswer": "на́шем де́душке",
+          "acceptedAnswers": [
+            "на́шем де́душке"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex14",
+          "verification": "unverified",
+          "sourceHash": "601712e056bbb5f9"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex14|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 14,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В .................................. (его магази́н) есть хлеб и молоко́.",
+          "blankIndex": 1,
+          "keyAnswer": "его́ магази́не",
+          "acceptedAnswers": [
+            "его́ магази́не"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex14",
+          "verification": "unverified",
+          "sourceHash": "ec3087c5295448d1"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex14|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 14,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ................................ (ваш теа́тр) был интере́сный спекта́кль.",
+          "blankIndex": 1,
+          "keyAnswer": "ва́шем теа́тре",
+          "acceptedAnswers": [
+            "ва́шем теа́тре"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex14",
+          "verification": "unverified",
+          "sourceHash": "dd7ab5eb86fcc4be"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex14|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 14,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он е́дет на .................................. (мой велосипе́д).",
+          "blankIndex": 3,
+          "keyAnswer": "моём велосипе́де",
+          "acceptedAnswers": [
+            "моём велосипе́де"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex14",
+          "verification": "unverified",
+          "sourceHash": "81137cb98148cd3f"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex15",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 15,
+        "titleEs": "Preposicional — Ejercicio 15",
+        "titleEn": "Prepositional — Exercise 15",
+        "instructionEs": "Pon las palabras entre paréntesis en preposicional",
+        "instructionEn": "Put the words in brackets in the prepositional case",
+        "expectedItems": 10,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "Raíz blanda femenino → -е; posesivo femenino -ей: в нашей стране, о моей подруге.",
+        "focusEn": "Soft-stem feminine → -е; feminine possessive -ей: в нашей стране, о моей подруге."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p27|ex15|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 15,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В .................................. (на́ша страна́) есть больши́е города́.",
+          "blankIndex": 1,
+          "keyAnswer": "на́шей стране́",
+          "acceptedAnswers": [
+            "на́шей стране́"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex15",
+          "verification": "unverified",
+          "sourceHash": "6088c43501fdeae5"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex15|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 15,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ча́сто ду́маю о .................................. (моя́ подру́га).",
+          "blankIndex": 4,
+          "keyAnswer": "мое́й подру́ге",
+          "acceptedAnswers": [
+            "мое́й подру́ге"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex15",
+          "verification": "unverified",
+          "sourceHash": "f562a811026b99dc"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex15|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 15,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы е́дем на .................................. (твоя́ маши́на).",
+          "blankIndex": 3,
+          "keyAnswer": "твое́й маши́не",
+          "acceptedAnswers": [
+            "твое́й маши́не"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex15",
+          "verification": "unverified",
+          "sourceHash": "b70ce2d28934bd35"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex15|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 15,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Почему́ ты игра́ешь на .................................. (его́ скри́пка)?",
+          "blankIndex": 4,
+          "keyAnswer": "его́ скри́пке",
+          "acceptedAnswers": [
+            "его́ скри́пке"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex15",
+          "verification": "unverified",
+          "sourceHash": "0a54d7a41cb513b8"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex15|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 15,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "На .................................. (ва́ша у́лица) есть но́вая апте́ка.",
+          "blankIndex": 1,
+          "keyAnswer": "ва́шей у́лице",
+          "acceptedAnswers": [
+            "ва́шей у́лице"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex15",
+          "verification": "unverified",
+          "sourceHash": "fa4a37e61e38e6a9"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex15|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 15,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В .................................. (её ко́мната) спит соба́ка.",
+          "blankIndex": 1,
+          "keyAnswer": "её ко́мнате",
+          "acceptedAnswers": [
+            "её ко́мнате"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex15",
+          "verification": "unverified",
+          "sourceHash": "c4a2565e0b99f0c7"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex15|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 15,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Кни́га лежи́т в .................................. (твоя́ су́мка).",
+          "blankIndex": 3,
+          "keyAnswer": "твое́й су́мке",
+          "acceptedAnswers": [
+            "твое́й су́мке"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex15",
+          "verification": "unverified",
+          "sourceHash": "e25aa5028b27faed"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex15|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 15,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ничего́ не зна́ю об .................................. (их мать).",
+          "blankIndex": 5,
+          "keyAnswer": "их ма́тери",
+          "acceptedAnswers": [
+            "их ма́тери"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex15",
+          "verification": "unverified",
+          "sourceHash": "279df8ae6c5a6dfa"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex15|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 15,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В .................................. (ва́ша пе́сня) есть тру́дные слова́.",
+          "blankIndex": 1,
+          "keyAnswer": "ва́шей пе́сне",
+          "acceptedAnswers": [
+            "ва́шей пе́сне"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex15",
+          "verification": "unverified",
+          "sourceHash": "ba212e5de63bdb54"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex15|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 15,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́душка расска́зывает о .................................. (его́ дере́вня).",
+          "blankIndex": 3,
+          "keyAnswer": "его́ дере́вне",
+          "acceptedAnswers": [
+            "его́ дере́вне"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex15",
+          "verification": "unverified",
+          "sourceHash": "47f09ccc237e0e2b"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|prepositional|ex16",
+        "book": "A1-A2",
+        "chapter": "prepositional",
+        "exercise": 16,
+        "titleEs": "Preposicional — Ejercicio 16",
+        "titleEn": "Prepositional — Exercise 16",
+        "instructionEs": "Pon las palabras entre paréntesis en preposicional",
+        "instructionEn": "Put the words in brackets in the prepositional case",
+        "expectedItems": 10,
+        "caseIds": [
+          "prepositional"
+        ],
+        "focusEs": "Plural con posesivo: на наших уроках, на моих инструментах.",
+        "focusEn": "Plural with possessives: на наших уроках, на моих инструментах."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p27|ex16|i1",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 16,
+          "itemNumber": 1,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "На ................................ (на́ши уро́ки) студе́нты чита́ют те́ксты.",
+          "blankIndex": 1,
+          "keyAnswer": "на́ших уро́ках",
+          "acceptedAnswers": [
+            "на́ших уро́ках"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex16",
+          "verification": "unverified",
+          "sourceHash": "0b047d4b1cd3e753"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex16|i2",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 16,
+          "itemNumber": 2,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Музыка́нт игра́ет на ................................... (мои́ инструме́нты).",
+          "blankIndex": 3,
+          "keyAnswer": "мои́х инструме́нтах",
+          "acceptedAnswers": [
+            "мои́х инструме́нтах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex16",
+          "verification": "unverified",
+          "sourceHash": "94add9853d7354c6"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex16|i3",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 16,
+          "itemNumber": 3,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ............................................ (твои́ упражне́ния) есть оши́бки.",
+          "blankIndex": 1,
+          "keyAnswer": "твои́х упражне́ниях",
+          "acceptedAnswers": [
+            "твои́х упражне́ниях"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex16",
+          "verification": "unverified",
+          "sourceHash": "9dc8f220e285c17a"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex16|i4",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 16,
+          "itemNumber": 4,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он не лю́бит говори́ть о .................................. (его пробле́мы).",
+          "blankIndex": 5,
+          "keyAnswer": "его́ пробле́мах",
+          "acceptedAnswers": [
+            "его́ пробле́мах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex16",
+          "verification": "unverified",
+          "sourceHash": "23e134ade44058c4"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex16|i5",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 16,
+          "itemNumber": 5,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ................................................ (на́ши кварти́ры) есть ме́бель.",
+          "blankIndex": 1,
+          "keyAnswer": "на́ших кварти́рах",
+          "acceptedAnswers": [
+            "на́ших кварти́рах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex16",
+          "verification": "unverified",
+          "sourceHash": "8bdaa922a6a0ccc4"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex16|i6",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 16,
+          "itemNumber": 6,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ спра́шивает о .................................................. (её бра́тья).",
+          "blankIndex": 3,
+          "keyAnswer": "её бра́тьях",
+          "acceptedAnswers": [
+            "её бра́тьях"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex16",
+          "verification": "unverified",
+          "sourceHash": "36b5d9010dd556e7"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex16|i7",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 16,
+          "itemNumber": 7,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "В .............................................. (ва́ши компью́теры) есть ви́рус.",
+          "blankIndex": 1,
+          "keyAnswer": "ва́ших компью́терах",
+          "acceptedAnswers": [
+            "ва́ших компью́терах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex16",
+          "verification": "unverified",
+          "sourceHash": "d81e46b1298a8e49"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex16|i8",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 16,
+          "itemNumber": 8,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ду́маю об ............................................................... (их слова́).",
+          "blankIndex": 3,
+          "keyAnswer": "их слова́х",
+          "acceptedAnswers": [
+            "их слова́х"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex16",
+          "verification": "unverified",
+          "sourceHash": "910731eb464472d6"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex16|i9",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 16,
+          "itemNumber": 9,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Что ты зна́ешь о ..................................................... (мои́ де́ти)?",
+          "blankIndex": 4,
+          "keyAnswer": "мои́х де́тях",
+          "acceptedAnswers": [
+            "мои́х де́тях"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex16",
+          "verification": "unverified",
+          "sourceHash": "6c02f2db3f56ee11"
+        },
+        {
+          "sourceKey": "A1-A2|p27|ex16|i10",
+          "book": "A1-A2",
+          "chapter": "prepositional",
+          "page": 27,
+          "exercise": 16,
+          "itemNumber": 10,
+          "caseIds": [
+            "prepositional"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́ти лю́ди рабо́тают в ............................... (на́ши рестора́ны).",
+          "blankIndex": 4,
+          "keyAnswer": "на́ших рестора́нах",
+          "acceptedAnswers": [
+            "на́ших рестора́нах"
+          ],
+          "ruleRef": "A1-A2|prepositional|ex16",
+          "verification": "unverified",
+          "sourceHash": "4ec2c5a471e9566f"
+        }
+      ]
+    }
+  ]
+}

@@ -320,7 +320,9 @@ function PairRow({ p, lang }: { p: Pair; lang: Lang }) {
   return (
     <div className="rounded-xl border border-[#e5e3df] overflow-hidden bg-white">
       <div className="bg-[#f2f1ef] px-4 py-2.5 flex items-center justify-between flex-wrap gap-2">
-        <div className="flex items-center gap-3">
+        {/* `flex-wrap`: verbos largos (фотографировать → сфотографировать) no caben
+            en una fila de móvil y el `overflow-hidden` de la tarjeta los cortaba. */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="font-serif text-lg font-semibold" style={{ color: NSV.accent }}>
             {p.nsv}
           </span>

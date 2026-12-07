@@ -1,0 +1,350 @@
+{
+  "ruleRef": "A1-A2|accusative|ex9",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p37|ex9|i1",
+      "promptRu": "Вчера́ я ви́дел ...................... (журнали́ст).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "журнали́ста",
+      "acceptedAnswers": [
+        "журнали́ста"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i2",
+      "promptRu": "Мы зна́ем ...................... (писа́тели).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "писа́телей",
+      "acceptedAnswers": [
+        "писа́телей"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i3",
+      "promptRu": "Моя́ сестра́ о́чень лю́бит ...................... (ко́шки).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ко́шек",
+      "acceptedAnswers": [
+        "ко́шек"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i4",
+      "promptRu": "За́втра они́ иду́т в ...................... (шко́ла).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "шко́лу",
+      "acceptedAnswers": [
+        "шко́лу"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i5",
+      "promptRu": "Она́ ча́сто но́сит ...................... (джи́нсы).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "джи́нсы",
+      "acceptedAnswers": [
+        "джи́нсы"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i6",
+      "promptRu": "Де́ти слу́шают ...................... (учи́тель).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "учи́теля",
+      "acceptedAnswers": [
+        "учи́теля"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i7",
+      "promptRu": "Вну́ки спра́шивают ...................... (де́душки) о войне́.",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "де́душек",
+      "acceptedAnswers": [
+        "де́душек"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i8",
+      "promptRu": "Студе́нт чита́ет ...................... (исто́рия).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "исто́рию",
+      "acceptedAnswers": [
+        "исто́рию"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i9",
+      "promptRu": "В выходны́е они́ е́дут на ...................... (ро́дина).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ро́дину",
+      "acceptedAnswers": [
+        "ро́дину"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i10",
+      "promptRu": "Твой брат игра́ет в ...................... (баскетбо́л)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "баскетбо́л",
+      "acceptedAnswers": [
+        "баскетбо́л"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i11",
+      "promptRu": "Он де́лает дома́шнее зада́ние в ...................... (пя́тница).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "пя́тницу",
+      "acceptedAnswers": [
+        "пя́тницу"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i12",
+      "promptRu": "Тури́сты спра́шивают ...................... (гид) о музе́е.",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ги́да",
+      "acceptedAnswers": [
+        "ги́да"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i13",
+      "promptRu": "Я ча́сто встреча́ю ...................... (друзья́).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "друзе́й",
+      "acceptedAnswers": [
+        "друзе́й"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i14",
+      "promptRu": "Роди́тели лю́бят ...................... (сын).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "сы́на",
+      "acceptedAnswers": [
+        "сы́на"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i15",
+      "promptRu": "Ба́бушка спра́шивает ...................... (вну́ки) о шко́ле.",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "вну́ков",
+      "acceptedAnswers": [
+        "вну́ков"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i16",
+      "promptRu": "В ...................... (среда́) магази́н не рабо́тает.",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "сре́ду",
+      "acceptedAnswers": [
+        "сре́ду"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i17",
+      "promptRu": "Э́та компа́ния и́щет ...................... (инжене́ры).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "инжене́ров",
+      "acceptedAnswers": [
+        "инжене́ров"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i18",
+      "promptRu": "Ребёнок не пьёт ...................... (молоко́).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "молоко́",
+      "acceptedAnswers": [
+        "молоко́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i19",
+      "promptRu": "Ты лю́бишь ...................... (карто́шка).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "карто́шку",
+      "acceptedAnswers": [
+        "карто́шку"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i20",
+      "promptRu": "Я жду ...................... (бра́тья).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "бра́тьев",
+      "acceptedAnswers": [
+        "бра́тьев"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i21",
+      "promptRu": "Мы приглаша́ем ...................... (врачи́) на конфере́нцию.",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "враче́й",
+      "acceptedAnswers": [
+        "враче́й"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i22",
+      "promptRu": "У́тром лю́ди иду́т на ...................... (рабо́та).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "рабо́ту",
+      "acceptedAnswers": [
+        "рабо́ту"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex9|i23",
+      "promptRu": "Ма́льчики ждут ...................... (де́вочки) в па́рке.",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "де́вочек",
+      "acceptedAnswers": [
+        "де́вочек"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex9",
+      "verification": "unverified"
+    }
+  ]
+}

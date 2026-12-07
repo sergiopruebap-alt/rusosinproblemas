@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|dative|ex14",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p51|ex14|i1",
+      "promptRu": "Я путеше́ствую по .................................... (ва́ша страна́).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ва́шей стране́",
+      "acceptedAnswers": [
+        "ва́шей стране́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex14|i2",
+      "promptRu": "Мы идём к .................................... (ваш экономи́ст).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ва́шему экономи́сту",
+      "acceptedAnswers": [
+        "ва́шему экономи́сту"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex14|i3",
+      "promptRu": "Ско́лько лет .................................... (ва́ши роди́тели)?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ва́шим роди́телям",
+      "acceptedAnswers": [
+        "ва́шим роди́телям"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex14|i4",
+      "promptRu": ".................................... (Ва́ша вну́чка) нра́вится наш пода́рок?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ва́шей вну́чке",
+      "acceptedAnswers": [
+        "ва́шей вну́чке"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex14|i5",
+      "promptRu": "Мы помога́ем ................................ (ва́ши писа́тели).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ва́шим писа́телям",
+      "acceptedAnswers": [
+        "ва́шим писа́телям"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex14|i6",
+      "promptRu": "Я говорю́ “спаси́бо” .................................... (ваш врач).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ва́шему врачу́",
+      "acceptedAnswers": [
+        "ва́шему врачу́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex14|i7",
+      "promptRu": ".................................... (Ва́ша маши́на) ну́жен но́вый мото́р.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ва́шей маши́не",
+      "acceptedAnswers": [
+        "ва́шей маши́не"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex14|i8",
+      "promptRu": "По .................................... (ва́ши па́рки) гуля́ют де́ти.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ва́шим па́ркам",
+      "acceptedAnswers": [
+        "ва́шим па́ркам"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex14|i9",
+      "promptRu": "Она́ покупа́ет пла́тье .................................... (ва́ша де́вочка).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ва́шей де́вочке",
+      "acceptedAnswers": [
+        "ва́шей де́вочке"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex14|i10",
+      "promptRu": "Мы чита́ем ска́зки .................................... (ва́ши до́чери).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ва́шим дочеря́м",
+      "acceptedAnswers": [
+        "ва́шим дочеря́м"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex14",
+      "verification": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex1",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p21|ex1|i1",
+      "promptRu": "Я живу́ в ...................... (го́род).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "го́роде",
+      "acceptedAnswers": [
+        "го́роде"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex1|i2",
+      "promptRu": "Мы гуля́ем в ...................... (парк).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "па́рке",
+      "acceptedAnswers": [
+        "па́рке"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex1|i3",
+      "promptRu": "Гид рабо́тает в ...................... (музе́й).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "музе́е",
+      "acceptedAnswers": [
+        "музе́е"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex1|i4",
+      "promptRu": "Ты живёшь в ...................... (Ло́ндон)?",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "Ло́ндоне",
+      "acceptedAnswers": [
+        "Ло́ндоне"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex1|i5",
+      "promptRu": "Моя́ подру́га у́чится в ...................... (университе́т).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "университе́те",
+      "acceptedAnswers": [
+        "университе́те"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex1|i6",
+      "promptRu": "Лю́ди отдыха́ют на ...................... (пляж).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "пля́же",
+      "acceptedAnswers": [
+        "пля́же"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex1|i7",
+      "promptRu": "Официа́нт рабо́тает в ...................... (рестора́н).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "рестора́не",
+      "acceptedAnswers": [
+        "рестора́не"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex1|i8",
+      "promptRu": "Я смотрю́ сло́во в ...................... (слова́рь).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "словаре́",
+      "acceptedAnswers": [
+        "словаре́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex1|i9",
+      "promptRu": "Ко́шка спит на ...................... (дива́н).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "дива́не",
+      "acceptedAnswers": [
+        "дива́не"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex1|i10",
+      "promptRu": "Продаве́ц рабо́тает в ...................... (магази́н).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "магази́не",
+      "acceptedAnswers": [
+        "магази́не"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex1",
+      "verification": "unverified"
+    }
+  ]
+}

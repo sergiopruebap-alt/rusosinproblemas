@@ -1,0 +1,362 @@
+{
+  "ruleRef": "A1-A2|nominative|ex2",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p11|ex2|i1",
+      "promptRu": "подру́га",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "подру́ги",
+      "acceptedAnswers": [
+        "подру́ги"
+      ],
+      "options": [
+        {
+          "value": "подру́гы",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "друзья́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "подру́ги",
+          "correct": true,
+          "origin": "pdf"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex2|i2",
+      "promptRu": "сло́во",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "слова",
+      "acceptedAnswers": [
+        "слова"
+      ],
+      "options": [
+        {
+          "value": "слова́",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "сло́вы",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "сло́ви",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex2|i3",
+      "promptRu": "сын",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "сыновья",
+      "acceptedAnswers": [
+        "сыновья"
+      ],
+      "options": [
+        {
+          "value": "сы́ны",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "сынья́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "сыновья́",
+          "correct": true,
+          "origin": "pdf"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex2|i4",
+      "promptRu": "пальто́",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "пальто",
+      "acceptedAnswers": [
+        "пальто"
+      ],
+      "options": [
+        {
+          "value": "пальта́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "пальто́",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "пальты́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex2|i5",
+      "promptRu": "де́рево",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "дере́вья",
+      "acceptedAnswers": [
+        "дере́вья"
+      ],
+      "options": [
+        {
+          "value": "дере́вья",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "де́рева",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "де́ревы",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex2|i6",
+      "promptRu": "дя́дя",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "дя́ди",
+      "acceptedAnswers": [
+        "дя́ди"
+      ],
+      "options": [
+        {
+          "value": "дя́ды",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "дяде́вья",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "дя́ди",
+          "correct": true,
+          "origin": "pdf"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex2|i7",
+      "promptRu": "брат",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "бра́тья",
+      "acceptedAnswers": [
+        "бра́тья"
+      ],
+      "options": [
+        {
+          "value": "бра́тья",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "бра́ты",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "бра́ти",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex2|i8",
+      "promptRu": "сестра́",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "сёстры",
+      "acceptedAnswers": [
+        "сёстры"
+      ],
+      "options": [
+        {
+          "value": "сестры́",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "се́стри",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex2|i9",
+      "promptRu": "язы́к",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "языки",
+      "acceptedAnswers": [
+        "языки"
+      ],
+      "options": [
+        {
+          "value": "язы́кы",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "языка́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "языки́",
+          "correct": true,
+          "origin": "pdf"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex2|i10",
+      "promptRu": "дочь",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "до́чери",
+      "acceptedAnswers": [
+        "до́чери"
+      ],
+      "options": [
+        {
+          "value": "до́чери",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "до́чи",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "дочерья́",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p11|ex2|i11",
+      "promptRu": "и́мя",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "имена́",
+      "acceptedAnswers": [
+        "имена́"
+      ],
+      "options": [
+        {
+          "value": "и́ми",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "имена́",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "и́мы",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex2",
+      "verification": "unverified"
+    }
+  ]
+}

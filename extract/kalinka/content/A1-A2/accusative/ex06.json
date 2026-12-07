@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|accusative|ex6",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p35|ex6|i1",
+      "promptRu": "Я люблю́ ........... (ты)!",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "тебя́",
+      "acceptedAnswers": [
+        "тебя́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex6|i2",
+      "promptRu": "Вы по́мните ........... (мы)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "нас",
+      "acceptedAnswers": [
+        "нас"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex6|i3",
+      "promptRu": "Как ........... (он) зову́т?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "его́",
+      "acceptedAnswers": [
+        "его́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex6|i4",
+      "promptRu": "Извини́те, я не зна́ю ........... (вы).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "вас",
+      "acceptedAnswers": [
+        "вас"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex6|i5",
+      "promptRu": "Это мои́ де́ти. Я люблю́ ........... (они́).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "их",
+      "acceptedAnswers": [
+        "их"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|accusative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex6|i6",
+      "promptRu": "Ты понима́ешь ........... (я)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "меня́",
+      "acceptedAnswers": [
+        "меня́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex6|i7",
+      "promptRu": "Я не зна́ю, как ........... (она́) зову́т.",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "её",
+      "acceptedAnswers": [
+        "её"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex6|i8",
+      "promptRu": "Вчера́ я ви́дела ........... (ты) в па́рке.",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "тебя́",
+      "acceptedAnswers": [
+        "тебя́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex6|i9",
+      "promptRu": "Он пло́хо говори́т по-ру́сски. Я не понима́ю ........... (он).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "его́",
+      "acceptedAnswers": [
+        "его́"
+      ],
+      "blankIndex": 7,
+      "ruleRef": "A1-A2|accusative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p35|ex6|i10",
+      "promptRu": "Преподава́тель спра́шивает ........... (мы).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "нас",
+      "acceptedAnswers": [
+        "нас"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex6",
+      "verification": "unverified"
+    }
+  ]
+}

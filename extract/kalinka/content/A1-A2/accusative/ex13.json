@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|accusative|ex13",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p39|ex13|i1",
+      "promptRu": "Как зову́т ......................... (ваш юри́ст)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ва́шего юри́ста",
+      "acceptedAnswers": [
+        "ва́шего юри́ста"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex13|i2",
+      "promptRu": "Мы всегда́ покупа́ем ......................... (ва́ши проду́кты).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ва́ши проду́кты",
+      "acceptedAnswers": [
+        "ва́ши проду́кты"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex13|i3",
+      "promptRu": "Вы хорошо́ зна́ете ........................ (ва́ша исто́рия)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ва́шу исто́рию",
+      "acceptedAnswers": [
+        "ва́шу исто́рию"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex13|i4",
+      "promptRu": "......................... (Ваш сосе́д) зову́т Никола́й?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ва́шего сосе́да",
+      "acceptedAnswers": [
+        "ва́шего сосе́да"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|accusative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex13|i5",
+      "promptRu": "Я иду́ на ......................... (ваш спекта́кль).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ваш спекта́кль",
+      "acceptedAnswers": [
+        "ваш спекта́кль"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex13|i6",
+      "promptRu": "Он не лю́бит ......................... (ва́ши до́чери).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ва́ших дочере́й",
+      "acceptedAnswers": [
+        "ва́ших дочере́й"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex13|i7",
+      "promptRu": "В суббо́ту я ви́дела ......................... (ваш врач).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ва́шего врача́",
+      "acceptedAnswers": [
+        "ва́шего врача́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex13|i8",
+      "promptRu": "Где вы покупа́ете ......................... (ва́ша оде́жда)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ва́шу оде́жду",
+      "acceptedAnswers": [
+        "ва́шу оде́жду"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex13|i9",
+      "promptRu": "Мы слу́шаем ......................... (ваш перево́дчик).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ва́шего перево́дчика",
+      "acceptedAnswers": [
+        "ва́шего перево́дчика"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex13|i10",
+      "promptRu": "Я люблю́ ......................... (ва́ше пи́во).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ва́ше пи́во",
+      "acceptedAnswers": [
+        "ва́ше пи́во"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex13",
+      "verification": "unverified"
+    }
+  ]
+}

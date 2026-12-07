@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex16",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p27|ex16|i1",
+      "promptRu": "На ................................ (на́ши уро́ки) студе́нты чита́ют те́ксты.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на́ших уро́ках",
+      "acceptedAnswers": [
+        "на́ших уро́ках"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex16|i2",
+      "promptRu": "Музыка́нт игра́ет на ................................... (мои́ инструме́нты).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "мои́х инструме́нтах",
+      "acceptedAnswers": [
+        "мои́х инструме́нтах"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex16|i3",
+      "promptRu": "В ............................................ (твои́ упражне́ния) есть оши́бки.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "твои́х упражне́ниях",
+      "acceptedAnswers": [
+        "твои́х упражне́ниях"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex16|i4",
+      "promptRu": "Он не лю́бит говори́ть о .................................. (его пробле́мы).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "его́ пробле́мах",
+      "acceptedAnswers": [
+        "его́ пробле́мах"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|prepositional|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex16|i5",
+      "promptRu": "В ................................................ (на́ши кварти́ры) есть ме́бель.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на́ших кварти́рах",
+      "acceptedAnswers": [
+        "на́ших кварти́рах"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex16|i6",
+      "promptRu": "Она́ спра́шивает о .................................................. (её бра́тья).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "её бра́тьях",
+      "acceptedAnswers": [
+        "её бра́тьях"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex16|i7",
+      "promptRu": "В .............................................. (ва́ши компью́теры) есть ви́рус.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ва́ших компью́терах",
+      "acceptedAnswers": [
+        "ва́ших компью́терах"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex16|i8",
+      "promptRu": "Я ду́маю об ............................................................... (их слова́).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "их слова́х",
+      "acceptedAnswers": [
+        "их слова́х"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex16|i9",
+      "promptRu": "Что ты зна́ешь о ..................................................... (мои́ де́ти)?",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "мои́х де́тях",
+      "acceptedAnswers": [
+        "мои́х де́тях"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex16|i10",
+      "promptRu": "Э́ти лю́ди рабо́тают в ............................... (на́ши рестора́ны).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на́ших рестора́нах",
+      "acceptedAnswers": [
+        "на́ших рестора́нах"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex16",
+      "verification": "unverified"
+    }
+  ]
+}

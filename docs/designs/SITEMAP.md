@@ -2,6 +2,8 @@
 
 | Documento | Estado | Descripción |
 | --- | --- | --- |
+| [red-kalinka-cobertura-total.md](./red-kalinka-cobertura-total.md) | RFC | Banco trazable de todos los ítems de los PDF Red Kalinka A1–A2 y B1–B2: manifiesto independiente, auditoría bidireccional, mecánicas originales, distractores reales, doble contador y transcripción manual de B1–B2 si el spike falla. |
+| [red-kalinka-banco-trazable.md](./red-kalinka-banco-trazable.md) | En revisión | 2026-12-04 · Sergio Grata · Diseño derivado del RFC: manifiesto independiente, auditoría fail-closed, seis arquetipos de tarea, distractores curados, doble contador persistente, banco partido por libro/caso y retiro del legacy tras convivencia. |
 | [trki-a1-simulacro-oficial.md](./trki-a1-simulacro-oficial.md) | RFC | Fase 1 del rediseño de «ТРКИ · Экзамены» A1: simulacro oficial de la Variante 2, práctica separada y decisiones pendientes. |
 | [dictado.md](./dictado.md) | Diseño vigente | Catálogo A1-B2 con precisión viva de palabras, ejercicio y revisión completa con TTS, corrección definida y panel de vocabulario guardado tras flag. |
 | [dictado-sources.md](./dictado-sources.md) | Política vigente | 124 unidades y 1172 frases originales, extensión 15/18/10/11 y 520/550/580/600 palabras nuevas por nivel. |

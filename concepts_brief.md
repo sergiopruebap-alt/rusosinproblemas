@@ -1,259 +1,226 @@
-# Mejora de Escucha — diálogo por partes con opciones en audio
-* Autor: Síntesis de revisión multi-lente EGM
-* Fecha: 2026-11-28
+# Red Kalinka — banco de ítems trazable y auditable
+
+*Autor: EGM Synthesizer / Fecha: 2026-12-02 / Estado: BRAINSTORM (draft) / Sustituye a: enfoque implícito de `src/lib/redkalinka-data.ts` (559 ítems sin trazabilidad) / Fuentes: `extract/extra/text.txt`, `extract/kalinka_b/text.txt`, `extract/SOURCES.md`, `src/lib/redkalinka-data.ts`, `src/components/views/exercises-view.tsx`, `src/lib/store.ts`, `src/hooks/use-tts.ts`, `prisma/schema.prisma`*
 
 ## Resumen
 
-Iteración 2. El usuario rechaza los MP3 versionados generados antes de clase. La decisión vigente es **síntesis en vivo con `/api/tts` y caché de memoria y disco**. Esto elimina la generación previa de assets, pero no elimina la dependencia externa: en `cache miss` el proveedor canónico recibe una llamada real. La frase «cero proveedores externos» del brief anterior queda eliminada. La frase correcta es: **cero llamadas externas solo en `cache hit`; sin cambio de voz, sin `speechSynthesis`, sin z-ai y sin Yandex en el ejercicio puntuable**.
+La hipótesis propone reemplazar 559 ejercicios hardcodeados por un banco trazable de 2.500–3.000 ítems extraídos de los PDF A1–A2 y B1–B2 de Red Kalinka, con auditoría automática de cobertura total, mecánicas originales preservadas, distractores de formas rusas reales, autoevaluación en tareas abiertas y retiro del banco viejo solo tras auditoría en verde. El objetivo de trazabilidad es correcto; la hipótesis no es ejecutable en una sola entrega sin resolver cinco puntos: la auditoría sería circular sin manifiesto independiente, B1–B2 no es parseable de forma fiable desde el `text.txt` actual, el alcance inicial omitía nominativo/ejercicios mixtos, el modelo plano no representa los tipos de tarea, y la regla de distractores choca con opciones no-palabra del PDF y con la ausencia de léxico morfológico.
 
-El conteo vigente es: 24 turnos en 4 partes de 6, 9 ejercicios, 45 opciones de audio y 5 enunciados finales en ruso con Tatyana. El número de clips declarado por el usuario es **hasta 78** (4 partes + 24 fragmentos sueltos + 45 opciones + 5 enunciados) y **54 en uso mínimo** (4 partes + 45 opciones + 5 enunciados). Ese mínimo solo es cierto si las 4 partes se sirven como clips compuestos desde caché. Con el endpoint actual, una petición admite una sola voz; sin composición en servidor, el recorrido frío son 74 llamadas de proveedor y el mínimo de 54 no existe.
+**No se puede prometer en una sola entrega:** cobertura total de B1–B2 sin transcripción manual, extracción automática B1–B2, generación automática de distractores, explicaciones únicas ES/EN por ítem sin presupuesto editorial, ni publicación pública verbatim sin revisar licencia. **Condición mínima para cualquier promesa de cobertura:** manifiesto independiente por página/ejercicio/ítem, auditoría bidireccional, muestreo humano y reporte versionado.
 
-El riesgo principal ya no es dónde guardar los archivos, sino la primera pasada: 62 textos pasan por Tatyana/ttsMP3 (12 fragmentos de Anna + 45 opciones + 5 enunciados) y el límite declarado es de unas 3.000 caracteres/día por IP compartida. La caché en disco sirve para la segunda pasada y para el reinicio solo si el disco es persistente; no arregla el primer miss ni un 429 de Edge.
+### Decisiones cerradas (usuario)
 
-Los otros bloqueos se mantienen: la correcta parafraseada rompe el validador actual; el texto ruso se revela hoy antes de responder; el reintento de voz puede contaminar la nota si se cablea sobre `choose()`; y la latencia de 5 opciones no se puede medir con el `loading` global actual.
+1. **Unidad de cobertura:** cada ítem o hueco del PDF, no cada ejercicio numerado. 2.500–3.000 es estimación; el número real sale de extracción/auditoría. *Decisión cerrada; magnitud estimada.*
+2. **Fidelidad:** mantener el tipo original de cada tarea, aunque exija varias interfaces nuevas. *Decisión cerrada.*
+3. **Trampas:** solo formas rusas reales casi correctas; faltas de ortografía deliberadas únicamente en ejercicios de corrección de errores. *Decisión cerrada.*
+4. **Tareas abiertas:** respuesta modelo visible + autoevaluación del usuario, sin IA. *Decisión cerrada.*
+5. **Alcance de la v1:** cobertura total, incluido nominativo, ejercicios mixtos y B1–B2; si el spike de extracción falla, B1–B2 se transcribe a mano. *Decisión cerrada; aumenta coste y plazo.*
+6. **Opciones inválidas del PDF:** se reescriben con formas rusas reales; la opción original se conserva en el manifiesto como evidencia. *Decisión cerrada.*
+7. **Avance:** dos contadores separados, «intentado» y «dominado». Intentado avanza al responder; dominado solo con acierto sin revelar la respuesta. *Decisión cerrada.*
+8. **Explicaciones:** regla por ejercicio + nota breve solo en trampas, excepciones o errores frecuentes; no una explicación única por ítem. *Decisión cerrada.*
+9. **Uso:** app privada, solo para uso personal; se mantiene la atribución a Red Kalinka y no se redistribuye el contenido. Una publicación pública queda bloqueada hasta aclarar licencia. *Decisión cerrada.*
 
-Decisiones cerradas en esta iteración:
+### Lentes y estado
 
-* **Audio**: `/api/tts` en vivo con caché de memoria y disco. Sin assets MP3 versionados.
-* **Fallo de voz**: buscar en caché, reintentar solo la voz asignada y, si sigue fallando, mostrar error visible y dejar la opción bloqueada. Sin fallback de voz, sin navegador y sin z-ai.
-* **Enunciados finales**: 5 clips en ruso con Tatyana. Total declarado: hasta 78 clips; mínimo caliente: 54.
-* **Nota**: 9 ejercicios respondidos y 8 aciertos de primer intento. Un fallo de parte no bloquea las finales.
-* **Contenido**: 4 partes de 6 turnos, paráfrasis correctas, texto ruso oculto hasta responder y práctica accesible no puntuable.
-* **Esquema**: `contentVersion: 3` con rama `classic` para A2-B2. Voces en registro `speakers`. Selector oculto en esta vista y velocidad fija `1`.
+| Lente | Estado | Aporta principalmente |
+|---|---|---|
+| `egm-design` | completed | Auditoría circular, nominativo/mixtos, B1 pilot por coordenadas, distractores con procedencia, modelo Task/Item, legal/TTS, staging por slice |
+| `egm-codebase-details` | completed | Evidencia de código/store/i18n/Prisma, defectos legacy, H6 enlace lección→ejercicios, reutilización `gameStats`/`@dnd-kit` |
+| `egm-zoom-out` | completed | Simplicidad, YAGNI, 5 arquetipos, sin Prisma, contenido estático, gates, coste contenido > UI |
+| `egm-comprehension` | completed | Glosario, ambigüedades, reglas de autoevaluación/progreso, claridad UI, inventario canónico |
+| `egm-implementation-readiness` | completed | Plan por fases, DoD verificable, decisiones bloqueantes, audit fail-closed, normalización/comparación |
+| `egm-structural` | completed | Arquitectura del brief, verificación como sección propia, separación decisiones/etapas/migración |
 
-Lentes de esta iteración:
+### Glosario mínimo
 
-| Lente | Estado |
-| --- | --- |
-| `egm-design` | completed |
-| `egm-codebase-details` | completed |
-| `egm-implementation-readiness` | completed |
-
-Las lentes `egm-zoom-out`, `egm-comprehension` y `egm-structural` quedan completed de la iteración anterior; no se han vuelto a ejecutar porque el cambio afecta a audio, código y ejecutabilidad.
+| Término | Definición operativa |
+|---|---|
+| **Ítem** | Unidad evaluable mínima con respuesta/criterio y trazabilidad a fuente. Unidad de cobertura. |
+| **Hueco** | Posición en enunciado que el usuario completa/selecciona; genera uno o más ítems. |
+| **Ejercicio** | Bloque numerado del PDF (`Exercise N`); agrupa ítems y define instrucción/tipo. |
+| **Manifiesto** | Inventario fuente independiente (libro, caso, ejercicio, ítem, página, tipo, clave) usado como denominador; no se genera desde el banco. |
+| **Cobertura verificada** | Ítem con ancla en manifiesto, esquema válido, respuesta/estado de revisión y sin conflicto abierto; no es un conteo de UI. |
+| **`keyAnswer`** | Respuesta según clave/fuente; puede diferir de `canonicalAnswer` si hay conflicto documentado. |
+| **Autoevaluado** | Valoración del usuario en tarea abierta tras ver respuesta modelo; nunca equivale a correcto/dominado objetivo. |
 
 ## Análisis
 
-### Conteo, topología y puerta
+**Veredicto:** aprobar solo Fase 0 (inventario, extracción piloto y decisiones). No construir UI nueva ni prometer “cobertura total” hasta tener manifiesto independiente, taxonomía real y política de conflictos.
 
-La unidad de nota es el ejercicio, no la opción. Hay 9 ejercicios: P1-P4 y F1-F5. Cada ejercicio tiene 5 opciones de audio. Las 45 opciones no se cuentan como 45 respuestas puntuables.
+### 1. Cobertura total: verificable solo con denominador independiente
 
-| Fase | Fragmentos | Audio de entrada | Ejercicio | Opciones | Voz |
-| --- | --- | --- | --- | --- | --- |
-| Parte 1 | `s01`-`s06` | clip compuesto `part-1` | P1 | 5 clips | Anna/Tatyana y Dmitry/Edge según segmento |
-| Parte 2 | `s07`-`s12` | clip compuesto `part-2` | P2 | 5 clips | ídem |
-| Parte 3 | `s13`-`s18` | clip compuesto `part-3` | P3 | 5 clips | ídem |
-| Parte 4 | `s19`-`s24` | clip compuesto `part-4` | P4 | 5 clips | ídem |
-| Cierre | todo el diálogo | 5 enunciados | F1-F5 | 25 clips | Tatyana como narrador |
+La auditoría es circular si el manifiesto sale del mismo parser que genera el banco: un ítem perdido por OCR no existe para el audit y el 100% pasa. `extract/SOURCES.md` promete marcadores `===== PAGE n =====`, pero no existen en los `text.txt` actuales. En B1–B2, el inventario tiene 94 líneas con “Exercise” sucias/duplicadas y la clave no es usable desde la extracción lineal; en A1–A2 hay 182 encabezados que mezclan cuerpo y clave.
 
-Los 9 ítems viven en un solo contexto `a1-znakomstvo`. No se crea un contexto nuevo para las finales. Las finales se abren cuando están respondidas las 4 partes, no cuando están aprobadas. `getUnlockedEscuchaContextIds` no interviene aquí; el bloqueo es interno de la vista.
+**Regla:** `cobertura = manifest_items - missing - unresolved_conflicts == 0` y `bank_items_not_in_manifest == 0`. El audit produce `audit-report.json` versionado; la UI solo lo lee. Añadir muestreo humano (≥10% por ejercicio/lote), hash de PDF/fuente y `contentVersion`. Declarar cobertura por libro/slice: “A1–A2 verificado” y “B1–B2 no verificado” son estados válidos; “100% del PDF” no se afirma sin manifiesto firmado y límite explícito.
 
-La puerta es **9 respondidos y 8 aciertos de primer intento**. Hoy `src/lib/escucha-session.ts:41-59` solo mira `correct / total >= 0.8`, así que 8 aciertos con 8 respondidos abren el contexto. Eso debe cambiar: `passed` exige `answered === total`. Mensaje visible: «9 respondidos y 8 aciertos; permites 1 fallo». No mostrar `8/?`.
+### 2. Hechos verificados y estado del corpus
 
-`canAnswer` también cambia: hoy exige haber oído los 24 fragmentos antes de cualquier pregunta (`src/components/views/escucha-view.tsx:79-81`). La regla nueva es por fase: terminar el clip de la parte habilita P1-P4; terminar el enunciado habilita F1-F5.
+| Dato | Valor | Estado | Fuente |
+|---|---:|---|---|
+| Ítems legacy en código | 559 (279 A1–A2, 280 B1–B2), 5 casos, sin nominativo | verificado | `src/lib/redkalinka-data.ts` |
+| Campos legacy | `id, caseId, level, sentence, nominative, answer, options, hintEs, hintEn` | verificado | `redkalinka-data.ts:3-13` |
+| UI legacy | selector caso/nivel; choice o typing; progreso solo sesión; `recordMistake`; sin estado por ítem | verificado | `src/components/views/exercises-view.tsx` |
+| Encabezados A1–A2 | 182 “Exercise N”; clave presente pero mezclada con cuerpo | extraído | `extract/extra/text.txt` |
+| Encabezados B1–B2 | 94 líneas con ruido/duplicados; texto 2 columnas entrelazado/duplicado | extraído, no confiable | `extract/kalinka_b/text.txt`, `kalinka_inventory_kalinka_b.txt` |
+| Clave B1–B2 | Bloques legibles existen, pero extracción lineal los rompe; no usable tal cual | verificado por inspección | `extract/kalinka_b/text.txt:7969+` |
+| Marcadores de página | Prometidos en SOURCES, ausentes en artefactos | verificado | `extract/SOURCES.md:4` |
+| Herramientas | `pypdf` disponible; no pymupdf/pdfplumber/pdftotext/tesseract/magick | verificado | entorno reportado |
+| Nominativo en PDF A1–A2 | Capítulo/ejercicios presentes; app lo filtra | extraído/verificado | `extract/extra/text.txt:337-557`, `exercises-view.tsx:119` |
+| Estimación ítems | 2.500–3.000 | estimado, no auditado | hipótesis usuario |
 
-### Audio en vivo, proveedores y cuota
+### 3. Extracción y normalización
 
-Proveedores canónicos del piloto:
+**A1–A2:** viable. Re-extraer por página con `pypdf`, generar page-map real, separar cuerpo de clave, normalizar espacios intra-palabra con acento combinante, `ё/е` para comparación, NFC y colapso de espacios. Usar `keyAnswer` crudo + `canonicalAnswer`/`accepted[]`.
 
-| Voz declarada | Rol | Proveedor canónico | Uso |
-| --- | --- | --- | --- |
-| `tatyana` | `speaker` | ttsMP3 | Anna, 12 fragmentos |
-| `dmitry` | `speaker` | Microsoft Edge | Dmitry, 12 fragmentos |
-| `tatyana` | `narrator` | ttsMP3 | 5 enunciados finales |
-| `tatyana` | `option` | ttsMP3 | 45 opciones |
+**B1–B2:** no viable con `text.txt` actual. Alternativa concreta sin instalar herramientas nuevas: `pypdf` `page.extract_text(visitor_text=...)` para capturar `(x,y,texto)`, dividir por gutter (mitad de ancho), ordenar por columna/y, deduplicar variantes por proximidad/calidad y normalizar lookalikes latinos→cirílicos. Probar `extraction_mode="layout"` si la versión lo soporta. Segmentar ejercicios con regex tolerante y mapear clave por bloque. **Criterio de corte:** 3 ejercicios (~60 ítems) con 0 duplicados, numeración 1..N recuperable y <2% error en revisión en 1 día. Si falla: transcripción manual asistida desde PDF visual, clave reconstruida en CSV; B1–B2 queda fuera de v1 o “no verificado”.
 
-`Google`, `z-ai`, `Yandex` y la voz `tatiana` quedan fuera de `scope: "escucha-v3"`. Google, Maxim y Svetlana siguen disponibles en otras vistas. `tatyana` y `tatiana` no son la misma voz: `tatiana` pertenece al proveedor Yandex y debe fallar la validación.
+### 4. Modelo de ítem y tipos de tarea
 
-Presupuesto declarado:
+`RedKalinkaExercise` actual no soporta trazabilidad, procedencia, variantes, revisión ni progreso por ítem. Extenderlo con opcionales crea un cajón.
 
-* Recorrido frío: 24 fragmentos + 45 opciones + 5 enunciados = **74 llamadas de proveedor**. Las 4 partes se componen desde la caché de fragmentos; no añaden proveedor.
-* Recorrido caliente: 4 clips de parte + 45 opciones + 5 enunciados = **54 lecturas de clip**. Si además se reproducen sueltos los 24 fragmentos, el total sube a **78**.
-* 62 de los 74 textos fríos pasan por ttsMP3. El límite es por IP del servidor, no por alumno, y la voz por defecto del store también es Tatyana (`src/lib/store.ts:9`). Otra vista puede consumir el mismo cupo.
-* Aprobación del guion: suma de caracteres únicos por proveedor con límite de **2.500 caracteres/día para ttsMP3**, margen sobre el tope de ~3.000. Si el guion final pasa de 2.500, se bloquea el release o se cambia la voz/proveedor antes de programar. No se decide después de grabar.
+**Modelo mínimo:** `Exercise` (book, level, caseIds/primaryCase, exerciseNo, pdfPage/printedPage, taskType, instruction, ruleRef) + `Item` (stableId, sourceKey, itemNo, prompt/gaps, keyAnswer, canonicalAnswer, accepted[], answerStatus, reviewStatus, legacyId?). `taskType` como unión discriminada; prohibido `payload: any`. `answerStatus`: `keyed | derived | open | missing | conflict`.
 
-La caché actual no cumple lo decidido: `src/app/api/tts/route.ts:119-125` es un `Map` de 200 entradas en memoria y `src/hooks/use-tts.ts:35-36` un `Map` de 50 blob URLs. 50 es menor que 54 y mucho menor que 78. No hay disco, ni ruta, ni namespace. Además `src/app/api/tts/route.ts:390-399` busca cualquier proveedor guardado para una clave, por lo que un fallback Google guardado como Tatyana se puede reutilizar como si fuera válido.
+| Arquetipo | Cubre | Validación mínima | Interfaz |
+|---|---|---|---|
+| `choice` | subrayar/elegir opción | 2–5 únicas, 1 correcta, origen pdf/curated, sin duplicados normalizados | Choice |
+| `gap_fill` | huecos, transformar, completar | respuesta canónica + `accepted[]`, normalización | Input/typing + CyrillicKeyboard |
+| `classify` | poner en columna/categoría | token→bucket válido | Click-assign (DnD opcional; `@dnd-kit` ya existe) |
+| `correct_error` | encontrar/corregir error | errorSpan/texto, corrección válida; faltas deliberadas solo aquí | Selección/corrección + diff |
+| `order` | ordenar (solo si existe en corpus) | orden esperado completo | Reordenar por clics |
+| `open` | componer/preguntas/respuesta libre | `modelAnswer` obligatoria, sin score objetivo | Modelo + autoevaluación |
 
-Contrato de caché que debe escribirse antes de implementar:
+Confirmar taxonomía real en E0: el PDF tiene más etiquetas que las 5 listadas en la hipótesis; consolidar en ≤6 arquetipos.
 
-* Namespace nuevo `escucha-v3-cache-1`. No reutilizar entradas de la versión anterior.
-* Clave: hash de `cacheVersion | contentVersion | voiceId | role | texto | speed=1 | proveedor esperado | proveedor real`. En modo estricto, proveedor real debe ser igual al canónico; cualquier otra entrada se trata como `miss` y se borra.
-* Las respuestas de fallback nunca se escriben en caché. Las respuestas 429/500 tampoco.
-* Escritura atómica en disco (temporal + renombrado), verificación de `Content-Type` y tamaño mínimo. Ruta de caché propuesta: directorio local del servidor bajo `escucha-v3-cache-1`. Si el despliegue es serverless o efímero, «tras reinicio» no es cierto; el riesgo queda escrito y el precalentamiento pasa a ser obligatorio antes de clase.
-* Capacidad mínima garantizada para 78 clips. El límite del cliente sube de 50 a 78 y usa namespace propio. En `cache hit`, el cliente debe reconstruir `audioInfo.provider` desde la respuesta o desde la entrada guardada; hoy un hit deja `audioInfo = null` y dispara error (`src/hooks/use-tts.ts:181,197,244`).
-* Si dos peticiones piden la misma clave a la vez, comparten una sola llamada en vuelo. Sin esto, cinco opciones iguales pueden consumir cinco llamadas.
-* Respuesta estricta con `Cache-Control: no-store` y cabeceras `X-TTS-Cache: hit|miss`, `X-TTS-Provider`, `X-TTS-Failure` y `Server-Timing`. El `immutable` de 24 h actual congelaría una voz equivocada durante un día.
-* Precalentamiento: llamadas al endpoint en modo estricto antes de la sesión para llenar caché. No crea assets versionados ni cambia el corpus. Se verifica con reporte de proveedor por clave.
+### 5. Interfaces por tipo de tarea
 
-Respuesta directa a la pregunta de caché: la clave por texto+voz+velocidad+proveedor real evita repetir ttsMP3 en una segunda pasada o tras reinicio **solo si** el disco es persistente, la búsqueda acepta únicamente el proveedor canónico y la entrada no fue expulsada. No evita el primer miss. Con Edge 429 no hay entrada que reutilizar: se reintenta la misma voz con backoff acotado y, si agota, se muestra error; no se cambia a Tatyana ni a Google.
+**Imprescindibles (según inventario):** shell común (enunciado original, procedencia, feedback, siguiente), choice, gap/fill, correct, open. **Condicionales:** classify y order solo si el inventario los confirma en volumen. **Lujo/YAGNI:** una UI por etiqueta PDF, drag-drop pulido, audio por ítem, CMS/editor, visor PDF embebido, animaciones, IA, dashboard complejo. La mecánica la define la tarea, no `inputMode` global.
 
-### Partes multivoz y composición
+### 6. Política de distractores
 
-`src/components/views/escucha-view.tsx:134-153` une los 24 fragmentos en una sola cadena y llama a `play()` con una voz. `/api/tts` resuelve una voz por petición (`src/app/api/tts/route.ts:347-355`). No hay SSML multi-voz: `node-edge-tts` escapa etiquetas y envía un único elemento de voz.
+La regla “formas rusas reales casi correctas” es correcta pero incompatible con generación automática sin léxico. El banco legacy ya contiene no-palabras/opciones duplicadas (`жизню/жизня`, `экскурсие`, `12-ти/12-ю/12-м`, `России` duplicado).
 
-Para conservar los 4 clips de parte sin assets pregenerados se cierra este contrato:
+**Política v1:** no generar distractores en runtime. Las opciones del PDF se revisan: las que no son palabras rusas válidas se reescriben con formas reales y la original se conserva en `sourceOption` como evidencia. Los distractores nuevos son curados con `source`, `verifiedBy`, `errorTag` (caso/número/género/aspecto/preposición). Invariantes: única correcta, sin duplicados tras normalizar, no variante aceptada, no no-palabra, no falta deliberada salvo `correct_error`. Si no hay 3 distractores verificados, reducir opciones o usar escritura. La tensión de opciones no-palabra en PDF queda resuelta por reescritura, no por exclusión.
 
-* `POST /api/tts` acepta `scope: "escucha-v3"` con `segments: [{ id, text, voiceId, speakerId, role }]`, `speed: 1`.
-* El servidor sintetiza o reutiliza cada segmento desde caché, composición en orden y devuelve el clip de parte con un manifiesto `[{ segmentId, provider, cache: hit|miss }]`.
-* La clave de la parte es el hash de la secuencia ordenada de claves de audio de sus 6 segmentos.
-* Un segmento con proveedor distinto del canónico invalida la parte completa. No se publica audio compuesto con manifiesto sucio.
+### 7. Progreso, autoevaluación y estados
 
-Si no se implementa esta composición, la alternativa es una playlist de 6 fragmentos en vivo por parte. Esa alternativa queda rechazada: el mínimo pasa de 54 a 74 y el estado de «parte oída» se reparte entre 6 clips, con más puntos de fallo.
+Estado actual: score de sesión, `recordMistake` cap 200; `recordGameAttempt` existe en `store.ts` pero no se usa en ejercicios. No hay pendientes/hechos/fallados por ítem.
 
-### Modo estricto y fallo de voz
+**Máquina de estados mínima:** `pending | attempted | objective_correct | objective_failed | self_ok | self_review | mastered`. Separar contadores auto-objetivo y autoevaluado. `self_ok/self_review` nunca incrementan mastery, precisión ni score objetivo. Revelar modelo deshabilita `mastered` en esa sesión. Avance nunca bloqueado. “Fallado” debe definirse (último intento vs. histórico) y mostrarse con etiqueta clara.
 
-Hoy los fallbacks están activos: Tatyana cae a Google (`src/app/api/tts/route.ts:412-419`), Dmitry cae a Polly Tatyana y Google (`:430-443`), Google puede caer a z-ai (`:445-459`) y `useTTS` cae a `speechSynthesis` (`src/hooks/use-tts.ts:260-275`). La guarda actual es falsa: `russian` vale `provider !== "zai"` (`:244`) y `voiceIsRussian` se calcula con la voz pedida, no con la real (`src/components/views/escucha-view.tsx:83-88`).
+Persistencia: Zustand/localStorage aditivo, compatible con export/import actual. No Prisma para contenido/progreso en v1. No usar `mistakes` como fuente de cobertura.
 
-Modo estricto de la rama puntuable `a1-znakomstvo`:
+### 8. Extracción B1–B2 y evidencia
 
-1. Buscar caché canónica por clave. Si existe, reproducir. El proveedor puede estar caído y el clip sigue sirviendo.
-2. Si no hay hit, llamar solo al proveedor canónico de la voz declarada. El servidor hace como máximo 3 intentos totales con backoff y jitter. Un 429 de Edge se reintenta con la misma voz; nunca cambia a Tatyana.
-3. Si agota, responder `502` con `X-TTS-Failure: VOICE_UNAVAILABLE`, voz solicitada y `clipId`. Sin Google, sin z-ai, sin Yandex y sin navegador.
-4. El alumno ve «Voz asignada no disponible; opción bloqueada. Reintentar voz». El botón repite la misma secuencia una vez por clip (`audioRetryCount <= 1`). Si vuelve a fallar, la opción sigue bloqueada, no se revela texto y no se escribe nota.
-5. Circuit breaker para Edge tras 429 repetidos: deja de llamar y muestra el mismo error para Dmitry.
+B1–B2 no se puede ingerir desde `text.txt` actual (columnas entrelazadas, duplicado, lookalikes). La clave tiene bloques legibles pero no mapeables de forma fiable por extracción lineal. Ruta sin herramientas nuevas: pypdf por coordenadas + dedupe + segmentación + mapeo manual de clave en CSV. Si el pilot falla, transcripción manual asistida. No prometer automatización total.
 
-La comprobación de `X-TTS-Provider` contra la voz declarada es condición de desbloqueo. No es cosmética. Si el proveedor real no es el esperado, el blob no se reproduce y no entra en caché.
+### 9. Riesgos y límites
 
-Regla de voces para enunciados y opciones:
+| Riesgo | Sev. | Mitigación |
+|---|---|---|
+| Auditoría circular / número de UI | 🔴 | Manifiesto independiente, audit bidireccional, `audit-report.json`, muestreo humano, hash fuente |
+| B1–B2 no parseable | 🔴 | Spike pypdf coordenadas; fallback transcripción manual; B1–B2 fuera de v1 si falla |
+| Alcance nominativo/mixtos incompatible con modelo | 🔴 | D3: incluir nominativo o excluir con renombre; `caseIds[]` para mixtos |
+| Distractores no-palabra / regla imposible sin léxico | 🔴 | Reescritura curada con formas reales; sin generación runtime; fallback escritura |
+| Modelo plano/cajón desastre | 🔴 | Task/Item + unión discriminada + Zod; sin `payload:any` |
+| Licencia/copyright de PDFs en producción abierta | 🔴 | Verificar permiso/licencia antes de publicar contenido verbatim |
+| Coste editorial ES/EN y revisión humana | 🟡 | `ruleRef` por ejercicio + notas; ES primero; medir throughput en E2 |
+| Autoevaluación infla progreso | 🟡 | Estados/contadores separados; nunca mastery |
+| Legacy defectuoso contamina banco | 🟡 | Congelar, no migrar en bloque; sourceKey obligatorio; crosswalk |
+| Bundle/perf y TTS cuota | 🟡 | Datos por libro/caso, dynamic import, caché TTS por hash/rate limit |
+| Comparación escrita frágil (`ё/е`, estrés, variantes) | 🟡 | `normalizeRu()` + `accepted[]` + tests |
 
-* **Sí a la regla**: enunciados Tatyana y opciones parafraseadas pasan por la misma allowlist, el mismo retry de voz, el mismo error visible y la misma prohibición de fallback que Anna. Comparten endpoint, caché y cuota.
-* **No a la identidad**: el narrador no es Anna. Anna es `speaker`; los enunciados y las opciones son `narrator`/`option` con `voiceId: tatyana`. Declararlas como Anna falsea la evidencia de las trampas de persona.
-* El texto de la paráfrasis no decide la voz. Si una opción citara a Dmitry y se le diera su voz, harían falta 45 clips de Edge y el riesgo de 429 haría inviable la latencia. Se rechaza.
-* `speakers` lleva `role`, `voiceId` y proveedor esperado. El validador comprueba los tres roles: `speaker`, `narrator` y `option`.
-
-### Latencia y estados de las 5 opciones
-
-`useTTS` tiene un único `loading`, un único `audioRef` y `play()` resuelve cuando empieza la reproducción (`src/hooks/use-tts.ts:158,161,243`). Eso no sirve para 5 clips. Medir con esa promesa mide el inicio y limpia `playingId` mientras el audio sigue sonando (`src/components/views/escucha-view.tsx:123`).
-
-Estado por clip, guardado por `clipKey`, no global:
-
-`idle | loading | ready | playing | played | error`, con `ttfaMs`, `provider` y `cache` como metadata.
-
-* Medición: `performance.now()` desde el inicio de `fetch("/api/tts")` hasta el evento `canplay`. La duración de reproducción se mide por separado hasta `ended`.
-* SLO propuesto: p95 ≤ 2 s en `hit`, ≤ 6 s en frío, timeout 8 s → error visible.
-* Presentación por opción: «Cargando…», «Lista 0,84 s» o «Error, reintentar voz». Resumen: «5/5 listas · máx. 1,4 s». Sin `loading` global que borre el estado de otra opción.
-* Precarga de las 5 opciones tras `onEnded` del clip de parte, concurrencia 1. En frío, generación bajo clic con indicador.
-* `AbortController` ligado a `stop()`: al cambiar de opción, parte, ejercicio, contexto, nivel, salida o desmontar, se aborta la petición, se descarta la escritura en caché y se ignora el `onEnded` tardío.
-* `heardParts`, `selected`, `answered` y `firstAttempts` no se tocan al precargar ni al medir latencia. La latencia nunca entra en la nota.
-
-### Reintento de audio frente a intento de nota
-
-`choose()` registra la nota al hacer clic (`src/components/views/escucha-view.tsx:188-196`). Ese cableado debe desaparecer. Tres conceptos separados:
-
-| Concepto | Dónde vive | Qué hace |
-| --- | --- | --- |
-| `audioRetryCount[clipKey]` | estado de reproducción | Cuenta reintentos de síntesis. Máximo 1 tras el error. No toca nota. |
-| `pendingChoice` | estado de reproducción | Opción elegida mientras suena el clip. Aún no es respuesta. |
-| `firstAttempts[itemId]` | sesión | Se escribe una sola vez, solo tras `ended` válido y proveedor verificado. |
-
-El reintento de voz llama a `requestClip`/`playClip`, nunca a `recordEscuchaAttempt`. Se reutiliza el token de reproducción de `src/hooks/use-tts.ts:163,175-179,285-294` y se añade un `clipAttemptId` explícito en el callback. Dos reintentos de audio no producen dos intentos de nota. Si un ítem queda sin audio, queda sin responder y la puerta no se abre, aunque haya 8 aciertos.
-
-### Esquema, validador y texto oculto
-
-`contentVersion: 3` con `kind?: "classic" | "part" | "final"`. La ausencia de `kind` se trata como `classic`. A2-B2 no se migran.
-
-Campos nuevos para la rama v3:
-
-* `EscuchaContext.parts`: 4 partes con `id`, `label` y `segmentIds`.
-* `EscuchaContext.speakers`: `id`, `displayNameRu`, `role`, `voiceId`, `expectedProvider`.
-* `EscuchaSegment.speakerId`: referencia al registro; sin inferencia por nombre.
-* `EscuchaOption`: `audioText`, `revealText`, `voiceId`/`role`, `audioKey`. El texto revelado no se envía al DOM antes de responder.
-* `EscuchaItem`: `partId?`, `segmentIds` como evidencia, `answerId`, `paraphrase: true`, `audioKey`, `promptAudioId` para F1-F5.
-
-El validador deja de exigir `item.audio === correct.text` y la coincidencia literal de `scripts/check-escucha.mjs:151-157` solo para `kind: "part"|"final"`. En su lugar comprueba evidencia declarada, una sola correcta, 5 opciones, paráfrasis marcada, roles y proveedores canónicos, y claves declaradas. No comprueba archivos, porque no hay assets. La comprobación «último audio más largo que el primero» (`:108-117`) se aplica solo a la rama clásica. Un script separado de precalentamiento verifica las respuestas reales de `/api/tts`.
-
-Texto oculto: el botón de opción muestra solo `1..5` con `aria-label` localizado. El texto ruso de diálogo y opciones aparece después de responder. La práctica accesible no puntuable puede mostrar transcripción antes, no escribe `firstAttempts`, no abre puerta y lleva texto propio. Sin esta vía, un lector de pantalla queda fuera del ejercicio puntuable.
-
-### Documentación
-
-`docs/designs/escucha.md:6,173-180` describe el piloto anterior con 5 preguntas, voz global y texto revelado al terminar. Debe pasar a enmienda del piloto D11 con estado, conteo 9, modo TTS estricto, caché y política de cuota. El total documentado pasa de 96 a 100 ejercicios.
-
-## Objetivos y no objetivos
+## Objetivos y no-objetivos
 
 ### Objetivos
 
-1. Convertir `a1-znakomstvo` en 24 turnos repartidos en 4 partes visibles de 6 turnos.
-2. Convertir cada parte en un ejercicio con 5 opciones de audio y añadir 5 preguntas finales. Total: 9 ejercicios, 45 opciones y 5 enunciados.
-3. Sintetizar en vivo con `/api/tts`, caché de memoria y disco, y modo estricto sin cambio de voz.
-4. Fijar voces por registro: Anna/Tatyana, Dmitry/Edge, narrador y opciones/Tatyana.
-5. Ocultar el texto ruso del diálogo, enunciados y opciones hasta después de responder.
-6. Usar correctas parafraseadas con evidencia declarada; revisar el sentido a mano.
-7. Mantener la puerta de 9 respondidos y 8 aciertos de primer intento, sin bloqueo por parte fallida.
-8. Separar reintento de audio, repetición de audio y nuevo intento de nota.
-9. Medir y mostrar latencia por opción sin perder el estado de la parte.
-10. Añadir claves nuevas en `src/lib/i18n.ts` con español primero y espejo en inglés. Las frases rusas no se traducen.
-11. Ampliar el validador sin romper A2-B2 y cerrar el presupuesto de caracteres antes de escribir el guion.
+| Objetivo | Criterio falsable | Evidencia |
+|---|---|---|
+| Trazabilidad por ítem | 100% ítems publicados tienen sourceKey, libro, ejercicio, página, tipo, respuesta, reviewStatus | `audit-report.json` |
+| Cobertura auditable por slice | `check:kalinka` pasa por slice con 0 faltantes, 0 sobrantes, 0 conflictos abiertos | CI/script |
+| Fidelidad de mecánica | Cada ítem publicado usa arquetipo correspondiente al tipo inventariado | manifest + renderer-map |
+| Progreso honesto | Autoevaluación no incrementa score/mastery objetivo; contadores separados | tests de progreso |
+| Retiro seguro del legacy | Legacy retirado solo tras audit verde y release de convivencia con flag | gate E5 |
 
-### No objetivos
+### No-objetivos
 
-1. No crear rutas ni cambiar `ViewId = "escucha"`.
-2. No importar la store global desde Escucha ni escribir en SRS, flashcards, errores, estadísticas, `localStorage` ni `sessionStorage`.
-3. No generar ni versionar MP3 como contenido previo a la clase.
-4. No cambiar voces ni quitar Google, Maxim o Svetlana de otras vistas. Solo se oculta el selector en este contexto.
-5. No usar `speechSynthesis`, z-ai, Yandex ni `tatiana` en la rama puntuable.
-6. No aceptar un proveedor distinto del canónico como reintento o fallback.
-7. No convertir las 45 opciones en 45 ejercicios puntuables.
-8. No mostrar la transcripción rusa antes de responder en la versión puntuable.
-9. No migrar A2-B2 al formato v3 en este cambio.
-10. No depender de la velocidad global del store. Toda llamada usa `speed: 1`.
-11. No registrar nota durante carga, reintento de voz o error de audio.
+| No-objetivo | Tipo | Motivo |
+|---|---|---|
+| Generación automática de distractores/explicaciones por IA | permanente (YAGNI) | Riesgo lingüístico y coste de verificación |
+| Prisma/DB/sync multi-dispositivo en v1 | aplazado | Sin caso de uso; Zustand basta |
+| CMS/editor de contenido | permanente (YAGNI) | CSV/JSON + PR revisado suficiente |
+| B1–B2 antes de spike válido | aplazado (gate) | Extracción actual no confiable |
+| Migrar 559 legacy en bloque | permanente | Sin sourceKey no cuentan para cobertura |
+| 12 UIs bespoke, drag-drop pulido, audio por ítem, SRS completo | permanente/aplazado | Coste alto, valor marginal en v1 |
 
-## Alternativas consideradas
+## Alternativas evaluadas
 
-| Alternativa | Resultado | Razón |
-| --- | --- | --- |
-| MP3 versionados generados antes de clase | Rechazada por el usuario | La decisión vigente es síntesis en vivo. |
-| Síntesis en vivo con caché de memoria y disco | Elegida | Mantiene un solo contenido versionado en el corpus; la caché evita repetir llamadas cuando está caliente. |
-| Caché solo en memoria | Rechazada | 50 blobs en cliente y 200 en servidor no bastan para 54-78 clips y no sobreviven al reinicio. |
-| Caché en disco sin proveedor esperado en la clave | Rechazada | Puede servir Google o Polly como si fuera Tatyana o Dmitry. |
-| Buscar cualquier proveedor guardado para una clave | Rechazada | Es el comportamiento actual y rompe la voz fija. La búsqueda solo acepta el proveedor canónico. |
-| Fallback Tatyana → Google, Dmitry → Polly → Google | Rechazada | Cambia timbre y fuente; la nota dejaría de medir el diálogo previsto. |
-| Parte compuesta en servidor desde segmentos cacheados | Elegida | Permite 4 clips de parte con dos voces y sostiene el mínimo de 54. |
-| Playlist de 6 fragmentos en vivo por parte | Rechazada | 74 clips fríos y más pérdidas de estado; el mínimo 54 desaparece. |
-| SSML multi-voz en una petición | Rechazada | La ruta envía texto plano y la librería escapa etiquetas. |
-| Una sola petición para toda la historia | Rechazada | Una petición admite una sola voz. Anna y Dmitry sonarían igual. |
-| Opciones con la voz del hablante citado | Rechazada | 45 clips de Edge y riesgo de 429; la latencia de 5 opciones se vuelve inmanejable. |
-| Opciones y enunciados como narrador Tatyana | Elegida | Misma regla estricta, cuota concentrada y manifiesto verificable. |
-| Reintento de voz sobre `choose()` | Rechazada | Escribe `firstAttempts` y convierte un fallo de audio en intento de nota. |
-| `loading` global de `useTTS` | Rechazada | No sirve para 5 clips y limpia el estado al empezar la reproducción. |
-| Respuesta correcta literal | Rechazada | Es el comportamiento actual y contradice la hipótesis. |
-| Fallo de parte bloquea finales | Rechazada | Con primer intento inmutable puede hacer imposible 8/9. |
+| Alternativa | Qué resuelve | Por qué se rechaza / riesgo | Se reconsidera si |
+|---|---|---|---|
+| Parser regex sobre `text.txt` B1–B2 | Barato | Duplicado/entrelazado; cobertura falsa | Nunca, salvo texto re-extraído limpio |
+| Migrar 559 y parchear | Reutiliza trabajo | Sin trazabilidad/página/tipo; defectos contaminan | Solo crosswalk manual ítem a ítem |
+| Opción múltiple para todo | Simplifica UI | Rompe fidelidad y carga cognitiva | Nunca default; solo modo práctica etiquetado |
+| Distractores generados por reglas/runtime | Escala | No-palabras/formas válidas sin léxico | Hay validador morfológico + revisión humana |
+| Autoevaluación cuenta como correcto | Simplifica progreso | Infla métricas | Nunca |
+| Una UI genérica | Menos código | No representa clasificar/corregir/ordenar fielmente | Solo tipos raros con fallback modelo+self-assess |
+| Prisma/DB desde v1 | Centralización | Infra sin necesidad; schema plantilla | Requisito multi-dispositivo real |
+| “100% del PDF” como claim de UI | Marketing simple | No demostrable; ignora manifiesto/clave incompleta | Nunca; usar “verificado vX por slice” |
 
-## Decisiones clave y próximos pasos
+## Migración y datos heredados
 
-### Decisiones cerradas
+### Mapa 559 → banco nuevo
 
-* **D1 — Conteo.** 9 ejercicios: P1-P4 y F1-F5. 45 opciones. Las opciones no se puntúan por separado.
-* **D2 — Audio.** `/api/tts` en vivo con caché de memoria y disco. Sin assets MP3 versionados. Cero llamadas externas solo en `cache hit`.
-* **D3 — Clips.** Hasta 78 clips declarados; 74 llamadas de proveedor en frío; 54 lecturas en caliente si hay composición. Sin composición, el plan se rechaza.
-* **D4 — Caché.** Namespace `escucha-v3-cache-1`, clave con `contentVersion`, voz, rol, texto, velocidad `1`, proveedor esperado y proveedor real. Búsqueda solo canónica. Sin entradas de fallback. Capacidad para 78. In-flight compartido. Disco persistente o precalentamiento obligatorio.
-* **D5 — Proveedores.** `tatyana → ttsmp3`, `dmitry → edge`. Prohibidos Google, z-ai, Yandex, `tatiana` y `speechSynthesis` en la rama puntuable. Otras vistas no cambian.
-* **D6 — Fallo de voz.** Caché → reintento de la misma voz (máximo 3 intentos de proveedor por petición) → error visible → opción bloqueada → un reintento manual por clip. Sin cambio de voz y sin nota.
-* **D7 — Edge 429.** Backoff con jitter, circuit breaker y error visible. Nunca caer a Tatyana ni a Google.
-* **D8 — Partes multivoz.** Contrato con `segments[]`, composición ordenada en servidor y manifiesto de proveedores. Clave de parte basada en la secuencia de claves de segmentos.
-* **D9 — Puerta.** 9 respondidos y 8 aciertos de primer intento. Un fallo permitido. Un ítem sin responder cierra la puerta.
-* **D10 — Secuencia.** Un contexto con 9 ítems. Finales abiertas al responder 4 partes, no al aprobarlas. Sin bloqueo por parte fallida.
-* **D11 — Nota.** `firstAttempts` se escribe solo tras `ended` válido y proveedor verificado. `audioRetryCount` y `pendingChoice` viven fuera de la sesión.
-* **D12 — Latencia.** Estado por `clipKey`, medición `fetch → canplay`, indicador por opción y resumen de lista. Sin `loading` global. `AbortController` en cada cambio.
-* **D13 — Voces y roles.** Anna=`speaker/tatyana`, Dmitry=`speaker/dmitry`, enunciados=`narrator/tatyana`, opciones=`option/tatyana`. Misma regla estricta; identidades distintas. La voz sale del registro, no del texto.
-* **D14 — Esquema.** `contentVersion: 3`, `kind?: classic|part|final`, ausencia = `classic`. A2-B2 quedan intactos.
-* **D15 — Validador.** Rama v3 sin coincidencia literal y sin comprobación de archivos. Script de presupuesto con límite de 2.500 caracteres/día para ttsMP3 y script de precalentamiento con manifiesto.
-* **D16 — Accesibilidad.** Botones 1-5 con nombre accesible, práctica no puntuable con transcripción previa y texto ruso oculto hasta responder en la versión puntuable.
-* **D17 — Documento.** Este brief enmienda el piloto D11 de `docs/designs/escucha.md`.
+- Congelar `src/lib/redkalinka-data.ts` como legacy read-only. No contar como cobertura.
+- Inventariar y normalizar; deduplicar por texto+respuesta normalizados.
+- Asignar `sourceKey` solo con ancla verificada en manifiesto. Sin `sourceKey`, fuera de auditoría o archivado con motivo.
+- Conservar `mistakes` existentes (guardan texto); no prometer migración de progreso por ítem inexistente.
 
-### Próximos pasos
+### Duplicados
 
-1. Escribir el guion final de 24 turnos, 4 paráfrasis de parte y 5 preguntas finales. Revisar a mano que cada correcta cambie el sentido y cada incorrecta tenga una trampa declarada.
-2. Ejecutar el presupuesto de caracteres por proveedor antes de grabar. Si ttsMP3 supera 2.500 caracteres únicos/día incluido el consumo de otras vistas, bloquear el release o cambiar la voz/proveedor en el documento.
-3. Definir el contrato de `/api/tts` en modo `scope: "escucha-v3"`: clave de caché, `segments[]`, composición, manifiesto, `no-store` y cabeceras. Verificación: mismo texto y voz repetidos devuelven `X-TTS-Cache: hit` y cero llamadas externas.
-4. Implementar caché en disco con namespace nuevo, escritura atómica, in-flight compartido y capacidad para 78. Verificación: segunda pasada sin proveedor; si se borra el disco, se recalcula y se reporta.
-5. Implementar modo estricto y desactivar cascadas para esta rama. Verificación: simular fallo de ttsMP3 y 429 de Edge; no se llama a Google/Polly/z-ai/Yandex ni a `speechSynthesis`; la opción queda bloqueada.
-6. Separar reintento de audio de nota. Verificación: fallo TTS → retry → éxito deja `firstAttempts` intacto hasta `onEnded` de la opción elegida; dos reintentos no producen dos intentos.
-7. Implementar estado por clip y latencia. Verificación: con `/api/tts` retardado y 5 opciones cargando, `heardParts`, `selected`, `answered` y `firstAttempts` no cambian; la UI muestra `n/5` y milisegundos por opción.
-8. Actualizar esquema y validador v3. Verificación: `node scripts/check-escucha.mjs` pasa con A1 v3 y A2-B2 `classic`; falla si falta `speakerId`, `voiceId`, `audioText`, `revealText`, `promptAudioId` o si la correcta es copia literal.
-9. Precalentar la caché antes de clase y guardar el manifiesto de proveedores. Verificación: los 74 clips fríos quedan con proveedor canónico; las 4 partes se componen sin manifiesto sucio.
-10. Añadir claves i18n para carga, lista, latencia, reintento de voz, voz no disponible, sin fallback, parte, pregunta final y nuevo intento. Eliminar «Prueba otra voz» de la rama puntuable.
-11. Actualizar `docs/designs/escucha.md` y ejecutar `node scripts/check-escucha.mjs`, `npx.cmd tsc --noEmit -p tsconfig.json`, `npx.cmd eslint src/app/api/tts/route.ts src/hooks/use-tts.ts src/components/views/escucha-view.tsx src/lib/escucha-types.ts src/lib/i18n.ts scripts/check-escucha.mjs` y `npx.cmd next build`.
+- Detectar por clave normalizada (minúsculas, ё→е, estrés/espacios/puntuación según política) y por `mergedFrom`.
+- Opciones duplicadas dentro de un ítem son defecto bloqueante del ítem.
 
-### Criterio de éxito
+### Discrepancias clave PDF vs respuesta esperada
 
-El piloto está listo cuando el validador pase con A1 v3 y A2-B2 sin cambios de regla; cuando el presupuesto de ttsMP3 quede por debajo de 2.500 caracteres; cuando la segunda pasada y el reinicio con disco persistente hagan cero llamadas externas; cuando cada clip suene con el proveedor esperado para su voz declarada; cuando no aparezcan Google, z-ai, Yandex ni `speechSynthesis` en la rama puntuable; cuando un fallo de voz deje el ítem sin nota; y cuando 9 respondidos con 8 aciertos abran el contexto siguiente aunque uno de esos aciertos venga después de una parte fallada.
+- `keyAnswer` conserva fuente; `canonicalAnswer` es la aceptada. Discrepancia = fila en `conflicts.csv` con evidencia, revisor y decisión.
+- Ningún conflicto abierto entra en “verificado”. Retiro del legacy requiere 0 conflictos abiertos o aceptados explícitamente y documentados.
+
+## Decisiones clave y plan por etapas
+
+### Decisiones pendientes
+
+| ID | Decisión | Owner sugerido | Entrada | Salida | Bloquea |
+|---|---|---|---|---|---|
+| D1 | Regla de unidad de cobertura por tipo (hueco/token/línea/respuesta) | Producto+Contenido | Inventario real | `coverage-rules.md` | E1 |
+| D2 | Opciones no-palabra del PDF: conservar `origin:pdf` o reautorizar | Producto+Lingüista | Lista de casos | **Resuelta: reescribir con formas reales; original en manifiesto** | — |
+| D3 | Incluir nominativo y ejercicios mixtos (`caseIds[]`) | Producto | Capítulo nominativo + mixtos | **Resuelta: se incluyen** | — |
+| D4 | B1–B2: transcripción manual si spike falla | Producto+TL | Spike E0 | **Resuelta: transcripción manual aprobada** | — |
+| D5 | Explicaciones: `ruleRef`+notas vs texto único por ítem | Producto+Contenido | Muestra 20 ítems | **Resuelta: regla por ejercicio + nota en trampas/errores** | — |
+| D6 | Semántica de pendiente/hecho/fallado/dominado/autoevaluado | Producto | Máquina de estados | **Resuelta: dos contadores, intentado y dominado; autoevaluación no suma dominado** | — |
+| D7 | Persistencia local aditiva vs DB | TL | `store.ts`, `schema.prisma` | Decisión técnica | E3 |
+| D8 | Normalización y `accepted[]` (`ё/е`, estrés, variantes) | TL+Contenido | Casos reales | `normalizeRu()` + tests | E3 |
+| D9 | Licencia/permiso para publicar contenido verbatim | Producto/Legal | PDFs/licencia titular | **Resuelta: uso privado con atribución; publicación pública bloqueada** | — |
+
+### Etapas
+
+| Etapa | Entregable | Criterio de salida (DoD) | Esfuerzo | Depende de |
+|---|---|---|---:|---|
+| E0. Inventario y spike | Re-extracción por página A1–A2; spike coordenadas B1–B2; page-map; taxonomía real; muestra manual | Páginas con marcador real; 3 ejercicios B1–B2 evaluados; `coverage-rules.md` borrador | 2–4 días | D1,D3 |
+| E1. Schema + auditoría | Zod schema, manifest format, `check:kalinka` fail-closed, fixtures | Audit detecta faltante/sobrante/duplicado/conflicto/página fuera de rango; `tsc` limpio | 3–4 días | E0,D1,D8 |
+| E2. A1–A2 verificado | Manifest + banco A1–A2, crosswalk legacy, conflictos | 100% anclas A1–A2 cubiertas, 0 conflictos abiertos, muestreo humano OK | 5–8 días | E1,D2,D3 |
+| E3. Renderers y progreso | 4–6 arquetipos, scoring normalizado, estados por ítem, UI auditoría/progreso | Tests scoring/progreso pasan; autoeval no suma mastery; build OK; bundle medido | 5–8 días | E1,E2,D6,D7,D8 |
+| E4. B1–B2 verificado | Transcripción manual asistida o extracción validada; clave reconstruida | Audit B1–B2 verde; 0 conflictos abiertos | 8–12 días | E0,E1,D4 |
+| E5. Switch y retiro legacy | Flag nuevo banco default, convivencia una release, retiro legacy | Audit global verde, crosswalk completo, legacy removido en PR separado | 2–3 días | E2-E4,D9 |
+
+### Esfuerzo total
+
+**Rango:** 5–7 semanas calendario con revisor ruso a tiempo parcial; 8–12 semanas sin revisor dedicado o si B1–B2 requiere transcripción manual extensa. **Confianza:** baja-media hasta cerrar E0. El cuello de botella es extracción/revisión lingüística, no código React. Primera métrica útil: ítems verificados por día tras piloto E2.
+
+## Preguntas abiertas
+
+| # | Pregunta | Owner sugerido | Bloquea | Límite sugerido |
+|---|---|---|---|---|
+| Q1 | ¿Qué cuenta como ítem en clasificar/transformar/corregir/abiertas? | Producto+Contenido | E1 | Antes de E1 |
+
+## Estimación de esfuerzo
+
+Ver tabla de etapas. No comprometer fecha con “2.500–3.000 ítems” hasta medir E0/E2. Coste dominante: 200–400 horas de revisión/curación de contenido (respuesta, distractores, conflictos, QA), más transcripción manual B1–B2 si el spike falla. Infraestructura/runtime no es el cuello de botella.

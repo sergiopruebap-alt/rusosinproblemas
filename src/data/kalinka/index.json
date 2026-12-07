@@ -1,0 +1,153 @@
+{
+  "generatedAt": "2026-12-06T08:04:19.704Z",
+  "bankVersion": "v1",
+  "entries": [
+    {
+      "book": "A1-A2",
+      "chapter": "nominative",
+      "path": "A1-A2/nominative.json",
+      "ruleRefs": [
+        "A1-A2|nominative|ex1",
+        "A1-A2|nominative|ex2",
+        "A1-A2|nominative|ex3",
+        "A1-A2|nominative|ex4",
+        "A1-A2|nominative|ex5",
+        "A1-A2|nominative|ex6",
+        "A1-A2|nominative|ex7",
+        "A1-A2|nominative|ex8",
+        "A1-A2|nominative|ex9",
+        "A1-A2|nominative|ex10",
+        "A1-A2|nominative|ex11",
+        "A1-A2|nominative|ex12"
+      ],
+      "itemCount": 117
+    },
+    {
+      "book": "A1-A2",
+      "chapter": "genitive",
+      "path": "A1-A2/genitive.json",
+      "ruleRefs": [
+        "A1-A2|genitive|ex1",
+        "A1-A2|genitive|ex2",
+        "A1-A2|genitive|ex3",
+        "A1-A2|genitive|ex4",
+        "A1-A2|genitive|ex5",
+        "A1-A2|genitive|ex6",
+        "A1-A2|genitive|ex7",
+        "A1-A2|genitive|ex8",
+        "A1-A2|genitive|ex9",
+        "A1-A2|genitive|ex10",
+        "A1-A2|genitive|ex11",
+        "A1-A2|genitive|ex12",
+        "A1-A2|genitive|ex13"
+      ],
+      "itemCount": 152
+    },
+    {
+      "book": "A1-A2",
+      "chapter": "dative",
+      "path": "A1-A2/dative.json",
+      "ruleRefs": [
+        "A1-A2|dative|ex1",
+        "A1-A2|dative|ex2",
+        "A1-A2|dative|ex3",
+        "A1-A2|dative|ex4",
+        "A1-A2|dative|ex5",
+        "A1-A2|dative|ex6",
+        "A1-A2|dative|ex7",
+        "A1-A2|dative|ex8",
+        "A1-A2|dative|ex9",
+        "A1-A2|dative|ex10",
+        "A1-A2|dative|ex11",
+        "A1-A2|dative|ex12",
+        "A1-A2|dative|ex13",
+        "A1-A2|dative|ex14",
+        "A1-A2|dative|ex15",
+        "A1-A2|dative|ex16"
+      ],
+      "itemCount": 180
+    },
+    {
+      "book": "A1-A2",
+      "chapter": "accusative",
+      "path": "A1-A2/accusative.json",
+      "ruleRefs": [
+        "A1-A2|accusative|ex1",
+        "A1-A2|accusative|ex2",
+        "A1-A2|accusative|ex3",
+        "A1-A2|accusative|ex4",
+        "A1-A2|accusative|ex5",
+        "A1-A2|accusative|ex6",
+        "A1-A2|accusative|ex7",
+        "A1-A2|accusative|ex8",
+        "A1-A2|accusative|ex9",
+        "A1-A2|accusative|ex10",
+        "A1-A2|accusative|ex11",
+        "A1-A2|accusative|ex12",
+        "A1-A2|accusative|ex13",
+        "A1-A2|accusative|ex14",
+        "A1-A2|accusative|ex15"
+      ],
+      "itemCount": 172
+    },
+    {
+      "book": "A1-A2",
+      "chapter": "instrumental",
+      "path": "A1-A2/instrumental.json",
+      "ruleRefs": [
+        "A1-A2|instrumental|ex1",
+        "A1-A2|instrumental|ex2",
+        "A1-A2|instrumental|ex3",
+        "A1-A2|instrumental|ex4",
+        "A1-A2|instrumental|ex5",
+        "A1-A2|instrumental|ex6",
+        "A1-A2|instrumental|ex7",
+        "A1-A2|instrumental|ex8",
+        "A1-A2|instrumental|ex9",
+        "A1-A2|instrumental|ex10",
+        "A1-A2|instrumental|ex11",
+        "A1-A2|instrumental|ex12",
+        "A1-A2|instrumental|ex13",
+        "A1-A2|instrumental|ex14",
+        "A1-A2|instrumental|ex15"
+      ],
+      "itemCount": 172
+    },
+    {
+      "book": "A1-A2",
+      "chapter": "prepositional",
+      "path": "A1-A2/prepositional.json",
+      "ruleRefs": [
+        "A1-A2|prepositional|ex1",
+        "A1-A2|prepositional|ex2",
+        "A1-A2|prepositional|ex3",
+        "A1-A2|prepositional|ex4",
+        "A1-A2|prepositional|ex5",
+        "A1-A2|prepositional|ex6",
+        "A1-A2|prepositional|ex7",
+        "A1-A2|prepositional|ex8",
+        "A1-A2|prepositional|ex9",
+        "A1-A2|prepositional|ex10",
+        "A1-A2|prepositional|ex11",
+        "A1-A2|prepositional|ex12",
+        "A1-A2|prepositional|ex13",
+        "A1-A2|prepositional|ex14",
+        "A1-A2|prepositional|ex15",
+        "A1-A2|prepositional|ex16"
+      ],
+      "itemCount": 190
+    },
+    {
+      "book": "A1-A2",
+      "chapter": "revision",
+      "path": "A1-A2/revision.json",
+      "ruleRefs": [
+        "A1-A2|revision|ex1",
+        "A1-A2|revision|ex2",
+        "A1-A2|revision|ex3",
+        "A1-A2|revision|ex4"
+      ],
+      "itemCount": 94
+    }
+  ]
+}

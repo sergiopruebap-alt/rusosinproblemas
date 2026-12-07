@@ -1,0 +1,125 @@
+{
+  "ruleRef": "A1-A2|nominative|ex5",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p13|ex5|i1",
+      "promptRu": "Э́то мой друг. ............ рабо́тает в рестора́не.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "он",
+      "acceptedAnswers": [
+        "он"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|nominative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex5|i2",
+      "promptRu": "Э́то но́вое пла́тье. ............ о́чень дорого́е.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "оно́",
+      "acceptedAnswers": [
+        "оно́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|nominative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex5|i3",
+      "promptRu": "............ учу́сь в университе́те.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "я",
+      "acceptedAnswers": [
+        "я"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|nominative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex5|i4",
+      "promptRu": "Где ............ рабо́таешь?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "ты",
+      "acceptedAnswers": [
+        "ты"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|nominative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex5|i5",
+      "promptRu": "Ива́н Ива́нович, кто ............ по национа́льности?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "вы",
+      "acceptedAnswers": [
+        "вы"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|nominative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex5|i6",
+      "promptRu": "Э́то моя́ подру́га Ка́тя. ............ рабо́таем вме́сте.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "мы",
+      "acceptedAnswers": [
+        "мы"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|nominative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex5|i7",
+      "promptRu": "Э́то на́ши де́ти. ............ у́чатся в шко́ле.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "они́",
+      "acceptedAnswers": [
+        "они́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|nominative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex5|i8",
+      "promptRu": "Э́то моя́ тетра́дь. ............ лежи́т на столе́.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "она́",
+      "acceptedAnswers": [
+        "она́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|nominative|ex5",
+      "verification": "unverified"
+    }
+  ]
+}

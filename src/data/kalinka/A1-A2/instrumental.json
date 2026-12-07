@@ -1,0 +1,3920 @@
+{
+  "book": "A1-A2",
+  "chapter": "instrumental",
+  "exercises": [
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex1",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 1,
+        "titleEs": "Instrumental — Ejercicio 1",
+        "titleEn": "Instrumental — Exercise 1",
+        "instructionEs": "Pon los sustantivos entre paréntesis en instrumental",
+        "instructionEn": "Put the nouns in brackets in the instrumental case",
+        "expectedItems": 10,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "Compañía: с + instrumental (другом, молоком).",
+        "focusEn": "Company: с + instrumental (другом, молоком)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p57|ex1|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 1,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ идёт в кино́ с ...................... (друг).",
+          "blankIndex": 5,
+          "keyAnswer": "дру́гом",
+          "acceptedAnswers": [
+            "дру́гом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex1",
+          "verification": "unverified",
+          "sourceHash": "b1db6cf1e053e4fa"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex1|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 1,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он всегда́ пьёт ко́фе с ...................... (молоко́).",
+          "blankIndex": 5,
+          "keyAnswer": "молоко́м",
+          "acceptedAnswers": [
+            "молоко́м"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex1",
+          "verification": "unverified",
+          "sourceHash": "2c947556fefb251c"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex1|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 1,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я смотрю́ фильм с ...................... (подру́га).",
+          "blankIndex": 4,
+          "keyAnswer": "подру́гой",
+          "acceptedAnswers": [
+            "подру́гой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex1",
+          "verification": "unverified",
+          "sourceHash": "61be299fff0086a6"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex1|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 1,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "По́вар гото́вит мя́со с ..................... (карто́шка).",
+          "blankIndex": 4,
+          "keyAnswer": "карто́шкой",
+          "acceptedAnswers": [
+            "карто́шкой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex1",
+          "verification": "unverified",
+          "sourceHash": "991f0e84ad5e7533"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex1|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 1,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "У́тром они́ пьют ко́фе с ...................... (пече́нье).",
+          "blankIndex": 5,
+          "keyAnswer": "пече́ньем",
+          "acceptedAnswers": [
+            "пече́ньем"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex1",
+          "verification": "unverified",
+          "sourceHash": "70fe79763a7eb80d"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex1|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 1,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я гуля́ю в па́рке с ...................... (племя́нник).",
+          "blankIndex": 5,
+          "keyAnswer": "племя́нником",
+          "acceptedAnswers": [
+            "племя́нником"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex1",
+          "verification": "unverified",
+          "sourceHash": "c5bf705fdff48850"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex1|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 1,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Дире́ктор говори́т с ...................... (инжене́р).",
+          "blankIndex": 3,
+          "keyAnswer": "инжене́ром",
+          "acceptedAnswers": [
+            "инжене́ром"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex1",
+          "verification": "unverified",
+          "sourceHash": "c3da396f013b36db"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex1|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 1,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Студе́нт разгова́ривает с ...................... (преподава́тель).",
+          "blankIndex": 3,
+          "keyAnswer": "преподава́телем",
+          "acceptedAnswers": [
+            "преподава́телем"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex1",
+          "verification": "unverified",
+          "sourceHash": "a6efb91ae9237d77"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex1|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 1,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я гото́влю ры́бу с ...................... (рис).",
+          "blankIndex": 4,
+          "keyAnswer": "ри́сом",
+          "acceptedAnswers": [
+            "ри́сом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex1",
+          "verification": "unverified",
+          "sourceHash": "8853f1309a2c4431"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex1|i10",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 1,
+          "itemNumber": 10,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты пьёшь чай с ...................... (са́хар)?",
+          "blankIndex": 4,
+          "keyAnswer": "са́харом",
+          "acceptedAnswers": [
+            "са́харом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex1",
+          "verification": "unverified",
+          "sourceHash": "98aded60a5de5eae"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex2",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 2,
+        "titleEs": "Instrumental — Ejercicio 2",
+        "titleEn": "Instrumental — Exercise 2",
+        "instructionEs": "Pon los sustantivos entre paréntesis en instrumental",
+        "instructionEn": "Put the nouns in brackets in the instrumental case",
+        "expectedItems": 10,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "Terminaciones: masculino -ом (гидом), femenino -ой (колбасой).",
+        "focusEn": "Endings: masculine -ом (гидом), feminine -ой (колбасой)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p57|ex2|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 2,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Тури́сты гуля́ют с ...................... (гид).",
+          "blankIndex": 3,
+          "keyAnswer": "ги́дом",
+          "acceptedAnswers": [
+            "ги́дом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex2",
+          "verification": "unverified",
+          "sourceHash": "af8138c94398d49a"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex2|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 2,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "На за́втрак мы еди́м хлеб с ...................... (колбаса́).",
+          "blankIndex": 6,
+          "keyAnswer": "колбасо́й",
+          "acceptedAnswers": [
+            "колбасо́й"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex2",
+          "verification": "unverified",
+          "sourceHash": "8e5bd766418b9797"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex2|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 2,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я де́лаю сала́т с ...................... (помидо́р).",
+          "blankIndex": 4,
+          "keyAnswer": "помидо́ром",
+          "acceptedAnswers": [
+            "помидо́ром"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex2",
+          "verification": "unverified",
+          "sourceHash": "52a69327aaea31df"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex2|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 2,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ лю́бит бутербро́ды с ..................... (сыр).",
+          "blankIndex": 4,
+          "keyAnswer": "сы́ром",
+          "acceptedAnswers": [
+            "сы́ром"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex2",
+          "verification": "unverified",
+          "sourceHash": "baaea2b649dd414b"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex2|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 2,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты ча́сто разгова́риваешь с ...................... (де́душка)?",
+          "blankIndex": 4,
+          "keyAnswer": "де́душкой",
+          "acceptedAnswers": [
+            "де́душкой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex2",
+          "verification": "unverified",
+          "sourceHash": "d3af434f7cb88c02"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex2|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 2,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы хоти́те сала́т с ...................... (ветчина́)?",
+          "blankIndex": 4,
+          "keyAnswer": "ветчино́й",
+          "acceptedAnswers": [
+            "ветчино́й"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex2",
+          "verification": "unverified",
+          "sourceHash": "5c61f5206a203987"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex2|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 2,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я иду́ на вы́ставку с ...................... (брат).",
+          "blankIndex": 5,
+          "keyAnswer": "бра́том",
+          "acceptedAnswers": [
+            "бра́том"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex2",
+          "verification": "unverified",
+          "sourceHash": "7fb13048661228dd"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex2|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 2,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы разгова́риваем с ...................... (дя́дя).",
+          "blankIndex": 3,
+          "keyAnswer": "дя́дей",
+          "acceptedAnswers": [
+            "дя́дей"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex2",
+          "verification": "unverified",
+          "sourceHash": "15d72e2ee95c7f33"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex2|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 2,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́вочка гуля́ет с ...................... (соба́ка).",
+          "blankIndex": 3,
+          "keyAnswer": "соба́кой",
+          "acceptedAnswers": [
+            "соба́кой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex2",
+          "verification": "unverified",
+          "sourceHash": "846f0eb9137c37cc"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex2|i10",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 2,
+          "itemNumber": 10,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я не разгова́риваю с ...................... (сосе́д).",
+          "blankIndex": 4,
+          "keyAnswer": "сосе́дом",
+          "acceptedAnswers": [
+            "сосе́дом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex2",
+          "verification": "unverified",
+          "sourceHash": "a0237b2bf3eb17fe"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex3",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 3,
+        "titleEs": "Instrumental — Ejercicio 3",
+        "titleEn": "Instrumental — Exercise 3",
+        "instructionEs": "Pon los sustantivos entre paréntesis en instrumental",
+        "instructionEn": "Put the nouns in brackets in the instrumental case",
+        "expectedItems": 12,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "El instrumento va SIN с: писать ручкой, карандашом.",
+        "focusEn": "The tool takes NO с: писать ручкой, карандашом."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p57|ex3|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 3,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я пишу́ ...................... (ру́чка).",
+          "blankIndex": 2,
+          "keyAnswer": "ру́чкой",
+          "acceptedAnswers": [
+            "ру́чкой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex3",
+          "verification": "unverified",
+          "sourceHash": "af30772d5c3f4a0e"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex3|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 3,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Худо́жник рису́ет ...................... (каранда́ш).",
+          "blankIndex": 2,
+          "keyAnswer": "карандашо́м",
+          "acceptedAnswers": [
+            "карандашо́м"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex3",
+          "verification": "unverified",
+          "sourceHash": "70bfb4271252f299"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex3|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 3,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он ест суп ...................... (ло́жка).",
+          "blankIndex": 3,
+          "keyAnswer": "ло́жкой",
+          "acceptedAnswers": [
+            "ло́жкой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex3",
+          "verification": "unverified",
+          "sourceHash": "001371c9589b2c4b"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex3|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 3,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы еди́м спаге́тти ...................... (ви́лка).",
+          "blankIndex": 3,
+          "keyAnswer": "ви́лкой",
+          "acceptedAnswers": [
+            "ви́лкой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex3",
+          "verification": "unverified",
+          "sourceHash": "5e7cb34dd1eeb87a"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex3|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 3,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "...................... (У́тро) я за́втракаю и иду́ на рабо́ту.",
+          "blankIndex": 0,
+          "keyAnswer": "у́тром",
+          "acceptedAnswers": [
+            "у́тром"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex3",
+          "verification": "unverified",
+          "sourceHash": "d4398d9f5ce93090"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex3|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 3,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Что ты де́лаешь ...................... (ве́чер)?",
+          "blankIndex": 3,
+          "keyAnswer": "ве́чером",
+          "acceptedAnswers": [
+            "ве́чером"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex3",
+          "verification": "unverified",
+          "sourceHash": "2aae0cb5f3db0247"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex3|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 3,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "...................... (Ночь) мы спим.",
+          "blankIndex": 0,
+          "keyAnswer": "но́чью",
+          "acceptedAnswers": [
+            "но́чью"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex3",
+          "verification": "unverified",
+          "sourceHash": "2c63bb624270b26f"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex3|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 3,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он занима́ется спо́ртом ...................... (день).",
+          "blankIndex": 3,
+          "keyAnswer": "днём",
+          "acceptedAnswers": [
+            "днём"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex3",
+          "verification": "unverified",
+          "sourceHash": "f5bdf386534aa357"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex3|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 3,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "...................... (Зима́) в Москве́ холо́дная пого́да.",
+          "blankIndex": 0,
+          "keyAnswer": "зимо́й",
+          "acceptedAnswers": [
+            "зимо́й"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex3",
+          "verification": "unverified",
+          "sourceHash": "d595f7448aed02f5"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex3|i10",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 3,
+          "itemNumber": 10,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы е́дем в о́тпуск ...................... (ле́то).",
+          "blankIndex": 4,
+          "keyAnswer": "ле́том",
+          "acceptedAnswers": [
+            "ле́том"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex3",
+          "verification": "unverified",
+          "sourceHash": "187fd19d9e14223c"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex3|i11",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 3,
+          "itemNumber": 11,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "...................... (Весна́) ча́сто идёт до́ждь.",
+          "blankIndex": 0,
+          "keyAnswer": "весно́й",
+          "acceptedAnswers": [
+            "весно́й"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex3",
+          "verification": "unverified",
+          "sourceHash": "0cd4c05d1851d728"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex3|i12",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 3,
+          "itemNumber": 12,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "...................... (О́сень) бу́дет экза́мен.",
+          "blankIndex": 0,
+          "keyAnswer": "о́сенью",
+          "acceptedAnswers": [
+            "о́сенью"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex3",
+          "verification": "unverified",
+          "sourceHash": "9154f8440a452b87"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex4",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 4,
+        "titleEs": "Instrumental — Ejercicio 4",
+        "titleEn": "Instrumental — Exercise 4",
+        "instructionEs": "Pon los sustantivos entre paréntesis en instrumental",
+        "instructionEn": "Put the nouns in brackets in the instrumental case",
+        "expectedItems": 8,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "Profesión tras быть: инженером (masculino -ом), медсестрой (femenino -ой).",
+        "focusEn": "Profession after быть: инженером (masculine -ом), медсестрой (feminine -ой)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p57|ex4|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 4,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мой де́душка был ...................... (инжене́р).",
+          "blankIndex": 3,
+          "keyAnswer": "инжене́ром",
+          "acceptedAnswers": [
+            "инжене́ром"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex4",
+          "verification": "unverified",
+          "sourceHash": "f0b51316f0d2a789"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex4|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 4,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "На́ша ба́бушка была́ ...................... (медсестра́).",
+          "blankIndex": 3,
+          "keyAnswer": "медсестро́й",
+          "acceptedAnswers": [
+            "медсестро́й"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex4",
+          "verification": "unverified",
+          "sourceHash": "918d0c6879ed68ca"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex4|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 4,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́тот мужчи́на был ...................... (врач).",
+          "blankIndex": 3,
+          "keyAnswer": "врачо́м",
+          "acceptedAnswers": [
+            "врачо́м"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex4",
+          "verification": "unverified",
+          "sourceHash": "1c544ed4f9a0a1c3"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex4|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 4,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́ро я бу́ду ...................... (студе́нтка).",
+          "blankIndex": 3,
+          "keyAnswer": "студе́нткой",
+          "acceptedAnswers": [
+            "студе́нткой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex4",
+          "verification": "unverified",
+          "sourceHash": "912a1c36dc0f54cd"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex4|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 4,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мой дя́дя был ...................... (секрета́рь).",
+          "blankIndex": 3,
+          "keyAnswer": "секретарём",
+          "acceptedAnswers": [
+            "секретарём"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex4",
+          "verification": "unverified",
+          "sourceHash": "f29029353b3b0dde"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex4|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 4,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Лев Толсто́й был ...................... (писа́тель).",
+          "blankIndex": 3,
+          "keyAnswer": "писа́телем",
+          "acceptedAnswers": [
+            "писа́телем"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex4",
+          "verification": "unverified",
+          "sourceHash": "1536f9b12ce31da2"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex4|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 4,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ра́ньше она́ была́ ...................... (официа́нтка).",
+          "blankIndex": 3,
+          "keyAnswer": "официа́нткой",
+          "acceptedAnswers": [
+            "официа́нткой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex4",
+          "noteEs": "La clave del libro imprime «официанкой», sin la т. La forma correcta del instrumental de «официантка» es «официанткой» (-а → -ой).",
+          "noteEn": "The book's answer key prints «официанкой», without the т. The correct instrumental of «официантка» is «официанткой» (-а → -ой).",
+          "verification": "verified",
+          "sourceHash": "90806efe90424f36"
+        },
+        {
+          "sourceKey": "A1-A2|p57|ex4|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 57,
+          "exercise": 4,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я хочу́ быть ...................... (почтальо́н).",
+          "blankIndex": 3,
+          "keyAnswer": "почтальо́ном",
+          "acceptedAnswers": [
+            "почтальо́ном"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex4",
+          "verification": "unverified",
+          "sourceHash": "7e2770d14de0e8f4"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex5",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 5,
+        "titleEs": "Instrumental — Ejercicio 5",
+        "titleEn": "Instrumental — Exercise 5",
+        "instructionEs": "Pon los sustantivos entre paréntesis en instrumental",
+        "instructionEn": "Put the nouns in brackets in the instrumental case",
+        "expectedItems": 10,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "под / перед + instrumental (креслом, завтраком) — posición y momento.",
+        "focusEn": "под / перед + instrumental (креслом, завтраком) — place and time."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p59|ex5|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 5,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Соба́ка сиди́т под ...................... (кре́сло).",
+          "blankIndex": 3,
+          "keyAnswer": "кре́слом",
+          "acceptedAnswers": [
+            "кре́слом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex5",
+          "verification": "unverified",
+          "sourceHash": "e6259e5610c1e65a"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex5|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 5,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Пе́ред ...................... (за́втрак) я принима́ю душ.",
+          "blankIndex": 1,
+          "keyAnswer": "за́втраком",
+          "acceptedAnswers": [
+            "за́втраком"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex5",
+          "verification": "unverified",
+          "sourceHash": "29c296975fe5c946"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex5|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 5,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Твоя́ су́мка лежи́т за ...................... (шкаф).",
+          "blankIndex": 4,
+          "keyAnswer": "шка́фом",
+          "acceptedAnswers": [
+            "шка́фом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex5",
+          "verification": "unverified",
+          "sourceHash": "868fa7a158880431"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex5|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 5,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ря́дом с ..................... (апте́ка) есть магази́н.",
+          "blankIndex": 2,
+          "keyAnswer": "апте́кой",
+          "acceptedAnswers": [
+            "апте́кой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex5",
+          "verification": "unverified",
+          "sourceHash": "d1bde1853ad5682f"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex5|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 5,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Пе́ред ...................... (вокза́л) есть рестора́н.",
+          "blankIndex": 1,
+          "keyAnswer": "вокза́лом",
+          "acceptedAnswers": [
+            "вокза́лом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex5",
+          "verification": "unverified",
+          "sourceHash": "9c717ecc453b6c57"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex5|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 5,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Под ...................... (дива́н) лежи́т чемода́н.",
+          "blankIndex": 1,
+          "keyAnswer": "дива́ном",
+          "acceptedAnswers": [
+            "дива́ном"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex5",
+          "verification": "unverified",
+          "sourceHash": "3bf87dd2f2062641"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex5|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 5,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он сто́ит за ...................... (дверь).",
+          "blankIndex": 3,
+          "keyAnswer": "две́рью",
+          "acceptedAnswers": [
+            "две́рью"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex5",
+          "verification": "unverified",
+          "sourceHash": "396d042b847998d3"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex5|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 5,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ря́дом с ...................... (дере́вня) есть о́зеро.",
+          "blankIndex": 2,
+          "keyAnswer": "дере́вней",
+          "acceptedAnswers": [
+            "дере́вней"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex5",
+          "verification": "unverified",
+          "sourceHash": "ed4aa9226964060c"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex5|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 5,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́ти ча́сто разгова́ривают с ...................... (мать).",
+          "blankIndex": 4,
+          "keyAnswer": "ма́терью",
+          "acceptedAnswers": [
+            "ма́терью"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex5",
+          "verification": "unverified",
+          "sourceHash": "3aedfe24b98b2a12"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex5|i10",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 5,
+          "itemNumber": 10,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Стул стои́т под ...................... (стол).",
+          "blankIndex": 3,
+          "keyAnswer": "столо́м",
+          "acceptedAnswers": [
+            "столо́м"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex5",
+          "verification": "unverified",
+          "sourceHash": "abfc99f7d08d4dc5"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex6",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 6,
+        "titleEs": "Instrumental — Ejercicio 6",
+        "titleEn": "Instrumental — Exercise 6",
+        "instructionEs": "Pon las palabras de abajo en instrumental plural",
+        "instructionEn": "Put the words below in instrumental plural",
+        "expectedItems": 20,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "Instr. plural: -ами/-ями (овощами); irregular -ерьми (дочерьми).",
+        "focusEn": "Instr. plural: -ами/-ями (овощами); irregular -ерьми (дочерьми)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p59|ex6|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "дочь - .................................",
+          "blankIndex": 1,
+          "keyAnswer": "дочерьми́",
+          "acceptedAnswers": [
+            "дочерьми́"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "0cf46ff807945dbd"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "о́вощ - ................................",
+          "blankIndex": 1,
+          "keyAnswer": "овоща́ми",
+          "acceptedAnswers": [
+            "овоща́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "5b2d348da2dd8983"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "рестора́н - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "рестора́нами",
+          "acceptedAnswers": [
+            "рестора́нами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "b5eb6427d252fe0e"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "брат - ..................................",
+          "blankIndex": 1,
+          "keyAnswer": "бра́тьями",
+          "acceptedAnswers": [
+            "бра́тьями"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "5eb075eada6fa1bf"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "секрета́рь - .........................",
+          "blankIndex": 1,
+          "keyAnswer": "секретаря́ми",
+          "acceptedAnswers": [
+            "секретаря́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "3aa5bd83ef1117e1"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "актёр - ................................",
+          "blankIndex": 1,
+          "keyAnswer": "актёрами",
+          "acceptedAnswers": [
+            "актёрами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "bfd8017ed22d3914"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "друг - ..................................",
+          "blankIndex": 1,
+          "keyAnswer": "друзья́ми",
+          "acceptedAnswers": [
+            "друзья́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "60888d51920b7c7c"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "мужчи́на - ...........................",
+          "blankIndex": 1,
+          "keyAnswer": "мужчи́нами",
+          "acceptedAnswers": [
+            "мужчи́нами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "a117fca8f793c8f4"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "челове́к - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "людьми́",
+          "acceptedAnswers": [
+            "людьми́"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "eb7e4b85ef7a94e3"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i10",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 10,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "подру́га - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "подру́гами",
+          "acceptedAnswers": [
+            "подру́гами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "460940d4f4058bc9"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i11",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 11,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "мать - .................................",
+          "blankIndex": 1,
+          "keyAnswer": "матеря́ми",
+          "acceptedAnswers": [
+            "матеря́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "93667ffe326be693"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i12",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 12,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "мо́ре - ................................",
+          "blankIndex": 1,
+          "keyAnswer": "моря́ми",
+          "acceptedAnswers": [
+            "моря́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "7dfbe3ed0e7582c6"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i13",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 13,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "помидо́р - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "помидо́рами",
+          "acceptedAnswers": [
+            "помидо́рами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "32ee4b068fe92b56"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i14",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 14,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "журнали́ст - .......................",
+          "blankIndex": 1,
+          "keyAnswer": "журнали́стами",
+          "acceptedAnswers": [
+            "журнали́стами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "4409b256cce00aad"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i15",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 15,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "учи́тель - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "учителя́ми",
+          "acceptedAnswers": [
+            "учителя́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "bfd27d23c8ac06b4"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i16",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 16,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "ко́шка - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "ко́шками",
+          "acceptedAnswers": [
+            "ко́шками"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "222157d7ed6469c8"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i17",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 17,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "слова́рь - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "словаря́ми",
+          "acceptedAnswers": [
+            "словаря́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "32f8a0d38a34dd70"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i18",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 18,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "дя́дя - .................................",
+          "blankIndex": 1,
+          "keyAnswer": "дя́дями",
+          "acceptedAnswers": [
+            "дя́дями"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "495072c322f5289b"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i19",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 19,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "сын - ..................................",
+          "blankIndex": 1,
+          "keyAnswer": "сыновья́ми",
+          "acceptedAnswers": [
+            "сыновья́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "ca5c7af46933fe8c"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex6|i20",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 6,
+          "itemNumber": 20,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "дере́вня - ...........................",
+          "blankIndex": 1,
+          "keyAnswer": "дере́внями",
+          "acceptedAnswers": [
+            "дере́внями"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex6",
+          "verification": "unverified",
+          "sourceHash": "4bd48be2ed4d7dab"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex7",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 7,
+        "titleEs": "Instrumental — Ejercicio 7",
+        "titleEn": "Instrumental — Exercise 7",
+        "instructionEs": "Pon los sustantivos entre paréntesis en instrumental",
+        "instructionEn": "Put the nouns in brackets in the instrumental case",
+        "expectedItems": 23,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "с + instrumental plural: -ами/-ями (овощами, подругами).",
+        "focusEn": "с + instrumental plural: -ами/-ями (овощами, подругами)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p59|ex7|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я люблю́ сала́т с ...................... (о́вощи).",
+          "blankIndex": 4,
+          "keyAnswer": "овоща́ми",
+          "acceptedAnswers": [
+            "овоща́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "58443f3106f71b2b"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ идёт в кино́ с ...................... (подру́ги).",
+          "blankIndex": 5,
+          "keyAnswer": "подру́гами",
+          "acceptedAnswers": [
+            "подру́гами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "f50312ec223bd389"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он ча́сто обе́дает с ...................... (колле́ги).",
+          "blankIndex": 4,
+          "keyAnswer": "колле́гами",
+          "acceptedAnswers": [
+            "колле́гами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "f8b002124588ba3a"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Студе́нт говори́т с ..................... (преподава́тели).",
+          "blankIndex": 3,
+          "keyAnswer": "преподава́телями",
+          "acceptedAnswers": [
+            "преподава́телями"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "51596fed1a96b4bf"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Под ...................... (столы́) стоя́т сту́лья.",
+          "blankIndex": 1,
+          "keyAnswer": "стола́ми",
+          "acceptedAnswers": [
+            "стола́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "597947c8bd8c2258"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́ти рису́ют ...................... (карандаши́).",
+          "blankIndex": 2,
+          "keyAnswer": "карандаша́ми",
+          "acceptedAnswers": [
+            "карандаша́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "bf955ebce63b17a7"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ лю́бит разгова́ривать с ...................... (сыновья́).",
+          "blankIndex": 4,
+          "keyAnswer": "сыновья́ми",
+          "acceptedAnswers": [
+            "сыновья́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "2576e2b64dc0562f"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Пе́ред ...................... (рестора́ны) стоя́т краси́вые маши́ны.",
+          "blankIndex": 1,
+          "keyAnswer": "рестора́нами",
+          "acceptedAnswers": [
+            "рестора́нами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "cc575eaa60eda6b7"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́душка игра́ет с ...................... (вну́ки).",
+          "blankIndex": 3,
+          "keyAnswer": "вну́ками",
+          "acceptedAnswers": [
+            "вну́ками"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "b16d502b5507653a"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i10",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 10,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ря́дом с ..................... (кни́ги) лежа́т журна́лы.",
+          "blankIndex": 2,
+          "keyAnswer": "кни́гами",
+          "acceptedAnswers": [
+            "кни́гами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "966cd6a2748abb4a"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i11",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 11,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Пе́ред ...................... (экза́мены) я сплю пло́хо.",
+          "blankIndex": 1,
+          "keyAnswer": "экза́менами",
+          "acceptedAnswers": [
+            "экза́менами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "baebaf203d1282aa"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i12",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 12,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ма́льчики хотя́т быть ...................... (космона́вты).",
+          "blankIndex": 3,
+          "keyAnswer": "космона́втами",
+          "acceptedAnswers": [
+            "космона́втами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "874701f513014da4"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i13",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 13,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "За ...................... (дере́вья) есть река́.",
+          "blankIndex": 1,
+          "keyAnswer": "дере́вьями",
+          "acceptedAnswers": [
+            "дере́вьями"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "3e20a292673fc973"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i14",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 14,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы пьём чай с ..................... (конфе́ты).",
+          "blankIndex": 4,
+          "keyAnswer": "конфе́тами",
+          "acceptedAnswers": [
+            "конфе́тами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "59561c223371d218"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i15",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 15,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Оте́ц гуля́ет в па́рке с ...................... (до́чери).",
+          "blankIndex": 5,
+          "keyAnswer": "дочерьми́",
+          "acceptedAnswers": [
+            "дочерьми́"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "86e18337c0f8226b"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i16",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 16,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ е́дет в о́тпуск с ...................... (роди́тели).",
+          "blankIndex": 5,
+          "keyAnswer": "роди́телями",
+          "acceptedAnswers": [
+            "роди́телями"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "bec1e4c6f7c78a85"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i17",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 17,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Бизнесме́н говори́т с ...................... (юри́сты).",
+          "blankIndex": 3,
+          "keyAnswer": "юри́стами",
+          "acceptedAnswers": [
+            "юри́стами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "5b4a303a3f2acf6b"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i18",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 18,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Твоя́ ру́чка лежи́т под ...................... (газе́ты).",
+          "blankIndex": 4,
+          "keyAnswer": "газе́тами",
+          "acceptedAnswers": [
+            "газе́тами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "385f294047747af2"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i19",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 19,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я иду́ в теа́тр с ...................... (друзья́).",
+          "blankIndex": 5,
+          "keyAnswer": "друзья́ми",
+          "acceptedAnswers": [
+            "друзья́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "2d272eb8a32a4791"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i20",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 20,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "По́вар гото́вит блю́до с ...................... (я́йца).",
+          "blankIndex": 4,
+          "keyAnswer": "я́йцами",
+          "acceptedAnswers": [
+            "я́йцами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "13cb020161cd4952"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i21",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 21,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ря́дом с ...................... (кио́ски) есть ста́нция метро́.",
+          "blankIndex": 2,
+          "keyAnswer": "кио́сками",
+          "acceptedAnswers": [
+            "кио́сками"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "8f217b5118356c30"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i22",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 22,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Дя́дя чита́ет кни́гу с ...................... (племя́нники).",
+          "blankIndex": 4,
+          "keyAnswer": "племя́нниками",
+          "acceptedAnswers": [
+            "племя́нниками"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "1b234231dcd91895"
+        },
+        {
+          "sourceKey": "A1-A2|p59|ex7|i23",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 59,
+          "exercise": 7,
+          "itemNumber": 23,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я не люблю́ десе́рт с ...................... (я́блоки).",
+          "blankIndex": 5,
+          "keyAnswer": "я́блоками",
+          "acceptedAnswers": [
+            "я́блоками"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex7",
+          "verification": "unverified",
+          "sourceHash": "d3252787ff5cdbfd"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex8",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 8,
+        "titleEs": "Instrumental — Ejercicio 8",
+        "titleEn": "Instrumental — Exercise 8",
+        "instructionEs": "Pon los pronombres entre paréntesis en instrumental",
+        "instructionEn": "Put the pronouns in brackets in the instrumental case",
+        "expectedItems": 10,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "Pronombres instrumental: тобой, нами, со мной.",
+        "focusEn": "Instrumental pronouns: тобой, нами, со мной."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p61|ex8|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 8,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я люблю́ игра́ть с ......................... (ты).",
+          "blankIndex": 4,
+          "keyAnswer": "тобо́й",
+          "acceptedAnswers": [
+            "тобо́й"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex8",
+          "verification": "unverified",
+          "sourceHash": "0dcade8f34d8cb07"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex8|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 8,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Наш сын не хо́чет жить с ......................... (мы).",
+          "blankIndex": 6,
+          "keyAnswer": "на́ми",
+          "acceptedAnswers": [
+            "на́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex8",
+          "verification": "unverified",
+          "sourceHash": "94ccc36c17bbb7a7"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex8|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 8,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то теа́тр. Пе́ред ........................ (он) есть музе́й.",
+          "blankIndex": 3,
+          "keyAnswer": "ним",
+          "acceptedAnswers": [
+            "ним"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex8",
+          "verification": "unverified",
+          "sourceHash": "c4486c37ddc6f4cb"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex8|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 8,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то моя́ подру́га. Я учу́сь с ......................... (она́) в шко́ле.",
+          "blankIndex": 6,
+          "keyAnswer": "ней",
+          "acceptedAnswers": [
+            "ней"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex8",
+          "verification": "unverified",
+          "sourceHash": "10fd625ed296d159"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex8|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 8,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты хо́чешь рабо́тать со ......................... (я)?",
+          "blankIndex": 4,
+          "keyAnswer": "мной",
+          "acceptedAnswers": [
+            "мной"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex8",
+          "verification": "unverified",
+          "sourceHash": "c0b6707ac56e3856"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex8|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 8,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы идём на вы́ставку с ......................... (вы).",
+          "blankIndex": 5,
+          "keyAnswer": "ва́ми",
+          "acceptedAnswers": [
+            "ва́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex8",
+          "verification": "unverified",
+          "sourceHash": "fe8fb1e7cf6e4e9e"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex8|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 8,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вот мои́ друзья́. Я ча́сто у́жинаю с ......................... (они́).",
+          "blankIndex": 7,
+          "keyAnswer": "ни́ми",
+          "acceptedAnswers": [
+            "ни́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex8",
+          "verification": "unverified",
+          "sourceHash": "83f81c1c13e07425"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex8|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 8,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то моя́ ло́жка. Я ......................... (она́) ем.",
+          "blankIndex": 4,
+          "keyAnswer": "ей",
+          "acceptedAnswers": [
+            "ей"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex8",
+          "verification": "unverified",
+          "sourceHash": "a181e0643b0b488f"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex8|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 8,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то его́ каранда́ш. Он ......................... (он) рису́ет.",
+          "blankIndex": 4,
+          "keyAnswer": "им",
+          "acceptedAnswers": [
+            "им"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex8",
+          "verification": "unverified",
+          "sourceHash": "dfbf25d3c178382e"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex8|i10",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 8,
+          "itemNumber": 10,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то на́ши ру́чки. Мы ......................... (они́) пи́шем.",
+          "blankIndex": 4,
+          "keyAnswer": "и́ми",
+          "acceptedAnswers": [
+            "и́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex8",
+          "verification": "unverified",
+          "sourceHash": "29891c2b64044df3"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex9",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 9,
+        "titleEs": "Instrumental — Ejercicio 9",
+        "titleEn": "Instrumental — Exercise 9",
+        "instructionEs": "Escribe la preposición «c» donde haga falta",
+        "instructionEn": "Write the preposition “c” where necessary",
+        "expectedItems": 10,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "Regla: instrumento SIN с (рисует карандашом); compañía CON с (с сыном).",
+        "focusEn": "Rule: tool WITHOUT с (рисует карандашом); company WITH с (с сыном)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p61|ex9|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 9,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он рису́ет ............ карандашо́м.",
+          "blankIndex": 2,
+          "keyAnswer": "-",
+          "acceptedAnswers": [
+            "-"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex9",
+          "verification": "unverified",
+          "sourceHash": "3ad1b717083c9df2"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex9|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 9,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Оте́ц игра́ет ............ сы́ном.",
+          "blankIndex": 2,
+          "keyAnswer": "с",
+          "acceptedAnswers": [
+            "с"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex9",
+          "verification": "unverified",
+          "sourceHash": "57b1c5ab94dfd891"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex9|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 9,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы перево́дим текст ............ словарём.",
+          "blankIndex": 3,
+          "keyAnswer": "со",
+          "acceptedAnswers": [
+            "со"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex9",
+          "verification": "unverified",
+          "sourceHash": "85d3b0984384dafa"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex9|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 9,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ре́дко разгова́риваю ............ сестро́й.",
+          "blankIndex": 3,
+          "keyAnswer": "с",
+          "acceptedAnswers": [
+            "с"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex9",
+          "verification": "unverified",
+          "sourceHash": "3425fa60cf70db15"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex9|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 9,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ря́дом ............ апте́кой есть магази́н.",
+          "blankIndex": 1,
+          "keyAnswer": "с",
+          "acceptedAnswers": [
+            "с"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex9",
+          "verification": "unverified",
+          "sourceHash": "bc6d3b57c4c266da"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex9|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 9,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ма́льчик пи́шет упражне́ние ............ ру́чкой.",
+          "blankIndex": 3,
+          "keyAnswer": "-",
+          "acceptedAnswers": [
+            "-"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex9",
+          "verification": "unverified",
+          "sourceHash": "7b1a02bedcdc238e"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex9|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 9,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ о́чень лю́бит ко́фе ............ молоко́м.",
+          "blankIndex": 4,
+          "keyAnswer": "с",
+          "acceptedAnswers": [
+            "с"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex9",
+          "verification": "unverified",
+          "sourceHash": "ef6bc133388e3548"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex9|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 9,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Они́ е́дут в Москву́ ............ о́сенью.",
+          "blankIndex": 4,
+          "keyAnswer": "-",
+          "acceptedAnswers": [
+            "-"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex9",
+          "verification": "unverified",
+          "sourceHash": "6a6374af8368ebc8"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex9|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 9,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "На́ша дочь хо́чет быть ............ врачо́м.",
+          "blankIndex": 4,
+          "keyAnswer": "-",
+          "acceptedAnswers": [
+            "-"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex9",
+          "verification": "unverified",
+          "sourceHash": "2f7994da2d32279e"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex9|i10",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 9,
+          "itemNumber": 10,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы еди́м рис ............ви́лкой.",
+          "blankIndex": 3,
+          "keyAnswer": "-",
+          "acceptedAnswers": [
+            "-"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex9",
+          "verification": "unverified",
+          "sourceHash": "1de7c7825c84dcd7"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex10",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 10,
+        "titleEs": "Instrumental — Ejercicio 10",
+        "titleEn": "Instrumental — Exercise 10",
+        "instructionEs": "Forma preguntas con las palabras de abajo",
+        "instructionEn": "Make questions using the words below",
+        "expectedItems": 9,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "Preguntas: Чем? (instrumento) y Когда? (tiempo) en instrumental: вечером, зимой.",
+        "focusEn": "Questions Чем? (tool) and Когда? (time) use the instrumental: вечером, зимой."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p61|ex10|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 10,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "open",
+          "promptRu": "Мы еди́м суп ло́жкой. ............................................................... ?",
+          "keyAnswer": "Чем вы еди́те суп?",
+          "acceptedAnswers": [
+            "Чем вы еди́те суп?"
+          ],
+          "modelAnswer": "Чем вы еди́те суп?",
+          "ruleRef": "A1-A2|instrumental|ex10",
+          "verification": "unverified",
+          "sourceHash": "49d2b0cf288e28db"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex10|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 10,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "open",
+          "promptRu": "Она́ была́ в Росси́и зимо́й. ......................................................... ?",
+          "keyAnswer": "Когда́ она́ была́ в Росси́и?",
+          "acceptedAnswers": [
+            "Когда́ она́ была́ в Росси́и?"
+          ],
+          "modelAnswer": "Когда́ она́ была́ в Росси́и?",
+          "ruleRef": "A1-A2|instrumental|ex10",
+          "verification": "unverified",
+          "sourceHash": "7dfd43ff2548afcf"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex10|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 10,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "open",
+          "promptRu": "Я иду́ в кино́ с дру́гом. .............................................................. ?",
+          "keyAnswer": "С кем ты идёшь в кино́?",
+          "acceptedAnswers": [
+            "С кем ты идёшь в кино́?"
+          ],
+          "modelAnswer": "С кем ты идёшь в кино́?",
+          "ruleRef": "A1-A2|instrumental|ex10",
+          "verification": "unverified",
+          "sourceHash": "0dc549790b06faed"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex10|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 10,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "open",
+          "promptRu": "Су́мка лежи́т за шка́фом. .......................................................... ?",
+          "keyAnswer": "Где лежи́т су́мка?",
+          "acceptedAnswers": [
+            "Где лежи́т су́мка?"
+          ],
+          "modelAnswer": "Где лежи́т су́мка?",
+          "ruleRef": "A1-A2|instrumental|ex10",
+          "verification": "unverified",
+          "sourceHash": "1f4af0ed4fe1fd2d"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex10|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 10,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "open",
+          "promptRu": "Он пьёт чай с пече́ньем. ........................................................... ?",
+          "keyAnswer": "С чем он пьёт чай?",
+          "acceptedAnswers": [
+            "С чем он пьёт чай?"
+          ],
+          "modelAnswer": "С чем он пьёт чай?",
+          "ruleRef": "A1-A2|instrumental|ex10",
+          "verification": "unverified",
+          "sourceHash": "3f5136766bd3a514"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex10|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 10,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "open",
+          "promptRu": "Я хочу́ быть инжене́ром. .......................................................... ?",
+          "keyAnswer": "Кем ты хо́чешь быть?",
+          "acceptedAnswers": [
+            "Кем ты хо́чешь быть?"
+          ],
+          "modelAnswer": "Кем ты хо́чешь быть?",
+          "ruleRef": "A1-A2|instrumental|ex10",
+          "verification": "unverified",
+          "sourceHash": "cdcfd9e5f4fa6496"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex10|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 10,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "open",
+          "promptRu": "Стул сто́ит под столо́м. ............................................................. ?",
+          "keyAnswer": "Где стои́т стул?",
+          "acceptedAnswers": [
+            "Где стои́т стул?"
+          ],
+          "modelAnswer": "Где стои́т стул?",
+          "ruleRef": "A1-A2|instrumental|ex10",
+          "verification": "unverified",
+          "sourceHash": "ac021e0309ce9cd9"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex10|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 10,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "open",
+          "promptRu": "Он бе́гает в па́рке у́тром. ........................................................... ?",
+          "keyAnswer": "Когда́ он бе́гает в па́рке?",
+          "acceptedAnswers": [
+            "Когда́ он бе́гает в па́рке?"
+          ],
+          "modelAnswer": "Когда́ он бе́гает в па́рке?",
+          "ruleRef": "A1-A2|instrumental|ex10",
+          "verification": "unverified",
+          "sourceHash": "50e77f80079891ca"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex10|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 10,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "open",
+          "promptRu": "Я чи́щу зу́бы щёткой. ................................................................ ?",
+          "keyAnswer": "Чем ты чи́стишь зу́бы?",
+          "acceptedAnswers": [
+            "Чем ты чи́стишь зу́бы?"
+          ],
+          "modelAnswer": "Чем ты чи́стишь зу́бы?",
+          "ruleRef": "A1-A2|instrumental|ex10",
+          "verification": "unverified",
+          "sourceHash": "e0601a09de0d2034"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex11",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 11,
+        "titleEs": "Instrumental — Ejercicio 11",
+        "titleEn": "Instrumental — Exercise 11",
+        "instructionEs": "Pon las palabras entre paréntesis en instrumental",
+        "instructionEn": "Put the words in brackets in the instrumental case",
+        "expectedItems": 10,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "Posesivo мой en instrumental: femenino -ей (моей), masculino/neutro -им (моим), plural -ими (моими); el sustantivo también cambia (подругой, отцом, дочерьми).",
+        "focusEn": "Possessive мой in the instrumental: feminine -ей (моей), masculine/neuter -им (моим), plural -ими (моими); the noun changes too (подругой, отцом, дочерьми)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p61|ex11|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 11,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я смотрю́ телеви́зор с ......................... (моя́ подру́га).",
+          "blankIndex": 4,
+          "keyAnswer": "мое́й подру́гой",
+          "acceptedAnswers": [
+            "мое́й подру́гой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex11",
+          "verification": "unverified",
+          "sourceHash": "cb48f60bd1aad472"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex11|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 11,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Почему́ ты пи́шешь ......................... (моя́ ру́чка).",
+          "blankIndex": 3,
+          "keyAnswer": "мое́й ру́чкой",
+          "acceptedAnswers": [
+            "мое́й ру́чкой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex11",
+          "verification": "unverified",
+          "sourceHash": "057898ab99428834"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex11|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 11,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ва́ши де́ти игра́ют с ........................ (мои́ до́чери).",
+          "blankIndex": 4,
+          "keyAnswer": "мои́ми дочерьми́",
+          "acceptedAnswers": [
+            "мои́ми дочерьми́"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex11",
+          "verification": "unverified",
+          "sourceHash": "80864d28cf9a026e"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex11|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 11,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Под ......................... (моя́ крова́ть) лежи́т чемода́н.",
+          "blankIndex": 1,
+          "keyAnswer": "мое́й крова́тью",
+          "acceptedAnswers": [
+            "мое́й крова́тью"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex11",
+          "verification": "unverified",
+          "sourceHash": "76d69639d52f4930"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex11|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 11,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ча́сто разгова́риваю с ......................... (мой оте́ц).",
+          "blankIndex": 4,
+          "keyAnswer": "мои́м отцо́м",
+          "acceptedAnswers": [
+            "мои́м отцо́м"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex11",
+          "verification": "unverified",
+          "sourceHash": "94595573c5084a8e"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex11|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 11,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "За ......................... (мой дом) есть гара́ж.",
+          "blankIndex": 1,
+          "keyAnswer": "мои́м до́мом",
+          "acceptedAnswers": [
+            "мои́м до́мом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex11",
+          "verification": "unverified",
+          "sourceHash": "70c3be33f83ec202"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex11|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 11,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Худо́жник рису́ет ......................... (мои́ карандаши́).",
+          "blankIndex": 2,
+          "keyAnswer": "мои́ми карандаша́ми",
+          "acceptedAnswers": [
+            "мои́ми карандаша́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex11",
+          "verification": "unverified",
+          "sourceHash": "e9653a7bdb9de2df"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex11|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 11,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ идёт в теа́тр с ........................ (мой брат).",
+          "blankIndex": 5,
+          "keyAnswer": "мои́м бра́том",
+          "acceptedAnswers": [
+            "мои́м бра́том"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex11",
+          "verification": "unverified",
+          "sourceHash": "80d91465e5b96a04"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex11|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 11,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ря́дом с ......................... (моя́ фи́рма) есть ста́нция метро́.",
+          "blankIndex": 2,
+          "keyAnswer": "мое́й фи́рмой",
+          "acceptedAnswers": [
+            "мое́й фи́рмой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex11",
+          "verification": "unverified",
+          "sourceHash": "4baeff52a70bf948"
+        },
+        {
+          "sourceKey": "A1-A2|p61|ex11|i10",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 61,
+          "exercise": 11,
+          "itemNumber": 10,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Пе́ред ......................... (мой конце́рт) бу́дет конфере́нция.",
+          "blankIndex": 1,
+          "keyAnswer": "мои́м конце́ртом",
+          "acceptedAnswers": [
+            "мои́м конце́ртом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex11",
+          "verification": "unverified",
+          "sourceHash": "038e9e3727e5f1c8"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex12",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 12,
+        "titleEs": "Instrumental — Ejercicio 12",
+        "titleEn": "Instrumental — Exercise 12",
+        "instructionEs": "Pon las palabras entre paréntesis en instrumental",
+        "instructionEn": "Put the words in brackets in the instrumental case",
+        "expectedItems": 10,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "Posesivo твой en instrumental: femenino -ей (твоей), masculino/neutro -им (твоим), plural -ими (твоими); sustantivos en -ь: -ью (матерью).",
+        "focusEn": "Possessive твой in the instrumental: feminine -ей (твоей), masculine/neuter -им (твоим), plural -ими (твоими); -ь nouns: -ью (матерью)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p63|ex12|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 12,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты ча́сто говори́шь с ......................... (твоя́ мать)?",
+          "blankIndex": 4,
+          "keyAnswer": "твое́й ма́терью",
+          "acceptedAnswers": [
+            "твое́й ма́терью"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex12",
+          "verification": "unverified",
+          "sourceHash": "c3d63d97f7be6bfb"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex12|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 12,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я не могу́ есть ......................... (твоя́ ви́лка).",
+          "blankIndex": 4,
+          "keyAnswer": "твое́й ви́лкой",
+          "acceptedAnswers": [
+            "твое́й ви́лкой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex12",
+          "verification": "unverified",
+          "sourceHash": "de8ec027b21b6184"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex12|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 12,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ря́дом с ........................ (твой магази́н) бу́дет кио́ск.",
+          "blankIndex": 2,
+          "keyAnswer": "твои́м магази́ном",
+          "acceptedAnswers": [
+            "твои́м магази́ном"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex12",
+          "verification": "unverified",
+          "sourceHash": "0e7e8366b04dfcbc"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex12|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 12,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы хо́тим быть ......................... (твои́ друзья́).",
+          "blankIndex": 3,
+          "keyAnswer": "твои́ми друзья́ми",
+          "acceptedAnswers": [
+            "твои́ми друзья́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex12",
+          "verification": "unverified",
+          "sourceHash": "a17feb2184694ad3"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex12|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 12,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "За ......................... (твоё кре́сло) лежи́т рюкза́к.",
+          "blankIndex": 1,
+          "keyAnswer": "твои́м кре́слом",
+          "acceptedAnswers": [
+            "твои́м кре́слом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex12",
+          "verification": "unverified",
+          "sourceHash": "ad24407ac8d9a1f6"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex12|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 12,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Пе́ред ......................... (твой спекта́кль) мы бы́ли в рестора́не.",
+          "blankIndex": 1,
+          "keyAnswer": "твои́м спекта́клем",
+          "acceptedAnswers": [
+            "твои́м спекта́клем"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex12",
+          "verification": "unverified",
+          "sourceHash": "5f4ca6ceefa2b7bf"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex12|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 12,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вчера́ я обе́дал с ......................... (твои́ сыновья́).",
+          "blankIndex": 4,
+          "keyAnswer": "твои́ми сыновья́ми",
+          "acceptedAnswers": [
+            "твои́ми сыновья́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex12",
+          "verification": "unverified",
+          "sourceHash": "531c0ca1731fbbaf"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex12|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 12,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мо́жно игра́ть с ........................ (твоя́ соба́ка)?",
+          "blankIndex": 3,
+          "keyAnswer": "твое́й соба́кой",
+          "acceptedAnswers": [
+            "твое́й соба́кой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex12",
+          "verification": "unverified",
+          "sourceHash": "166198c284f3f0d4"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex12|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 12,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он не хо́чет быть ......................... (твой сосе́д).",
+          "blankIndex": 4,
+          "keyAnswer": "твои́м сосе́дом",
+          "acceptedAnswers": [
+            "твои́м сосе́дом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex12",
+          "verification": "unverified",
+          "sourceHash": "8896b059ba322174"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex12|i10",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 12,
+          "itemNumber": 10,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я бе́гаю в па́рке с ......................... (твоя́ сестра́).",
+          "blankIndex": 5,
+          "keyAnswer": "твое́й сестро́й",
+          "acceptedAnswers": [
+            "твое́й сестро́й"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex12",
+          "verification": "unverified",
+          "sourceHash": "d056cd9c548ad241"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex13",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 13,
+        "titleEs": "Instrumental — Ejercicio 13",
+        "titleEn": "Instrumental — Exercise 13",
+        "instructionEs": "Pon las palabras entre paréntesis en instrumental",
+        "instructionEn": "Put the words in brackets in the instrumental case",
+        "expectedItems": 10,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "наш en instrumental: нашим (masculino singular), нашими (plural).",
+        "focusEn": "наш in the instrumental: нашим (masculine singular), нашими (plural)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p63|ex13|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 13,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ря́дом с ......................... (наш го́род) есть большо́е о́зеро.",
+          "blankIndex": 2,
+          "keyAnswer": "на́шим го́родом",
+          "acceptedAnswers": [
+            "на́шим го́родом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex13",
+          "verification": "unverified",
+          "sourceHash": "8c4b8c9c880bd925"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex13|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 13,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Они́ хо́тят быть ......................... (на́ши партнёры).",
+          "blankIndex": 3,
+          "keyAnswer": "на́шими партнёрами",
+          "acceptedAnswers": [
+            "на́шими партнёрами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex13",
+          "verification": "unverified",
+          "sourceHash": "3f5a7e30055d426e"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex13|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 13,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты говори́л с ........................ (наш преподава́тель)?",
+          "blankIndex": 3,
+          "keyAnswer": "на́шим преподава́телем",
+          "acceptedAnswers": [
+            "на́шим преподава́телем"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex13",
+          "verification": "unverified",
+          "sourceHash": "403d977d156afead"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex13|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 13,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы лю́бите макаро́ны с ......................... (наш соу́с)?",
+          "blankIndex": 4,
+          "keyAnswer": "на́шим со́усом",
+          "acceptedAnswers": [
+            "на́шим со́усом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex13",
+          "verification": "unverified",
+          "sourceHash": "117584fc86dd4245"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex13|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 13,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Под ......................... (наш холоди́льник) о́чень гря́зно.",
+          "blankIndex": 1,
+          "keyAnswer": "на́шим холоди́льником",
+          "acceptedAnswers": [
+            "на́шим холоди́льником"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex13",
+          "verification": "unverified",
+          "sourceHash": "3bc04ae394d76c31"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex13|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 13,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы гуля́ем в па́рке с ......................... (на́ши де́ти).",
+          "blankIndex": 5,
+          "keyAnswer": "на́шими детьми́",
+          "acceptedAnswers": [
+            "на́шими детьми́"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex13",
+          "verification": "unverified",
+          "sourceHash": "fe27d25d3ad1dda8"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex13|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 13,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Пе́ред ......................... (на́ша вы́ставка) бу́дет конце́рт.",
+          "blankIndex": 1,
+          "keyAnswer": "на́шей вы́ставкой",
+          "acceptedAnswers": [
+            "на́шей вы́ставкой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex13",
+          "verification": "unverified",
+          "sourceHash": "72e54146e50ea5fc"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex13|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 13,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "За ........................ (на́ше зе́ркало) есть сейф.",
+          "blankIndex": 1,
+          "keyAnswer": "на́шим зе́ркалом",
+          "acceptedAnswers": [
+            "на́шим зе́ркалом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex13",
+          "verification": "unverified",
+          "sourceHash": "207be3478d2a2138"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex13|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 13,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты мо́жешь де́лать э́то ......................... (на́ши инструме́нты).",
+          "blankIndex": 4,
+          "keyAnswer": "на́шими инструме́нтами",
+          "acceptedAnswers": [
+            "на́шими инструме́нтами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex13",
+          "verification": "unverified",
+          "sourceHash": "e127c7bfad520f8e"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex13|i10",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 13,
+          "itemNumber": 10,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он рабо́тает с ......................... (наш дя́дя).",
+          "blankIndex": 3,
+          "keyAnswer": "на́шим дя́дей",
+          "acceptedAnswers": [
+            "на́шим дя́дей"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex13",
+          "verification": "unverified",
+          "sourceHash": "168d12f3fa39217e"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex14",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 14,
+        "titleEs": "Instrumental — Ejercicio 14",
+        "titleEn": "Instrumental — Exercise 14",
+        "instructionEs": "Pon las palabras entre paréntesis en instrumental",
+        "instructionEn": "Put the words in brackets in the instrumental case",
+        "expectedItems": 10,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "ваш en instrumental: вашим дедушкой, вашим гидом.",
+        "focusEn": "ваш in the instrumental: вашим дедушкой, вашим гидом."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p63|ex14|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 14,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я давно́ не у́жинал с ......................... (ваш де́душка).",
+          "blankIndex": 5,
+          "keyAnswer": "ва́шим де́душкой",
+          "acceptedAnswers": [
+            "ва́шим де́душкой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex14",
+          "verification": "unverified",
+          "sourceHash": "b830b6041b97c672"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex14|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 14,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́тот мужчи́на бу́дет ......................... (ваш гид).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́шим ги́дом",
+          "acceptedAnswers": [
+            "ва́шим ги́дом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex14",
+          "verification": "unverified",
+          "sourceHash": "f38211208816c716"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex14|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 14,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "За ........................ (ва́ша карти́на) бе́лая стена́.",
+          "blankIndex": 1,
+          "keyAnswer": "ва́шей карти́ной",
+          "acceptedAnswers": [
+            "ва́шей карти́ной"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex14",
+          "verification": "unverified",
+          "sourceHash": "b67ba101914699e2"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex14|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 14,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы уже́ говори́ли с ......................... (ваш секрета́рь).",
+          "blankIndex": 4,
+          "keyAnswer": "ва́шим секретарём",
+          "acceptedAnswers": [
+            "ва́шим секретарём"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex14",
+          "verification": "unverified",
+          "sourceHash": "b65be256f9ab105b"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex14|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 14,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Моя́ маши́на стои́т ря́дом с ......................... (ва́ши мотоци́клы).",
+          "blankIndex": 5,
+          "keyAnswer": "ва́шими мотоци́клами",
+          "acceptedAnswers": [
+            "ва́шими мотоци́клами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex14",
+          "verification": "unverified",
+          "sourceHash": "4033311a3faad7d4"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex14|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 14,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я люблю́ игра́ть с ......................... (ва́ша дочь).",
+          "blankIndex": 4,
+          "keyAnswer": "ва́шей до́черью",
+          "acceptedAnswers": [
+            "ва́шей до́черью"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex14",
+          "verification": "unverified",
+          "sourceHash": "7735f6d99d160264"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex14|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 14,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Под ......................... (ва́ша газе́та) лежи́т моя́ тетра́дь.",
+          "blankIndex": 1,
+          "keyAnswer": "ва́шей газе́той",
+          "acceptedAnswers": [
+            "ва́шей газе́той"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex14",
+          "verification": "unverified",
+          "sourceHash": "4aeca5b3f29e735c"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex14|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 14,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Они́ пи́шут ........................ (ва́ши ру́чки).",
+          "blankIndex": 2,
+          "keyAnswer": "ва́шими ру́чками",
+          "acceptedAnswers": [
+            "ва́шими ру́чками"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex14",
+          "verification": "unverified",
+          "sourceHash": "e731dbaf8571ca96"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex14|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 14,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я учу́сь в университе́те с ......................... (ваш племя́нник).",
+          "blankIndex": 5,
+          "keyAnswer": "ва́шим племя́нником",
+          "acceptedAnswers": [
+            "ва́шим племя́нником"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex14",
+          "verification": "unverified",
+          "sourceHash": "5d528daa0cad3ef8"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex14|i10",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 14,
+          "itemNumber": 10,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́ти лю́ди бы́ли ......................... (ва́ши перево́дчики).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́шими перево́дчиками",
+          "acceptedAnswers": [
+            "ва́шими перево́дчиками"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex14",
+          "verification": "unverified",
+          "sourceHash": "36b43751b197e83b"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|instrumental|ex15",
+        "book": "A1-A2",
+        "chapter": "instrumental",
+        "exercise": 15,
+        "titleEs": "Instrumental — Ejercicio 15",
+        "titleEn": "Instrumental — Exercise 15",
+        "instructionEs": "Pon las palabras entre paréntesis en instrumental",
+        "instructionEn": "Put the words in brackets in the instrumental case",
+        "expectedItems": 10,
+        "caseIds": [
+          "instrumental"
+        ],
+        "focusEs": "его/их invariables; tiempo por partes del día en instrumental: днём, ночью.",
+        "focusEn": "его/их never change; time of day uses the instrumental: днём, ночью."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p63|ex15|i1",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 15,
+          "itemNumber": 1,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы уже́ говори́ли с ......................... (его́ врач)?",
+          "blankIndex": 4,
+          "keyAnswer": "его́ врачо́м",
+          "acceptedAnswers": [
+            "его́ врачо́м"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex15",
+          "verification": "unverified",
+          "sourceHash": "f8778be8dff6dd82"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex15|i2",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 15,
+          "itemNumber": 2,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ рабо́тает ......................... (день и ночь).",
+          "blankIndex": 2,
+          "keyAnswer": "днём и но́чью",
+          "acceptedAnswers": [
+            "днём и но́чью"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex15",
+          "verification": "unverified",
+          "sourceHash": "444fe265f29dc49b"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex15|i3",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 15,
+          "itemNumber": 3,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ря́дом с ........................ (её шко́ла) есть библиоте́ка.",
+          "blankIndex": 2,
+          "keyAnswer": "её шко́лой",
+          "acceptedAnswers": [
+            "её шко́лой"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex15",
+          "verification": "unverified",
+          "sourceHash": "87fa3183890586e1"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex15|i4",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 15,
+          "itemNumber": 4,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "В пя́тницу мы обе́дали с ......................... (их юри́сты).",
+          "blankIndex": 5,
+          "keyAnswer": "их юри́стами",
+          "acceptedAnswers": [
+            "их юри́стами"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex15",
+          "verification": "unverified",
+          "sourceHash": "63bf0026981cf729"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex15|i5",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 15,
+          "itemNumber": 5,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он чи́стит зу́бы ......................... (у́тро и ве́чер).",
+          "blankIndex": 3,
+          "keyAnswer": "у́тром и ве́чером",
+          "acceptedAnswers": [
+            "у́тром и ве́чером"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex15",
+          "verification": "unverified",
+          "sourceHash": "5418c8cf58a7edf9"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex15|i6",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 15,
+          "itemNumber": 6,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я не хочу́ разгова́ривать с ......................... (вы).",
+          "blankIndex": 5,
+          "keyAnswer": "ва́ми",
+          "acceptedAnswers": [
+            "ва́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex15",
+          "verification": "unverified",
+          "sourceHash": "5add764b30873c43"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex15|i7",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 15,
+          "itemNumber": 7,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́тот челове́к был ......................... (её оте́ц).",
+          "blankIndex": 3,
+          "keyAnswer": "её отцо́м",
+          "acceptedAnswers": [
+            "её отцо́м"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex15",
+          "verification": "unverified",
+          "sourceHash": "68b123470ee94650"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex15|i8",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 15,
+          "itemNumber": 8,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Что ты хо́чешь де́лать с ........................ (твой велосипе́д)?",
+          "blankIndex": 5,
+          "keyAnswer": "твои́м велосипе́дом",
+          "acceptedAnswers": [
+            "твои́м велосипе́дом"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex15",
+          "verification": "unverified",
+          "sourceHash": "11e351fc91ddf122"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex15|i9",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 15,
+          "itemNumber": 9,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы бу́дете рабо́тать с ......................... (мы).",
+          "blankIndex": 4,
+          "keyAnswer": "на́ми",
+          "acceptedAnswers": [
+            "на́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex15",
+          "verification": "unverified",
+          "sourceHash": "022d0e57c7d35faa"
+        },
+        {
+          "sourceKey": "A1-A2|p63|ex15|i10",
+          "book": "A1-A2",
+          "chapter": "instrumental",
+          "page": 63,
+          "exercise": 15,
+          "itemNumber": 10,
+          "caseIds": [
+            "instrumental"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то де́ти. Учи́тель говори́т с ......................... (их ма́тери).",
+          "blankIndex": 5,
+          "keyAnswer": "их матеря́ми",
+          "acceptedAnswers": [
+            "их матеря́ми"
+          ],
+          "ruleRef": "A1-A2|instrumental|ex15",
+          "verification": "unverified",
+          "sourceHash": "3ba43bdeb67575df"
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Flashcard } from "@/lib/russian-data";
 import type { TrkiLevel } from "@/lib/trki-exams";
+import type { KalinkaOutcome, KalinkaProgressEntry } from "@/lib/kalinka/types";
 
 // Voz rusa elegida por defecto para TTS (Amazon Polly servida sin clave).
 const DEFAULT_TTS_VOICE = "tatyana";
@@ -38,6 +39,7 @@ export interface Mistake {
   correctAnswer: string;
   explanation: string;
   caseId?: string;     // related case if applicable
+  sourceKey?: string;  // PDF provenance: "A1-A2|p42|ex17|i3"
   timestamp: number;
   reviewed: boolean;   // has the user re-practiced this mistake
   reviewCount: number; // how many times attempted in mistakes mode
@@ -113,6 +115,12 @@ interface SrsState {
     completed: number[];            // índices de bloques completados (0-based)
     bestPct: Record<number, number>; // blockIdx → mejor % obtenido
   }>;
+
+  // ====== RED KALINKA — progreso trazable por sourceKey ======
+  // attempted: se activa con cualquier respuesta; mastered: solo acierto
+  // limpio en el primer intento sin revelar la respuesta (outcome "self" no
+  // cuenta como dominio).
+  kalinkaProgress: Record<string, KalinkaProgressEntry>;
 
   // ====== SPELLING GAME — tracking de palabras practicadas ======
   // Permite saber cuántas palabras únicas ha practicado el usuario
@@ -192,6 +200,9 @@ interface SrsState {
   // Generic game stats — tracking para todos los minijuegos
   recordGameAttempt: (gameId: string, itemId: string, correct: boolean) => void;
   clearGameStats: (gameId: string) => void;
+  // Red Kalinka — progreso trazable por sourceKey
+  recordKalinkaAttempt: (sourceKey: string, outcome: KalinkaOutcome, firstTryClean?: boolean) => void;
+  resetKalinkaProgress: () => void;
   // errores
   recordMistake: (m: Omit<Mistake, "id" | "timestamp" | "reviewed" | "reviewCount">) => void;
   markMistakeReviewed: (id: string, correct: boolean) => void;
@@ -245,6 +256,7 @@ export const useSrs = create<SrsState>()(
       inputMode: "options",
       mistakes: [],
       lessonProgress: {},
+      kalinkaProgress: {},
       ttsVoice: DEFAULT_TTS_VOICE,
       ttsSpeed: 0.9,
       memoryGameProgress: {},
@@ -257,6 +269,31 @@ export const useSrs = create<SrsState>()(
         wordCorrect: {},
       },
       gameStats: {},
+
+      // Red Kalinka — progreso trazable por sourceKey
+      recordKalinkaAttempt: (sourceKey, outcome, firstTryClean) => {
+        const state = get();
+        const prev = state.kalinkaProgress[sourceKey];
+        const attempts = (prev?.attempts ?? 0) + 1;
+        const wasFirstTry = (prev?.attempts ?? 0) === 0;
+        const mastered =
+          outcome === "correct" && wasFirstTry && firstTryClean === true;
+        const entry: KalinkaProgressEntry = {
+          sourceKey,
+          attempts,
+          attempted: true,
+          mastered: mastered || prev?.mastered === true,
+          lastOutcome: outcome,
+          updatedAt: NOW(),
+        };
+        set({
+          kalinkaProgress: { ...state.kalinkaProgress, [sourceKey]: entry },
+        });
+      },
+
+      resetKalinkaProgress: () => {
+        set({ kalinkaProgress: {} });
+      },
 
       reviewCard: (id, answer) => {
         const state = get();
@@ -585,6 +622,7 @@ export const useSrs = create<SrsState>()(
           gameRecords: state.gameRecords,
           mistakes: state.mistakes,
           lessonProgress: state.lessonProgress,
+          kalinkaProgress: state.kalinkaProgress,
           showTranslations: state.showTranslations,
           inputMode: state.inputMode,
           ttsVoice: state.ttsVoice,
@@ -612,6 +650,7 @@ export const useSrs = create<SrsState>()(
             gameRecords: data.gameRecords ?? {},
             mistakes: data.mistakes ?? [],
             lessonProgress: data.lessonProgress ?? {},
+            kalinkaProgress: data.kalinkaProgress ?? {},
             showTranslations: data.showTranslations ?? false,
             inputMode: data.inputMode ?? "options",
             ttsVoice: data.ttsVoice ?? DEFAULT_TTS_VOICE,
@@ -646,6 +685,7 @@ export const useSrs = create<SrsState>()(
           gameRecords: {},
           mistakes: [],
           lessonProgress: {},
+          kalinkaProgress: {},
           ttsVoice: DEFAULT_TTS_VOICE,
           ttsSpeed: 0.9,
           memoryGameProgress: {},

@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex7",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p23|ex7|i1",
+      "promptRu": "Де́вушка е́дет на ...................... (маши́на).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "маши́не",
+      "acceptedAnswers": [
+        "маши́не"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex7|i2",
+      "promptRu": "Мы е́дем на ...................... (трамва́й).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "трамва́е",
+      "acceptedAnswers": [
+        "трамва́е"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex7|i3",
+      "promptRu": "Мой сын хорошо́ игра́ет на ...................... (гита́ра).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "гита́ре",
+      "acceptedAnswers": [
+        "гита́ре"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|prepositional|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex7|i4",
+      "promptRu": "Вы е́дете на ...................... (авто́бус)?",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "авто́бусе",
+      "acceptedAnswers": [
+        "авто́бусе"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex7|i5",
+      "promptRu": "Музыка́нт игра́ет на ...................... (скри́пка).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "скри́пке",
+      "acceptedAnswers": [
+        "скри́пке"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex7|i6",
+      "promptRu": "Я хочу́ игра́ть на ...................... (фле́йта).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "фле́йте",
+      "acceptedAnswers": [
+        "фле́йте"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex7|i7",
+      "promptRu": "Они е́дут на ...................... (метро́).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "метро́",
+      "acceptedAnswers": [
+        "метро́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex7|i8",
+      "promptRu": "Ма́льчик е́дет на ...................... (велосипе́д).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "велосипе́де",
+      "acceptedAnswers": [
+        "велосипе́де"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex7|i9",
+      "promptRu": "Наш отец игра́ет на ...................... (пиани́но).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "пиани́но",
+      "acceptedAnswers": [
+        "пиани́но"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex7|i10",
+      "promptRu": "Я е́ду на ...................... (по́езд).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "по́езде",
+      "acceptedAnswers": [
+        "по́езде"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex7",
+      "verification": "unverified"
+    }
+  ]
+}

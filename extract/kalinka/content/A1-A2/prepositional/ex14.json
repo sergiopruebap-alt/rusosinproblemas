@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex14",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p27|ex14|i1",
+      "promptRu": "В .................................. (мой го́род) есть теа́тр.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "моём го́роде",
+      "acceptedAnswers": [
+        "моём го́роде"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex14|i2",
+      "promptRu": "Он живёт в .................................. (твой дом)?",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "твоём до́ме",
+      "acceptedAnswers": [
+        "твоём до́ме"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex14|i3",
+      "promptRu": "Я ду́маю о .................................. (наш преподава́тель).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на́шем преподава́теле",
+      "acceptedAnswers": [
+        "на́шем преподава́теле"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex14|i4",
+      "promptRu": "Она́ чита́ет об .................................. (их президе́нт).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "их президе́нте",
+      "acceptedAnswers": [
+        "их президе́нте"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex14|i5",
+      "promptRu": "Ба́бушка расска́зывает о .................................. (её внук).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "её вну́ке",
+      "acceptedAnswers": [
+        "её вну́ке"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex14|i6",
+      "promptRu": "Мо́жно игра́ть на .................................. (твоё пиани́но)?",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "твоём пиани́но",
+      "acceptedAnswers": [
+        "твоём пиани́но"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex14|i7",
+      "promptRu": "Журнали́ст пи́шет о .................................. (наш де́душка).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на́шем де́душке",
+      "acceptedAnswers": [
+        "на́шем де́душке"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex14|i8",
+      "promptRu": "В .................................. (его магази́н) есть хлеб и молоко́.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "его́ магази́не",
+      "acceptedAnswers": [
+        "его́ магази́не"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex14|i9",
+      "promptRu": "В ................................ (ваш теа́тр) был интере́сный спекта́кль.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ва́шем теа́тре",
+      "acceptedAnswers": [
+        "ва́шем теа́тре"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex14",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex14|i10",
+      "promptRu": "Он е́дет на .................................. (мой велосипе́д).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "моём велосипе́де",
+      "acceptedAnswers": [
+        "моём велосипе́де"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex14",
+      "verification": "unverified"
+    }
+  ]
+}

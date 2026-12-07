@@ -1,0 +1,212 @@
+{
+  "ruleRef": "A1-A2|dative|ex16",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p51|ex16|i1",
+      "promptRu": "Кто вы па профе́ссии? ............................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "по",
+      "acceptedAnswers": [
+        "по"
+      ],
+      "tokens": [
+        "Кто",
+        "вы",
+        "па",
+        "профессии"
+      ],
+      "errorTokenIndex": 2,
+      "ruleRef": "A1-A2|dative|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex16|i2",
+      "promptRu": "Я дарю́ ша́пку сестру́. ............................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "сестре́",
+      "acceptedAnswers": [
+        "сестре́"
+      ],
+      "tokens": [
+        "Я",
+        "дарю",
+        "шапку",
+        "сестру"
+      ],
+      "errorTokenIndex": 3,
+      "ruleRef": "A1-A2|dative|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex16|i3",
+      "promptRu": "Нам нра́вятся чай. ................................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "нра́вится",
+      "acceptedAnswers": [
+        "нра́вится"
+      ],
+      "tokens": [
+        "Нам",
+        "нравятся",
+        "чай"
+      ],
+      "errorTokenIndex": 1,
+      "ruleRef": "A1-A2|dative|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex16|i4",
+      "promptRu": "Моему́ дя́дю 47 лет. ................................................................. .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "дя́де",
+      "acceptedAnswers": [
+        "дя́де"
+      ],
+      "tokens": [
+        "Моему",
+        "дядю",
+        "47",
+        "лет"
+      ],
+      "errorTokenIndex": 1,
+      "ruleRef": "A1-A2|dative|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex16|i5",
+      "promptRu": "Им ну́жен маши́на. .................................................................. .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "нужна́",
+      "acceptedAnswers": [
+        "нужна́"
+      ],
+      "tokens": [
+        "Им",
+        "нужен",
+        "машина"
+      ],
+      "errorTokenIndex": 1,
+      "ruleRef": "A1-A2|dative|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex16|i6",
+      "promptRu": "За́втра я иду́ по бра́ту. ............................................................. .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "к бра́ту",
+      "acceptedAnswers": [
+        "к бра́ту"
+      ],
+      "tokens": [
+        "Завтра",
+        "я",
+        "иду",
+        "по",
+        "брату"
+      ],
+      "errorTokenIndex": 3,
+      "ruleRef": "A1-A2|dative|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex16|i7",
+      "promptRu": "Во ско́лько тебе́ лет? ................................................................ .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Ско́лько тебе́ лет?",
+      "acceptedAnswers": [
+        "Ско́лько тебе́ лет?"
+      ],
+      "tokens": [
+        "Во",
+        "сколько",
+        "тебе",
+        "лет"
+      ],
+      "errorTokenIndex": 0,
+      "ruleRef": "A1-A2|dative|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex16|i8",
+      "promptRu": "Я гуля́ю по пло́щаде. ............................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "пло́щади",
+      "acceptedAnswers": [
+        "пло́щади"
+      ],
+      "tokens": [
+        "Я",
+        "гуляю",
+        "по",
+        "площаде"
+      ],
+      "errorTokenIndex": 3,
+      "ruleRef": "A1-A2|dative|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex16|i9",
+      "promptRu": "Нам нужна́ зе́ркало. ................................................................. .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ну́жно",
+      "acceptedAnswers": [
+        "ну́жно"
+      ],
+      "tokens": [
+        "Нам",
+        "нужна",
+        "зеркало"
+      ],
+      "errorTokenIndex": 1,
+      "ruleRef": "A1-A2|dative|ex16",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex16|i10",
+      "promptRu": "Мне нра́вится зи́му. ................................................................ .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "зима́",
+      "acceptedAnswers": [
+        "зима́"
+      ],
+      "tokens": [
+        "Мне",
+        "нравится",
+        "зиму"
+      ],
+      "errorTokenIndex": 2,
+      "ruleRef": "A1-A2|dative|ex16",
+      "verification": "unverified"
+    }
+  ]
+}

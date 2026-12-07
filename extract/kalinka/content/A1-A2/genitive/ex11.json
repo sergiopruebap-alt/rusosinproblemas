@@ -1,0 +1,350 @@
+{
+  "ruleRef": "A1-A2|genitive|ex11",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p75|ex11|i1",
+      "promptRu": "У .................................... (твои́ студе́нты) бу́дет экза́мен?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "твои́х студе́нтов",
+      "acceptedAnswers": [
+        "твои́х студе́нтов"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i2",
+      "promptRu": "Э́та де́вушка из .................................... (наш го́род)!",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "на́шего го́рода",
+      "acceptedAnswers": [
+        "на́шего го́рода"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i3",
+      "promptRu": "О́коло .................................... (моё де́рево) гуля́ет соба́ка.",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "моего́ де́рева",
+      "acceptedAnswers": [
+        "моего́ де́рева"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i4",
+      "promptRu": "Мы идём в кино́ без .................................... (твой муж).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "твоего́ му́жа",
+      "acceptedAnswers": [
+        "твоего́ му́жа"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i5",
+      "promptRu": "Я гото́влю обе́д для .................................... (его́ друзья́).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "его́ друзе́й",
+      "acceptedAnswers": [
+        "его́ друзе́й"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i6",
+      "promptRu": "У .................................... (на́ши сосе́дки) есть ко́шки.",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "на́ших сосе́док",
+      "acceptedAnswers": [
+        "на́ших сосе́док"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i7",
+      "promptRu": "У нас нет .................................... (ваш а́дрес).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ва́шего а́дреса",
+      "acceptedAnswers": [
+        "ва́шего а́дреса"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i8",
+      "promptRu": "Я беру́ маши́ну .................................... (моя́ жена́).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "мое́й жены́",
+      "acceptedAnswers": [
+        "мое́й жены́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i9",
+      "promptRu": "По́вар гото́вит блю́до из ............................... (на́ши проду́кты).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "на́ших проду́ктов",
+      "acceptedAnswers": [
+        "на́ших проду́ктов"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i10",
+      "promptRu": "У .................................... (ваш преподава́тель) есть вопро́сы.",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ва́шего преподава́теля",
+      "acceptedAnswers": [
+        "ва́шего преподава́теля"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i11",
+      "promptRu": "О́коло .................................. (его́ дере́вня) есть река́ и о́зеро.",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "его́ дере́вни",
+      "acceptedAnswers": [
+        "его́ дере́вни"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i12",
+      "promptRu": "Э́то столы́ .................................... (на́ши секретари́).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "на́ших секретаре́й",
+      "acceptedAnswers": [
+        "на́ших секретаре́й"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i13",
+      "promptRu": "У .................................... (мои́ де́ти) есть велосипе́д.",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "мои́х дете́й",
+      "acceptedAnswers": [
+        "мои́х дете́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i14",
+      "promptRu": "По́сле ................................. (его́ спекта́кль) мы идём домо́й.",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "его́ спекта́кля",
+      "acceptedAnswers": [
+        "его́ спекта́кля"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i15",
+      "promptRu": "Ба́бушка покупа́ет часы́ для ................................. (наш оте́ц).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "на́шего отца́",
+      "acceptedAnswers": [
+        "на́шего отца́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i16",
+      "promptRu": "Я могу́ переводи́ть тект без ........................... (ваш слова́рь).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ва́шего словаря́",
+      "acceptedAnswers": [
+        "ва́шего словаря́"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i17",
+      "promptRu": "Здесь мно́го .................................... (мои́ кни́ги).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "мои́х книг",
+      "acceptedAnswers": [
+        "мои́х книг"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i18",
+      "promptRu": "Я де́лаю сала́т из .................................... (твои́ помидо́ры).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "твои́х помидо́ров",
+      "acceptedAnswers": [
+        "твои́х помидо́ров"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i19",
+      "promptRu": "У меня́ нет .................................... (твой телефо́н).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "твоего́ телефо́на",
+      "acceptedAnswers": [
+        "твоего́ телефо́на"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i20",
+      "promptRu": "О́коло .................................... (их гара́ж) есть парк.",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "их гаража́",
+      "acceptedAnswers": [
+        "их гаража́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i21",
+      "promptRu": "Мы чита́ли не́сколько .................................... (его́ расска́зы).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "его́ расска́зов",
+      "acceptedAnswers": [
+        "его́ расска́зов"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i22",
+      "promptRu": "У .................................... (наш врач) есть мно́го пацие́нтов.",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "на́шего врача́",
+      "acceptedAnswers": [
+        "на́шего врача́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex11|i23",
+      "promptRu": "У нас нет .................................... (ва́ши докуме́нты).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ва́ших докуме́нтов",
+      "acceptedAnswers": [
+        "ва́ших докуме́нтов"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex11",
+      "verification": "unverified"
+    }
+  ]
+}

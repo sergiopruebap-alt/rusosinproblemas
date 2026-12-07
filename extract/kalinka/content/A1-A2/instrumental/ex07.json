@@ -1,0 +1,350 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex7",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p59|ex7|i1",
+      "promptRu": "Я люблю́ сала́т с ...................... (о́вощи).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "овоща́ми",
+      "acceptedAnswers": [
+        "овоща́ми"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i2",
+      "promptRu": "Она́ идёт в кино́ с ...................... (подру́ги).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "подру́гами",
+      "acceptedAnswers": [
+        "подру́гами"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i3",
+      "promptRu": "Он ча́сто обе́дает с ...................... (колле́ги).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "колле́гами",
+      "acceptedAnswers": [
+        "колле́гами"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i4",
+      "promptRu": "Студе́нт говори́т с ..................... (преподава́тели).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "преподава́телями",
+      "acceptedAnswers": [
+        "преподава́телями"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i5",
+      "promptRu": "Под ...................... (столы́) стоя́т сту́лья.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "стола́ми",
+      "acceptedAnswers": [
+        "стола́ми"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i6",
+      "promptRu": "Де́ти рису́ют ...................... (карандаши́).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "карандаша́ми",
+      "acceptedAnswers": [
+        "карандаша́ми"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i7",
+      "promptRu": "Она́ лю́бит разгова́ривать с ...................... (сыновья́).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "сыновья́ми",
+      "acceptedAnswers": [
+        "сыновья́ми"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i8",
+      "promptRu": "Пе́ред ...................... (рестора́ны) стоя́т краси́вые маши́ны.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "рестора́нами",
+      "acceptedAnswers": [
+        "рестора́нами"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i9",
+      "promptRu": "Де́душка игра́ет с ...................... (вну́ки).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "вну́ками",
+      "acceptedAnswers": [
+        "вну́ками"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i10",
+      "promptRu": "Ря́дом с ..................... (кни́ги) лежа́т журна́лы.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "кни́гами",
+      "acceptedAnswers": [
+        "кни́гами"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i11",
+      "promptRu": "Пе́ред ...................... (экза́мены) я сплю пло́хо.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "экза́менами",
+      "acceptedAnswers": [
+        "экза́менами"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i12",
+      "promptRu": "Ма́льчики хотя́т быть ...................... (космона́вты).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "космона́втами",
+      "acceptedAnswers": [
+        "космона́втами"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i13",
+      "promptRu": "За ...................... (дере́вья) есть река́.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "дере́вьями",
+      "acceptedAnswers": [
+        "дере́вьями"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i14",
+      "promptRu": "Мы пьём чай с ..................... (конфе́ты).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "конфе́тами",
+      "acceptedAnswers": [
+        "конфе́тами"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i15",
+      "promptRu": "Оте́ц гуля́ет в па́рке с ...................... (до́чери).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "дочерьми́",
+      "acceptedAnswers": [
+        "дочерьми́"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i16",
+      "promptRu": "Она́ е́дет в о́тпуск с ...................... (роди́тели).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "роди́телями",
+      "acceptedAnswers": [
+        "роди́телями"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i17",
+      "promptRu": "Бизнесме́н говори́т с ...................... (юри́сты).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "юри́стами",
+      "acceptedAnswers": [
+        "юри́стами"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i18",
+      "promptRu": "Твоя́ ру́чка лежи́т под ...................... (газе́ты).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "газе́тами",
+      "acceptedAnswers": [
+        "газе́тами"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i19",
+      "promptRu": "Я иду́ в теа́тр с ...................... (друзья́).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "друзья́ми",
+      "acceptedAnswers": [
+        "друзья́ми"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i20",
+      "promptRu": "По́вар гото́вит блю́до с ...................... (я́йца).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "я́йцами",
+      "acceptedAnswers": [
+        "я́йцами"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i21",
+      "promptRu": "Ря́дом с ...................... (кио́ски) есть ста́нция метро́.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "кио́сками",
+      "acceptedAnswers": [
+        "кио́сками"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i22",
+      "promptRu": "Дя́дя чита́ет кни́гу с ...................... (племя́нники).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "племя́нниками",
+      "acceptedAnswers": [
+        "племя́нниками"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex7|i23",
+      "promptRu": "Я не люблю́ десе́рт с ...................... (я́блоки).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "я́блоками",
+      "acceptedAnswers": [
+        "я́блоками"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex7",
+      "verification": "unverified"
+    }
+  ]
+}

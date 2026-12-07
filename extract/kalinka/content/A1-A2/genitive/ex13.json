@@ -1,0 +1,223 @@
+{
+  "ruleRef": "A1-A2|genitive|ex13",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p75|ex13|i1",
+      "promptRu": "У неё есть 2 сынове́й и 5 дочере́й. ............................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "2 сы́на",
+      "acceptedAnswers": [
+        "2 сы́на"
+      ],
+      "tokens": [
+        "У",
+        "неё",
+        "есть",
+        "2",
+        "сыновей",
+        "и",
+        "5",
+        "дочерей"
+      ],
+      "errorTokenIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex13|i2",
+      "promptRu": "У их есть мно́го дете́й. ................................................................ .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "У них",
+      "acceptedAnswers": [
+        "У них"
+      ],
+      "tokens": [
+        "У",
+        "их",
+        "есть",
+        "много",
+        "детей"
+      ],
+      "errorTokenIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex13|i3",
+      "promptRu": "Я не ем мя́со без со́ля. ................................................................ .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "со́ли",
+      "acceptedAnswers": [
+        "со́ли"
+      ],
+      "tokens": [
+        "Я",
+        "не",
+        "ем",
+        "мясо",
+        "без",
+        "соля"
+      ],
+      "errorTokenIndex": 5,
+      "ruleRef": "A1-A2|genitive|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex13|i4",
+      "promptRu": "Чей э́то часы́? ..............................................................................",
+      "taskType": "correct_error",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "Чьи",
+      "acceptedAnswers": [
+        "Чьи"
+      ],
+      "tokens": [
+        "Чей",
+        "это",
+        "часы"
+      ],
+      "errorTokenIndex": 0,
+      "ruleRef": "A1-A2|genitive|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex13|i5",
+      "promptRu": "У него́ есть мно́го кошк. .............................................................. .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ко́шек",
+      "acceptedAnswers": [
+        "ко́шек"
+      ],
+      "tokens": [
+        "У",
+        "него",
+        "есть",
+        "много",
+        "кошк"
+      ],
+      "errorTokenIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex13|i6",
+      "promptRu": "Э́то дом мое́й де́душки. ............................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "моего́",
+      "acceptedAnswers": [
+        "моего́"
+      ],
+      "tokens": [
+        "Это",
+        "дом",
+        "моей",
+        "дедушки"
+      ],
+      "errorTokenIndex": 2,
+      "ruleRef": "A1-A2|genitive|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex13|i7",
+      "promptRu": "Ско́лько врачо́в ты зна́ешь? ......................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "враче́й",
+      "acceptedAnswers": [
+        "враче́й"
+      ],
+      "tokens": [
+        "Сколько",
+        "врачов",
+        "ты",
+        "знаешь"
+      ],
+      "errorTokenIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex13|i8",
+      "promptRu": "У меня́ есть подру́г. .................................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "подру́ги",
+      "acceptedAnswers": [
+        "подру́ги"
+      ],
+      "tokens": [
+        "У",
+        "меня",
+        "есть",
+        "подруг"
+      ],
+      "errorTokenIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex13|i9",
+      "promptRu": "У нас нет соба́кы. ....................................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "соба́ки",
+      "acceptedAnswers": [
+        "соба́ки"
+      ],
+      "tokens": [
+        "У",
+        "нас",
+        "нет",
+        "собакы"
+      ],
+      "errorTokenIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p75|ex13|i10",
+      "promptRu": "В го́роде есть 7 апте́ки. ............................................................. .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "апте́к",
+      "acceptedAnswers": [
+        "апте́к"
+      ],
+      "tokens": [
+        "В",
+        "городе",
+        "есть",
+        "7",
+        "аптеки"
+      ],
+      "errorTokenIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex13",
+      "verification": "unverified"
+    }
+  ]
+}

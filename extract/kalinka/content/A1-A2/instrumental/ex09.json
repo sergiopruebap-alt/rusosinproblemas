@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex9",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p61|ex9|i1",
+      "promptRu": "Он рису́ет ............ карандашо́м.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "-",
+      "acceptedAnswers": [
+        "-"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex9|i2",
+      "promptRu": "Оте́ц игра́ет ............ сы́ном.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "с",
+      "acceptedAnswers": [
+        "с"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex9|i3",
+      "promptRu": "Мы перево́дим текст ............ словарём.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "со",
+      "acceptedAnswers": [
+        "со"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex9|i4",
+      "promptRu": "Я ре́дко разгова́риваю ............ сестро́й.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "с",
+      "acceptedAnswers": [
+        "с"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex9|i5",
+      "promptRu": "Ря́дом ............ апте́кой есть магази́н.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "с",
+      "acceptedAnswers": [
+        "с"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex9|i6",
+      "promptRu": "Ма́льчик пи́шет упражне́ние ............ ру́чкой.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "-",
+      "acceptedAnswers": [
+        "-"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex9|i7",
+      "promptRu": "Она́ о́чень лю́бит ко́фе ............ молоко́м.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "с",
+      "acceptedAnswers": [
+        "с"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex9|i8",
+      "promptRu": "Они́ е́дут в Москву́ ............ о́сенью.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "-",
+      "acceptedAnswers": [
+        "-"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex9|i9",
+      "promptRu": "На́ша дочь хо́чет быть ............ врачо́м.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "-",
+      "acceptedAnswers": [
+        "-"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex9|i10",
+      "promptRu": "Мы еди́м рис ............ви́лкой.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "-",
+      "acceptedAnswers": [
+        "-"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex9",
+      "verification": "unverified"
+    }
+  ]
+}

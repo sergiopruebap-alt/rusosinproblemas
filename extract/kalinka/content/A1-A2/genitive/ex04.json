@@ -1,0 +1,350 @@
+{
+  "ruleRef": "A1-A2|genitive|ex4",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p71|ex4|i1",
+      "promptRu": "В ко́мнате есть .................. (2, стол) и ......................... (3, стул).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "стола́, сту́ла",
+      "acceptedAnswers": [
+        "стола́, сту́ла"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i2",
+      "promptRu": "У де́душки есть .................. (3, вну́чка) и .................. (5, внук).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "вну́чки, вну́ков",
+      "acceptedAnswers": [
+        "вну́чки, вну́ков"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i3",
+      "promptRu": "Мы рабо́таем ...................... (2, час) и ................... (35, мину́та).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "часа́, мину́т",
+      "acceptedAnswers": [
+        "часа́, мину́т"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i4",
+      "promptRu": "Она́ гото́вит ..................... (3, суп) и .......................... (2, сала́т).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "су́па, сала́та",
+      "acceptedAnswers": [
+        "су́па, сала́та"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i5",
+      "promptRu": "Он отдыха́ет ....................... (2, год) и ..................... (4, неде́ля).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "го́да, неде́ли",
+      "acceptedAnswers": [
+        "го́да, неде́ли"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i6",
+      "promptRu": "В до́ме ................... (5, кварти́ра) и ...................... (1, спортза́л).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "кварти́р, спортза́л",
+      "acceptedAnswers": [
+        "кварти́р, спортза́л"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i7",
+      "promptRu": "В кни́ге ........................ (14, расска́з) и .................... (1, ска́зка).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "расска́зов, ска́зка",
+      "acceptedAnswers": [
+        "расска́зов, ска́зка"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i8",
+      "promptRu": "На по́лке есть ..................... (7, газе́та) и .................. (3, кни́га).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "газе́т, кни́ги",
+      "acceptedAnswers": [
+        "газе́т, кни́ги"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i9",
+      "promptRu": "В кварти́ре есть ................ (3, спа́льня) и ............... (1, ку́хня).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "спа́льни, ку́хня",
+      "acceptedAnswers": [
+        "спа́льни, ку́хня"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i10",
+      "promptRu": "На у́лице есть ................. (2, авто́бус) и .............. (5, маши́на).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "авто́буса, маши́н",
+      "acceptedAnswers": [
+        "авто́буса, маши́н"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i11",
+      "promptRu": "В го́роде есть .................. (7, магази́н) и ............... (5, апте́ка).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "магази́нов, апте́к",
+      "acceptedAnswers": [
+        "магази́нов, апте́к"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i12",
+      "promptRu": "В спа́льне есть ................. (2, крова́ть) и .............. (3, кре́сло).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "крова́ти, кре́сла",
+      "acceptedAnswers": [
+        "крова́ти, кре́сла"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i13",
+      "promptRu": "На столе́ есть ................. (2, я́блоко) и ................. (5, конфе́та).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "я́блока, конфе́т",
+      "acceptedAnswers": [
+        "я́блока, конфе́т"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i14",
+      "promptRu": "Я покупа́ю .................... (3, помидо́р) и .................... (5, яйцо́).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "помидо́ра, яи́ц",
+      "acceptedAnswers": [
+        "помидо́ра, яи́ц"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i15",
+      "promptRu": "Мы хоти́м ........................ (3, нож) и ...................... (5, стака́н).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ножа́, стака́нов",
+      "acceptedAnswers": [
+        "ножа́, стака́нов"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i16",
+      "promptRu": "На крова́ти есть ................ (3, поду́шка) и .............. (2, одея́ло).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "поду́шки, одея́ла",
+      "acceptedAnswers": [
+        "поду́шки, одея́ла"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i17",
+      "promptRu": "В па́рке гуля́ют ............... (5, ма́льчик) и ............. (2, де́вочка).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ма́льчиков, де́вочки",
+      "acceptedAnswers": [
+        "ма́льчиков, де́вочки"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i18",
+      "promptRu": "Он берёт ................... (3, каранда́ш) и ................ (2, тетра́дь).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "карандаша́, тетра́ди",
+      "acceptedAnswers": [
+        "карандаша́, тетра́ди"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i19",
+      "promptRu": "В музе́е есть ..................... (17, тури́ст) и ................... (3, гид).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "тури́стов, ги́да",
+      "acceptedAnswers": [
+        "тури́стов, ги́да"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i20",
+      "promptRu": "На фа́брике есть ............ (7, инжене́р) и .............. (2, секрета́рь).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "инжене́ров, секретаря́",
+      "acceptedAnswers": [
+        "инжене́ров, секретаря́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i21",
+      "promptRu": "Он смотре́л .................. (3, фильм) и .............. (5, програ́мма).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "фи́льма, програ́мм",
+      "acceptedAnswers": [
+        "фи́льма, програ́мм"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i22",
+      "promptRu": "В дере́вне есть ................ (1, больни́ца) и ............... (2, шко́ла).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "больни́ца, шко́лы",
+      "acceptedAnswers": [
+        "больни́ца, шко́лы"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p71|ex4|i23",
+      "promptRu": "В шкафу́ есть ................ (3, руба́шка) и ............... (5, костю́м).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "руба́шки, костю́мов",
+      "acceptedAnswers": [
+        "руба́шки, костю́мов"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex4",
+      "verification": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex5",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p23|ex5|i1",
+      "promptRu": "Журнали́ст пи́шет о ...................... (поли́тика).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "поли́тике",
+      "acceptedAnswers": [
+        "поли́тике"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex5|i2",
+      "promptRu": "Он говори́т о ...................... (рабо́та).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "рабо́те",
+      "acceptedAnswers": [
+        "рабо́те"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex5|i3",
+      "promptRu": "Я ду́маю об ...................... (экза́мен).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "экза́мене",
+      "acceptedAnswers": [
+        "экза́мене"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex5|i4",
+      "promptRu": "Студе́нт спра́шивает об ...................... (упражне́ние).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "упражне́нии",
+      "acceptedAnswers": [
+        "упражне́нии"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex5|i5",
+      "promptRu": "Де́душка ду́мает о ...................... (жизнь).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "жи́зни",
+      "acceptedAnswers": [
+        "жи́зни"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex5|i6",
+      "promptRu": "Преподава́тель расска́зывает о ...................... (культу́ра).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "культу́ре",
+      "acceptedAnswers": [
+        "культу́ре"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex5|i7",
+      "promptRu": "Он ду́мает об ...................... (о́тпуск).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "о́тпуске",
+      "acceptedAnswers": [
+        "о́тпуске"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex5|i8",
+      "promptRu": "Де́вушка спра́шивает о ...................... (друг).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "дру́ге",
+      "acceptedAnswers": [
+        "дру́ге"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex5|i9",
+      "promptRu": "Мы говори́м о ...................... (кни́га).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "кни́ге",
+      "acceptedAnswers": [
+        "кни́ге"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p23|ex5|i10",
+      "promptRu": "Она́ ча́сто ду́мает о ...................... (Росси́я).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "Росси́и",
+      "acceptedAnswers": [
+        "Росси́и"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex5",
+      "verification": "unverified"
+    }
+  ]
+}

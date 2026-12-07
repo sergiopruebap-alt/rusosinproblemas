@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex1",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p57|ex1|i1",
+      "promptRu": "Она́ идёт в кино́ с ...................... (друг).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "дру́гом",
+      "acceptedAnswers": [
+        "дру́гом"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex1|i2",
+      "promptRu": "Он всегда́ пьёт ко́фе с ...................... (молоко́).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "молоко́м",
+      "acceptedAnswers": [
+        "молоко́м"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex1|i3",
+      "promptRu": "Я смотрю́ фильм с ...................... (подру́га).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "подру́гой",
+      "acceptedAnswers": [
+        "подру́гой"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex1|i4",
+      "promptRu": "По́вар гото́вит мя́со с ..................... (карто́шка).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "карто́шкой",
+      "acceptedAnswers": [
+        "карто́шкой"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex1|i5",
+      "promptRu": "У́тром они́ пьют ко́фе с ...................... (пече́нье).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "пече́ньем",
+      "acceptedAnswers": [
+        "пече́ньем"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex1|i6",
+      "promptRu": "Я гуля́ю в па́рке с ...................... (племя́нник).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "племя́нником",
+      "acceptedAnswers": [
+        "племя́нником"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex1|i7",
+      "promptRu": "Дире́ктор говори́т с ...................... (инжене́р).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "инжене́ром",
+      "acceptedAnswers": [
+        "инжене́ром"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex1|i8",
+      "promptRu": "Студе́нт разгова́ривает с ...................... (преподава́тель).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "преподава́телем",
+      "acceptedAnswers": [
+        "преподава́телем"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex1|i9",
+      "promptRu": "Я гото́влю ры́бу с ...................... (рис).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ри́сом",
+      "acceptedAnswers": [
+        "ри́сом"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex1|i10",
+      "promptRu": "Ты пьёшь чай с ...................... (са́хар)?",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "са́харом",
+      "acceptedAnswers": [
+        "са́харом"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex1",
+      "verification": "unverified"
+    }
+  ]
+}

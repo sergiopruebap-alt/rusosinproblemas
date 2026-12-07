@@ -353,6 +353,7 @@ export function QuestionFormGame() {
                 onKeyDown={(e) => { if (e.key === "Enter" && typedAnswer.trim()) submitTyped(); }}
                 disabled={submitted}
                 placeholder={t("typeAnswer", lang)}
+                aria-label={t("typeAnswer", lang)}
                 className={cn(
                   "flex-1 rounded-md border-2 px-4 py-3 font-serif text-lg transition-all",
                   !submitted && "border-white/[0.08] bg-white/[0.03] text-zinc-100 focus:border-amber-500/40 focus:outline-none",

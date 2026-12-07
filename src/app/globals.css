@@ -600,3 +600,50 @@
     linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: 32px 32px;
 }
+
+/* Accesibilidad (skill frontend-a11y): respeta prefers-reduced-motion a nivel
+   global — desactiva animaciones y transiciones para quien las desactivó en su SO. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Móvil (puntero grueso): los controles finos —audio de 24 px, interruptores de texto
+   de 16–20 px de alto— reciben un área de pulsación de ~44 px sin cambiar el layout:
+   un pseudoelemento amplía la zona que recibe el toque. En horizontal solo 6 px para
+   no pisar el control vecino cuando están a 6–8 px; `.tap-area-y` solo crece en alto
+   (controles pegados lado a lado). En escritorio no aplica. */
+@media (pointer: coarse) {
+  .tap-area,
+  .tap-area-y {
+    position: relative;
+  }
+  .tap-area::before,
+  .tap-area-y::before {
+    content: "";
+    position: absolute;
+  }
+  .tap-area::before {
+    inset: -10px -6px;
+  }
+  .tap-area-y::before {
+    inset: -10px 0;
+  }
+}
+
+/* Móvil: Safari para iOS hace zoom a la página al enfocar una casilla con fuente menor
+   de 16 px (y no aleja al salir). Va fuera de @layer para imponerse a las utilidades
+   text-xs / text-sm de cada casilla. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+  textarea,
+  select {
+    font-size: 1rem;
+  }
+}

@@ -14,6 +14,7 @@ import {
   dorogaIndexEntry,
   dorogaIndexTooltip,
 } from "@/lib/doroga-index-titles";
+import { cn } from "@/lib/utils";
 
 export function GrammarView({
   initialBook = 2,
@@ -67,7 +68,9 @@ export function GrammarView({
   return (
     <div className="space-y-4 animate-fade-in">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <Badge variant="outline" className={dorogaChipClass(book)}>
+        {/* `whitespace-normal`: la etiqueta del libro 3 («…Сертификационный (B2)») no
+            cabía en 360 px con el nowrap del Badge y abría scroll horizontal. */}
+        <Badge variant="outline" className={cn("h-auto max-w-full whitespace-normal text-left", dorogaChipClass(book))}>
           {lang === "es"
             ? `Gramática · Дорога в Россию ${book} · ${book === 1 ? "Элементарный (A1)" : book === 2 ? "Базовый (B1)" : "Сертификационный (B2)"}`
             : `Grammar · Дорога в Россию ${book} · ${book === 1 ? "Elementary (A1)" : book === 2 ? "Basic (B1)" : "Certification (B2)"}`}

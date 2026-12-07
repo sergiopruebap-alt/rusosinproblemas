@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|dative|ex11",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p49|ex11|i1",
+      "promptRu": ".................................... (Мой друг) нра́вится танцева́ть.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "моему́ дру́гу",
+      "acceptedAnswers": [
+        "моему́ дру́гу"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex11|i2",
+      "promptRu": "Я объясня́ю пра́вило .................................... (мои́ студе́нты).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "мои́м студе́нтам",
+      "acceptedAnswers": [
+        "мои́м студе́нтам"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex11|i3",
+      "promptRu": ".................................... (Моя́ подру́га) нужны́ часы́.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "мое́й подру́ге",
+      "acceptedAnswers": [
+        "мое́й подру́ге"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex11|i4",
+      "promptRu": "Вы зна́ете, ско́лько лет .................................... (мой де́душка)?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "моему́ де́душке",
+      "acceptedAnswers": [
+        "моему́ де́душке"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|dative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex11|i5",
+      "promptRu": "................................ (Мои́ сыновья́) нра́вится игра́ть в футбо́л.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "мои́м сыновья́м",
+      "acceptedAnswers": [
+        "мои́м сыновья́м"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex11|i6",
+      "promptRu": ".................................... (Моя́ дочь) ну́жно де́лать упражне́ния.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "мое́й до́чери",
+      "acceptedAnswers": [
+        "мое́й до́чери"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex11|i7",
+      "promptRu": "Я пока́зываю кни́ги .................................... (мои́ клие́нты).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "мои́м клие́нтам",
+      "acceptedAnswers": [
+        "мои́м клие́нтам"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex11|i8",
+      "promptRu": "Кто гуля́ет по .................................... (мой сад)?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "моему́ са́ду",
+      "acceptedAnswers": [
+        "моему́ са́ду"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex11|i9",
+      "promptRu": ".................................... (Моя́ фи́рма) уже́ мно́го лет.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "мое́й фи́рме",
+      "acceptedAnswers": [
+        "мое́й фи́рме"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p49|ex11|i10",
+      "promptRu": "Мы идём в го́сти к .................................... (мои́ друзья́).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "мои́м друзья́м",
+      "acceptedAnswers": [
+        "мои́м друзья́м"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|dative|ex11",
+      "verification": "unverified"
+    }
+  ]
+}

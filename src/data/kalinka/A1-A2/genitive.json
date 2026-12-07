@@ -1,0 +1,3526 @@
+{
+  "book": "A1-A2",
+  "chapter": "genitive",
+  "exercises": [
+    {
+      "rule": {
+        "ruleRef": "A1-A2|genitive|ex1",
+        "book": "A1-A2",
+        "chapter": "genitive",
+        "exercise": 1,
+        "titleEs": "Genitivo — Ejercicio 1",
+        "titleEn": "Genitive — Exercise 1",
+        "instructionEs": "Completa las frases y haz preguntas sobre ellas",
+        "instructionEn": "Finish the sentences and ask questions to them",
+        "expectedItems": 12,
+        "caseIds": [
+          "genitive"
+        ],
+        "focusEs": "Poseer = У + genitivo + есть: У брата (есть) машина.",
+        "focusEn": "Possession = У + genitive + есть: У брата (есть) машина."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p69|ex1|i1",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 1,
+          "itemNumber": 1,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то маши́на ................................................ (брат).",
+          "keyAnswer": "бра́та; Чья э́то маши́на?",
+          "acceptedAnswers": [
+            "бра́та; Чья э́то маши́на?"
+          ],
+          "modelAnswer": "бра́та; Чья э́то маши́на?",
+          "ruleRef": "A1-A2|genitive|ex1",
+          "verification": "unverified",
+          "sourceHash": "bbc9d1c90fb33f52"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex1|i2",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 1,
+          "itemNumber": 2,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то ру́чка ............................ (преподава́тель).",
+          "keyAnswer": "преподава́теля; Чья э́то ру́чка?",
+          "acceptedAnswers": [
+            "преподава́теля; Чья э́то ру́чка?"
+          ],
+          "modelAnswer": "преподава́теля; Чья э́то ру́чка?",
+          "ruleRef": "A1-A2|genitive|ex1",
+          "verification": "unverified",
+          "sourceHash": "80e4ca380a5ee9da"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex1|i3",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 1,
+          "itemNumber": 3,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то дом ........................................ (сестра́).",
+          "keyAnswer": "сестры́; Чей э́то дом?",
+          "acceptedAnswers": [
+            "сестры́; Чей э́то дом?"
+          ],
+          "modelAnswer": "сестры́; Чей э́то дом?",
+          "ruleRef": "A1-A2|genitive|ex1",
+          "verification": "unverified",
+          "sourceHash": "6c3c6e109a4a7d05"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex1|i4",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 1,
+          "itemNumber": 4,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то велосипе́д ....................................... (ма́льчик).",
+          "keyAnswer": "ма́льчика; Чей э́то велосипе́д?",
+          "acceptedAnswers": [
+            "ма́льчика; Чей э́то велосипе́д?"
+          ],
+          "modelAnswer": "ма́льчика; Чей э́то велосипе́д?",
+          "ruleRef": "A1-A2|genitive|ex1",
+          "verification": "unverified",
+          "sourceHash": "9bf96fa92e15f910"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex1|i5",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 1,
+          "itemNumber": 5,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то докуме́нты .......................................... (секрета́рь).",
+          "keyAnswer": "секретаря́; Чьи э́то докуме́нты?",
+          "acceptedAnswers": [
+            "секретаря́; Чьи э́то докуме́нты?"
+          ],
+          "modelAnswer": "секретаря́; Чьи э́то докуме́нты?",
+          "ruleRef": "A1-A2|genitive|ex1",
+          "verification": "unverified",
+          "sourceHash": "6061bcb3d7078f7b"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex1|i6",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 1,
+          "itemNumber": 6,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то рестора́н ............................ (дя́дя).",
+          "keyAnswer": "дя́ди; Чей э́то рестора́н?",
+          "acceptedAnswers": [
+            "дя́ди; Чей э́то рестора́н?"
+          ],
+          "modelAnswer": "дя́ди; Чей э́то рестора́н?",
+          "ruleRef": "A1-A2|genitive|ex1",
+          "verification": "unverified",
+          "sourceHash": "265b0c13cf7e9c24"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex1|i7",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 1,
+          "itemNumber": 7,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то часы́ ...................................................... (де́душка).",
+          "keyAnswer": "де́душки; Чьи э́то часы́?",
+          "acceptedAnswers": [
+            "де́душки; Чьи э́то часы́?"
+          ],
+          "modelAnswer": "де́душки; Чьи э́то часы́?",
+          "ruleRef": "A1-A2|genitive|ex1",
+          "verification": "unverified",
+          "sourceHash": "eda1a3c83cb63899"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex1|i8",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 1,
+          "itemNumber": 8,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то пла́тье ...................................... (мать).",
+          "keyAnswer": "ма́тери; Чьё э́то пла́тье?",
+          "acceptedAnswers": [
+            "ма́тери; Чьё э́то пла́тье?"
+          ],
+          "modelAnswer": "ма́тери; Чьё э́то пла́тье?",
+          "ruleRef": "A1-A2|genitive|ex1",
+          "verification": "unverified",
+          "sourceHash": "81ef2c2f368c3f6f"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex1|i9",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 1,
+          "itemNumber": 9,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то карти́на .................................... (худо́жник).",
+          "keyAnswer": "худо́жника; Чья э́то карти́на?",
+          "acceptedAnswers": [
+            "худо́жника; Чья э́то карти́на?"
+          ],
+          "modelAnswer": "худо́жника; Чья э́то карти́на?",
+          "ruleRef": "A1-A2|genitive|ex1",
+          "verification": "unverified",
+          "sourceHash": "88034776995b601b"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex1|i10",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 1,
+          "itemNumber": 10,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то библиоте́ка .................................... (университе́т).",
+          "keyAnswer": "университе́та; Чья э́то библиоте́ка?",
+          "acceptedAnswers": [
+            "университе́та; Чья э́то библиоте́ка?"
+          ],
+          "modelAnswer": "университе́та; Чья э́то библиоте́ка?",
+          "ruleRef": "A1-A2|genitive|ex1",
+          "verification": "unverified",
+          "sourceHash": "e27c06a031e59923"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex1|i11",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 1,
+          "itemNumber": 11,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то зе́ркало .................................... (актри́са).",
+          "keyAnswer": "актри́сы; Чьё э́то зе́ркало?",
+          "acceptedAnswers": [
+            "актри́сы; Чьё э́то зе́ркало?"
+          ],
+          "modelAnswer": "актри́сы; Чьё э́то зе́ркало?",
+          "ruleRef": "A1-A2|genitive|ex1",
+          "verification": "unverified",
+          "sourceHash": "3a15f06b25da3dbb"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex1|i12",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 1,
+          "itemNumber": 12,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то сапоги́ .................................... (дочь).",
+          "keyAnswer": "до́чери; Чьи э́то сапоги́?",
+          "acceptedAnswers": [
+            "до́чери; Чьи э́то сапоги́?"
+          ],
+          "modelAnswer": "до́чери; Чьи э́то сапоги́?",
+          "ruleRef": "A1-A2|genitive|ex1",
+          "verification": "verified",
+          "sourceHash": "08971dd989e4da09"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|genitive|ex2",
+        "book": "A1-A2",
+        "chapter": "genitive",
+        "exercise": 2,
+        "titleEs": "Genitivo — Ejercicio 2",
+        "titleEn": "Genitive — Exercise 2",
+        "instructionEs": "Pon los sustantivos entre paréntesis en genitivo",
+        "instructionEn": "Put the nouns in brackets in the genitive case",
+        "expectedItems": 10,
+        "caseIds": [
+          "genitive"
+        ],
+        "focusEs": "Tras нет el sustantivo va en genitivo: femenino -а→-ы (ручки), masculino +а (переводчика).",
+        "focusEn": "After нет the noun takes the genitive: ж -а→-ы (ручки), masculine +а (переводчика)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p69|ex2|i1",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 2,
+          "itemNumber": 1,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У меня́ нет ...................... (ру́чка).",
+          "blankIndex": 3,
+          "keyAnswer": "ру́чки",
+          "acceptedAnswers": [
+            "ру́чки"
+          ],
+          "ruleRef": "A1-A2|genitive|ex2",
+          "verification": "unverified",
+          "sourceHash": "35a352796bef919c"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex2|i2",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 2,
+          "itemNumber": 2,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У него́ нет ...................... (перево́дчик).",
+          "blankIndex": 3,
+          "keyAnswer": "перево́дчика",
+          "acceptedAnswers": [
+            "перево́дчика"
+          ],
+          "ruleRef": "A1-A2|genitive|ex2",
+          "verification": "unverified",
+          "sourceHash": "69596972d535e07c"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex2|i3",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 2,
+          "itemNumber": 3,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У них не́ было ...................... (ла́мпа).",
+          "blankIndex": 4,
+          "keyAnswer": "ла́мпы",
+          "acceptedAnswers": [
+            "ла́мпы"
+          ],
+          "ruleRef": "A1-A2|genitive|ex2",
+          "verification": "unverified",
+          "sourceHash": "6c8b8021b73ba178"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex2|i4",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 2,
+          "itemNumber": 4,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У неё нет ..................... (маши́на).",
+          "blankIndex": 3,
+          "keyAnswer": "маши́ны",
+          "acceptedAnswers": [
+            "маши́ны"
+          ],
+          "ruleRef": "A1-A2|genitive|ex2",
+          "verification": "unverified",
+          "sourceHash": "b3a8daa36477f4f1"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex2|i5",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 2,
+          "itemNumber": 5,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В го́роде нет ...................... (музе́й).",
+          "blankIndex": 3,
+          "keyAnswer": "музе́я",
+          "acceptedAnswers": [
+            "музе́я"
+          ],
+          "ruleRef": "A1-A2|genitive|ex2",
+          "verification": "unverified",
+          "sourceHash": "b3defcc537ee9241"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex2|i6",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 2,
+          "itemNumber": 6,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У вас не бу́дет ...................... (экза́мен).",
+          "blankIndex": 4,
+          "keyAnswer": "экза́мена",
+          "acceptedAnswers": [
+            "экза́мена"
+          ],
+          "ruleRef": "A1-A2|genitive|ex2",
+          "verification": "unverified",
+          "sourceHash": "e1f0df9e0a659af6"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex2|i7",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 2,
+          "itemNumber": 7,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У тебя́ нет ...................... (слова́рь)?",
+          "blankIndex": 3,
+          "keyAnswer": "словаря́",
+          "acceptedAnswers": [
+            "словаря́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex2",
+          "verification": "unverified",
+          "sourceHash": "ef4b96a058bd725c"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex2|i8",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 2,
+          "itemNumber": 8,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У них не́ было ...................... (пече́нье).",
+          "blankIndex": 4,
+          "keyAnswer": "пече́нья",
+          "acceptedAnswers": [
+            "пече́нья"
+          ],
+          "ruleRef": "A1-A2|genitive|ex2",
+          "verification": "unverified",
+          "sourceHash": "1e705147b34d77ad"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex2|i9",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 2,
+          "itemNumber": 9,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У неё не бу́дет ...................... (о́тпуск).",
+          "blankIndex": 4,
+          "keyAnswer": "о́тпуска",
+          "acceptedAnswers": [
+            "о́тпуска"
+          ],
+          "ruleRef": "A1-A2|genitive|ex2",
+          "verification": "unverified",
+          "sourceHash": "de676495f30b5e02"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex2|i10",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 2,
+          "itemNumber": 10,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У нас нет ...................... (соль).",
+          "blankIndex": 3,
+          "keyAnswer": "со́ли",
+          "acceptedAnswers": [
+            "со́ли"
+          ],
+          "ruleRef": "A1-A2|genitive|ex2",
+          "verification": "unverified",
+          "sourceHash": "ab66ec00127f9fb5"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|genitive|ex3",
+        "book": "A1-A2",
+        "chapter": "genitive",
+        "exercise": 3,
+        "titleEs": "Genitivo — Ejercicio 3",
+        "titleEn": "Genitive — Exercise 3",
+        "instructionEs": "Pon los sustantivos entre paréntesis en genitivo",
+        "instructionEn": "Put the nouns in brackets in the genitive case",
+        "expectedItems": 10,
+        "caseIds": [
+          "genitive"
+        ],
+        "focusEs": "Medidas + genitivo (de qué): бутылка вина, килограмм картошки.",
+        "focusEn": "Measure words + genitive: бутылка вина, килограмм картошки."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p69|ex3|i1",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 3,
+          "itemNumber": 1,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "На столе́ стои́т буты́лка ...................... (вино́).",
+          "blankIndex": 4,
+          "keyAnswer": "вина́",
+          "acceptedAnswers": [
+            "вина́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex3",
+          "verification": "unverified",
+          "sourceHash": "d49ba49ced77bb7e"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex3|i2",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 3,
+          "itemNumber": 2,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я покупа́ю килогра́мм ...................... (карто́шка).",
+          "blankIndex": 3,
+          "keyAnswer": "карто́шки",
+          "acceptedAnswers": [
+            "карто́шки"
+          ],
+          "ruleRef": "A1-A2|genitive|ex3",
+          "verification": "unverified",
+          "sourceHash": "62b5a717cae3923e"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex3|i3",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 3,
+          "itemNumber": 3,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У́тром она́ пьёт ча́шку ...................... (чай).",
+          "blankIndex": 4,
+          "keyAnswer": "ча́я",
+          "acceptedAnswers": [
+            "ча́я"
+          ],
+          "ruleRef": "A1-A2|genitive|ex3",
+          "verification": "unverified",
+          "sourceHash": "5995705906927673"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex3|i4",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 3,
+          "itemNumber": 4,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ем мно́го ..................... (шокола́д).",
+          "blankIndex": 3,
+          "keyAnswer": "шокола́да",
+          "acceptedAnswers": [
+            "шокола́да"
+          ],
+          "ruleRef": "A1-A2|genitive|ex3",
+          "verification": "unverified",
+          "sourceHash": "b9ffddcecb849128"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex3|i5",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 3,
+          "itemNumber": 5,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У нас бы́ло немно́го ...................... (лук).",
+          "blankIndex": 4,
+          "keyAnswer": "лу́ка",
+          "acceptedAnswers": [
+            "лу́ка"
+          ],
+          "ruleRef": "A1-A2|genitive|ex3",
+          "verification": "unverified",
+          "sourceHash": "025109b6668af7f9"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex3|i6",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 3,
+          "itemNumber": 6,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я хочу́ килогра́мм ...................... (сыр).",
+          "blankIndex": 3,
+          "keyAnswer": "сы́ра",
+          "acceptedAnswers": [
+            "сы́ра"
+          ],
+          "ruleRef": "A1-A2|genitive|ex3",
+          "verification": "unverified",
+          "sourceHash": "f7497bd846f488d1"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex3|i7",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 3,
+          "itemNumber": 7,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У нас о́чень ма́ло ...................... (вода́).",
+          "blankIndex": 4,
+          "keyAnswer": "воды́",
+          "acceptedAnswers": [
+            "воды́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex3",
+          "verification": "unverified",
+          "sourceHash": "dbb63eae6304a3de"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex3|i8",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 3,
+          "itemNumber": 8,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он пьёт стака́н ...................... (молоко́) ка́ждый день.",
+          "blankIndex": 3,
+          "keyAnswer": "молока́",
+          "acceptedAnswers": [
+            "молока́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex3",
+          "verification": "unverified",
+          "sourceHash": "657febe54fa14422"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex3|i9",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 3,
+          "itemNumber": 9,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "На у́жин я всегда́ ем таре́лку ...................... (суп).",
+          "blankIndex": 6,
+          "keyAnswer": "су́па",
+          "acceptedAnswers": [
+            "су́па"
+          ],
+          "ruleRef": "A1-A2|genitive|ex3",
+          "verification": "unverified",
+          "sourceHash": "4a47fafb18c49d7f"
+        },
+        {
+          "sourceKey": "A1-A2|p69|ex3|i10",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 69,
+          "exercise": 3,
+          "itemNumber": 10,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ...................... (са́хар) ты ешь?",
+          "blankIndex": 1,
+          "keyAnswer": "са́хара",
+          "acceptedAnswers": [
+            "са́хара"
+          ],
+          "ruleRef": "A1-A2|genitive|ex3",
+          "verification": "unverified",
+          "sourceHash": "e6db7bfff66b7d64"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|genitive|ex4",
+        "book": "A1-A2",
+        "chapter": "genitive",
+        "exercise": 4,
+        "titleEs": "Genitivo — Ejercicio 4",
+        "titleEn": "Genitive — Exercise 4",
+        "instructionEs": "Pon las palabras entre paréntesis en genitivo",
+        "instructionEn": "Put the words in brackets in the genitive case",
+        "expectedItems": 23,
+        "caseIds": [
+          "genitive"
+        ],
+        "focusEs": "2-4 → genitivo sing. (стола, внучки); 5+ → genitivo plural. (внуков). Excepción: сын → 2 сына.",
+        "focusEn": "2-4 take genitive singular (стола, внучки); 5+ genitive plural (внуков). Exception: сын → 2 сына."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p71|ex4|i1",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 1,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ко́мнате есть .................. (2, стол) и ......................... (3, стул).",
+          "blankIndex": 3,
+          "keyAnswer": "стола́, сту́ла",
+          "acceptedAnswers": [
+            "стола́, сту́ла"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "c06a800748ae60bf"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i2",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 2,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У де́душки есть .................. (3, вну́чка) и .................. (5, внук).",
+          "blankIndex": 3,
+          "keyAnswer": "вну́чки, вну́ков",
+          "acceptedAnswers": [
+            "вну́чки, вну́ков"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "04ec691a48b3a7dc"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i3",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 3,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы рабо́таем ...................... (2, час) и ................... (35, мину́та).",
+          "blankIndex": 2,
+          "keyAnswer": "часа́, мину́т",
+          "acceptedAnswers": [
+            "часа́, мину́т"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "450b4b020ba004e0"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i4",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 4,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ гото́вит ..................... (3, суп) и .......................... (2, сала́т).",
+          "blankIndex": 2,
+          "keyAnswer": "су́па, сала́та",
+          "acceptedAnswers": [
+            "су́па, сала́та"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "00a6c944cff94a22"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i5",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 5,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он отдыха́ет ....................... (2, год) и ..................... (4, неде́ля).",
+          "blankIndex": 2,
+          "keyAnswer": "го́да, неде́ли",
+          "acceptedAnswers": [
+            "го́да, неде́ли"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "1fedcf2d8e6b8b0e"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i6",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 6,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В до́ме ................... (5, кварти́ра) и ...................... (1, спортза́л).",
+          "blankIndex": 2,
+          "keyAnswer": "кварти́р, спортза́л",
+          "acceptedAnswers": [
+            "кварти́р, спортза́л"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "8c25c07f0ca27b9e"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i7",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 7,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В кни́ге ........................ (14, расска́з) и .................... (1, ска́зка).",
+          "blankIndex": 2,
+          "keyAnswer": "расска́зов, ска́зка",
+          "acceptedAnswers": [
+            "расска́зов, ска́зка"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "a07c200dadb8e7dc"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i8",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 8,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "На по́лке есть ..................... (7, газе́та) и .................. (3, кни́га).",
+          "blankIndex": 3,
+          "keyAnswer": "газе́т, кни́ги",
+          "acceptedAnswers": [
+            "газе́т, кни́ги"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "ae66e237275e365a"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i9",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 9,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В кварти́ре есть ................ (3, спа́льня) и ............... (1, ку́хня).",
+          "blankIndex": 3,
+          "keyAnswer": "спа́льни, ку́хня",
+          "acceptedAnswers": [
+            "спа́льни, ку́хня"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "bf849016179e33fa"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i10",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 10,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "На у́лице есть ................. (2, авто́бус) и .............. (5, маши́на).",
+          "blankIndex": 3,
+          "keyAnswer": "авто́буса, маши́н",
+          "acceptedAnswers": [
+            "авто́буса, маши́н"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "b416aba8fe94ce22"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i11",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 11,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В го́роде есть .................. (7, магази́н) и ............... (5, апте́ка).",
+          "blankIndex": 3,
+          "keyAnswer": "магази́нов, апте́к",
+          "acceptedAnswers": [
+            "магази́нов, апте́к"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "85e8016a3a944523"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i12",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 12,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В спа́льне есть ................. (2, крова́ть) и .............. (3, кре́сло).",
+          "blankIndex": 3,
+          "keyAnswer": "крова́ти, кре́сла",
+          "acceptedAnswers": [
+            "крова́ти, кре́сла"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "15e9dace5b97750e"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i13",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 13,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "На столе́ есть ................. (2, я́блоко) и ................. (5, конфе́та).",
+          "blankIndex": 3,
+          "keyAnswer": "я́блока, конфе́т",
+          "acceptedAnswers": [
+            "я́блока, конфе́т"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "3b4cc8338e18132a"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i14",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 14,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я покупа́ю .................... (3, помидо́р) и .................... (5, яйцо́).",
+          "blankIndex": 2,
+          "keyAnswer": "помидо́ра, яи́ц",
+          "acceptedAnswers": [
+            "помидо́ра, яи́ц"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "0a317c3882159bce"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i15",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 15,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы хоти́м ........................ (3, нож) и ...................... (5, стака́н).",
+          "blankIndex": 2,
+          "keyAnswer": "ножа́, стака́нов",
+          "acceptedAnswers": [
+            "ножа́, стака́нов"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "8a45b7a86ef0ff6d"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i16",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 16,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "На крова́ти есть ................ (3, поду́шка) и .............. (2, одея́ло).",
+          "blankIndex": 3,
+          "keyAnswer": "поду́шки, одея́ла",
+          "acceptedAnswers": [
+            "поду́шки, одея́ла"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "b8818cee5f8a4788"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i17",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 17,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В па́рке гуля́ют ............... (5, ма́льчик) и ............. (2, де́вочка).",
+          "blankIndex": 3,
+          "keyAnswer": "ма́льчиков, де́вочки",
+          "acceptedAnswers": [
+            "ма́льчиков, де́вочки"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "6aba834725b5cc68"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i18",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 18,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он берёт ................... (3, каранда́ш) и ................ (2, тетра́дь).",
+          "blankIndex": 2,
+          "keyAnswer": "карандаша́, тетра́ди",
+          "acceptedAnswers": [
+            "карандаша́, тетра́ди"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "5bec90b91da11d8f"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i19",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 19,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В музе́е есть ..................... (17, тури́ст) и ................... (3, гид).",
+          "blankIndex": 3,
+          "keyAnswer": "тури́стов, ги́да",
+          "acceptedAnswers": [
+            "тури́стов, ги́да"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "9d63c16e77919be8"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i20",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 20,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "На фа́брике есть ............ (7, инжене́р) и .............. (2, секрета́рь).",
+          "blankIndex": 3,
+          "keyAnswer": "инжене́ров, секретаря́",
+          "acceptedAnswers": [
+            "инжене́ров, секретаря́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "da5c3b265d4a81ee"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i21",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 21,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он смотре́л .................. (3, фильм) и .............. (5, програ́мма).",
+          "blankIndex": 2,
+          "keyAnswer": "фи́льма, програ́мм",
+          "acceptedAnswers": [
+            "фи́льма, програ́мм"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "404b83db6db8881a"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i22",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 22,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В дере́вне есть ................ (1, больни́ца) и ............... (2, шко́ла).",
+          "blankIndex": 3,
+          "keyAnswer": "больни́ца, шко́лы",
+          "acceptedAnswers": [
+            "больни́ца, шко́лы"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "341252ee63865e0f"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex4|i23",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 4,
+          "itemNumber": 23,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "В шкафу́ есть ................ (3, руба́шка) и ............... (5, костю́м).",
+          "blankIndex": 3,
+          "keyAnswer": "руба́шки, костю́мов",
+          "acceptedAnswers": [
+            "руба́шки, костю́мов"
+          ],
+          "ruleRef": "A1-A2|genitive|ex4",
+          "verification": "unverified",
+          "sourceHash": "98ce486f82d214b3"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|genitive|ex5",
+        "book": "A1-A2",
+        "chapter": "genitive",
+        "exercise": 5,
+        "titleEs": "Genitivo — Ejercicio 5",
+        "titleEn": "Genitive — Exercise 5",
+        "instructionEs": "Pon las palabras entre paréntesis en genitivo",
+        "instructionEn": "Put the words in brackets in the genitive case",
+        "expectedItems": 10,
+        "caseIds": [
+          "genitive"
+        ],
+        "focusEs": "много/несколько + genitivo plural. (друзей, словарей); pronombres tras У: неё, меня.",
+        "focusEn": "много/несколько + genitive plural. (друзей, словарей); pronouns after У: неё, меня."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p71|ex5|i1",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 5,
+          "itemNumber": 1,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............... (она́) есть мно́го ...................... (друзья́).",
+          "blankIndex": 1,
+          "keyAnswer": "неё, друзе́й",
+          "acceptedAnswers": [
+            "неё, друзе́й"
+          ],
+          "ruleRef": "A1-A2|genitive|ex5",
+          "verification": "unverified",
+          "sourceHash": "efd6b5b34ebe571e"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex5|i2",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 5,
+          "itemNumber": 2,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............... (я) есть не́сколько ...................... (словари́).",
+          "blankIndex": 1,
+          "keyAnswer": "меня́, словаре́й",
+          "acceptedAnswers": [
+            "меня́, словаре́й"
+          ],
+          "ruleRef": "A1-A2|genitive|ex5",
+          "verification": "unverified",
+          "sourceHash": "8b926cbb06aa5e05"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex5|i3",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 5,
+          "itemNumber": 3,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............... (ты) нет ...................... (де́ти)?",
+          "blankIndex": 1,
+          "keyAnswer": "тебя́, дете́й",
+          "acceptedAnswers": [
+            "тебя́, дете́й"
+          ],
+          "ruleRef": "A1-A2|genitive|ex5",
+          "verification": "unverified",
+          "sourceHash": "393aceb2ed03c7de"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex5|i4",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 5,
+          "itemNumber": 4,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............... (он) есть килогра́мм ...................... (фру́кты).",
+          "blankIndex": 1,
+          "keyAnswer": "него́, фру́ктов",
+          "acceptedAnswers": [
+            "него́, фру́ктов"
+          ],
+          "ruleRef": "A1-A2|genitive|ex5",
+          "verification": "unverified",
+          "sourceHash": "14777b2c9d251ce6"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex5|i5",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 5,
+          "itemNumber": 5,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............... (они́) есть пять ...................... (сыновья́).",
+          "blankIndex": 1,
+          "keyAnswer": "них, сынове́й",
+          "acceptedAnswers": [
+            "них, сынове́й"
+          ],
+          "ruleRef": "A1-A2|genitive|ex5",
+          "verification": "unverified",
+          "sourceHash": "ed56938c6e2bac81"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex5|i6",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 5,
+          "itemNumber": 6,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............... (мы) есть не́сколько ...................... (перево́дчики).",
+          "blankIndex": 1,
+          "keyAnswer": "нас, перево́дчиков",
+          "acceptedAnswers": [
+            "нас, перево́дчиков"
+          ],
+          "ruleRef": "A1-A2|genitive|ex5",
+          "verification": "unverified",
+          "sourceHash": "97e5581a1a8c66cc"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex5|i7",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 5,
+          "itemNumber": 7,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............... (я) есть шесть ...................... (бутербро́ды).",
+          "blankIndex": 1,
+          "keyAnswer": "меня́, бутербро́дов",
+          "acceptedAnswers": [
+            "меня́, бутербро́дов"
+          ],
+          "ruleRef": "A1-A2|genitive|ex5",
+          "verification": "unverified",
+          "sourceHash": "676af302fd4fb6e5"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex5|i8",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 5,
+          "itemNumber": 8,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............... (вы) есть мно́го ...................... (блю́да)?",
+          "blankIndex": 1,
+          "keyAnswer": "вас, блюд",
+          "acceptedAnswers": [
+            "вас, блюд"
+          ],
+          "ruleRef": "A1-A2|genitive|ex5",
+          "verification": "unverified",
+          "sourceHash": "e2c8981ec5a3a76f"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex5|i9",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 5,
+          "itemNumber": 9,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............... (она́) есть ма́ло ...................... (хлеб).",
+          "blankIndex": 1,
+          "keyAnswer": "неё, хле́ба",
+          "acceptedAnswers": [
+            "неё, хле́ба"
+          ],
+          "ruleRef": "A1-A2|genitive|ex5",
+          "verification": "unverified",
+          "sourceHash": "ed2a0dae9e13bf4d"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex5|i10",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 5,
+          "itemNumber": 10,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............... (ты) есть мно́го ...................... (подру́ги)?",
+          "blankIndex": 1,
+          "keyAnswer": "тебя́, подру́г",
+          "acceptedAnswers": [
+            "тебя́, подру́г"
+          ],
+          "ruleRef": "A1-A2|genitive|ex5",
+          "verification": "unverified",
+          "sourceHash": "b52a464f4717d4ba"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|genitive|ex6",
+        "book": "A1-A2",
+        "chapter": "genitive",
+        "exercise": 6,
+        "titleEs": "Genitivo — Ejercicio 6",
+        "titleEn": "Genitive — Exercise 6",
+        "instructionEs": "Pon los sustantivos entre paréntesis en genitivo",
+        "instructionEn": "Put the nouns in brackets in the genitive case",
+        "expectedItems": 10,
+        "caseIds": [
+          "genitive"
+        ],
+        "focusEs": "из (origen) y без (carencia) rigen genitivo: из Италии, без словаря.",
+        "focusEn": "из (origin) and без (without) govern the genitive: из Италии, без словаря."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p71|ex6|i1",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 6,
+          "itemNumber": 1,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мои́ студе́нты из ...................... (Ита́лия).",
+          "blankIndex": 3,
+          "keyAnswer": "Ита́лии",
+          "acceptedAnswers": [
+            "Ита́лии"
+          ],
+          "ruleRef": "A1-A2|genitive|ex6",
+          "verification": "unverified",
+          "sourceHash": "6d139619b7cde290"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex6|i2",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 6,
+          "itemNumber": 2,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я не могу́ переводи́ть без ...................... (слова́рь).",
+          "blankIndex": 5,
+          "keyAnswer": "словаря́",
+          "acceptedAnswers": [
+            "словаря́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex6",
+          "verification": "unverified",
+          "sourceHash": "2781a281e3725e27"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex6|i3",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 6,
+          "itemNumber": 3,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он покупа́ет пода́рок для ...................... (роди́тели).",
+          "blankIndex": 4,
+          "keyAnswer": "роди́телей",
+          "acceptedAnswers": [
+            "роди́телей"
+          ],
+          "ruleRef": "A1-A2|genitive|ex6",
+          "verification": "unverified",
+          "sourceHash": "64d45b2d99cf8ac5"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex6|i4",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 6,
+          "itemNumber": 4,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "На́ша шко́ла о́коло ..................... (ста́нция метро́).",
+          "blankIndex": 3,
+          "keyAnswer": "ста́нции метро́",
+          "acceptedAnswers": [
+            "ста́нции метро́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex6",
+          "verification": "unverified",
+          "sourceHash": "f0965a18eb18c57b"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex6|i5",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 6,
+          "itemNumber": 5,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ...................... (журнали́сты) есть вопро́сы.",
+          "blankIndex": 1,
+          "keyAnswer": "журнали́стов",
+          "acceptedAnswers": [
+            "журнали́стов"
+          ],
+          "ruleRef": "A1-A2|genitive|ex6",
+          "verification": "unverified",
+          "sourceHash": "d997cba815e51425"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex6|i6",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 6,
+          "itemNumber": 6,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я е́ду в о́тпуск по́сле ...................... (экза́мены).",
+          "blankIndex": 5,
+          "keyAnswer": "экза́менов",
+          "acceptedAnswers": [
+            "экза́менов"
+          ],
+          "ruleRef": "A1-A2|genitive|ex6",
+          "verification": "unverified",
+          "sourceHash": "1f527d700f7b153a"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex6|i7",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 6,
+          "itemNumber": 7,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Лю́ди не мо́гут жить без ...................... (интерне́т).",
+          "blankIndex": 5,
+          "keyAnswer": "интерне́та",
+          "acceptedAnswers": [
+            "интерне́та"
+          ],
+          "ruleRef": "A1-A2|genitive|ex6",
+          "verification": "unverified",
+          "sourceHash": "767b97c263ec04b2"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex6|i8",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 6,
+          "itemNumber": 8,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ...................... (учи́тель) есть кни́ги.",
+          "blankIndex": 1,
+          "keyAnswer": "учи́теля",
+          "acceptedAnswers": [
+            "учи́теля"
+          ],
+          "ruleRef": "A1-A2|genitive|ex6",
+          "verification": "unverified",
+          "sourceHash": "ff466241604535c3"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex6|i9",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 6,
+          "itemNumber": 9,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мой муж де́лает ме́бель из ...................... (де́рево).",
+          "blankIndex": 5,
+          "keyAnswer": "де́рева",
+          "acceptedAnswers": [
+            "де́рева"
+          ],
+          "ruleRef": "A1-A2|genitive|ex6",
+          "verification": "unverified",
+          "sourceHash": "e10d72fd994f8d8f"
+        },
+        {
+          "sourceKey": "A1-A2|p71|ex6|i10",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 71,
+          "exercise": 6,
+          "itemNumber": 10,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я гото́влю торт для ...................... (дочь).",
+          "blankIndex": 4,
+          "keyAnswer": "до́чери",
+          "acceptedAnswers": [
+            "до́чери"
+          ],
+          "ruleRef": "A1-A2|genitive|ex6",
+          "verification": "unverified",
+          "sourceHash": "6695f53861ebfc61"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|genitive|ex7",
+        "book": "A1-A2",
+        "chapter": "genitive",
+        "exercise": 7,
+        "titleEs": "Genitivo — Ejercicio 7",
+        "titleEn": "Genitive — Exercise 7",
+        "instructionEs": "Pon las palabras entre paréntesis en genitivo",
+        "instructionEn": "Put the words in brackets in the genitive case",
+        "expectedItems": 10,
+        "caseIds": [
+          "genitive"
+        ],
+        "focusEs": "Gen. plural.: masculino -ов/-ей (учебников); femenino en -ь/-ка → -ей (девушек, обуви).",
+        "focusEn": "Gen. plural.: masculine -ов/-ей (учебников); feminine in -ь/-ка → -ей (девушек, обуви)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p73|ex7|i1",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 7,
+          "itemNumber": 1,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ......................... (де́вушки) есть мно́го ...................... (о́бувь).",
+          "blankIndex": 1,
+          "keyAnswer": "де́вушек, о́буви",
+          "acceptedAnswers": [
+            "де́вушек, о́буви"
+          ],
+          "ruleRef": "A1-A2|genitive|ex7",
+          "verification": "unverified",
+          "sourceHash": "2528e162531158e2"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex7|i2",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 7,
+          "itemNumber": 2,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ................. (студе́нтки) есть мно́го ...................... (уче́бники).",
+          "blankIndex": 1,
+          "keyAnswer": "студе́нток, уче́бников",
+          "acceptedAnswers": [
+            "студе́нток, уче́бников"
+          ],
+          "ruleRef": "A1-A2|genitive|ex7",
+          "verification": "unverified",
+          "sourceHash": "a2f191efd35629de"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex7|i3",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 7,
+          "itemNumber": 3,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ............... (официа́нтки) есть мно́го ...................... (клие́нты).",
+          "blankIndex": 1,
+          "keyAnswer": "официа́нток, клие́нтов",
+          "acceptedAnswers": [
+            "официа́нток, клие́нтов"
+          ],
+          "ruleRef": "A1-A2|genitive|ex7",
+          "verification": "unverified",
+          "sourceHash": "62fc8033503d6c8c"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex7|i4",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 7,
+          "itemNumber": 4,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ......................... (ба́бушки) есть мно́го ...................... (вну́ки).",
+          "blankIndex": 1,
+          "keyAnswer": "ба́бушек, вну́ков",
+          "acceptedAnswers": [
+            "ба́бушек, вну́ков"
+          ],
+          "ruleRef": "A1-A2|genitive|ex7",
+          "verification": "unverified",
+          "sourceHash": "920532e7f1a67b43"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex7|i5",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 7,
+          "itemNumber": 5,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ........................ (вну́чки) есть мно́го ...................... (пода́рки).",
+          "blankIndex": 1,
+          "keyAnswer": "вну́чек, пода́рков",
+          "acceptedAnswers": [
+            "вну́чек, пода́рков"
+          ],
+          "ruleRef": "A1-A2|genitive|ex7",
+          "verification": "unverified",
+          "sourceHash": "a642f202d915362f"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex7|i6",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 7,
+          "itemNumber": 6,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У .............................. (ко́шки) есть мно́го ...................... (ры́ба).",
+          "blankIndex": 1,
+          "keyAnswer": "ко́шек, ры́бы",
+          "acceptedAnswers": [
+            "ко́шек, ры́бы"
+          ],
+          "ruleRef": "A1-A2|genitive|ex7",
+          "verification": "unverified",
+          "sourceHash": "7233de0f1423d402"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex7|i7",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 7,
+          "itemNumber": 7,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ......................... (де́душки) есть мно́го ...................... (вре́мя).",
+          "blankIndex": 1,
+          "keyAnswer": "де́душек, вре́мени",
+          "acceptedAnswers": [
+            "де́душек, вре́мени"
+          ],
+          "ruleRef": "A1-A2|genitive|ex7",
+          "verification": "unverified",
+          "sourceHash": "fb6cef109fd8e708"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex7|i8",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 7,
+          "itemNumber": 8,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ...................... (де́вочки) есть мно́го ...................... (игру́шки).",
+          "blankIndex": 1,
+          "keyAnswer": "де́вочек, игру́шек",
+          "acceptedAnswers": [
+            "де́вочек, игру́шек"
+          ],
+          "ruleRef": "A1-A2|genitive|ex7",
+          "verification": "unverified",
+          "sourceHash": "305db324df0a5485"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex7|i9",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 7,
+          "itemNumber": 9,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У ....................... (сосе́дки) есть мно́го ...................... (но́вости).",
+          "blankIndex": 1,
+          "keyAnswer": "сосе́док, новосте́й",
+          "acceptedAnswers": [
+            "сосе́док, новосте́й"
+          ],
+          "ruleRef": "A1-A2|genitive|ex7",
+          "verification": "unverified",
+          "sourceHash": "1d22b730f87cce31"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex7|i10",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 7,
+          "itemNumber": 10,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У .................. (мужчи́ны) есть мно́го ...................... (маши́ны).",
+          "blankIndex": 1,
+          "keyAnswer": "мужчи́н, маши́н",
+          "acceptedAnswers": [
+            "мужчи́н, маши́н"
+          ],
+          "ruleRef": "A1-A2|genitive|ex7",
+          "verification": "unverified",
+          "sourceHash": "63a6dc0604e26821"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|genitive|ex8",
+        "book": "A1-A2",
+        "chapter": "genitive",
+        "exercise": 8,
+        "titleEs": "Genitivo — Ejercicio 8",
+        "titleEn": "Genitive — Exercise 8",
+        "instructionEs": "Forma preguntas con las palabras de abajo",
+        "instructionEn": "Make questions using the words below",
+        "expectedItems": 9,
+        "caseIds": [
+          "genitive"
+        ],
+        "focusEs": "Preguntas de posesión/procedencia: Чья? y Para quién? usan genitivo (собаки, супа).",
+        "focusEn": "Possession/origin questions use the genitive (Чья? Для кого?)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p73|ex8|i1",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 8,
+          "itemNumber": 1,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то соба́ка бра́та. ....................................................................... ?",
+          "keyAnswer": "Чья э́то соба́ка?",
+          "acceptedAnswers": [
+            "Чья э́то соба́ка?"
+          ],
+          "modelAnswer": "Чья э́то соба́ка?",
+          "ruleRef": "A1-A2|genitive|ex8",
+          "verification": "unverified",
+          "sourceHash": "45a0571298bdb661"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex8|i2",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 8,
+          "itemNumber": 2,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Я гото́влю суп для сы́на. ............................................................. ?",
+          "keyAnswer": "Для кого́ ты гото́вишь суп?",
+          "acceptedAnswers": [
+            "Для кого́ ты гото́вишь суп?"
+          ],
+          "modelAnswer": "Для кого́ ты гото́вишь суп?",
+          "ruleRef": "A1-A2|genitive|ex8",
+          "verification": "unverified",
+          "sourceHash": "dce5ce34ea74140a"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex8|i3",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 8,
+          "itemNumber": 3,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "В го́роде есть 5 теа́тров. ............................................................. ?",
+          "keyAnswer": "Ско́лько теа́тров есть в го́роде?",
+          "acceptedAnswers": [
+            "Ско́лько теа́тров есть в го́роде?"
+          ],
+          "modelAnswer": "Ско́лько теа́тров есть в го́роде?",
+          "ruleRef": "A1-A2|genitive|ex8",
+          "verification": "unverified",
+          "sourceHash": "83cb2ae0292abddc"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex8|i4",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 8,
+          "itemNumber": 4,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то компью́тер инжене́ра. ........................................................... ?",
+          "keyAnswer": "Чей э́то компью́тер?",
+          "acceptedAnswers": [
+            "Чей э́то компью́тер?"
+          ],
+          "modelAnswer": "Чей э́то компью́тер?",
+          "ruleRef": "A1-A2|genitive|ex8",
+          "verification": "unverified",
+          "sourceHash": "15cc4a92b870d83b"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex8|i5",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 8,
+          "itemNumber": 5,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "У меня́ нет ко́шки. ...................................................................... ?",
+          "keyAnswer": "У кого́ нет ко́шки?",
+          "acceptedAnswers": [
+            "У кого́ нет ко́шки?"
+          ],
+          "modelAnswer": "У кого́ нет ко́шки?",
+          "ruleRef": "A1-A2|genitive|ex8",
+          "verification": "unverified",
+          "sourceHash": "f0d56a6df7a3d0da"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex8|i6",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 8,
+          "itemNumber": 6,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то зе́ркало до́чери. ................................................................... ?",
+          "keyAnswer": "Чьё э́то зе́ркало?",
+          "acceptedAnswers": [
+            "Чьё э́то зе́ркало?"
+          ],
+          "modelAnswer": "Чьё э́то зе́ркало?",
+          "ruleRef": "A1-A2|genitive|ex8",
+          "verification": "unverified",
+          "sourceHash": "3c611d99bf8b6f03"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex8|i7",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 8,
+          "itemNumber": 7,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "В дере́вне нет больни́цы. ............................................................. ?",
+          "keyAnswer": "Чего́ нет в дере́вне?",
+          "acceptedAnswers": [
+            "Чего́ нет в дере́вне?"
+          ],
+          "modelAnswer": "Чего́ нет в дере́вне?",
+          "ruleRef": "A1-A2|genitive|ex8",
+          "verification": "unverified",
+          "sourceHash": "bbfe263048949c08"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex8|i8",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 8,
+          "itemNumber": 8,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "У дя́ди нет сынове́й. ................................................................... ?",
+          "keyAnswer": "Кого́ нет у дя́ди?",
+          "acceptedAnswers": [
+            "Кого́ нет у дя́ди?"
+          ],
+          "modelAnswer": "Кого́ нет у дя́ди?",
+          "ruleRef": "A1-A2|genitive|ex8",
+          "verification": "unverified",
+          "sourceHash": "36850839502c77a2"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex8|i9",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 8,
+          "itemNumber": 9,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то ту́фли мое́й сестры́. .............................................................. ?",
+          "keyAnswer": "Чьи э́то ту́фли?",
+          "acceptedAnswers": [
+            "Чьи э́то ту́фли?"
+          ],
+          "modelAnswer": "Чьи э́то ту́фли?",
+          "ruleRef": "A1-A2|genitive|ex8",
+          "verification": "unverified",
+          "sourceHash": "c696a9b91f6476bd"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|genitive|ex9",
+        "book": "A1-A2",
+        "chapter": "genitive",
+        "exercise": 9,
+        "titleEs": "Genitivo — Ejercicio 9",
+        "titleEn": "Genitive — Exercise 9",
+        "instructionEs": "Combina: la preposición correcta y la palabra entre paréntesis en genitivo",
+        "instructionEn": "Combine: right preposition and word in brackets in genitive",
+        "expectedItems": 10,
+        "caseIds": [
+          "genitive"
+        ],
+        "focusEs": "Preposiciones de tiempo/cercanía: после, около, у + genitivo.",
+        "focusEn": "Time/proximity prepositions: после, около, у + genitive."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p73|ex9|i1",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 9,
+          "itemNumber": 1,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы идём в теа́тр у / о́коло / по́сле ............... (у́жин).",
+          "blankIndex": 9,
+          "keyAnswer": "по́сле у́жина",
+          "acceptedAnswers": [
+            "по́сле у́жина"
+          ],
+          "ruleRef": "A1-A2|genitive|ex9",
+          "verification": "unverified",
+          "sourceHash": "8f31a5057d687ad9"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex9|i2",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 9,
+          "itemNumber": 2,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У / без / о́коло ............... (де́душка) есть хо́бби.",
+          "blankIndex": 5,
+          "keyAnswer": "У де́душки",
+          "acceptedAnswers": [
+            "У де́душки"
+          ],
+          "ruleRef": "A1-A2|genitive|ex9",
+          "verification": "unverified",
+          "sourceHash": "cd26bd8865cc36ac"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex9|i3",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 9,
+          "itemNumber": 3,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Наш университе́т из / о́коло / для ............... (вокза́л).",
+          "blankIndex": 7,
+          "keyAnswer": "о́коло вокза́ла",
+          "acceptedAnswers": [
+            "о́коло вокза́ла"
+          ],
+          "ruleRef": "A1-A2|genitive|ex9",
+          "verification": "unverified",
+          "sourceHash": "0afc96c7cfd4488f"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex9|i4",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 9,
+          "itemNumber": 4,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я не пью ко́фе для / у / без ............... (молоко́).",
+          "blankIndex": 9,
+          "keyAnswer": "без молока́",
+          "acceptedAnswers": [
+            "без молока́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex9",
+          "verification": "unverified",
+          "sourceHash": "91dafbf4ae2e03c6"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex9|i5",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 9,
+          "itemNumber": 5,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́та студе́нтка из / по́сле / о́коло ............... (Герма́ния).",
+          "blankIndex": 7,
+          "keyAnswer": "из Герма́нии",
+          "acceptedAnswers": [
+            "из Герма́нии"
+          ],
+          "ruleRef": "A1-A2|genitive|ex9",
+          "verification": "unverified",
+          "sourceHash": "18b0e362ca93cfdc"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex9|i6",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 9,
+          "itemNumber": 6,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ............... (бра́тья) о́коло / из / у тебя́ есть?",
+          "blankIndex": 1,
+          "keyAnswer": "бра́тьев у",
+          "acceptedAnswers": [
+            "бра́тьев у"
+          ],
+          "ruleRef": "A1-A2|genitive|ex9",
+          "verification": "unverified",
+          "sourceHash": "f8ddd21b6ea894c7"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex9|i7",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 9,
+          "itemNumber": 7,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У / из / по́сле ............... (спекта́кль) бу́дет дискоте́ка.",
+          "blankIndex": 5,
+          "keyAnswer": "По́сле спекта́кля",
+          "acceptedAnswers": [
+            "По́сле спекта́кля"
+          ],
+          "ruleRef": "A1-A2|genitive|ex9",
+          "verification": "unverified",
+          "sourceHash": "c90b3940c32e27e7"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex9|i8",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 9,
+          "itemNumber": 8,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Телеви́зор сто́ит без / о́коло / для ............... (стена́).",
+          "blankIndex": 7,
+          "keyAnswer": "о́коло стены́",
+          "acceptedAnswers": [
+            "о́коло стены́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex9",
+          "verification": "unverified",
+          "sourceHash": "124ff82cea3d1fee"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex9|i9",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 9,
+          "itemNumber": 9,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ покупа́ет пода́рок по́сле / из / для ............... (мать).",
+          "blankIndex": 8,
+          "keyAnswer": "для ма́тери",
+          "acceptedAnswers": [
+            "для ма́тери"
+          ],
+          "ruleRef": "A1-A2|genitive|ex9",
+          "verification": "unverified",
+          "sourceHash": "a09d54a43789aab7"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex9|i10",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 9,
+          "itemNumber": 10,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́ти де́лают игру́шку из / для / о́коло ............... (бума́га).",
+          "blankIndex": 8,
+          "keyAnswer": "из бума́ги",
+          "acceptedAnswers": [
+            "из бума́ги"
+          ],
+          "ruleRef": "A1-A2|genitive|ex9",
+          "verification": "unverified",
+          "sourceHash": "25176cb698885da6"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|genitive|ex10",
+        "book": "A1-A2",
+        "chapter": "genitive",
+        "exercise": 10,
+        "titleEs": "Genitivo — Ejercicio 10",
+        "titleEn": "Genitive — Exercise 10",
+        "instructionEs": "Pon las palabras entre paréntesis en genitivo",
+        "instructionEn": "Put the words in brackets in the genitive case",
+        "expectedItems": 10,
+        "caseIds": [
+          "genitive"
+        ],
+        "focusEs": "Сколько? + genitivo: incontable singular (картошки), contable plural (газет).",
+        "focusEn": "Сколько? + genitive: uncountable singular (картошки), countable plural (газет)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p73|ex10|i1",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 10,
+          "itemNumber": 1,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ......................... (карто́шка) вы хоти́те?",
+          "blankIndex": 1,
+          "keyAnswer": "карто́шки",
+          "acceptedAnswers": [
+            "карто́шки"
+          ],
+          "ruleRef": "A1-A2|genitive|ex10",
+          "verification": "unverified",
+          "sourceHash": "006f24e897013b59"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex10|i2",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 10,
+          "itemNumber": 2,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ......................... (газе́ты) ты чита́л?",
+          "blankIndex": 1,
+          "keyAnswer": "газе́т",
+          "acceptedAnswers": [
+            "газе́т"
+          ],
+          "ruleRef": "A1-A2|genitive|ex10",
+          "verification": "unverified",
+          "sourceHash": "e5742d0d04ce1dc9"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex10|i3",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 10,
+          "itemNumber": 3,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ......................... (чай) он пьёт ка́ждый день?",
+          "blankIndex": 1,
+          "keyAnswer": "ча́я",
+          "acceptedAnswers": [
+            "ча́я"
+          ],
+          "ruleRef": "A1-A2|genitive|ex10",
+          "verification": "unverified",
+          "sourceHash": "86cbc07904c41f2c"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex10|i4",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 10,
+          "itemNumber": 4,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ......................... (де́ньги) ты хо́чешь?",
+          "blankIndex": 1,
+          "keyAnswer": "де́нег",
+          "acceptedAnswers": [
+            "де́нег"
+          ],
+          "ruleRef": "A1-A2|genitive|ex10",
+          "verification": "unverified",
+          "sourceHash": "cbf03a17675c42d6"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex10|i5",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 10,
+          "itemNumber": 5,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ......................... (шокола́д) она́ ест?",
+          "blankIndex": 1,
+          "keyAnswer": "шокола́да",
+          "acceptedAnswers": [
+            "шокола́да"
+          ],
+          "ruleRef": "A1-A2|genitive|ex10",
+          "verification": "unverified",
+          "sourceHash": "3e3b37e4b96839e7"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex10|i6",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 10,
+          "itemNumber": 6,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ......................... (больни́цы) есть в го́роде?",
+          "blankIndex": 1,
+          "keyAnswer": "больни́ц",
+          "acceptedAnswers": [
+            "больни́ц"
+          ],
+          "ruleRef": "A1-A2|genitive|ex10",
+          "verification": "unverified",
+          "sourceHash": "cc1cd58cf96784f0"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex10|i7",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 10,
+          "itemNumber": 7,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ......................... (фру́кты) ты покупа́ешь?",
+          "blankIndex": 1,
+          "keyAnswer": "фру́ктов",
+          "acceptedAnswers": [
+            "фру́ктов"
+          ],
+          "ruleRef": "A1-A2|genitive|ex10",
+          "verification": "unverified",
+          "sourceHash": "949fe85f2aa56c36"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex10|i8",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 10,
+          "itemNumber": 8,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ......................... (лю́ди) вы зна́ете?",
+          "blankIndex": 1,
+          "keyAnswer": "люде́й",
+          "acceptedAnswers": [
+            "люде́й"
+          ],
+          "ruleRef": "A1-A2|genitive|ex10",
+          "verification": "unverified",
+          "sourceHash": "b0dfbad551899e32"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex10|i9",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 10,
+          "itemNumber": 9,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ......................... (бра́тья) у него́ есть?",
+          "blankIndex": 1,
+          "keyAnswer": "бра́тьев",
+          "acceptedAnswers": [
+            "бра́тьев"
+          ],
+          "ruleRef": "A1-A2|genitive|ex10",
+          "verification": "unverified",
+          "sourceHash": "06f64c038036f7b8"
+        },
+        {
+          "sourceKey": "A1-A2|p73|ex10|i10",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 73,
+          "exercise": 10,
+          "itemNumber": 10,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ......................... (врачи́) здесь рабо́тает?",
+          "blankIndex": 1,
+          "keyAnswer": "враче́й",
+          "acceptedAnswers": [
+            "враче́й"
+          ],
+          "ruleRef": "A1-A2|genitive|ex10",
+          "verification": "unverified",
+          "sourceHash": "cab8634a99e1490f"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|genitive|ex11",
+        "book": "A1-A2",
+        "chapter": "genitive",
+        "exercise": 11,
+        "titleEs": "Genitivo — Ejercicio 11",
+        "titleEn": "Genitive — Exercise 11",
+        "instructionEs": "Pon las palabras entre paréntesis en genitivo",
+        "instructionEn": "Put the words in brackets in the genitive case",
+        "expectedItems": 23,
+        "caseIds": [
+          "genitive"
+        ],
+        "focusEs": "Posesivos en genitivo: masculino/neutro -ого/-его (моего, твоего), femenino -ой/-ей (моей), plural -их/-ых (твоих); con у, из, для, без, около, после.",
+        "focusEn": "Possessives in the genitive: masculine/neuter -ого/-его (моего, твоего), feminine -ой/-ей (моей), plural -их/-ых (твоих); with у, из, для, без, около, после."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p75|ex11|i1",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 1,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У .................................... (твои́ студе́нты) бу́дет экза́мен?",
+          "blankIndex": 1,
+          "keyAnswer": "твои́х студе́нтов",
+          "acceptedAnswers": [
+            "твои́х студе́нтов"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "891d415d6a84ec08"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i2",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 2,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́та де́вушка из .................................... (наш го́род)!",
+          "blankIndex": 3,
+          "keyAnswer": "на́шего го́рода",
+          "acceptedAnswers": [
+            "на́шего го́рода"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "d221e65cb4f8d108"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i3",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 3,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "О́коло .................................... (моё де́рево) гуля́ет соба́ка.",
+          "blankIndex": 1,
+          "keyAnswer": "моего́ де́рева",
+          "acceptedAnswers": [
+            "моего́ де́рева"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "dc608c367951c4ed"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i4",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 4,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы идём в кино́ без .................................... (твой муж).",
+          "blankIndex": 5,
+          "keyAnswer": "твоего́ му́жа",
+          "acceptedAnswers": [
+            "твоего́ му́жа"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "2b4260e6f9461f60"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i5",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 5,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я гото́влю обе́д для .................................... (его́ друзья́).",
+          "blankIndex": 4,
+          "keyAnswer": "его́ друзе́й",
+          "acceptedAnswers": [
+            "его́ друзе́й"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "d0357fabc6385835"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i6",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 6,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У .................................... (на́ши сосе́дки) есть ко́шки.",
+          "blankIndex": 1,
+          "keyAnswer": "на́ших сосе́док",
+          "acceptedAnswers": [
+            "на́ших сосе́док"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "a06a157e27b9c8a6"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i7",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 7,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У нас нет .................................... (ваш а́дрес).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́шего а́дреса",
+          "acceptedAnswers": [
+            "ва́шего а́дреса"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "6331664bad184f75"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i8",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 8,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я беру́ маши́ну .................................... (моя́ жена́).",
+          "blankIndex": 3,
+          "keyAnswer": "мое́й жены́",
+          "acceptedAnswers": [
+            "мое́й жены́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "a5f143b5917b4be1"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i9",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 9,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "По́вар гото́вит блю́до из ............................... (на́ши проду́кты).",
+          "blankIndex": 4,
+          "keyAnswer": "на́ших проду́ктов",
+          "acceptedAnswers": [
+            "на́ших проду́ктов"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "2efe91cdf6546ae1"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i10",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 10,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У .................................... (ваш преподава́тель) есть вопро́сы.",
+          "blankIndex": 1,
+          "keyAnswer": "ва́шего преподава́теля",
+          "acceptedAnswers": [
+            "ва́шего преподава́теля"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "e56f26e93a7e7b50"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i11",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 11,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "О́коло .................................. (его́ дере́вня) есть река́ и о́зеро.",
+          "blankIndex": 1,
+          "keyAnswer": "его́ дере́вни",
+          "acceptedAnswers": [
+            "его́ дере́вни"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "7cfe7d3ec15f0028"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i12",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 12,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то столы́ .................................... (на́ши секретари́).",
+          "blankIndex": 2,
+          "keyAnswer": "на́ших секретаре́й",
+          "acceptedAnswers": [
+            "на́ших секретаре́й"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "eaf8c4ee22897bbf"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i13",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 13,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У .................................... (мои́ де́ти) есть велосипе́д.",
+          "blankIndex": 1,
+          "keyAnswer": "мои́х дете́й",
+          "acceptedAnswers": [
+            "мои́х дете́й"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "ff2bffb370f0a9c0"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i14",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 14,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "По́сле ................................. (его́ спекта́кль) мы идём домо́й.",
+          "blankIndex": 1,
+          "keyAnswer": "его́ спекта́кля",
+          "acceptedAnswers": [
+            "его́ спекта́кля"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "30faa75cb36618e5"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i15",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 15,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ба́бушка покупа́ет часы́ для ................................. (наш оте́ц).",
+          "blankIndex": 4,
+          "keyAnswer": "на́шего отца́",
+          "acceptedAnswers": [
+            "на́шего отца́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "6fe9aa31228b4b5a"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i16",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 16,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я могу́ переводи́ть тект без ........................... (ваш слова́рь).",
+          "blankIndex": 5,
+          "keyAnswer": "ва́шего словаря́",
+          "acceptedAnswers": [
+            "ва́шего словаря́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "3078d27afd2fcebb"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i17",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 17,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Здесь мно́го .................................... (мои́ кни́ги).",
+          "blankIndex": 2,
+          "keyAnswer": "мои́х книг",
+          "acceptedAnswers": [
+            "мои́х книг"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "32310a587bb82ac0"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i18",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 18,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я де́лаю сала́т из .................................... (твои́ помидо́ры).",
+          "blankIndex": 4,
+          "keyAnswer": "твои́х помидо́ров",
+          "acceptedAnswers": [
+            "твои́х помидо́ров"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "12bb904f31bc68cb"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i19",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 19,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У меня́ нет .................................... (твой телефо́н).",
+          "blankIndex": 3,
+          "keyAnswer": "твоего́ телефо́на",
+          "acceptedAnswers": [
+            "твоего́ телефо́на"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "401f0e44f5eec3c5"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i20",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 20,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "О́коло .................................... (их гара́ж) есть парк.",
+          "blankIndex": 1,
+          "keyAnswer": "их гаража́",
+          "acceptedAnswers": [
+            "их гаража́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "6a575afd341d35da"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i21",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 21,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы чита́ли не́сколько .................................... (его́ расска́зы).",
+          "blankIndex": 3,
+          "keyAnswer": "его́ расска́зов",
+          "acceptedAnswers": [
+            "его́ расска́зов"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "29c6522e83cb1b1d"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i22",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 22,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У .................................... (наш врач) есть мно́го пацие́нтов.",
+          "blankIndex": 1,
+          "keyAnswer": "на́шего врача́",
+          "acceptedAnswers": [
+            "на́шего врача́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "63de06b1b93fb5fe"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex11|i23",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 11,
+          "itemNumber": 23,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "fill",
+          "promptRu": "У нас нет .................................... (ва́ши докуме́нты).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́ших докуме́нтов",
+          "acceptedAnswers": [
+            "ва́ших докуме́нтов"
+          ],
+          "ruleRef": "A1-A2|genitive|ex11",
+          "verification": "unverified",
+          "sourceHash": "e9dae03b5aef81ca"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|genitive|ex12",
+        "book": "A1-A2",
+        "chapter": "genitive",
+        "exercise": 12,
+        "titleEs": "Genitivo — Ejercicio 12",
+        "titleEn": "Genitive — Exercise 12",
+        "instructionEs": "Compón frases usando el caso correcto de las palabras",
+        "instructionEn": "Compose sentences using the right case of the words",
+        "expectedItems": 5,
+        "caseIds": [
+          "genitive"
+        ],
+        "focusEs": "Síntesis: У + gen (poseedor) + нет + gen (cosa): У друга нет моей ручки.",
+        "focusEn": "Synthesis: У + gen (owner) + нет + gen (thing): У друга нет моей ручки."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p75|ex12|i1",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 12,
+          "itemNumber": 1,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "У / твой друг / нет / моя́ ру́чка ?",
+          "keyAnswer": "У твоего́ дру́га нет мое́й ру́чки?",
+          "acceptedAnswers": [
+            "У твоего́ дру́га нет мое́й ру́чки?"
+          ],
+          "modelAnswer": "У твоего́ дру́га нет мое́й ру́чки?",
+          "ruleRef": "A1-A2|genitive|ex12",
+          "verification": "unverified",
+          "sourceHash": "8c80d243032e86d0"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex12|i2",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 12,
+          "itemNumber": 2,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Ско́лько / словари́ / есть / у / ваш перево́дчик?",
+          "keyAnswer": "Ско́лько словаре́й есть у ва́шего перево́дчика?",
+          "acceptedAnswers": [
+            "Ско́лько словаре́й есть у ва́шего перево́дчика?"
+          ],
+          "modelAnswer": "Ско́лько словаре́й есть у ва́шего перево́дчика?",
+          "ruleRef": "A1-A2|genitive|ex12",
+          "verification": "unverified",
+          "sourceHash": "107b0bc5128bd71a"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex12|i3",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 12,
+          "itemNumber": 3,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "У / мои́ роди́тели / есть / мно́го / друзья́ и подру́ги",
+          "keyAnswer": "У мои́х роди́телей есть мно́го друзе́й и подру́г.",
+          "acceptedAnswers": [
+            "У мои́х роди́телей есть мно́го друзе́й и подру́г."
+          ],
+          "modelAnswer": "У мои́х роди́телей есть мно́го друзе́й и подру́г.",
+          "ruleRef": "A1-A2|genitive|ex12",
+          "verification": "unverified",
+          "sourceHash": "b79f3e722a3bb2f4"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex12|i4",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 12,
+          "itemNumber": 4,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Ско́лько / буты́лки / вино́ / ты / обы́чно /покупа́ть ?",
+          "keyAnswer": "Ско́лько буты́лок вина́ ты обы́чно покупа́ешь?",
+          "acceptedAnswers": [
+            "Ско́лько буты́лок вина́ ты обы́чно покупа́ешь?"
+          ],
+          "modelAnswer": "Ско́лько буты́лок вина́ ты обы́чно покупа́ешь?",
+          "ruleRef": "A1-A2|genitive|ex12",
+          "verification": "unverified",
+          "sourceHash": "ef6691b968be938f"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex12|i5",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 12,
+          "itemNumber": 5,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "open",
+          "promptRu": "Э́то дере́вня / наш ба́бушка и наш де́душка",
+          "keyAnswer": "Э́то дере́вня на́шей ба́бушки и на́шего де́душки",
+          "acceptedAnswers": [
+            "Э́то дере́вня на́шей ба́бушки и на́шего де́душки"
+          ],
+          "modelAnswer": "Э́то дере́вня на́шей ба́бушки и на́шего де́душки",
+          "ruleRef": "A1-A2|genitive|ex12",
+          "verification": "unverified",
+          "sourceHash": "59b0e5b777e440e9"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|genitive|ex13",
+        "book": "A1-A2",
+        "chapter": "genitive",
+        "exercise": 13,
+        "titleEs": "Genitivo — Ejercicio 13",
+        "titleEn": "Genitive — Exercise 13",
+        "instructionEs": "Encuentra un error en cada frase y corrígelo",
+        "instructionEn": "Find one mistake in every sentence and correct it",
+        "expectedItems": 10,
+        "caseIds": [
+          "genitive"
+        ],
+        "focusEs": "Correcciones: con 2 → сына (no сыновей); pronombre: У них (no У их).",
+        "focusEn": "Fixes: with 2 → сына (not сыновей); pronoun form: У них (not У их)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p75|ex13|i1",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 13,
+          "itemNumber": 1,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "У неё есть 2 сынове́й и 5 дочере́й. ............................................... .",
+          "tokens": [
+            "У",
+            "неё",
+            "есть",
+            "2",
+            "сыновей",
+            "и",
+            "5",
+            "дочерей"
+          ],
+          "errorTokenIndex": 4,
+          "keyAnswer": "2 сы́на",
+          "acceptedAnswers": [
+            "2 сы́на"
+          ],
+          "ruleRef": "A1-A2|genitive|ex13",
+          "verification": "unverified",
+          "sourceHash": "e4d29dbec3422e49"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex13|i2",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 13,
+          "itemNumber": 2,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "У их есть мно́го дете́й. ................................................................ .",
+          "tokens": [
+            "У",
+            "их",
+            "есть",
+            "много",
+            "детей"
+          ],
+          "errorTokenIndex": 1,
+          "keyAnswer": "У них",
+          "acceptedAnswers": [
+            "У них"
+          ],
+          "ruleRef": "A1-A2|genitive|ex13",
+          "verification": "unverified",
+          "sourceHash": "8ed045efadb1aa12"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex13|i3",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 13,
+          "itemNumber": 3,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Я не ем мя́со без со́ля. ................................................................ .",
+          "tokens": [
+            "Я",
+            "не",
+            "ем",
+            "мясо",
+            "без",
+            "соля"
+          ],
+          "errorTokenIndex": 5,
+          "keyAnswer": "со́ли",
+          "acceptedAnswers": [
+            "со́ли"
+          ],
+          "ruleRef": "A1-A2|genitive|ex13",
+          "verification": "unverified",
+          "sourceHash": "f993b5c6faeba036"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex13|i4",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 13,
+          "itemNumber": 4,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Чей э́то часы́? ..............................................................................",
+          "tokens": [
+            "Чей",
+            "это",
+            "часы"
+          ],
+          "errorTokenIndex": 0,
+          "keyAnswer": "Чьи",
+          "acceptedAnswers": [
+            "Чьи"
+          ],
+          "ruleRef": "A1-A2|genitive|ex13",
+          "verification": "unverified",
+          "sourceHash": "5b366cdf23268c00"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex13|i5",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 13,
+          "itemNumber": 5,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "У него́ есть мно́го кошк. .............................................................. .",
+          "tokens": [
+            "У",
+            "него",
+            "есть",
+            "много",
+            "кошк"
+          ],
+          "errorTokenIndex": 4,
+          "keyAnswer": "ко́шек",
+          "acceptedAnswers": [
+            "ко́шек"
+          ],
+          "ruleRef": "A1-A2|genitive|ex13",
+          "verification": "unverified",
+          "sourceHash": "3f49a1ed50aaf74a"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex13|i6",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 13,
+          "itemNumber": 6,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Э́то дом мое́й де́душки. ............................................................... .",
+          "tokens": [
+            "Это",
+            "дом",
+            "моей",
+            "дедушки"
+          ],
+          "errorTokenIndex": 2,
+          "keyAnswer": "моего́",
+          "acceptedAnswers": [
+            "моего́"
+          ],
+          "ruleRef": "A1-A2|genitive|ex13",
+          "verification": "unverified",
+          "sourceHash": "aca445c240a1e8fd"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex13|i7",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 13,
+          "itemNumber": 7,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Ско́лько врачо́в ты зна́ешь? ......................................................... .",
+          "tokens": [
+            "Сколько",
+            "врачов",
+            "ты",
+            "знаешь"
+          ],
+          "errorTokenIndex": 1,
+          "keyAnswer": "враче́й",
+          "acceptedAnswers": [
+            "враче́й"
+          ],
+          "ruleRef": "A1-A2|genitive|ex13",
+          "verification": "unverified",
+          "sourceHash": "4ac9bf9f9ea5ee98"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex13|i8",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 13,
+          "itemNumber": 8,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "У меня́ есть подру́г. .................................................................... .",
+          "tokens": [
+            "У",
+            "меня",
+            "есть",
+            "подруг"
+          ],
+          "errorTokenIndex": 3,
+          "keyAnswer": "подру́ги",
+          "acceptedAnswers": [
+            "подру́ги"
+          ],
+          "ruleRef": "A1-A2|genitive|ex13",
+          "verification": "unverified",
+          "sourceHash": "394030037a4b6b9d"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex13|i9",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 13,
+          "itemNumber": 9,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "У нас нет соба́кы. ....................................................................... .",
+          "tokens": [
+            "У",
+            "нас",
+            "нет",
+            "собакы"
+          ],
+          "errorTokenIndex": 3,
+          "keyAnswer": "соба́ки",
+          "acceptedAnswers": [
+            "соба́ки"
+          ],
+          "ruleRef": "A1-A2|genitive|ex13",
+          "verification": "unverified",
+          "sourceHash": "fbd5977d848896fb"
+        },
+        {
+          "sourceKey": "A1-A2|p75|ex13|i10",
+          "book": "A1-A2",
+          "chapter": "genitive",
+          "page": 75,
+          "exercise": 13,
+          "itemNumber": 10,
+          "caseIds": [
+            "genitive"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "В го́роде есть 7 апте́ки. ............................................................. .",
+          "tokens": [
+            "В",
+            "городе",
+            "есть",
+            "7",
+            "аптеки"
+          ],
+          "errorTokenIndex": 4,
+          "keyAnswer": "апте́к",
+          "acceptedAnswers": [
+            "апте́к"
+          ],
+          "ruleRef": "A1-A2|genitive|ex13",
+          "verification": "unverified",
+          "sourceHash": "a586b8445a5e92fc"
+        }
+      ]
+    }
+  ]
+}

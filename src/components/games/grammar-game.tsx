@@ -627,7 +627,7 @@ export function GrammarGame() {
             <div className="flex justify-between items-center">
               <button
                 onClick={() => setShowHint((v) => !v)}
-                className="text-xs text-zinc-500 hover:text-amber-300 transition-colors"
+                className="tap-area text-xs text-zinc-500 hover:text-amber-300 transition-colors"
               >
                 {showHint
                   ? (lang === "es" ? "Ocultar pista" : "Hide hint")

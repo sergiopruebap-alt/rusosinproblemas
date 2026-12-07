@@ -494,6 +494,7 @@ export function SpellingGame() {
                   onKeyDown={(e) => { if (e.key === "Enter" && input.trim()) submitTyped(); }}
                   disabled={submitted}
                   placeholder={t("typeHere", lang)}
+                  aria-label={t("typeHere", lang)}
                   className={cn(
                     "w-full max-w-xs mx-auto block rounded-md border-2 px-4 py-3 font-serif text-xl text-center transition-all",
                     !submitted && "border-white/[0.08] bg-white/[0.03] text-zinc-100 focus:border-amber-500/40 focus:outline-none",

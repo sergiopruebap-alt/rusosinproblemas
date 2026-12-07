@@ -99,7 +99,7 @@ export const L15_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "¿Qué caso? «книга Анны» (el libro de Ana).", en: "Which case? 'книга Анны' (Ana's book)." },
+          prompt: { es: "¿En qué caso va «Анны»?", en: "What case is 'Анны' in?" },
           ru: "книга Анны",
           options: ["genitivo", "dativo", "acusativo", "instrumental"],
           answer: "genitivo",
@@ -107,7 +107,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: el posesor va en genitivo, no en dativo; el dativo es para el receptor/experimentador.", en: "Trap: the possessor goes in the genitive, not the dative; the dative is for the recipient/experiencer." },
         },
         {
-          prompt: { es: "¿Qué caso? «Мне нравится» (a mí me gusta).", en: "Which case? 'Мне нравится' (I like)." },
+          prompt: { es: "¿En qué caso va «Мне»?", en: "What case is 'Мне' in?" },
           ru: "Мне нравится город",
           options: ["dativo", "nominativo", "genitivo", "acusativo"],
           answer: "dativo",
@@ -115,7 +115,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «Мне» es dativo (a mí), no nominativo; el sujeto es «город» (lo que gusta).", en: "Trap: 'Мне' is dative (to me), not nominative; the subject is 'город' (what is pleasing)." },
         },
         {
-          prompt: { es: "¿Qué caso? «в школу» (al colegio, dirección).", en: "Which case? 'в школу' (to school, direction)." },
+          prompt: { es: "¿En qué caso va «школу»?", en: "What case is 'школу' in?" },
           ru: "Я иду в школу",
           options: ["acusativo", "preposicional", "genitivo", "instrumental"],
           answer: "acusativo",
@@ -123,7 +123,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «в школе» (preposicional) = en el colegio (lugar); «в школу» (acusativo) = al colegio (dirección).", en: "Trap: 'в школе' (prepositional) = in school (location); 'в школу' (accusative) = to school (direction)." },
         },
         {
-          prompt: { es: "¿Qué caso? «был студентом» (era estudiante).", en: "Which case? 'был студентом' (was a student)." },
+          prompt: { es: "¿En qué caso va «студентом»?", en: "What case is 'студентом' in?" },
           ru: "Он был студентом",
           options: ["instrumental", "nominativo", "dativo", "acusativo"],
           answer: "instrumental",
@@ -131,7 +131,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: en presente el predicado va en nominativo (он студент); en pasado, en instrumental (был студентом).", en: "Trap: in the present the predicate goes in the nominative (он студент); in the past, in the instrumental (был студентом)." },
         },
         {
-          prompt: { es: "¿Qué caso? «в Москве» (en Moscú, lugar).", en: "Which case? 'в Москве' (in Moscow, location)." },
+          prompt: { es: "¿En qué caso va «Москве»?", en: "What case is 'Москве' in?" },
           ru: "Я живу в Москве",
           options: ["preposicional", "acusativo", "genitivo", "dativo"],
           answer: "preposicional",
@@ -139,7 +139,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «в Москву» (acusativo) = a Moscú (dirección); «в Москве» (preposicional) = en Moscú (lugar).", en: "Trap: 'в Москву' (accusative) = to Moscow (direction); 'в Москве' (prepositional) = in Moscow (location)." },
         },
         {
-          prompt: { es: "TRAMPA: «нет книги» — ¿qué caso es «книги»?", en: "TRAP: 'нет книги' — which case is 'книги'?" },
+          prompt: { es: "¿En qué caso va «книги»?", en: "What case is 'книги' in?" },
           ru: "У меня нет книги",
           options: ["genitivo", "nominativo", "acusativo", "preposicional"],
           answer: "genitivo",
@@ -207,7 +207,7 @@ export const L15_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige: «Leo cada tarde» (НСВ, presente habitual).", en: "Pick: 'I read every evening' (НСВ, habitual present)." },
+          prompt: { es: "Completa: «Leo cada tarde».", en: "Complete: 'I read every evening'." },
           ru: "Я ___ книгу каждый вечер.",
           options: ["читаю", "прочитаю", "читал", "буду читать"],
           answer: "читаю",
@@ -215,7 +215,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «прочитаю» es СВ futuro; el presente solo permite НСВ: читаю.", en: "Trap: 'прочитаю' is СВ future; the present only allows НСВ: читаю." },
         },
         {
-          prompt: { es: "Elige: «Leía cuando él llegó» (НСВ pasado, proceso).", en: "Pick: 'I was reading when he arrived' (НСВ past, process)." },
+          prompt: { es: "Completa: «Leía cuando él llegó».", en: "Complete: 'I was reading when he arrived'." },
           ru: "Я ___ книгу, когда он пришёл.",
           options: ["читал", "прочитал", "читаю", "буду читать"],
           answer: "читал",
@@ -223,7 +223,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «прочитал» (СВ) sería «terminé de leer»; el proceso simultáneo pide НСВ: читал.", en: "Trap: 'прочитал' (СВ) would be 'I finished reading'; the simultaneous process asks for НСВ: читал." },
         },
         {
-          prompt: { es: "Elige: «Terminé el libro ayer» (СВ pasado, resultado).", en: "Pick: 'I finished the book yesterday' (СВ past, result)." },
+          prompt: { es: "Completa: «Terminé el libro ayer».", en: "Complete: 'I finished the book yesterday'." },
           ru: "Я ___ книгу вчера.",
           options: ["прочитал", "читал", "читаю", "буду читать"],
           answer: "прочитал",
@@ -231,7 +231,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «читал» (НСВ) dejaría abierto si terminé; el cumplimiento pide СВ: прочитал.", en: "Trap: 'читал' (НСВ) would leave open whether I finished; fulfillment asks for СВ: прочитал." },
         },
         {
-          prompt: { es: "Elige: «Estaré leyendo toda la tarde» (НСВ futuro, proceso).", en: "Pick: 'I'll be reading all evening' (НСВ future, process)." },
+          prompt: { es: "Completa: «Estaré leyendo toda la tarde».", en: "Complete: 'I will be reading all evening'." },
           ru: "Я ___ журнал весь вечер.",
           options: ["буду читать", "прочитаю", "читаю", "читал"],
           answer: "буду читать",
@@ -239,7 +239,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «прочитаю» (СВ futuro) sería «terminaré»; el proceso continuo pide НСВ: буду читать.", en: "Trap: 'прочитаю' (СВ future) would be 'I'll finish'; continuous process asks for НСВ: буду читать." },
         },
         {
-          prompt: { es: "Elige: «Mañana habré leído este libro» (СВ futuro, resultado).", en: "Pick: 'Tomorrow I'll have read this book' (СВ future, result)." },
+          prompt: { es: "Completa: «Mañana habré leído este libro».", en: "Complete: 'Tomorrow I will have read this book'." },
           ru: "Я ___ эту книгу завтра.",
           options: ["прочитаю", "буду читать", "читаю", "читал"],
           answer: "прочитаю",
@@ -247,7 +247,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «буду читать» (НСВ) sería «estaré leyendo»; el cumplimiento pide СВ: прочитаю.", en: "Trap: 'буду читать' (НСВ) would be 'I'll be reading'; fulfillment asks for СВ: прочитаю." },
         },
         {
-          prompt: { es: "TRAMPA: «Я прочитаю» — ¿presente o futuro?", en: "TRAP: 'Я прочитаю' — present or future?" },
+          prompt: { es: "¿Presente o futuro?", en: "Present or future?" },
           ru: "Я прочитаю книгу.",
           options: ["futuro", "presente", "pasado", "condicional"],
           answer: "futuro",
@@ -317,7 +317,7 @@ export const L15_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige: «Tengo un hermano» (posesión).", en: "Pick: 'I have a brother' (possession)." },
+          prompt: { es: "Completa: «Tengo un hermano».", en: "Complete: 'I have a brother'." },
           ru: "___ есть брат.",
           options: ["У меня", "Я", "Мне", "Меня"],
           answer: "У меня",
@@ -325,7 +325,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «Я имею брат» suena extraño; la posesión es «У меня есть».", en: "Trap: 'Я имею брат' sounds odd; possession is 'У меня есть'." },
         },
         {
-          prompt: { es: "Elige: «No tengo tiempo» (negativo).", en: "Pick: 'I have no time' (negative)." },
+          prompt: { es: "Completa con «tiempo».", en: "Complete with 'time'." },
           ru: "У меня нет ___.",
           options: ["времени", "время", "времена", "временем"],
           answer: "времени",
@@ -333,7 +333,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «нет время» (nominativo) es incorrecto; «нет» exige genitivo: времени.", en: "Trap: 'нет время' (nominative) is wrong; 'нет' requires the genitive: времени." },
         },
         {
-          prompt: { es: "Elige: «Me gusta la ciudad» (gusto).", en: "Pick: 'I like the city' (liking)." },
+          prompt: { es: "Completa con el pronombre («a mí»).", en: "Complete with the pronoun ('to me')." },
           ru: "___ нравится город.",
           options: ["Мне", "Я", "Меня", "У меня"],
           answer: "Мне",
@@ -341,7 +341,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «Я нравится» es incorrecto; el experimentador va en dativo: Мне.", en: "Trap: 'Я нравится' is wrong; the experiencer goes in the dative: Мне." },
         },
         {
-          prompt: { es: "Elige: «Tengo 20 años» (edad).", en: "Pick: 'I'm 20' (age)." },
+          prompt: { es: "Completa con el pronombre («a mí»).", en: "Complete with the pronoun ('to me')." },
           ru: "___ 20 лет.",
           options: ["Мне", "Я", "Меня", "У меня"],
           answer: "Мне",
@@ -349,7 +349,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «Я 20 лет» es calco; la persona va en dativo: Мне.", en: "Trap: 'Я 20 лет' is a calque; the person goes in the dative: Мне." },
         },
         {
-          prompt: { es: "Elige: «Él era estudiante» (predicado pasado).", en: "Pick: 'He was a student' (past predicate)." },
+          prompt: { es: "Completa con «estudiante».", en: "Complete with 'student'." },
           ru: "Он был ___.",
           options: ["студентом", "студент", "студента", "студенту"],
           answer: "студентом",
@@ -357,9 +357,9 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: en presente es «Он студент» (nominativo); en pasado, instrumental: студентом.", en: "Trap: in the present it is 'Он студент' (nominative); in the past, instrumental: студентом." },
         },
         {
-          prompt: { es: "TRAMPA: «Me gustan estas flores» (varias). ¿нравится o нравятся?", en: "TRAP: 'I like these flowers' (several). нравится or нравятся?" },
+          prompt: { es: "¿«нравится» o «нравятся»?", en: "'нравится' or 'нравятся'?" },
           ru: "Мне ___ эти цветы.",
-          options: ["нравятся", "нравится", "нравился", "нравятся"],
+          options: ["нравятся", "нравится", "нравился", "нравиться"],
           answer: "нравятся",
           explanation: { es: "Si gustan varias → plural: Мне нравятся эти цветы (L7).", en: "If several are pleasing → plural: Мне нравятся эти цветы (L7)." },
           trap: { es: "TRAMPA: aunque «Мне» es singular, el verbo concuerda con lo que gusta («цветы» plural) → нравятся.", en: "TRAP: although 'Мне' is singular, the verb agrees with what is pleasing ('цветы' plural) → нравятся." },
@@ -428,7 +428,7 @@ export const L15_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige: «Leo porque me gusta el libro» (causal).", en: "Pick: 'I read because I like the book' (causal)." },
+          prompt: { es: "Completa con el conectivo.", en: "Complete with the connective." },
           ru: "Я читаю, ___ мне нравится книга.",
           options: ["потому что", "поэтому", "что", "когда"],
           answer: "потому что",
@@ -436,7 +436,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «поэтому» es consecutivo (por eso); la causal es «потому что» (porque).", en: "Trap: 'поэтому' is consecutive (so); the causal is 'потому что' (because)." },
         },
         {
-          prompt: { es: "Elige: «Me gusta, por eso leo» (consecutivo).", en: "Pick: 'I like it, so I read' (consecutive)." },
+          prompt: { es: "Completa con el conectivo.", en: "Complete with the connective." },
           ru: "Мне нравится книга, ___ я читаю.",
           options: ["поэтому", "потому что", "что", "если"],
           answer: "поэтому",
@@ -444,7 +444,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «потому что» pondría la causa después; «поэтому» pone la causa antes y la consecuencia después.", en: "Trap: 'потому что' would put the cause after; 'поэтому' puts the cause before and the consequence after." },
         },
         {
-          prompt: { es: "Elige: «Cuando descanso, leo» (temporal).", en: "Pick: 'When I rest, I read' (temporal)." },
+          prompt: { es: "Completa con el conectivo.", en: "Complete with the connective." },
           ru: "___ я отдыхаю, я читаю.",
           options: ["Когда", "Если", "Что", "Поэтому"],
           answer: "Когда",
@@ -452,7 +452,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «Если» es condicional (si); «Когда» es temporal (cuando).", en: "Trap: 'Если' is conditional (if); 'Когда' is temporal (when)." },
         },
         {
-          prompt: { es: "Elige coordinante: «Yo leo y él ve la tele» (contraste neutral).", en: "Pick coordinator: 'I read and he watches TV' (neutral contrast)." },
+          prompt: { es: "Completa con el conectivo.", en: "Complete with the connective." },
           ru: "Я читаю, ___ он смотрит телевизор.",
           options: ["а", "но", "что", "и"],
           answer: "а",
@@ -460,7 +460,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «но» implica sorpresa/dificultad; el contraste simple es «а».", en: "Trap: 'но' implies surprise/difficulty; the simple contrast is 'а'." },
         },
         {
-          prompt: { es: "Elige coordinante: «Quería leer, pero estoy cansado» (sorpresa).", en: "Pick coordinator: 'I wanted to read, but I'm tired' (surprise)." },
+          prompt: { es: "Completa con el conectivo.", en: "Complete with the connective." },
           ru: "Я хотел читать, ___ я устал.",
           options: ["но", "а", "и", "что"],
           answer: "но",
@@ -468,7 +468,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «а» sería contraste neutral; la dificultad/sorpresa pide «но».", en: "Trap: 'а' would be neutral contrast; difficulty/surprise asks for 'но'." },
         },
         {
-          prompt: { es: "TRAMPA: «Sé que él es médico» (completiva). ¿qué conectivo?", en: "TRAP: 'I know that he is a doctor' (completive). Which connective?" },
+          prompt: { es: "Completa con el conectivo.", en: "Complete with the connective." },
           ru: "Я знаю, ___ он врач.",
           options: ["что", "потому что", "когда", "если"],
           answer: "что",
@@ -539,7 +539,7 @@ export const L15_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "¿Qué tiempo usa la rutina «Каждое утро я пью кофе»?", en: "Which tense does the routine 'Каждое утро я пью кофе' use?" },
+          prompt: { es: "¿Qué tiempo y aspecto tiene esta frase?", en: "What tense and aspect does this sentence have?" },
           ru: "Каждое утро я пью кофе",
           options: ["НСВ presente", "СВ pasado", "НСВ futuro", "СВ futuro"],
           answer: "НСВ presente",
@@ -547,7 +547,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: el presente solo permite НСВ; el СВ no tiene presente.", en: "Trap: the present only allows НСВ; СВ has no present." },
         },
         {
-          prompt: { es: "¿Qué caso es «о Москве» en «статья о Москве»?", en: "Which case is 'о Москве' in 'статья о Москве'?" },
+          prompt: { es: "¿En qué caso va «Москве»?", en: "What case is 'Москве' in?" },
           ru: "статья о Москве",
           options: ["preposicional", "acusativo", "genitivo", "instrumental"],
           answer: "preposicional",
@@ -555,7 +555,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «о Москве» (prep) = sobre Moscú; «в Москве» (prep) = en Moscú; «в Москву» (acc) = a Moscú.", en: "Trap: 'о Москве' (prep) = about Moscow; 'в Москве' (prep) = in Moscow; 'в Москву' (acc) = to Moscow." },
         },
         {
-          prompt: { es: "¿Por qué «позвоню брату» lleva dativo «брату»?", en: "Why does 'позвоню брату' take the dative 'брату'?" },
+          prompt: { es: "¿Por qué «брату» y no «брата»?", en: "Why 'брату' and not 'брата'?" },
           ru: "Я позвоню брату",
           options: ["receptor → dativo", "objeto → acusativo", "posesión → genitivo", "medio → instrumental"],
           answer: "receptor → dativo",
@@ -563,15 +563,15 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «позвонить» rige dativo, no acusativo: брату (no «брата»).", en: "Trap: 'позвонить' governs the dative, not the accusative: брату (not 'брата')." },
         },
         {
-          prompt: { es: "Completa la subordinada: «Когда я ___ отдыхать, я буду читать» (futuro НСВ).", en: "Fill the subordinate: 'Когда я ___ отдыхать, я буду читать' (НСВ future)." },
-          ru: "Когда я ___ отдыхать, я буду читать.",
-          options: ["буду", "будешь", "будет", "был"],
-          answer: "буду",
-          explanation: { es: "Concordancia futuro+futuro: я буду отдыхать ... я буду читать (L14+L13).", en: "Future+future agreement: я буду отдыхать ... я буду читать (L14+L13)." },
-          trap: { es: "Trampa: «когда» exige concordancia de tiempos; con futuro principal → futuro subordinado: буду.", en: "Trap: 'когда' requires tense agreement; with a future main clause → future subordinate: буду." },
+          prompt: { es: "Completa con el auxiliar «быть».", en: "Complete with the auxiliary 'быть'." },
+          ru: "Когда ты ___ отдыхать, я буду читать.",
+          options: ["будешь", "буду", "будет", "был"],
+          answer: "будешь",
+          explanation: { es: "Concordancia futuro+futuro: ты будешь отдыхать ... я буду читать (L14+L13).", en: "Future+future agreement: ты будешь отдыхать ... я буду читать (L14+L13)." },
+          trap: { es: "Trampa: «когда» exige concordancia de tiempos; con futuro principal → futuro subordinado: будешь.", en: "Trap: 'когда' requires tense agreement; with a future main clause → future subordinate: будешь." },
         },
         {
-          prompt: { es: "Autoeval.: «Me gusta el ruso» sin calco. ¿«Мне ___ русский»?", en: "Self-check: 'I like Russian' without calque. 'Мне ___ русский'?" },
+          prompt: { es: "Completa: «Me gusta el ruso».", en: "Complete: 'I like Russian'." },
           ru: "Мне ___ русский.",
           options: ["нравится", "нравиться", "нравятся", "нравился"],
           answer: "нравится",
@@ -579,7 +579,7 @@ export const L15_MODULE: DorogaModule = {
           trap: { es: "Trampa: «нравятся» sería plural (varias cosas); «русский» es singular → нравится.", en: "Trap: 'нравятся' would be plural (several things); 'русский' is singular → нравится." },
         },
         {
-          prompt: { es: "TRAMPA: «Вчера я читал статью» vs «Вчера я прочитал статью». ¿Cuál dice que la terminé?", en: "TRAP: 'Вчера я читал статью' vs 'Вчера я прочитал статью'. Which says I finished it?" },
+          prompt: { es: "Elige la forma que dice que la terminó.", en: "Pick the form that says it was finished." },
           ru: "Вчера я прочитал статью.",
           options: ["прочитал (СВ)", "читал (НСВ)", "читаю", "буду читать"],
           answer: "прочитал (СВ)",
@@ -1035,7 +1035,7 @@ export const L15_MODULE: DorogaModule = {
           {
             kind: "translate",
             id: "l15-e4",
-            es: "Tengo 22 años. (edad, dativo + numeral + года)",
+            es: "Tengo 22 años. (edad)",
             answer: "Мне 22 года.",
             accept: ["Мне 22 года", "Мне 22 года."],
             hint: { es: "Dat (мне) + 22 (2-4) → года: Мне 22 года (L13).", en: "Dat (мне) + 22 (2-4) → года: Мне 22 года (L13)." },
@@ -1144,12 +1144,12 @@ export const L15_MODULE: DorogaModule = {
             sentenceRu: "Мне 22 лет.",
             errorWord: "лет",
             fixWord: "года",
-            explanation: { es: "22 acaba en 2 → gen.sg. года: Мне 22 года (no «лет», que es 5+).", en: "22 ends in 2 → gen.sg. года: Мне 22 года (not 'лет', which is 5+)." },
+            explanation: { es: "22 acaba en 2 → genitivosg. года: Мне 22 года (no «лет», que es 5+).", en: "22 ends in 2 → genitivesg. года: Мне 22 года (not 'лет', which is 5+)." },
           },
           {
             kind: "translate",
             id: "l15-m4",
-            es: "Sé que él vivía en Moscú y era estudiante. (что + pasado НСВ + predicado instr)",
+            es: "Sé que él vivía en Moscú y era estudiante. (pasado; predicado instrumental)",
             answer: "Я знаю, что он жил в Москве и был студентом.",
             accept: ["Я знаю, что он жил в Москве и был студентом", "Я знаю, что он жил в Москве и был студентом."],
             hint: { es: "что (completiva) + жил (НСВ pasado) + в Москве (prep) + был студентом (instr predicado).", en: "что (completive) + жил (НСВ past) + в Москве (prep) + был студентом (instr predicate)." },
@@ -1196,7 +1196,7 @@ export const L15_MODULE: DorogaModule = {
           {
             kind: "order",
             id: "l15-p3",
-            words: ["Когда", "я", "буду", "отдыхать", "я", "прочитаю", "эту", "книгу", "о", "Москве"],
+            words: ["Когда", "я", "буду", "отдыхать,", "я", "прочитаю", "эту", "книгу", "о", "Москве"],
             sentence: { es: "Cuando descanse, terminaré este libro sobre Moscú.", en: "When I rest, I'll finish this book about Moscow." },
           },
           {
@@ -1237,18 +1237,30 @@ export const L15_MODULE: DorogaModule = {
     },
     questions: [
       // --- FÁCIL (1-12): identificación aislada ---
-      { id: "l15-q1", difficulty: "easy", category: "gen", prompt: { es: "¿Qué caso? «книга Анны» (de Ana).", en: "Which case? 'книга Анны' (Ana's)." }, answer: "genitivo", trap: { es: "El posesor va en genitivo (кого?), no en dativo.", en: "The possessor goes in the genitive (кого?), not the dative." } },
-      { id: "l15-q2", difficulty: "easy", category: "like", prompt: { es: "¿Qué caso es «Мне» en «Мне нравится»?", en: "Which case is 'Мне' in 'Мне нравится'?" }, answer: "dativo", trap: { es: "«Мне» es dativo (a mí), el experimentador; el sujeto es lo que gusta.", en: "'Мне' is dative (to me), the experiencer; the subject is what is pleasing." } },
+      { id: "l15-q1", difficulty: "easy", category: "gen", prompt: { es: "¿Qué caso? «книга Анны» (de Ana).", en: "Which case? 'книга Анны' (Ana's)." }, answer: "genitivo", trap: { es: "El posesor va en genitivo (кого?), no en dativo.", en: "The possessor goes in the genitive (кого?), not the dative." },
+      accept: ["genitive"]
+      },
+      { id: "l15-q2", difficulty: "easy", category: "like", prompt: { es: "¿Qué caso es «Мне» en «Мне нравится»?", en: "Which case is 'Мне' in 'Мне нравится'?" }, answer: "dativo", trap: { es: "«Мне» es dativo (a mí), el experimentador; el sujeto es lo que gusta.", en: "'Мне' is dative (to me), the experiencer; the subject is what is pleasing." },
+      accept: ["dative"]
+      },
       { id: "l15-q3", difficulty: "easy", category: "instr", prompt: { es: "¿Qué caso? «был студентом» (predicado pasado).", en: "Which case? 'был студентом' (past predicate)." }, answer: "instrumental", trap: { es: "El predicado nominal tras БЫТЬ (pasado) va en instrumental (L10).", en: "The nominal predicate after БЫТЬ (past) goes in the instrumental (L10)." } },
-      { id: "l15-q4", difficulty: "easy", category: "aspect", prompt: { es: "¿Presente o futuro? «Я читаю».", en: "Present or future? 'Я читаю'." }, answer: "presente", trap: { es: "«читаю» (sin prefijo) = НСВ presente; el СВ no tiene presente.", en: "'читаю' (no prefix) = НСВ present; СВ has no present." } },
-      { id: "l15-q5", difficulty: "easy", category: "future", prompt: { es: "¿Presente o futuro? «Я прочитаю».", en: "Present or future? 'Я прочитаю'." }, answer: "futuro", trap: { es: "«прочитаю» (prefijo про-) = СВ; el СВ no tiene presente → es futuro.", en: "'прочитаю' (prefix про-) = СВ; СВ has no present → it is future." } },
+      { id: "l15-q4", difficulty: "easy", category: "aspect", prompt: { es: "¿Presente o futuro? «Я читаю».", en: "Present or future? 'Я читаю'." }, answer: "presente", trap: { es: "«читаю» (sin prefijo) = НСВ presente; el СВ no tiene presente.", en: "'читаю' (no prefix) = НСВ present; СВ has no present." },
+      accept: ["present"]
+      },
+      { id: "l15-q5", difficulty: "easy", category: "future", prompt: { es: "¿Presente o futuro? «Я прочитаю».", en: "Present or future? 'Я прочитаю'." }, answer: "futuro", trap: { es: "«прочитаю» (prefijo про-) = СВ; el СВ no tiene presente → es futuro.", en: "'прочитаю' (prefix про-) = СВ; СВ has no present → it is future." },
+      accept: ["future"]
+      },
       { id: "l15-q6", difficulty: "easy", category: "poss", prompt: { es: "Completa: «___ есть брат» (posesión, я).", en: "Fill in: '___ есть брат' (possession, я)." }, answer: "У меня", trap: { es: "У + gen (меня) + есть + nom: У меня есть брат (L12).", en: "У + gen (меня) + есть + nom: У меня есть брат (L12)." } },
       { id: "l15-q7", difficulty: "easy", category: "like", prompt: { es: "Completa: «___ нравится город» (gusto, я).", en: "Fill in: '___ нравится город' (liking, я)." }, answer: "Мне", trap: { es: "Dat (мне) + нравится + nom: Мне нравится (L7).", en: "Dat (мне) + нравится + nom: Мне нравится (L7)." } },
       { id: "l15-q8", difficulty: "easy", category: "age", prompt: { es: "Completa: «___ 20 лет» (edad, я).", en: "Fill in: '___ 20 лет' (age, я)." }, answer: "Мне", trap: { es: "Dat (мне) + numeral + лет: Мне 20 лет (L13).", en: "Dat (мне) + numeral + лет: Мне 20 лет (L13)." } },
       { id: "l15-q9", difficulty: "easy", category: "connector", prompt: { es: "Conectivo causal: «porque».", en: "Causal connective: 'because'." }, answer: "потому что", trap: { es: "Causal (¿por qué?) → потому что; consecutivo → поэтому.", en: "Causal (why?) → потому что; consecutive → поэтому." } },
       { id: "l15-q10", difficulty: "easy", category: "subord", prompt: { es: "Conectivo temporal: «cuando».", en: "Temporal connective: 'when'." }, answer: "когда", trap: { es: "Temporal → когда; condicional → если.", en: "Temporal → когда; conditional → если." } },
-      { id: "l15-q11", difficulty: "easy", category: "dir", prompt: { es: "¿Qué caso? «в школу» (dirección).", en: "Which case? 'в школу' (direction)." }, answer: "acusativo", trap: { es: "В + acusativo = dirección (a dónde); В + preposicional = lugar (dónde).", en: "В + accusative = direction (where to); В + prepositional = location (where)." } },
-      { id: "l15-q12", difficulty: "easy", category: "instr", prompt: { es: "¿Qué caso? «в Москве» (lugar).", en: "Which case? 'в Москве' (location)." }, answer: "preposicional", trap: { es: "В + preposicional = lugar (¿dónde?): в Москве (L8).", en: "В + prepositional = location (where?): в Москве (L8)." } },
+      { id: "l15-q11", difficulty: "easy", category: "dir", prompt: { es: "¿Qué caso? «в школу» (dirección).", en: "Which case? 'в школу' (direction)." }, answer: "acusativo", trap: { es: "В + acusativo = dirección (a dónde); В + preposicional = lugar (dónde).", en: "В + accusative = direction (where to); В + prepositional = location (where)." },
+      accept: ["accusative"]
+      },
+      { id: "l15-q12", difficulty: "easy", category: "instr", prompt: { es: "¿Qué caso? «в Москве» (lugar).", en: "Which case? 'в Москве' (location)." }, answer: "preposicional", trap: { es: "В + preposicional = lugar (¿dónde?): в Москве (L8).", en: "В + prepositional = location (where?): в Москве (L8)." },
+      accept: ["prepositional"]
+      },
       // --- MEDIO (13-26): completar / traducir corto ---
       { id: "l15-q13", difficulty: "medium", category: "acc", prompt: { es: "Completa: «Я читаю ___» (книга, objeto directo).", en: "Fill in: 'Я читаю ___' (книга, direct object)." }, answer: "книгу", trap: { es: "Objeto directo → acusativo: книгу (L8).", en: "Direct object → accusative: книгу (L8)." } },
       { id: "l15-q14", difficulty: "medium", category: "gen", prompt: { es: "Completa: «У меня нет ___» (время, gen).", en: "Fill in: 'У меня нет ___' (время, gen)." }, answer: "времени", trap: { es: "«нет» rige genitivo: нет времени (L12).", en: "'нет' governs the genitive: нет времени (L12)." } },
@@ -1259,7 +1271,7 @@ export const L15_MODULE: DorogaModule = {
       { id: "l15-q19", difficulty: "medium", category: "future", prompt: { es: "Completa (СВ futuro): «Завтра я ___ книгу» (прочитать).", en: "Fill in (СВ future): 'Завтра я ___ книгу' (прочитать)." }, answer: "прочитаю", trap: { es: "СВ conjugado = futuro simple: прочитаю (la casilla СВ+presente está vacía, L13).", en: "Conjugated СВ = simple future: прочитаю (the СВ+present cell is empty, L13)." } },
       { id: "l15-q20", difficulty: "medium", category: "poss", prompt: { es: "Completa: «У Анны ___ машина» (afirmativo).", en: "Fill in: 'У Анны ___ машина' (affirmative)." }, answer: "есть", trap: { es: "Posesión afirmativa: У + gen + есть + nom (L12).", en: "Affirmative possession: У + gen + есть + nom (L12)." } },
       { id: "l15-q21", difficulty: "medium", category: "like", prompt: { es: "Completa: «Мне ___ эти цветы» (varias, plural).", en: "Fill in: 'Мне ___ эти цветы' (several, plural)." }, answer: "нравятся", trap: { es: "Si gustan varias → plural: нравятся (concue rda con «цветы», no con «Мне», L7).", en: "If several are pleasing → plural: нравятся (agrees with 'цветы', not with 'Мне', L7)." } },
-      { id: "l15-q22", difficulty: "medium", category: "age", prompt: { es: "Completa: «Мне 22 ___» (2-4).", en: "Fill in: 'Мне 22 ___' (2-4)." }, answer: "года", trap: { es: "22 acaba en 2 → gen.sg. года: Мне 22 года (no «лет», L13).", en: "22 ends in 2 → gen.sg. года: Мне 22 года (not 'лет', L13)." } },
+      { id: "l15-q22", difficulty: "medium", category: "age", prompt: { es: "Completa: «Мне 22 ___» (2-4).", en: "Fill in: 'Мне 22 ___' (2-4)." }, answer: "года", trap: { es: "22 acaba en 2 → genitivosg. года: Мне 22 года (no «лет», L13).", en: "22 ends in 2 → genitivesg. года: Мне 22 года (not 'лет', L13)." } },
       { id: "l15-q23", difficulty: "medium", category: "connector", prompt: { es: "Completa: «Я знаю, ___ он врач» (completiva).", en: "Fill in: 'Я знаю, ___ он врач' (completive)." }, answer: "что", trap: { es: "Completiva tras «знать/думать» → что (L7).", en: "Completive after 'знать/думать' → что (L7)." } },
       { id: "l15-q24", difficulty: "medium", category: "connector", prompt: { es: "Completa: «Мне нравится, ___ я читаю» (consecutivo).", en: "Fill in: 'Мне нравится, ___ я читаю' (consecutive)." }, answer: "поэтому", trap: { es: "Consecutivo (causa → consecuencia) → поэтому (L7).", en: "Consecutive (cause → consequence) → поэтому (L7)." } },
       { id: "l15-q25", difficulty: "medium", category: "subord", prompt: { es: "Completa: «___ я отдыхаю, я читаю» (temporal).", en: "Fill in: '___ я отдыхаю, я читаю' (temporal)." }, answer: "Когда", trap: { es: "Temporal → Когда; condicional → Если (L14).", en: "Temporal → Когда; conditional → Если (L14)." } },
@@ -1268,7 +1280,7 @@ export const L15_MODULE: DorogaModule = {
       { id: "l15-q27", difficulty: "hard", category: "acc", prompt: { es: "Traduce: «Leo un libro en la biblioteca.» (nom + acc + prep)", en: "Translate: 'I read a book in the library.' (nom + acc + prep)" }, answer: "Я читаю книгу в библиотеке.", accept: ["Я читаю книгу в библиотеке", "Я читаю книгу в библиотеке."], trap: { es: "nom (Я) + acc (книгу) + prep lugar (в библиотеке).", en: "nom (Я) + acc (книгу) + prep location (в библиотеке)." } },
       { id: "l15-q28", difficulty: "hard", category: "perf", prompt: { es: "Traduce: «Ayer terminé un artículo interesante sobre Moscú.» (СВ + acc + prep tema)", en: "Translate: 'Yesterday I finished an interesting article about Moscow.' (СВ + acc + prep topic)" }, answer: "Вчера я прочитал интересную статью о Москве.", accept: ["Вчера я прочитал интересную статью о Москве", "Вчера я прочитал интересную статью о Москве."], trap: { es: "СВ pasado (прочитал) + acc (статью) + prep tema (о Москве).", en: "СВ past (прочитал) + acc (статью) + prep topic (о Москве)." } },
       { id: "l15-q29", difficulty: "hard", category: "poss", prompt: { es: "Traduce: «No tengo tiempo, pero tengo un hermano que vive en Moscú.»", en: "Translate: 'I have no time, but I have a brother who lives in Moscow.'" }, answer: "У меня нет времени, но у меня есть брат, который живёт в Москве.", accept: ["У меня нет времени, но у меня есть брат, который живёт в Москве", "У меня нет времени, но у меня есть брат, который живёт в Москве."], trap: { es: "«нет» + gen (времени); «есть» + nom (брат); «но» coordinante; prep lugar (в Москве).", en: "'нет' + gen (времени); 'есть' + nom (брат); 'но' coordinator; prep location (в Москве)." } },
-      { id: "l15-q30", difficulty: "hard", category: "like", prompt: { es: "Traduce: «Me gusta el ruso porque es interesante, y me gustan estos libros.» (sing + plural)", en: "Translate: 'I like Russian because it is interesting, and I like these books.' (sing + plural)" }, answer: "Мне нравится русский, потому что он интересный, и мне нравятся эти книги.", accept: ["Мне нравится русский, потому что он интересный, и мне нравятся эти книги", "Мне нравится русский, потому что он интересный, и мне нравятся эти книги."], trap: { es: "sing → нравится (русский); pl → нравятся (книги); dat (мне) en ambos.", en: "sing → нравится (русский); pl → нравятся (книги); dative (мне) in both." } },
+      { id: "l15-q30", difficulty: "hard", category: "like", prompt: { es: "Traduce: «Me gusta el ruso porque es interesante, y me gustan estos libros.» (sing + plural)", en: "Translate: 'I like Russian because it is interesting, and I like these books.' (sing + plural)" }, answer: "Мне нравится русский, потому что он интересный, и мне нравятся эти книги.", accept: ["Мне нравится русский, потому что он интересный, и мне нравятся эти книги", "Мне нравится русский, потому что он интересный, и мне нравятся эти книги."], trap: { es: "sing → нравится (русский); plural → нравятся (книги); dat (мне) en ambos.", en: "sing → нравится (русский); plural → нравятся (книги); dative (мне) in both." } },
       { id: "l15-q31", difficulty: "hard", category: "future", prompt: { es: "Traduce: «Cuando descanse, leeré (estaré leyendo) un libro sobre Moscú.» (когда + futuro+futuro НСВ)", en: "Translate: 'When I rest, I'll be reading a book about Moscow.' (когда + future+future НСВ)" }, answer: "Когда я буду отдыхать, я буду читать книгу о Москве.", accept: ["Когда я буду отдыхать, я буду читать книгу о Москве", "Когда я буду отдыхать, я буду читать книгу о Москве."], trap: { es: "когда + concordancia futuro+futuro; НСВ proceso (буду читать) + acc + prep tema (о Москве).", en: "когда + future+future agreement; НСВ process (буду читать) + acc + prep topic (о Москве)." } },
       { id: "l15-q32", difficulty: "hard", category: "connector", prompt: { es: "Traduce: «Me gusta la ciudad, por eso vivo aquí, aunque no tengo coche.» (поэтому + aunque=хотя)", en: "Translate: 'I like the city, so I live here, although I have no car.' (поэтому + aunque=хотя)" }, answer: "Мне нравится город, поэтому я живу здесь, хотя у меня нет машины.", accept: ["Мне нравится город, поэтому я живу здесь, хотя у меня нет машины", "Мне нравится город, поэтому я живу здесь, хотя у меня нет машины."], trap: { es: "gusto (Мне нравится) + consecutivo (поэтому) + prep (здесь) + «нет» + gen (машины).", en: "liking (Мне нравится) + consecutive (поэтому) + prep (здесь) + 'нет' + gen (машины)." } },
       { id: "l15-q33", difficulty: "hard", category: "subord", prompt: { es: "Traduce: «Si mañana hace buen tiempo, trabajaré por la mañana y por la tarde llamaré a mi hermano.»", en: "Translate: 'If tomorrow the weather is good, I'll work in the morning and in the evening I'll call my brother.'" }, answer: "Если завтра будет хорошая погода, я буду работать утром, а вечером я позвоню брату.", accept: ["Если завтра будет хорошая погода, я буду работать утром, а вечером я позвоню брату", "Если завтра будет хорошая погода, я буду работать утром, а вечером я позвоню брату."], trap: { es: "если + futuro; НСВ (буду работать) + СВ (позвоню) + dat (брату) + а (contraste).", en: "если + future; НСВ (буду работать) + СВ (позвоню) + dat (брату) + а (contrast)." } },

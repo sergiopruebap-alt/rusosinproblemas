@@ -229,6 +229,7 @@ export function FillBlankGame() {
                 onChange={(e) => setTypedAnswer(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter") submitTyped(); }}
                 placeholder={t("typeAnswer", lang)}
+                aria-label={t("typeAnswer", lang)}
                 className="flex-1 rounded-md border-2 border-white/[0.08] bg-white/[0.03] text-zinc-100 focus:border-amber-500/40 focus:outline-none px-4 py-3 font-serif text-lg"
                 autoFocus
               />

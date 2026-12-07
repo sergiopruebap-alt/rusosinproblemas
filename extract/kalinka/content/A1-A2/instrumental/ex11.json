@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex11",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p61|ex11|i1",
+      "promptRu": "Я смотрю́ телеви́зор с ......................... (моя́ подру́га).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "мое́й подру́гой",
+      "acceptedAnswers": [
+        "мое́й подру́гой"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex11|i2",
+      "promptRu": "Почему́ ты пи́шешь ......................... (моя́ ру́чка).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "мое́й ру́чкой",
+      "acceptedAnswers": [
+        "мое́й ру́чкой"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex11|i3",
+      "promptRu": "Ва́ши де́ти игра́ют с ........................ (мои́ до́чери).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "мои́ми дочерьми́",
+      "acceptedAnswers": [
+        "мои́ми дочерьми́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex11|i4",
+      "promptRu": "Под ......................... (моя́ крова́ть) лежи́т чемода́н.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "мое́й крова́тью",
+      "acceptedAnswers": [
+        "мое́й крова́тью"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex11|i5",
+      "promptRu": "Я ча́сто разгова́риваю с ......................... (мой оте́ц).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "мои́м отцо́м",
+      "acceptedAnswers": [
+        "мои́м отцо́м"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex11|i6",
+      "promptRu": "За ......................... (мой дом) есть гара́ж.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "мои́м до́мом",
+      "acceptedAnswers": [
+        "мои́м до́мом"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex11|i7",
+      "promptRu": "Худо́жник рису́ет ......................... (мои́ карандаши́).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "мои́ми карандаша́ми",
+      "acceptedAnswers": [
+        "мои́ми карандаша́ми"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex11|i8",
+      "promptRu": "Она́ идёт в теа́тр с ........................ (мой брат).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "мои́м бра́том",
+      "acceptedAnswers": [
+        "мои́м бра́том"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex11|i9",
+      "promptRu": "Ря́дом с ......................... (моя́ фи́рма) есть ста́нция метро́.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "мое́й фи́рмой",
+      "acceptedAnswers": [
+        "мое́й фи́рмой"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex11|i10",
+      "promptRu": "Пе́ред ......................... (мой конце́рт) бу́дет конфере́нция.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "мои́м конце́ртом",
+      "acceptedAnswers": [
+        "мои́м конце́ртом"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex11",
+      "verification": "unverified"
+    }
+  ]
+}

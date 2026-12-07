@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex13",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p63|ex13|i1",
+      "promptRu": "Ря́дом с ......................... (наш го́род) есть большо́е о́зеро.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "на́шим го́родом",
+      "acceptedAnswers": [
+        "на́шим го́родом"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex13|i2",
+      "promptRu": "Они́ хо́тят быть ......................... (на́ши партнёры).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "на́шими партнёрами",
+      "acceptedAnswers": [
+        "на́шими партнёрами"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex13|i3",
+      "promptRu": "Ты говори́л с ........................ (наш преподава́тель)?",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "на́шим преподава́телем",
+      "acceptedAnswers": [
+        "на́шим преподава́телем"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex13|i4",
+      "promptRu": "Вы лю́бите макаро́ны с ......................... (наш соу́с)?",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "на́шим со́усом",
+      "acceptedAnswers": [
+        "на́шим со́усом"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex13|i5",
+      "promptRu": "Под ......................... (наш холоди́льник) о́чень гря́зно.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "на́шим холоди́льником",
+      "acceptedAnswers": [
+        "на́шим холоди́льником"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex13|i6",
+      "promptRu": "Мы гуля́ем в па́рке с ......................... (на́ши де́ти).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "на́шими детьми́",
+      "acceptedAnswers": [
+        "на́шими детьми́"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex13|i7",
+      "promptRu": "Пе́ред ......................... (на́ша вы́ставка) бу́дет конце́рт.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "на́шей вы́ставкой",
+      "acceptedAnswers": [
+        "на́шей вы́ставкой"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex13|i8",
+      "promptRu": "За ........................ (на́ше зе́ркало) есть сейф.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "на́шим зе́ркалом",
+      "acceptedAnswers": [
+        "на́шим зе́ркалом"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex13|i9",
+      "promptRu": "Ты мо́жешь де́лать э́то ......................... (на́ши инструме́нты).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "на́шими инструме́нтами",
+      "acceptedAnswers": [
+        "на́шими инструме́нтами"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex13|i10",
+      "promptRu": "Он рабо́тает с ......................... (наш дя́дя).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "на́шим дя́дей",
+      "acceptedAnswers": [
+        "на́шим дя́дей"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex13",
+      "verification": "unverified"
+    }
+  ]
+}

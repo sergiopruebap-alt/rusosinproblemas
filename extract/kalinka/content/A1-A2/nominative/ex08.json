@@ -1,0 +1,170 @@
+{
+  "ruleRef": "A1-A2|nominative|ex8",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p13|ex8|i1",
+      "promptRu": "................. гита́ра но́вая.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́та",
+      "acceptedAnswers": [
+        "э́та"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|nominative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex8|i2",
+      "promptRu": "................. мужчи́на живёт здесь.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́тот",
+      "acceptedAnswers": [
+        "э́тот"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|nominative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex8|i3",
+      "promptRu": "Ско́лько сто́ят ................. перча́тки?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́ти",
+      "acceptedAnswers": [
+        "э́ти"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex8|i4",
+      "promptRu": "................. пи́во о́чень вку́сное.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́то",
+      "acceptedAnswers": [
+        "э́то"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|nominative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex8|i5",
+      "promptRu": "................. диало́ги тру́дные и ску́чные.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́ти",
+      "acceptedAnswers": [
+        "э́ти"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|nominative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex8|i6",
+      "promptRu": "Где живёт ................. журнали́ст?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́тот",
+      "acceptedAnswers": [
+        "э́тот"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex8|i7",
+      "promptRu": "................. де́вушка о́чень краси́вая.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́та",
+      "acceptedAnswers": [
+        "э́та"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|nominative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex8|i8",
+      "promptRu": "................. де́рево ста́рое.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́то",
+      "acceptedAnswers": [
+        "э́то"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|nominative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex8|i9",
+      "promptRu": "Где рабо́тают ................. перево́дчики?",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́ти",
+      "acceptedAnswers": [
+        "э́ти"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|nominative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex8|i10",
+      "promptRu": "................. соба́ка о́чень у́мная.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́та",
+      "acceptedAnswers": [
+        "э́та"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|nominative|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex8|i11",
+      "promptRu": "................. язы́к тру́дный.",
+      "taskType": "fill",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́тот",
+      "acceptedAnswers": [
+        "э́тот"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|nominative|ex8",
+      "verification": "unverified"
+    }
+  ]
+}

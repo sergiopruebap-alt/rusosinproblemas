@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|accusative|ex12",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p39|ex12|i1",
+      "promptRu": "Вы идёте на ......................... (наш конце́рт)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "наш конце́рт",
+      "acceptedAnswers": [
+        "наш конце́рт"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex12|i2",
+      "promptRu": "......................... (Наш дире́ктор) зову́т Ива́н Ива́нович.",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "на́шего дире́ктора",
+      "acceptedAnswers": [
+        "на́шего дире́ктора"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|accusative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex12|i3",
+      "promptRu": "Мы лю́бим ........................ (на́ша страна́).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "на́шу страну́",
+      "acceptedAnswers": [
+        "на́шу страну́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex12|i4",
+      "promptRu": "Ты ешь ......................... (на́ши о́вощи).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "на́ши о́вощи",
+      "acceptedAnswers": [
+        "на́ши о́вощи"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex12|i5",
+      "promptRu": "Как зову́т ......................... (наш по́вар)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "на́шего по́вара",
+      "acceptedAnswers": [
+        "на́шего по́вара"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex12|i6",
+      "promptRu": "Худо́жник рису́ет ......................... (на́ши сыновья́).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "на́ших сынове́й",
+      "acceptedAnswers": [
+        "на́ших сынове́й"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex12|i7",
+      "promptRu": "Я жду ......................... (наш официа́нт).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "на́шего официа́нта",
+      "acceptedAnswers": [
+        "на́шего официа́нта"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex12|i8",
+      "promptRu": "Она́ покупа́ет ......................... (на́ша о́бувь).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "на́шу о́бувь",
+      "acceptedAnswers": [
+        "на́шу о́бувь"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex12|i9",
+      "promptRu": "Учи́тель у́чит ......................... (на́ши де́ти).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "на́ших дете́й",
+      "acceptedAnswers": [
+        "на́ших дете́й"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex12",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex12|i10",
+      "promptRu": "Ты хо́чешь игра́ть в ......................... (на́ша игра́)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "на́шу игру́",
+      "acceptedAnswers": [
+        "на́шу игру́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex12",
+      "verification": "unverified"
+    }
+  ]
+}

@@ -102,7 +102,7 @@ export const L10_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige el instrumental (студент, sing.).", en: "Pick the instrumental (студент, sg.)." },
+          prompt: { es: "Completa con «estudiante».", en: "Complete with 'student'." },
           ru: "Антон был ___. (студент)",
           options: ["студентом", "студенту", "студенте", "студенты"],
           answer: "студентом",
@@ -110,7 +110,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: «студенту» es dativo, «студенте» preposicional. El instrumental m duro acaba en -ом.", en: "Trap: 'студенту' is dative, 'студенте' prepositional. The hard m instrumental ends in -ом." },
         },
         {
-          prompt: { es: "Elige el instrumental (книга, sing.).", en: "Pick the instrumental (книга, sg.)." },
+          prompt: { es: "Completa con «libro».", en: "Complete with 'book'." },
           ru: "Я пишу новой ___. (книга)",
           options: ["книгой", "книге", "книгу", "книгами"],
           answer: "книгой",
@@ -118,7 +118,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: «книгу» es acusativo (Урок 8). El instrumental f -а acaba en -ой.", en: "Trap: 'книгу' is accusative (Lesson 8). The f -а instrumental ends in -ой." },
         },
         {
-          prompt: { es: "Elige el instrumental (музей, sing.).", en: "Pick the instrumental (музей, sg.)." },
+          prompt: { es: "Completa con «museo».", en: "Complete with 'museum'." },
           ru: "Мы были в музее и любуемся ___. (музей)",
           options: ["музеем", "музею", "музее", "музеями"],
           answer: "музеем",
@@ -126,7 +126,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: «музее» es preposicional (Где?). Tras Чем? el m -й acaba en -ем.", en: "Trap: 'музее' is prepositional (Где?). After Чем? the m -й ends in -ем." },
         },
         {
-          prompt: { es: "TRAMPA sibilante: ¿товарищ en instrumental?", en: "TRAP sibilant: товарищ in the instrumental?" },
+          prompt: { es: "Completa con «товарищ».", en: "Complete with 'товарищ'." },
           ru: "Преподаватель доволен ___. (товарищ)",
           options: ["товарищем", "товарищом", "товарищу", "товарищами"],
           answer: "товарищем",
@@ -134,7 +134,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "TRAMPA: la regla de sibilantes convierte -ом en -ем cuando la terminación no lleva acento. «врач» sí lleva acento → врачом; «товарищ» no → товарищем.", en: "TRAP: the sibilant rule turns -ом into -ем when the ending is unstressed. 'врач' is stressed → врачом; 'товарищ' is not → товарищем." },
         },
         {
-          prompt: { es: "Elige el instrumental plural (студенты).", en: "Pick the instrumental plural (студенты)." },
+          prompt: { es: "Completa con «estudiantes».", en: "Complete with 'students'." },
           ru: "Я разговариваю с новыми ___. (студенты)",
           options: ["студентами", "студентов", "студентам", "студентах"],
           answer: "студентами",
@@ -142,7 +142,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: «студентов» es genitivo/acusativo plural animado. El instrumental plural duro acaba en -ами.", en: "Trap: 'студентов' is genitive/animate accusative plural. The hard instrumental plural ends in -ами." },
         },
         {
-          prompt: { es: "Elige el instrumental (словарь, sing.).", en: "Pick the instrumental (словарь, sg.)." },
+          prompt: { es: "Completa con «diccionario».", en: "Complete with 'dictionary'." },
           ru: "Я пишу новым ___. (словарь)",
           options: ["словарём", "словарю", "словаре", "словарями"],
           answer: "словарём",
@@ -215,7 +215,7 @@ export const L10_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige: «Voy en autobús» (hábito).", en: "Pick: 'I go by bus' (habit)." },
+          prompt: { es: "Completa: «Voy en autobús» (hábito).", en: "Complete: 'I take the bus' (habit)." },
           ru: "Я ___ на автобусе.",
           options: ["езжу", "иду", "хожу", "еду"],
           answer: "езжу",
@@ -231,7 +231,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: «метро» no se declina, así que la forma no cambia, pero la preposición correcta es НА (no «в»).", en: "Trap: 'метро' is indeclinable, so the form doesn't change, but the right preposition is НА (not 'в')." },
         },
         {
-          prompt: { es: "Elige: «en coche» (на + instr.).", en: "Pick: 'by car' (на + instr.)." },
+          prompt: { es: "Completa con «coche».", en: "Complete with 'car'." },
           ru: "Он едет ___. (машина)",
           options: ["на машине", "в машине", "на машиною", "машиной"],
           answer: "на машине",
@@ -247,7 +247,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: «ногой» es instrumental de «нога», pero «a pie» no se dice así: es el adverbio пешком.", en: "Trap: 'ногой' is the instrumental of 'нога', but 'on foot' isn't said that way: it's the adverb пешком." },
         },
         {
-          prompt: { es: "TRAMPA: «en tren».", en: "TRAP: 'by train'." },
+          prompt: { es: "Completa: «en tren».", en: "Complete: 'by train'." },
           ru: "Мы ездили в Москву ___. (поезд)",
           options: ["на поезде", "на поезд", "в поезде", "поездом"],
           answer: "на поезде",
@@ -328,7 +328,7 @@ export const L10_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige: «con un amigo» (с + instr.).", en: "Pick: 'with a friend' (с + instr.)." },
+          prompt: { es: "Completa con «amigo».", en: "Complete with 'friend'." },
           ru: "Я был в кино ___. (друг)",
           options: ["с другом", "с друге", "с другу", "с друзьями"],
           answer: "с другом",
@@ -360,9 +360,9 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: el instrumental de «она» es ей (no «нейе»). Con «с» se une: с ней.", en: "Trap: the instrumental of 'она' is ей (not 'нейе'). With 'с' it joins: с ней." },
         },
         {
-          prompt: { es: "TRAMPA irregular: «con los niños» (дети).", en: "TRAP irregular: 'with the children' (дети)." },
+          prompt: { es: "Completa con «niños».", en: "Complete with 'children'." },
           ru: "Мать гуляет ___. (дети)",
-          options: ["с детьми", "с детями", "с детьмами", "с детьми"],
+          options: ["с детьми", "с детями", "с детьмами", "с ребенок"],
           answer: "с детьми",
           explanation: { es: "дети → детьми (plural instrumental irregular): с детьми.", en: "дети → детьми (irregular instrumental plural): с детьми." },
           trap: { es: "TRAMPA: «дети» no forma «детями» ni «детьмами»; su plural instrumental es детьми (como люди → людьми).", en: "TRAP: 'дети' doesn't form 'детями' or 'детьмами'; its instrumental plural is детьми (like люди → людьми)." },
@@ -370,7 +370,7 @@ export const L10_MODULE: DorogaModule = {
         {
           prompt: { es: "Elige: «con la familia».", en: "Pick: 'with the family'." },
           ru: "Мы ужинали ___. (семья)",
-          options: ["с семьёй", "с семьёю", "с семьей", "с семьёй"],
+          options: ["с семьёй", "с семья", "с семьё", "с семьи"],
           answer: "с семьёй",
           explanation: { es: "семья (f -я, con acento) → -ёй: с семьёй (ё vale = е).", en: "семья (f -я, stressed) → -ёй: с семьёй (ё = е)." },
           trap: { es: "Trampa: la familia = семья; su instrumental es семьёй. «ё» y «е» valen igual, pero la forma correcta lleva ё.", en: "Trap: family = семья; its instrumental is семьёй. 'ё' and 'е' count equal, but the correct form has ё." },
@@ -438,7 +438,7 @@ export const L10_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige el predicado (он, быть, студент).", en: "Pick the predicate (он, быть, студент)." },
+          prompt: { es: "Completa con «estudiante».", en: "Complete with 'student'." },
           ru: "Он был ___. (студент)",
           options: ["студентом", "студент", "студенту", "студенты"],
           answer: "студентом",
@@ -446,7 +446,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: «студент» sería el presente (Я студент). En pasado tras «был» el predicado va en instrumental (-ом).", en: "Trap: 'студент' would be the present (Я студент). In the past after 'был' the predicate is in the instrumental (-ом)." },
         },
         {
-          prompt: { es: "Elige el predicado (она, быть, студентка).", en: "Pick the predicate (она, быть, студентка)." },
+          prompt: { es: "Completa con «estudiante».", en: "Complete with 'student'." },
           ru: "Она была ___. (студентка)",
           options: ["студенткой", "студентка", "студентку", "студентке"],
           answer: "студенткой",
@@ -454,7 +454,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: «студентка» es nominativo (presente). Tras «была» el predicado va en instrumental (-ой).", en: "Trap: 'студентка' is nominative (present). After 'была' the predicate is in the instrumental (-ой)." },
         },
         {
-          prompt: { es: "Elige el predicado (папа, быть, инженер).", en: "Pick the predicate (папа, быть, инженер)." },
+          prompt: { es: "Completa con «ingeniero».", en: "Complete with 'engineer'." },
           ru: "Мой папа был ___. (инженер)",
           options: ["инженером", "инженер", "инженеру", "инженеры"],
           answer: "инженером",
@@ -462,15 +462,15 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: «папа» es masculino aunque acabe en -а; el predicado concuerda en m: инженером.", en: "Trap: 'папа' is masculine even though it ends in -а; the predicate agrees in m: инженером." },
         },
         {
-          prompt: { es: "TRAMPA género: мама, быть, врач.", en: "TRAP gender: мама, быть, врач." },
+          prompt: { es: "Completa: «Mi madre era médico».", en: "Complete: 'My mother was a doctor'." },
           ru: "Моя мама была ___. (врач)",
-          options: ["врачом", "врачом", "врачем", "врачу"],
+          options: ["врачом", "врачем", "врачу", "врачи"],
           answer: "врачом",
           explanation: { es: "была (f) + врач → -ом (sibilante con acento): врачом.", en: "была (f) + врач → -ом (sibilant stressed): врачом." },
           trap: { es: "TRAMPA: aunque «мама» sea femenino, «врач» es m y su instrumental es врачом (con acento, no «врачем»). El predicado concuerda con la palabra, no con el sujeto.", en: "TRAP: although 'мама' is feminine, 'врач' is m and its instrumental is врачом (stressed, not 'врачем'). The predicate agrees with the word, not the subject." },
         },
         {
-          prompt: { es: "Elige el predicado (они, быть, друзья).", en: "Pick the predicate (они, быть, друзья)." },
+          prompt: { es: "Completa con «amigos».", en: "Complete with 'friends'." },
           ru: "Они были ___. (друзья)",
           options: ["друзьями", "друзья", "друзей", "другьями"],
           answer: "друзьями",
@@ -478,7 +478,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: «друзья» no forma «другьями»; su plural instrumental es друзьями (blando -ями).", en: "Trap: 'друзья' doesn't form 'другьями'; its instrumental plural is друзьями (soft -ями)." },
         },
         {
-          prompt: { es: "Elige el predicado (я, hombre, быть, учитель).", en: "Pick the predicate (I, male, быть, учитель)." },
+          prompt: { es: "Completa con «profesor».", en: "Complete with 'teacher'." },
           ru: "Я был ___. (учитель)",
           options: ["учителем", "учитель", "учителю", "учителя"],
           answer: "учителем",
@@ -557,7 +557,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: aunque «мама» sea f, «врач» es m y su instrumental es врачом. El género lo da la palabra-profesión.", en: "Trap: although 'мама' is f, 'врач' is m and its instrumental is врачом. Gender comes from the profession word." },
         },
         {
-          prompt: { es: "Elige: «trabaja como profesor» (учитель).", en: "Pick: 'works as a teacher' (учитель)." },
+          prompt: { es: "Completa con «profesor».", en: "Complete with 'teacher'." },
           ru: "Он работает ___. (учитель)",
           options: ["учителем", "учитель", "учителю", "учителя"],
           answer: "учителем",
@@ -573,7 +573,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: «инженер» es m cons.; el instrumental acaba en -ом.", en: "Trap: 'инженер' is m cons.; the instrumental ends in -ом." },
         },
         {
-          prompt: { es: "Elige: «trabaja como profesora» (учительница, f).", en: "Pick: 'works as a teacher' (учительница, f)." },
+          prompt: { es: "Completa con «profesora».", en: "Complete with 'female teacher'." },
           ru: "Моя сестра работает ___. (учительница)",
           options: ["учительницей", "учительнице", "учительницу", "учительница"],
           answer: "учительницей",
@@ -581,7 +581,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: «учительница» es la forma femenina; su instrumental es учительницей (-ей).", en: "Trap: 'учительница' is the feminine form; its instrumental is учительницей (-ей)." },
         },
         {
-          prompt: { es: "TRAMPA «como»: «trabaja como programador».", en: "TRAP 'as': 'works as a programmer'." },
+          prompt: { es: "Completa: «Trabaja de programador».", en: "Complete: 'He works as a programmer'." },
           ru: "Антон работает ___. (программист)",
           options: ["программистом", "как программист", "программист", "программисту"],
           answer: "программистом",
@@ -933,14 +933,14 @@ export const L10_MODULE: DorogaModule = {
             sentence: { es: "Escribo ___.", en: "I write ___." },
             options: ["ручкой", "ручке", "ручку", "ручки"],
             answer: "ручкой",
-            explanation: { es: "f -а → -ой: ручкой (instrumental puro, sin preposición).", en: "f -а → -ой: ручкой (bare instrumental, no preposition)." },
+            explanation: { es: "femenino -а → -ой: ручкой (instrumental puro, sin preposición).", en: "feminine -а → -ой: ручкой (bare instrumental, no preposition)." },
           },
           {
             kind: "fill",
             id: "l10-i2",
             ruTemplate: "Я ем суп ___ (ложка).",
             answer: "ложкой",
-            hint: { es: "f -а → -ой: ложкой.", en: "f -а → -ой: ложкой." },
+            hint: { es: "femenino -а → -ой: ложкой.", en: "feminine -а → -ой: ложкой." },
             options: ["ложкой", "ложке", "ложку", "ложки"],
           },
           {
@@ -949,7 +949,7 @@ export const L10_MODULE: DorogaModule = {
             sentenceRu: "Я пишу новый ручкой.",
             errorWord: "новый",
             fixWord: "новой",
-            explanation: { es: "«ручка» (f) → el adjetivo va en -ой: новой ручкой (no «новый»).", en: "'ручка' (f) → the adjective goes in -ой: новой ручкой (not 'новый')." },
+            explanation: { es: "«ручка» (femenino) → el adjetivo va en -ой: новой ручкой (no «новый»).", en: "'ручка' (feminine) → the adjective goes in -ой: новой ручкой (not 'новый')." },
           },
           {
             kind: "translate",
@@ -957,7 +957,7 @@ export const L10_MODULE: DorogaModule = {
             es: "Contemplo el mar azul.",
             answer: "Я любуюсь синим морем.",
             accept: ["Я любуюсь синим морем", "Любуюсь синим морем"],
-            hint: { es: "n -е → -ем (морем); adj. blando -им (синим).", en: "n -е → -ем (морем); soft adj. -им (синим)." },
+            hint: { es: "neutro -е → -ем (морем); adjetivo. blando -им (синим).", en: "neuter -е → -ем (морем); soft adjective. -им (синим)." },
           },
           {
             kind: "match",
@@ -966,6 +966,22 @@ export const L10_MODULE: DorogaModule = {
             nounRu: "карандаш",
             gender: "m",
             gloss: { es: "lápiz nuevo", en: "new pencil" },
+          },
+          {
+            kind: "match",
+            id: "l10-i8",
+            adjRu: "синее",
+            nounRu: "море",
+            gender: "n",
+            gloss: { es: "mar azul", en: "blue sea" },
+          },
+          {
+            kind: "match",
+            id: "l10-c8",
+            adjRu: "старые",
+            nounRu: "дома",
+            gender: "pl",
+            gloss: { es: "casas viejas", en: "old houses" },
           },
           {
             kind: "qa",
@@ -1014,7 +1030,7 @@ export const L10_MODULE: DorogaModule = {
             es: "Voy al trabajo en metro.",
             answer: "Я езжу на работу на метро.",
             accept: ["Я езжу на работу на метро", "Езжу на работу на метро"],
-            hint: { es: "«al trabajo» = на работу (НА + acus., dirección); «en metro» = на метро (НА + instr., medio).", en: "'to work' = на работу (НА + acc., direction); 'by metro' = на метро (НА + instr., means)." },
+            hint: { es: "«al trabajo» = на работу (НА + acusativo, dirección); «en metro» = на метро (НА + instrumental, medio).", en: "'to work' = на работу (НА + undefined, direction); 'by metro' = на метро (НА + instrumental, means)." },
           },
           {
             kind: "order",
@@ -1045,14 +1061,14 @@ export const L10_MODULE: DorogaModule = {
             sentence: { es: "Estuve en el cine ___.", en: "I was at the cinema ___." },
             options: ["с другом", "с друге", "с другу", "с друзьями"],
             answer: "с другом",
-            explanation: { es: "друг → другом (m cons. -ом): с другом.", en: "друг → другом (m cons. -ом): с другом." },
+            explanation: { es: "друг → другом (masculino cons. -ом): с другом.", en: "друг → другом (masculine cons. -ом): с другом." },
           },
           {
             kind: "fill",
             id: "l10-c2",
             ruTemplate: "Я гуляю ___ (сестра).",
             answer: "с сестрой",
-            hint: { es: "сестра (f -а) → -ой: с сестрой.", en: "сестра (f -а) → -ой: с сестрой." },
+            hint: { es: "сестра (femenino -а) → -ой: с сестрой.", en: "сестра (feminine -а) → -ой: с сестрой." },
             options: ["с сестрой", "с сестру", "с сестре", "с сёстрами"],
           },
           {
@@ -1074,7 +1090,7 @@ export const L10_MODULE: DorogaModule = {
           {
             kind: "match",
             id: "l10-c5",
-            adjRu: "хороший",
+            adjRu: "хорошая",
             nounRu: "подруга",
             gender: "f",
             gloss: { es: "buena amiga", en: "good friend (f)" },
@@ -1110,7 +1126,7 @@ export const L10_MODULE: DorogaModule = {
             id: "l10-pr2",
             ruTemplate: "Она была ___ (студентка).",
             answer: "студенткой",
-            hint: { es: "была (f) + студентка → -ой: студенткой.", en: "была (f) + студентка → -ой: студенткой." },
+            hint: { es: "была (femenino) + студентка → -ой: студенткой.", en: "была (feminine) + студентка → -ой: студенткой." },
             options: ["студенткой", "студентка", "студентку", "студентке"],
           },
           {
@@ -1127,7 +1143,7 @@ export const L10_MODULE: DorogaModule = {
             es: "Mi madre era médica.",
             answer: "Моя мама была врачом.",
             accept: ["Моя мама была врачом", "Мама была врачом"],
-            hint: { es: "была (f) + врач → врачом (sibilante con acento -ом).", en: "была (f) + врач → врачом (sibilant stressed -ом)." },
+            hint: { es: "была (femenino) + врач → врачом (sibilante con acento -ом).", en: "была (feminine) + врач → врачом (sibilant stressed -ом)." },
           },
           {
             kind: "choice",
@@ -1137,7 +1153,7 @@ export const L10_MODULE: DorogaModule = {
             sentence: { es: "Eran ___.", en: "They were ___." },
             options: ["друзьями", "друзья", "друзей", "другьями"],
             answer: "друзьями",
-            explanation: { es: "были (pl) + друзья → -ями: друзьями.", en: "были (pl) + друзья → -ями: друзьями." },
+            explanation: { es: "были (plural) + друзья → -ями: друзьями.", en: "были (plural) + друзья → -ями: друзьями." },
           },
           {
             kind: "qa",
@@ -1169,7 +1185,7 @@ export const L10_MODULE: DorogaModule = {
             id: "l10-pf2",
             ruTemplate: "Он работает ___ (инженер).",
             answer: "инженером",
-            hint: { es: "m cons. → -ом: инженером.", en: "m cons. → -ом: инженером." },
+            hint: { es: "masculino cons. → -ом: инженером.", en: "masculine cons. → -ом: инженером." },
             options: ["инженером", "инженер", "инженеру", "инженеры"],
           },
           {
@@ -1186,7 +1202,7 @@ export const L10_MODULE: DorogaModule = {
             es: "Mi hermana trabaja como profesora.",
             answer: "Моя сестра работает учительницей.",
             accept: ["Моя сестра работает учительницей", "Сестра работает учительницей"],
-            hint: { es: "учительница (f) → -ей: учительницей.", en: "учительница (f) → -ей: учительницей." },
+            hint: { es: "учительница (femenino) → -ей: учительницей.", en: "учительница (feminine) → -ей: учительницей." },
           },
           {
             kind: "translate",
@@ -1194,7 +1210,7 @@ export const L10_MODULE: DorogaModule = {
             es: "Antes yo era estudiante, y ahora trabajo como programador.",
             answer: "Раньше я был студентом, а теперь работаю программистом.",
             accept: ["Раньше я был студентом, а теперь работаю программистом", "Я был студентом, а теперь работаю программистом"],
-            hint: { es: "был студентом (predicado instr.) + работаю программистом (profesión instr.).", en: "был студентом (predicate instr.) + работаю программистом (profession instr.)." },
+            hint: { es: "был студентом (predicado instrumental) + работаю программистом (profesión instrumental).", en: "был студентом (predicate instrumental) + работаю программистом (profession instrumental)." },
           },
           {
             kind: "qa",
@@ -1217,7 +1233,7 @@ export const L10_MODULE: DorogaModule = {
             es: "Ayer fui a la universidad en autobús con un amigo.",
             answer: "Вчера я ездил в университет на автобусе с другом.",
             accept: ["Вчера я ездил в университет на автобусе с другом", "Я ездил вчера в университет на автобусе с другом"],
-            hint: { es: "ездил (L9, m) + в университет (acus.) + на автобусе (НА+instr.) + с другом (С+instr.).", en: "ездил (L9, m) + в университет (acc.) + на автобусе (НА+instr.) + с другом (С+instr.)." },
+            hint: { es: "ездил (L9, masculino) + в университет (acusativo) + на автобусе (НА+instrumental) + с другом (С+instrumental).", en: "ездил (L9, masculine) + в университет (undefined) + на автобусе (НА+instrumental) + с другом (С+instrumental)." },
           },
           {
             kind: "translate",
@@ -1225,7 +1241,7 @@ export const L10_MODULE: DorogaModule = {
             es: "En verano mi hermana fue a Moscú en tren.",
             answer: "Летом моя сестра ездила в Москву на поезде.",
             accept: ["Летом моя сестра ездила в Москву на поезде", "Моя сестра ездила летом в Москву на поезде"],
-            hint: { es: "летом (estación instr.) + ездила (f, L9) + в Москву (acus. f -а→-у) + на поезде (НА+instr.).", en: "летом (season instr.) + ездила (f, L9) + в Москву (acc. f -а→-у) + на поезде (НА+instr.)." },
+            hint: { es: "летом (estación instrumental) + ездила (femenino, L9) + в Москву (acusativo femenino -а→-у) + на поезде (НА+instrumental).", en: "летом (season instrumental) + ездила (feminine, L9) + в Москву (undefined feminine -а→-у) + на поезде (НА+instrumental)." },
           },
           {
             kind: "order",
@@ -1277,7 +1293,7 @@ export const L10_MODULE: DorogaModule = {
       { id: "l10-q3", difficulty: "easy", category: "instr", prompt: { es: "Instrumental de «ручка» (sing.).", en: "Instrumental of 'ручка' (sg.)." }, answer: "ручкой" },
       { id: "l10-q4", difficulty: "easy", category: "instr", prompt: { es: "Instrumental de «музей» (sing.).", en: "Instrumental of 'музей' (sg.)." }, answer: "музеем" },
       { id: "l10-q5", difficulty: "easy", category: "instr", prompt: { es: "Instrumental de «товарищ» (sing., sibilante).", en: "Instrumental of 'товарищ' (sg., sibilant)." }, answer: "товарищем", trap: { es: "Tras -щ- SIN acento → -ем: товарищем (no «товарищом»).", en: "After -щ- UNSTRESSED → -ем: товарищем (not 'товарищом')." } },
-      { id: "l10-q6", difficulty: "easy", category: "instr", prompt: { es: "Instrumental de «словарь» (sing.).", en: "Instrumental of 'словарь' (sg.)." }, answer: "словарём", trap: { es: "m -ь con acento → -ём: словарём.", en: "m -ь stressed → -ём: словарём." } },
+      { id: "l10-q6", difficulty: "easy", category: "instr", prompt: { es: "Instrumental de «словарь» (sing.).", en: "Instrumental of 'словарь' (sg.)." }, answer: "словарём", trap: { es: "masculino -ь con acento → -ём: словарём.", en: "masculine -ь stressed → -ём: словарём." } },
       { id: "l10-q7", difficulty: "easy", category: "transport", prompt: { es: "«en autobús».", en: "'by bus'." }, answer: "на автобусе" },
       { id: "l10-q8", difficulty: "easy", category: "transport", prompt: { es: "«en metro».", en: "'by metro'." }, answer: "на метро", trap: { es: "НА + метро (indeclinable): на метро. La preposición es НА, no «в».", en: "НА + метро (indeclinable): на метро. The preposition is НА, not 'в'." } },
       { id: "l10-q9", difficulty: "easy", category: "company", prompt: { es: "«con un amigo».", en: "'with a friend'." }, answer: "с другом" },
@@ -1287,7 +1303,7 @@ export const L10_MODULE: DorogaModule = {
       // --- MEDIO (13-26): completar / traducir corto ---
       { id: "l10-q13", difficulty: "medium", category: "instr", prompt: { es: "Completa: «Я пишу ___» (ручка).", en: "Fill in: 'Я пишу ___' (ручка)." }, answer: "ручкой" },
       { id: "l10-q14", difficulty: "medium", category: "instr", prompt: { es: "Completa: «Я ем суп ___» (ложка).", en: "Fill in: 'Я ем суп ___' (ложка)." }, answer: "ложкой" },
-      { id: "l10-q15", difficulty: "medium", category: "instr", prompt: { es: "Completa: «Я любуюсь ___ морем» (синий).", en: "Fill in: 'Я любуюсь ___ морем' (синий)." }, answer: "синим", trap: { es: "Adj. blando neutro + instrumental → -им: синим (m/n blando).", en: "Soft adj. neuter + instrumental → -им: синим (m/n soft)." } },
+      { id: "l10-q15", difficulty: "medium", category: "instr", prompt: { es: "Completa: «Я любуюсь ___ морем» (синий).", en: "Fill in: 'Я любуюсь ___ морем' (синий)." }, answer: "синим", trap: { es: "Adj. blando neutro + instrumental → -им: синим (masculino/neutro blando).", en: "Soft adjective. neuter + instrumental → -им: синим (masculine/neuter soft)." } },
       { id: "l10-q16", difficulty: "medium", category: "transport", prompt: { es: "Completa: «Я езжу ___» (автобус).", en: "Fill in: 'Я езжу ___' (автобус)." }, answer: "на автобусе" },
       { id: "l10-q17", difficulty: "medium", category: "transport", prompt: { es: "Completa: «Я езжу ___» (метро).", en: "Fill in: 'Я езжу ___' (метро)." }, answer: "на метро" },
       { id: "l10-q18", difficulty: "medium", category: "transport", prompt: { es: "Completa: «Я хожу в школу ___» (a pie).", en: "Fill in: 'Я хожу в школу ___' (on foot)." }, answer: "пешком", trap: { es: "«A pie» = пешком (adverbio fijo), no «на ноге» ni «ногой».", en: "'On foot' = пешком (fixed adverb), not 'на ноге' or 'ногой'." } },
@@ -1297,18 +1313,18 @@ export const L10_MODULE: DorogaModule = {
       { id: "l10-q22", difficulty: "medium", category: "predicate", prompt: { es: "Completa: «Он был ___» (студент).", en: "Fill in: 'Он был ___' (студент)." }, answer: "студентом", trap: { es: "Tras «был» el predicado va en instrumental (-ом), no en nominativo «студент».", en: "After 'был' the predicate is in the instrumental (-ом), not the nominative 'студент'." } },
       { id: "l10-q23", difficulty: "medium", category: "predicate", prompt: { es: "Completa: «Она была ___» (студентка).", en: "Fill in: 'Она была ___' (студентка)." }, answer: "студенткой" },
       { id: "l10-q24", difficulty: "medium", category: "predicate", prompt: { es: "Completa: «Они были ___» (друзья).", en: "Fill in: 'Они были ___' (друзья)." }, answer: "друзьями", trap: { es: "Plural blando → -ями: друзьями (no «друзей» ni «другьями»).", en: "Soft plural → -ями: друзьями (not 'друзей' or 'другьями')." } },
-      { id: "l10-q25", difficulty: "medium", category: "profession", prompt: { es: "Completa: «Моя мама работает ___» (врач).", en: "Fill in: 'Моя мама работает ___' (врач)." }, answer: "врачом", trap: { es: "Aunque «мама» sea f, «врач» es m → врачом. El género lo da la palabra-profesión.", en: "Although 'мама' is f, 'врач' is m → врачом. Gender comes from the profession word." } },
+      { id: "l10-q25", difficulty: "medium", category: "profession", prompt: { es: "Completa: «Моя мама работает ___» (врач).", en: "Fill in: 'Моя мама работает ___' (врач)." }, answer: "врачом", trap: { es: "Aunque «мама» sea femenino, «врач» es masculino → врачом. El género lo da la palabra-profesión.", en: "Although 'мама' is feminine, 'врач' is masculine → врачом. Gender comes from the profession word." } },
       { id: "l10-q26", difficulty: "medium", category: "profession", prompt: { es: "Completa: «Он работает ___» (инженер).", en: "Fill in: 'Он работает ___' (инженер)." }, answer: "инженером" },
       // --- DIFÍCIL (27-35): frases multi-pieza (pasado L9 + instrumental L10) ---
-      { id: "l10-q27", difficulty: "hard", category: "transport", prompt: { es: "Traduce: «Voy a la universidad en autobús.»", en: "Translate: 'I go to the university by bus.'" }, answer: "Я езжу в университет на автобусе.", accept: ["Я езжу в университет на автобусе", "Езжу в университет на автобусе"], trap: { es: "езжу (vehículo, hábito); в университет (acus. m inanimado, sin cambio); на автобусе (НА + instr.).", en: "езжу (vehicle, habit); в университет (acc. inanimate m, no change); на автобусе (НА + instr.)." } },
-      { id: "l10-q28", difficulty: "hard", category: "company", prompt: { es: "Traduce: «Ayer estuve en el cine con un amigo.»", en: "Translate: 'Yesterday I was at the cinema with a friend.'" }, answer: "Вчера я был в кино с другом.", accept: ["Вчера я был в кино с другом", "Я был вчера в кино с другом"], trap: { es: "был (pasado, m — L9); в кино (acus., inanimado); с другом (С + instr.).", en: "был (past, m — L9); в кино (acc., inanimate); с другом (С + instr.)." } },
-      { id: "l10-q29", difficulty: "hard", category: "predicate", prompt: { es: "Traduce: «Mi padre era ingeniero.»", en: "Translate: 'My father was an engineer.'" }, answer: "Мой папа был инженером.", accept: ["Мой папа был инженером", "Папа был инженером"], trap: { es: "был (m) + predicado instr.: инженер → инженером.", en: "был (m) + predicate instr.: инженер → инженером." } },
-      { id: "l10-q30", difficulty: "hard", category: "profession", prompt: { es: "Traduce: «Mi madre trabaja como médica.»", en: "Translate: 'My mother works as a doctor.'" }, answer: "Моя мама работает врачом.", accept: ["Моя мама работает врачом", "Мама работает врачом"], trap: { es: "работать + instr.; el ruso no usa «como»: врач → врачом.", en: "работать + instr.; Russian doesn't use 'as': врач → врачом." } },
-      { id: "l10-q31", difficulty: "hard", category: "transport", prompt: { es: "Traduce: «En verano mi hermana fue a Moscú en tren.»", en: "Translate: 'In summer my sister went to Moscow by train.'" }, answer: "Летом моя сестра ездила в Москву на поезде.", accept: ["Летом моя сестра ездила в Москву на поезде", "Моя сестра ездила летом в Москву на поезде"], trap: { es: "летом (estación instr.); ездила (f, L9); в Москву (acus. f -а→-у); на поезде (НА + instr.).", en: "летом (season instr.); ездила (f, L9); в Москву (acc. f -а→-у); на поезде (НА + instr.)." } },
+      { id: "l10-q27", difficulty: "hard", category: "transport", prompt: { es: "Traduce: «Voy a la universidad en autobús.»", en: "Translate: 'I go to the university by bus.'" }, answer: "Я езжу в университет на автобусе.", accept: ["Я езжу в университет на автобусе", "Езжу в университет на автобусе"], trap: { es: "езжу (vehículo, hábito); в университет (acusativo masculino inanimado, sin cambio); на автобусе (НА + instrumental).", en: "езжу (vehicle, habit); в университет (undefined inanimate masculine, no change); на автобусе (НА + instrumental)." } },
+      { id: "l10-q28", difficulty: "hard", category: "company", prompt: { es: "Traduce: «Ayer estuve en el cine con un amigo.»", en: "Translate: 'Yesterday I was at the cinema with a friend.'" }, answer: "Вчера я был в кино с другом.", accept: ["Вчера я был в кино с другом", "Я был вчера в кино с другом"], trap: { es: "был (pasado, masculino — L9); в кино (acusativo, inanimado); с другом (С + instrumental).", en: "был (past, masculine — L9); в кино (undefined, inanimate); с другом (С + instrumental)." } },
+      { id: "l10-q29", difficulty: "hard", category: "predicate", prompt: { es: "Traduce: «Mi padre era ingeniero.»", en: "Translate: 'My father was an engineer.'" }, answer: "Мой папа был инженером.", accept: ["Мой папа был инженером", "Папа был инженером"], trap: { es: "был (masculino) + predicado instrumental: инженер → инженером.", en: "был (masculine) + predicate instrumental: инженер → инженером." } },
+      { id: "l10-q30", difficulty: "hard", category: "profession", prompt: { es: "Traduce: «Mi madre trabaja como médica.»", en: "Translate: 'My mother works as a doctor.'" }, answer: "Моя мама работает врачом.", accept: ["Моя мама работает врачом", "Мама работает врачом"], trap: { es: "работать + instrumental; el ruso no usa «como»: врач → врачом.", en: "работать + instrumental; Russian doesn't use 'as': врач → врачом." } },
+      { id: "l10-q31", difficulty: "hard", category: "transport", prompt: { es: "Traduce: «En verano mi hermana fue a Moscú en tren.»", en: "Translate: 'In summer my sister went to Moscow by train.'" }, answer: "Летом моя сестра ездила в Москву на поезде.", accept: ["Летом моя сестра ездила в Москву на поезде", "Моя сестра ездила летом в Москву на поезде"], trap: { es: "летом (estación instrumental); ездила (femenino, L9); в Москву (acusativo femenino -а→-у); на поезде (НА + instrumental).", en: "летом (season instrumental); ездила (feminine, L9); в Москву (undefined feminine -а→-у); на поезде (НА + instrumental)." } },
       { id: "l10-q32", difficulty: "hard", category: "instr", prompt: { es: "Traduce: «¿Con qué escribes? — Escribo con bolígrafo.»", en: "Translate: 'What do you write with? — I write with a pen.'" }, answer: "Чем ты пишешь? — Я пишу ручкой.", accept: ["Чем ты пишешь? — Я пишу ручкой", "Чем ты пишешь? Я пишу ручкой"], trap: { es: "Чем? pide instrumental SIN «с»: ручкой (no «с ручкой»).", en: "Чем? takes the instrumental WITHOUT 'с': ручкой (not 'с ручкой')." } },
-      { id: "l10-q33", difficulty: "hard", category: "profession", prompt: { es: "Traduce: «Antes yo era estudiante, y ahora trabajo como programador.»", en: "Translate: 'I used to be a student, and now I work as a programmer.'" }, answer: "Раньше я был студентом, а теперь работаю программистом.", accept: ["Раньше я был студентом, а теперь работаю программистом", "Я был студентом, а теперь работаю программистом"], trap: { es: "был студентом (predicado instr.) + работаю программистом (profesión instr.); sin «como».", en: "был студентом (predicate instr.) + работаю программистом (profession instr.); no 'as'." } },
+      { id: "l10-q33", difficulty: "hard", category: "profession", prompt: { es: "Traduce: «Antes yo era estudiante, y ahora trabajo como programador.»", en: "Translate: 'I used to be a student, and now I work as a programmer.'" }, answer: "Раньше я был студентом, а теперь работаю программистом.", accept: ["Раньше я был студентом, а теперь работаю программистом", "Я был студентом, а теперь работаю программистом"], trap: { es: "был студентом (predicado instrumental) + работаю программистом (profesión instrumental); sin «como».", en: "был студентом (predicate instrumental) + работаю программистом (profession instrumental); no 'as'." } },
       { id: "l10-q34", difficulty: "hard", category: "order", prompt: { es: "Ordena las palabras y escribe la frase:", en: "Order the words and write the sentence:" }, answer: "Я езжу в университет на автобусе с другом.", accept: ["Я езжу в университет на автобусе с другом", "Я езжу в университет на автобусе с другом."], words: ["Я", "езжу", "в", "университет", "на", "автобусе", "с", "другом"], trap: { es: "Sujeto + verbo (езжу, vehículo) + dirección (в университет) + medio (на автобусе) + compañía (с другом).", en: "Subject + verb (езжу, vehicle) + direction (в университет) + means (на автобусе) + company (с другом)." } },
-      { id: "l10-q35", difficulty: "hard", category: "predicate", prompt: { es: "Traduce: «Ayer fui a la universidad en metro con un amigo y era estudiante.»", en: "Translate: 'Yesterday I went to the university by metro with a friend and was a student.'" }, answer: "Вчера я ездил в университет на метро с другом и был студентом.", accept: ["Вчера я ездил в университет на метро с другом и был студентом", "Я ездил вчера в университет на метро с другом и был студентом"], trap: { es: "ездил (L9, m) + в университет (acus.) + на метро (НА + indeclinable) + с другом (С + instr.) + был студентом (predicado instr.).", en: "ездил (L9, m) + в университет (acc.) + на метро (НА + indeclinable) + с другом (С + instr.) + был студентом (predicate instr.)." } },
+      { id: "l10-q35", difficulty: "hard", category: "predicate", prompt: { es: "Traduce: «Ayer fui a la universidad en metro con un amigo y era estudiante.»", en: "Translate: 'Yesterday I went to the university by metro with a friend and was a student.'" }, answer: "Вчера я ездил в университет на метро с другом и был студентом.", accept: ["Вчера я ездил в университет на метро с другом и был студентом", "Я ездил вчера в университет на метро с другом и был студентом"], trap: { es: "ездил (L9, masculino) + в университет (acusativo) + на метро (НА + indeclinable) + с другом (С + instrumental) + был студентом (predicado instrumental).", en: "ездил (L9, masculine) + в университет (undefined) + на метро (НА + indeclinable) + с другом (С + instrumental) + был студентом (predicate instrumental)." } },
     ],
   },
 };

@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|genitive|ex9",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p73|ex9|i1",
+      "promptRu": "Мы идём в теа́тр у / о́коло / по́сле ............... (у́жин).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "по́сле у́жина",
+      "acceptedAnswers": [
+        "по́сле у́жина"
+      ],
+      "blankIndex": 9,
+      "ruleRef": "A1-A2|genitive|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex9|i2",
+      "promptRu": "У / без / о́коло ............... (де́душка) есть хо́бби.",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "У де́душки",
+      "acceptedAnswers": [
+        "У де́душки"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|genitive|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex9|i3",
+      "promptRu": "Наш университе́т из / о́коло / для ............... (вокза́л).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "о́коло вокза́ла",
+      "acceptedAnswers": [
+        "о́коло вокза́ла"
+      ],
+      "blankIndex": 7,
+      "ruleRef": "A1-A2|genitive|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex9|i4",
+      "promptRu": "Я не пью ко́фе для / у / без ............... (молоко́).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "без молока́",
+      "acceptedAnswers": [
+        "без молока́"
+      ],
+      "blankIndex": 9,
+      "ruleRef": "A1-A2|genitive|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex9|i5",
+      "promptRu": "Э́та студе́нтка из / по́сле / о́коло ............... (Герма́ния).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "из Герма́нии",
+      "acceptedAnswers": [
+        "из Герма́нии"
+      ],
+      "blankIndex": 7,
+      "ruleRef": "A1-A2|genitive|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex9|i6",
+      "promptRu": "Ско́лько ............... (бра́тья) о́коло / из / у тебя́ есть?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "бра́тьев у",
+      "acceptedAnswers": [
+        "бра́тьев у"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex9|i7",
+      "promptRu": "У / из / по́сле ............... (спекта́кль) бу́дет дискоте́ка.",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "По́сле спекта́кля",
+      "acceptedAnswers": [
+        "По́сле спекта́кля"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|genitive|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex9|i8",
+      "promptRu": "Телеви́зор сто́ит без / о́коло / для ............... (стена́).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "о́коло стены́",
+      "acceptedAnswers": [
+        "о́коло стены́"
+      ],
+      "blankIndex": 7,
+      "ruleRef": "A1-A2|genitive|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex9|i9",
+      "promptRu": "Она́ покупа́ет пода́рок по́сле / из / для ............... (мать).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "для ма́тери",
+      "acceptedAnswers": [
+        "для ма́тери"
+      ],
+      "blankIndex": 8,
+      "ruleRef": "A1-A2|genitive|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex9|i10",
+      "promptRu": "Де́ти де́лают игру́шку из / для / о́коло ............... (бума́га).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "из бума́ги",
+      "acceptedAnswers": [
+        "из бума́ги"
+      ],
+      "blankIndex": 8,
+      "ruleRef": "A1-A2|genitive|ex9",
+      "verification": "unverified"
+    }
+  ]
+}

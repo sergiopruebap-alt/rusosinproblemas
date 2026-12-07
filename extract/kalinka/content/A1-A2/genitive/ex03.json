@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|genitive|ex3",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p69|ex3|i1",
+      "promptRu": "На столе́ стои́т буты́лка ...................... (вино́).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "вина́",
+      "acceptedAnswers": [
+        "вина́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex3|i2",
+      "promptRu": "Я покупа́ю килогра́мм ...................... (карто́шка).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "карто́шки",
+      "acceptedAnswers": [
+        "карто́шки"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex3|i3",
+      "promptRu": "У́тром она́ пьёт ча́шку ...................... (чай).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ча́я",
+      "acceptedAnswers": [
+        "ча́я"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex3|i4",
+      "promptRu": "Я ем мно́го ..................... (шокола́д).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "шокола́да",
+      "acceptedAnswers": [
+        "шокола́да"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex3|i5",
+      "promptRu": "У нас бы́ло немно́го ...................... (лук).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "лу́ка",
+      "acceptedAnswers": [
+        "лу́ка"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex3|i6",
+      "promptRu": "Я хочу́ килогра́мм ...................... (сыр).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "сы́ра",
+      "acceptedAnswers": [
+        "сы́ра"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex3|i7",
+      "promptRu": "У нас о́чень ма́ло ...................... (вода́).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "воды́",
+      "acceptedAnswers": [
+        "воды́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|genitive|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex3|i8",
+      "promptRu": "Он пьёт стака́н ...................... (молоко́) ка́ждый день.",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "молока́",
+      "acceptedAnswers": [
+        "молока́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|genitive|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex3|i9",
+      "promptRu": "На у́жин я всегда́ ем таре́лку ...................... (суп).",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "су́па",
+      "acceptedAnswers": [
+        "су́па"
+      ],
+      "blankIndex": 6,
+      "ruleRef": "A1-A2|genitive|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex3|i10",
+      "promptRu": "Ско́лько ...................... (са́хар) ты ешь?",
+      "taskType": "fill",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "са́хара",
+      "acceptedAnswers": [
+        "са́хара"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|genitive|ex3",
+      "verification": "unverified"
+    }
+  ]
+}

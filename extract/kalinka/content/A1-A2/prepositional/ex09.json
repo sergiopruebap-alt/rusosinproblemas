@@ -1,0 +1,305 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex9",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p25|ex9|i1",
+      "promptRu": "го́род - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "города́х",
+      "acceptedAnswers": [
+        "города́х"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i2",
+      "promptRu": "страна́ - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "стра́нах",
+      "acceptedAnswers": [
+        "стра́нах"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i3",
+      "promptRu": "дере́вня - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "деревня́х",
+      "acceptedAnswers": [
+        "деревня́х"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i4",
+      "promptRu": "шко́ла - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "шко́лах",
+      "acceptedAnswers": [
+        "шко́лах"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i5",
+      "promptRu": "конце́рт - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "конце́ртах",
+      "acceptedAnswers": [
+        "конце́ртах"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i6",
+      "promptRu": "магази́н - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "магази́нах",
+      "acceptedAnswers": [
+        "магази́нах"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i7",
+      "promptRu": "слова́рь - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "словаря́х",
+      "acceptedAnswers": [
+        "словаря́х"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i8",
+      "promptRu": "сын - ..................................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "сыновья́х",
+      "acceptedAnswers": [
+        "сыновья́х"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i9",
+      "promptRu": "мужчи́на - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "мужчи́нах",
+      "acceptedAnswers": [
+        "мужчи́нах"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i10",
+      "promptRu": "рестора́н - .......................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "рестора́нах",
+      "acceptedAnswers": [
+        "рестора́нах"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i11",
+      "promptRu": "ко́мната - .........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ко́мнатах",
+      "acceptedAnswers": [
+        "ко́мнатах"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i12",
+      "promptRu": "тетра́дь - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "тетра́дях",
+      "acceptedAnswers": [
+        "тетра́дях"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i13",
+      "promptRu": "друг - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "друзья́х",
+      "acceptedAnswers": [
+        "друзья́х"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i14",
+      "promptRu": "окно́ - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "о́кнах",
+      "acceptedAnswers": [
+        "о́кнах"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i15",
+      "promptRu": "зима́ - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "зи́мах",
+      "acceptedAnswers": [
+        "зи́мах"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i16",
+      "promptRu": "зе́ркало - .........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "зеркала́х",
+      "acceptedAnswers": [
+        "зеркала́х"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i17",
+      "promptRu": "таре́лка - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "таре́лках",
+      "acceptedAnswers": [
+        "таре́лках"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i18",
+      "promptRu": "лес - .................................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "леса́х",
+      "acceptedAnswers": [
+        "леса́х"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i19",
+      "promptRu": "уро́к - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "уро́ках",
+      "acceptedAnswers": [
+        "уро́ках"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex9|i20",
+      "promptRu": "тётя - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "тётях",
+      "acceptedAnswers": [
+        "тётях"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex9",
+      "verification": "unverified"
+    }
+  ]
+}

@@ -348,6 +348,7 @@ export function FlashcardsView() {
                     onChange={(e) => setTypedAnswer(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter" && typedAnswer.trim()) submitTyped(); }}
                     placeholder={t("typeAnswer", lang)}
+                    aria-label={t("typeAnswer", lang)}
                     className="w-full max-w-xs mx-auto block rounded-lg glass border-white/10 focus:border-amber-500/40 focus:outline-none focus-glow px-4 py-3 font-serif text-xl text-center text-zinc-50 placeholder:text-zinc-600"
                     autoFocus
                   />

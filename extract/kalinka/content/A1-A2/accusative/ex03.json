@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|accusative|ex3",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p33|ex3|i1",
+      "promptRu": "За́втра я иду́ на ...................... (вы́ставка).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "вы́ставку",
+      "acceptedAnswers": [
+        "вы́ставку"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex3|i2",
+      "promptRu": "Когда́ ты идёшь на ...................... (рабо́та)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "рабо́ту",
+      "acceptedAnswers": [
+        "рабо́ту"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex3|i3",
+      "promptRu": "Тури́сты иду́т в ...................... (музе́й).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "музе́й",
+      "acceptedAnswers": [
+        "музе́й"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex3|i4",
+      "promptRu": "Бизнесме́н е́дет в ...................... (Москва́).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "Москву́",
+      "acceptedAnswers": [
+        "Москву́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex3|i5",
+      "promptRu": "Когда́ вы е́дете в ...................... (Росси́я)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "Росси́ю",
+      "acceptedAnswers": [
+        "Росси́ю"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex3|i6",
+      "promptRu": "В суббо́ту мы идём в ...................... (теа́тр).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "теа́тр",
+      "acceptedAnswers": [
+        "теа́тр"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|accusative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex3|i7",
+      "promptRu": "Инжене́р идёт на ..................... (фа́брика).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "фа́брику",
+      "acceptedAnswers": [
+        "фа́брику"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex3|i8",
+      "promptRu": "В выходны́е мы е́дем в ...................... (дере́вня).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "дере́вню",
+      "acceptedAnswers": [
+        "дере́вню"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|accusative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex3|i9",
+      "promptRu": "Врач идёт в ...................... (больни́ца).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "больни́цу",
+      "acceptedAnswers": [
+        "больни́цу"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex3|i10",
+      "promptRu": "Ле́том они́ е́дут на ...................... (мо́ре).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "мо́ре",
+      "acceptedAnswers": [
+        "мо́ре"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex3",
+      "verification": "unverified"
+    }
+  ]
+}

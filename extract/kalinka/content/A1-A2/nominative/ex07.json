@@ -1,0 +1,395 @@
+{
+  "ruleRef": "A1-A2|nominative|ex7",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p13|ex7|i1",
+      "promptRu": "................. семья́ хоро́шая.",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́та",
+      "acceptedAnswers": [
+        "э́та"
+      ],
+      "options": [
+        {
+          "value": "Э́тот",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́та",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "э́то",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́ти",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex7|i2",
+      "promptRu": "................. дом большо́й.",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́тот",
+      "acceptedAnswers": [
+        "э́тот"
+      ],
+      "options": [
+        {
+          "value": "Э́тот",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "э́та",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́то",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́ти",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex7|i3",
+      "promptRu": "................. те́ксты о́чень интере́сные.",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́ти",
+      "acceptedAnswers": [
+        "э́ти"
+      ],
+      "options": [
+        {
+          "value": "Э́тот",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́та",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́то",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́ти",
+          "correct": true,
+          "origin": "pdf"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex7|i4",
+      "promptRu": "................. де́ти ва́ши?",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́ти",
+      "acceptedAnswers": [
+        "э́ти"
+      ],
+      "options": [
+        {
+          "value": "Э́тот",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́та",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́то",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́ти",
+          "correct": true,
+          "origin": "pdf"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex7|i5",
+      "promptRu": "................. блю́до ру́сское.",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́то",
+      "acceptedAnswers": [
+        "э́то"
+      ],
+      "options": [
+        {
+          "value": "Э́тот",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́та",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́то",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "э́ти",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex7|i6",
+      "promptRu": "................. студе́нт хорошо́ говори́т по-англи́йски.",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́тот",
+      "acceptedAnswers": [
+        "э́тот"
+      ],
+      "options": [
+        {
+          "value": "Э́тот",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "э́та",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́то",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́ти",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex7|i7",
+      "promptRu": "................. джи́нсы но́вые.",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́ти",
+      "acceptedAnswers": [
+        "э́ти"
+      ],
+      "options": [
+        {
+          "value": "Э́тот",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́та",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́то",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́ти",
+          "correct": true,
+          "origin": "pdf"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex7|i8",
+      "promptRu": "................. маши́на о́чень дорога́я.",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́та",
+      "acceptedAnswers": [
+        "э́та"
+      ],
+      "options": [
+        {
+          "value": "Э́тот",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́та",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "э́то",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́ти",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex7|i9",
+      "promptRu": "................. же́нщина на рабо́тает здесь.",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́та",
+      "acceptedAnswers": [
+        "э́та"
+      ],
+      "options": [
+        {
+          "value": "Э́тот",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́та",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "э́то",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́ти",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p13|ex7|i10",
+      "promptRu": "................. о́зеро большо́е.",
+      "taskType": "choice",
+      "caseIds": [
+        "nominative"
+      ],
+      "keyAnswer": "э́то",
+      "acceptedAnswers": [
+        "э́то"
+      ],
+      "options": [
+        {
+          "value": "Э́тот",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́та",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        },
+        {
+          "value": "э́то",
+          "correct": true,
+          "origin": "pdf"
+        },
+        {
+          "value": "э́ти",
+          "correct": false,
+          "origin": "pdf",
+          "errorTag": "number"
+        }
+      ],
+      "ruleRef": "A1-A2|nominative|ex7",
+      "verification": "unverified"
+    }
+  ]
+}

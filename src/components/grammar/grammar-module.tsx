@@ -89,6 +89,7 @@ import type {
   TestCategory,
   ReviewDifficulty,
 } from "@/lib/doroga1-grammar";
+import { answerMatches } from "@/lib/doroga-answer";
 import { ROLE_TONE } from "@/lib/doroga1-grammar";
 
 // ---------- helpers ----------
@@ -127,7 +128,7 @@ function normalize(s: string): string {
   return s
     .trim()
     .toLowerCase()
-    .replace(/[.,!?;:"«»()\u0301]/g, "")
+    .replace(/[.,!?;:"«»()\u0301—–]/g, "")
     .replace(/\s+/g, " ");
 }
 
@@ -329,7 +330,8 @@ function ModuleHeader({
       <CardContent className="pt-6 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/30">
-            {lang === "es" ? "Дорога в Россию 1 · Урок" : "Дорога в Россию 1 · Lesson"} {mod.lesson}
+            {/* El número de libro sale del módulo: antes decía «1» también en los libros 2 y 3. */}
+            {lang === "es" ? `Дорога в Россию ${mod.book} · Урок` : `Дорога в Россию ${mod.book} · Lesson`} {mod.lesson}
           </Badge>
           <Badge variant="outline" className="border-white/10 text-zinc-300">
             {lang === "es" ? fase.es : fase.en}
@@ -373,7 +375,7 @@ function ModuleHeader({
             <button
               type="button"
               onClick={() => setShowDetail((v) => !v)}
-              className="text-[11px] text-zinc-300 hover:text-amber-300 inline-flex items-center gap-1"
+              className="tap-area text-[11px] text-zinc-300 hover:text-amber-300 inline-flex items-center gap-1"
             >
               <ChevronRight className={"h-3 w-3 transition-transform " + (showDetail ? "rotate-90" : "")} />
               {lang === "es" ? "Objetivos del урок" : "Lesson objectives"}
@@ -459,9 +461,11 @@ function SubCard({
                 {sc.ruleStructured.points.map((pt, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-2.5 rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-1.5"
+                    className="flex flex-col gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-1.5 sm:flex-row sm:items-start sm:gap-2.5"
                   >
-                    <span className="shrink-0 rounded-md bg-amber-500/15 text-amber-200 border border-amber-500/25 px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap leading-relaxed">
+                    {/* Móvil: la etiqueta va encima y puede partir en varias líneas (en B2
+                        hay etiquetas-regla de 60+ caracteres; con nowrap se cortaban). */}
+                    <span className="self-start whitespace-normal text-left rounded-md bg-amber-500/15 text-amber-200 border border-amber-500/25 px-2 py-0.5 text-[11px] font-semibold leading-relaxed sm:shrink-0 sm:whitespace-nowrap">
                       {loc(pt.tag)}
                     </span>
                     <span className="text-[12.5px] text-zinc-300 leading-relaxed">{loc(pt.text)}</span>
@@ -490,9 +494,9 @@ function SubCard({
                     {sc.whyStructured.points.map((pt, i) => (
                       <div
                         key={i}
-                        className="flex items-start gap-2.5 rounded-lg border border-sky-500/15 bg-sky-500/[0.04] px-2.5 py-1.5"
+                        className="flex flex-col gap-1.5 rounded-lg border border-sky-500/15 bg-sky-500/[0.04] px-2.5 py-1.5 sm:flex-row sm:items-start sm:gap-2.5"
                       >
-                        <span className="shrink-0 rounded-md bg-sky-500/15 text-sky-200 border border-sky-500/25 px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap leading-relaxed">
+                        <span className="self-start whitespace-normal text-left rounded-md bg-sky-500/15 text-sky-200 border border-sky-500/25 px-2 py-0.5 text-[11px] font-semibold leading-relaxed sm:shrink-0 sm:whitespace-nowrap">
                           {loc(pt.tag)}
                         </span>
                         <span className="text-[12.5px] text-zinc-300 leading-relaxed">{loc(pt.text)}</span>
@@ -527,9 +531,9 @@ function SubCard({
             variant="outline"
             size="sm"
             onClick={() => onLinkTheory?.(sc.linkTheory!, { anchorId: sc.id, cardTitle: loc(sc.title) })}
-            className="gap-1.5 border-amber-500/30 text-amber-300 hover:bg-amber-500/10 hover:text-amber-200"
+            className="h-auto py-2 max-w-full whitespace-normal text-left gap-1.5 border-amber-500/30 text-amber-300 hover:bg-amber-500/10 hover:text-amber-200"
           >
-            <Link2 className="h-3.5 w-3.5" />
+            <Link2 className="h-3.5 w-3.5 shrink-0" />
             {loc(sc.linkTheory.label)}
           </Button>
         )}
@@ -701,7 +705,9 @@ function FormulaCardView({
         </div>
         <div className="flex flex-wrap gap-1">
           {f.slots.map((s, i) => (
-            <Badge key={i} variant="outline" className={cn("text-[10px]", accent.chipBorder, accent.text, accent.chipBg)}>{loc(s)}</Badge>
+            // `whitespace-normal`: las etiquetas de rol son a veces una frase larga y el
+            // Badge (nowrap + tarjeta con overflow-hidden) la cortaba en móvil.
+            <Badge key={i} variant="outline" className={cn("h-auto max-w-full whitespace-normal text-left text-[10px]", accent.chipBorder, accent.text, accent.chipBg)}>{loc(s)}</Badge>
           ))}
         </div>
         <div className="space-y-1">
@@ -714,9 +720,9 @@ function FormulaCardView({
             variant="ghost"
             size="sm"
             onClick={() => onLinkTheory?.(f.linkTheory!, { anchorId: "l7-formulas", cardTitle: loc(f.title) })}
-            className={cn("gap-1.5 px-2 hover:bg-white/[0.04]", accent.text)}
+            className={cn("h-auto py-2 max-w-full whitespace-normal text-left gap-1.5 px-2 hover:bg-white/[0.04]", accent.text)}
           >
-            <Link2 className="h-3.5 w-3.5" />
+            <Link2 className="h-3.5 w-3.5 shrink-0" />
             {loc(f.linkTheory.label)}
           </Button>
         )}
@@ -809,8 +815,10 @@ function AlgorithmBlock({
   return (
     <div className="rounded-lg border border-amber-500/20 bg-amber-500/[0.03] p-4">
       <div className="flex items-center gap-1.5 mb-1">
-        <Sigma className="h-4 w-4 text-amber-300" />
-        <span className="text-sm font-serif font-semibold text-amber-100">{loc(algorithm.title)}</span>
+        <Sigma className="h-4 w-4 text-amber-300 shrink-0" />
+        {/* `min-w-0 break-words`: títulos con tokens largos sin espacios
+            («¿causa/consecuencia/propósito?») no encogen como ítem flex y desbordaban en móvil. */}
+        <span className="min-w-0 break-words text-sm font-serif font-semibold text-amber-100">{loc(algorithm.title)}</span>
       </div>
       <p className="text-[11px] text-zinc-400 leading-relaxed mb-3">{loc(algorithm.intro)}</p>
       <div className="space-y-2.5">
@@ -1202,23 +1210,10 @@ const TEST_CATEGORY_CLS: Record<TestCategory, { labelEs: string; labelEn: string
   correlative:  { labelEs: "Чем...тем...", labelEn: "Чем...тем...", badge: "bg-purple-500/15 text-purple-200 border-purple-500/25" },
 };
 
-// Normaliza una respuesta para comparar: minúsculas, sin espacios extra,
-// sin puntuación final (., ?, !), ё→е. Aplica al input del alumno y a las
-// respuestas correctas + variantes aceptadas.
-function normalizeAnswer(s: string): string {
-  return s
-    .trim()
-    .toLowerCase()
-    .replace(/ё/g, "е")
-    .replace(/[.?!]+$/g, "")
-    .replace(/\s+/g, " ");
-}
-
+// La comparación de respuestas escritas (tolerancia a puntuación, AFI, ё/е) vive en
+// src/lib/doroga-answer.ts; la guarda check:grammar-exercises la prueba contra el banco.
 function checkAnswer(userInput: string, q: TestQuestion): boolean {
-  const u = normalizeAnswer(userInput);
-  if (!u) return false;
-  const correct = [q.answer, ...(q.accept ?? [])].map(normalizeAnswer);
-  return correct.includes(u);
+  return answerMatches(userInput, [q.answer, ...(q.accept ?? [])]);
 }
 
 type TestPhase = "intro" | "running" | "results";
@@ -1248,6 +1243,22 @@ function LessonTestBlock({
   // teclado ruso físico). El estado vive aquí para persistir entre preguntas
   // (el runner se remonta por pregunta, pero el toggle no se resetea).
   const [kbOpen, setKbOpen] = useState(true);
+
+  // Accesibilidad (skill frontend-a11y, patrón Modal): al entrar al modo focus se
+  // guarda el foco que abrió el overlay y se mueve dentro; al salir se restaura.
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  // Al volver a «intro» el botón de inicio se re-monta (el overlay reemplaza el
+  // árbol): enfocar por id, no por la referencia al nodo viejo (quedaría detached).
+  useEffect(() => {
+    if (phase === "intro") {
+      document.getElementById(`focus-test-return-${lessonNum}`)?.focus();
+      returnFocusRef.current = null;
+    } else if (returnFocusRef.current === null) {
+      returnFocusRef.current = document.activeElement as HTMLElement | null;
+      overlayRef.current?.focus();
+    }
+  }, [phase, lessonNum]);
 
   const total = test.questions.length;
   const easyCount = test.questions.filter((q) => q.difficulty === "easy").length;
@@ -1325,11 +1336,11 @@ function LessonTestBlock({
               <p className="flex items-start gap-1.5">
                 <Check className="h-3.5 w-3.5 mt-0.5 shrink-0 text-emerald-300" />
                 {lang === "es"
-                  ? "Tolerancia: no importan mayúsculas, espacios extra ni la puntuación final. «ё» y «е» valen igual."
-                  : "Tolerance: capitalization, extra spaces, and final punctuation don't matter. 'ё' and 'е' count as equal."}
+                  ? "Tolerancia: no importan mayúsculas, espacios ni puntuación (comas, puntos, signos). «ё» y «е» valen igual."
+                  : "Tolerance: capitalization, spaces and punctuation (commas, periods, signs) don't matter. 'ё' and 'е' count as equal."}
               </p>
             </div>
-            <Button onClick={start} className="gap-2 btn-amber border-transparent w-full sm:w-auto">
+            <Button id={`focus-test-return-${lessonNum}`} onClick={start} className="gap-2 btn-amber border-transparent w-full sm:w-auto">
               <Play className="h-4 w-4" />
               {lang === "es" ? `Empezar test del Урок ${lessonNum}` : `Start Lesson ${lessonNum} test`}
             </Button>
@@ -1345,8 +1356,22 @@ function LessonTestBlock({
   return (
     <>
       {/* Overlay modo focus: fondo totalmente ocluido (negro 95% + blur 2xl).
-          El resto del contenido NO se puede leer detrás — anti-trampa total. */}
-      <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          El resto del contenido NO se puede leer detrás — anti-trampa total.
+          Diálogo accesible (skill frontend-a11y): role/aria-modal + título sr-only
+          + Escape para salir (solo en resultados; en pleno test se usaría el
+          botón Finalizar, que avisa de las preguntas sin responder). */}
+      <div
+        ref={overlayRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="focus-test-title"
+        tabIndex={-1}
+        onKeyDown={(e) => { if (e.key === "Escape" && phase === "results") exit(); }}
+        className="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      >
+        <h2 id="focus-test-title" className="sr-only">
+          {lang === "es" ? `Test del Урок ${lessonNum}` : `Lesson ${lessonNum} test`}
+        </h2>
         <div className="w-full max-w-2xl my-auto">
           {phase === "running" && cur && (
             <TestRunner
@@ -1370,6 +1395,7 @@ function LessonTestBlock({
             <TestResults
               checked={checked}
               total={total}
+              lessonNum={lessonNum}
               onRepeat={start}
               onExit={exit}
               lang={lang}
@@ -1467,7 +1493,7 @@ function TestRunner({
               <button
                 type="button"
                 onClick={() => setConfirmFinish(true)}
-                className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold text-zinc-400 hover:text-rose-300 hover:border-rose-500/30 transition-colors"
+                className="tap-area inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold text-zinc-400 hover:text-rose-300 hover:border-rose-500/30 transition-colors"
                 title={lang === "es" ? "Terminar el test ahora y ver tu resultado" : "End the test now and see your result"}
               >
                 <Flag className="h-3 w-3" />
@@ -1514,6 +1540,7 @@ function TestRunner({
             autoCorrect="off"
             spellCheck={false}
             placeholder={lang === "es" ? "Escribe tu respuesta en ruso…" : "Write your answer in Russian…"}
+            aria-label={lang === "es" ? "Escribe tu respuesta en ruso…" : "Write your answer in Russian…"}
             className="w-full rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2.5 font-serif text-base text-zinc-100 outline-none focus:border-amber-500/50 focus:bg-white/[0.06] transition-colors"
           />
           <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -1527,7 +1554,7 @@ function TestRunner({
               type="button"
               onClick={onToggleKb}
               className={cn(
-                "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-semibold transition-colors",
+                "tap-area inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-semibold transition-colors",
                 kbOpen
                   ? "border-amber-500/40 bg-amber-500/15 text-amber-200"
                   : "border-white/15 bg-white/[0.04] text-zinc-400 hover:text-zinc-200",
@@ -1612,6 +1639,7 @@ function TestRunner({
 function TestResults({
   checked,
   total,
+  lessonNum,
   onRepeat,
   onExit,
   lang,
@@ -1619,6 +1647,7 @@ function TestResults({
 }: {
   checked: CheckedAnswer[];
   total: number;
+  lessonNum: number;
   onRepeat: () => void;
   onExit: () => void;
   lang: "es" | "en";
@@ -1630,7 +1659,7 @@ function TestResults({
 
   // Mensaje según desempeño
   let msgEs = "", msgEn = "";
-  if (pct >= 90) { msgEs = "¡Excelente! Dominaste el урок 7."; msgEn = "Excellent! You mastered lesson 7."; }
+  if (pct >= 90) { msgEs = `¡Excelente! Dominaste el Урок ${lessonNum}.`; msgEn = `Excellent! You mastered Lesson ${lessonNum}.`; }
   else if (pct >= 70) { msgEs = "Buen nivel. Pulí los detalles de abajo."; msgEn = "Good level. Polish the details below."; }
   else if (pct >= 50) { msgEs = "Vas por buen camino, pero hay bases que reforzar."; msgEn = "You're on the right track, but some basics need reinforcement."; }
   else { msgEs = "Conviene repasar la teoría del урок antes de repetir."; msgEn = "Best to review the lesson theory before retaking."; }
@@ -2043,7 +2072,6 @@ function FillItemView({
   };
   return (
     <div className="space-y-2">
-      <div className="text-[11px] text-zinc-500">{loc(item.hint)}</div>
       <div className="font-serif text-lg text-zinc-100 flex flex-wrap items-center gap-1">
         <span>{parts[0]}</span>
         {picked ? (
@@ -2077,11 +2105,18 @@ function FillItemView({
           );
         })}
       </div>
+      {answered && <p className="text-xs text-zinc-400 leading-relaxed">{loc(item.hint)}</p>}
     </div>
   );
 }
 
-// ---- Match (elige el adjetivo que concuerda) ----
+// ---- Match (elige la palabra que completa el par) ----
+// Tapa la palabra correcta dentro de un texto: la glosa del par puede citarla.
+function maskAnswer(text: string, answer: string): string {
+  const esc = answer.trim().split("").map((ch) => (ch === "ё" || ch === "е" ? "[ееё]" : ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("");
+  return esc ? text.replace(new RegExp(esc, "gi"), "____") : text;
+}
+
 function MatchItemView({
   item,
   answered,
@@ -2109,10 +2144,10 @@ function MatchItemView({
   return (
     <div className="space-y-2">
       <div className="text-xs text-zinc-400">
-        {lang === "es" ? "Elige el adjetivo que concuerda con el sustantivo" : "Pick the adjective that agrees with the noun"}
+        {lang === "es" ? "Elegí la palabra que completa el par" : "Pick the word that completes the pair"}
       </div>
       <div className="font-serif text-lg text-zinc-100">{item.nounRu}</div>
-      <div className="text-[11px] text-zinc-500">{loc(item.gloss)} · {item.gender}</div>
+      <div className="text-[11px] text-zinc-500">{answered ? loc(item.gloss) : maskAnswer(loc(item.gloss), item.adjRu)}</div>
       <div className="flex flex-wrap gap-2">
         {opts.map((opt) => {
           const isAnswer = opt === item.adjRu;
@@ -2247,18 +2282,19 @@ function TranslateItemView({
     <div className="space-y-2">
       <div className="text-[11px] text-amber-300/80 uppercase tracking-wide">{lang === "es" ? "Traducí al ruso" : "Translate into Russian"}</div>
       <div className="font-serif text-lg text-zinc-100">{item.es}</div>
-      {item.hint && <div className="text-[11px] text-zinc-500">{loc(item.hint)}</div>}
-      <div className="flex items-center gap-2">
+      {/* En móvil la casilla va sola en su fila: junto al botón quedaba en ~190 px. */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={answered}
           onKeyDown={(e) => { if (e.key === "Enter") submit(); }}
           placeholder={lang === "es" ? "Escribí la frase en ruso…" : "Type the Russian sentence…"}
-          className="flex-1 rounded-md bg-white/[0.03] border border-white/10 px-3 py-2 font-serif text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-amber-500/40"
+          aria-label={lang === "es" ? "Escribí la frase en ruso…" : "Type the Russian sentence…"}
+          className="w-full min-w-0 rounded-md bg-white/[0.03] border border-white/10 px-3 py-2 font-serif text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-amber-500/40 sm:flex-1"
         />
         {!answered && (
-          <Button size="sm" onClick={submit} className="gap-1.5 btn-amber border-transparent">
+          <Button size="sm" onClick={submit} className="gap-1.5 btn-amber border-transparent sm:self-auto">
             <CornerDownLeft className="h-4 w-4" />
             {lang === "es" ? "Comprobar" : "Check"}
           </Button>
@@ -2268,7 +2304,7 @@ function TranslateItemView({
         <div className="space-y-2">
           <button
             onClick={() => setShowKb((s) => !s)}
-            className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-amber-300 transition-colors"
+            className="tap-area inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-amber-300 transition-colors"
           >
             <Keyboard className="h-3.5 w-3.5" />
             {showKb ? (lang === "es" ? "Ocultar teclado cirílico" : "Hide Cyrillic keyboard") : (lang === "es" ? "Mostrar teclado cirílico" : "Show Cyrillic keyboard")}
@@ -2294,6 +2330,7 @@ function TranslateItemView({
               {lang === "es" ? "Tu respuesta: " : "Your answer: "}<span className="font-serif text-zinc-300">{input}</span>
             </div>
           )}
+          {item.hint && <p className="text-[11px] text-zinc-400 leading-relaxed">{loc(item.hint)}</p>}
         </div>
       )}
     </div>
@@ -2301,6 +2338,19 @@ function TranslateItemView({
 }
 
 // ---- Error (identificar la palabra incorrecta) ----
+// Palabra sin la puntuación de borde (., !, «»…) ni mayúsculas, para comparar.
+const cleanWord = (t: string) => t.replace(/[.,!?;:"«»()]+$/g, "").replace(/^[.,!?;:"«»()]+/g, "").toLowerCase();
+
+// Índices de las palabras de la frase que forman la palabra incorrecta. El error
+// puede abarcar varias palabras («буду прочитаю», «в театр»): se busca como tramo
+// de palabras contiguas, sin distinguir mayúsculas. Vacío si no aparece.
+function errorSpan(tokens: string[], errorWord: string): number[] {
+  const parts = errorWord.split(/\s+/).map(cleanWord).filter(Boolean);
+  const words = tokens.map(cleanWord);
+  const at = words.findIndex((_, i) => parts.every((p, k) => words[i + k] === p));
+  return at === -1 ? [] : parts.map((_, k) => at + k);
+}
+
 function ErrorItemView({
   item,
   answered,
@@ -2313,26 +2363,27 @@ function ErrorItemView({
   loc: (x: { es: string; en: string }) => string;
 }) {
   const { lang } = useLang();
-  const [picked, setPicked] = useState<string | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
   const tokens = item.sentenceRu.split(/\s+/);
-  const clean = (t: string) => t.replace(/[.,!?;:"«»()]+$/g, "").replace(/^[.,!?;:"«»()]+/g, "");
-  const choose = (tok: string) => {
+  // Señalar cualquier palabra del tramo incorrecto cuenta como acierto.
+  const errorAt = errorSpan(tokens, item.errorWord);
+  const choose = (i: number) => {
     if (answered) return;
-    setPicked(tok);
-    onAnswer(clean(tok) === item.errorWord);
+    setPicked(i);
+    onAnswer(errorAt.includes(i));
   };
   return (
     <div className="space-y-2">
       <div className="text-[11px] text-amber-300/80 uppercase tracking-wide">{lang === "es" ? "Hay un error: señalá la palabra incorrecta" : "There's an error: spot the wrong word"}</div>
       <div className="font-serif text-lg text-zinc-100 flex flex-wrap gap-1.5 items-center">
         {tokens.map((tok, i) => {
-          const isError = clean(tok) === item.errorWord;
-          const isPicked = tok === picked;
+          const isError = errorAt.includes(i);
+          const isPicked = i === picked;
           return (
             <button
               key={i}
               disabled={answered}
-              onClick={() => choose(tok)}
+              onClick={() => choose(i)}
               className={cn(
                 "rounded-md px-2 py-1 text-sm font-serif border transition-colors",
                 !answered && "border-white/10 bg-white/[0.03] text-zinc-100 hover:border-amber-500/30 hover:bg-amber-500/10",
@@ -2351,7 +2402,7 @@ function ErrorItemView({
           <div className="text-xs text-zinc-300">
             <span className="text-rose-300 font-serif line-through">{item.errorWord}</span>
             <span className="mx-1.5 text-zinc-500">→</span>
-            <span className="text-emerald-300 font-serif">{item.fixWord}</span>
+            <span className="text-emerald-300 font-serif">{item.fixWord || (lang === "es" ? "(quitar)" : "(delete)")}</span>
           </div>
           <p className="text-xs text-zinc-400 leading-relaxed">{loc(item.explanation)}</p>
         </div>
@@ -2375,7 +2426,8 @@ function QaItemView({
   loc: (x: { es: string; en: string }) => string;
 }) {
   const { lang } = useLang();
-  const generic = ["20 рублей", "200 рублей", "50 рублей", "10 рублей", "5 рублей", "500 рублей"];
+  // Distractores genéricos (precios): solo tienen sentido si la respuesta es un precio.
+  const generic = /рубл/.test(item.aRu) ? ["20 рублей", "200 рублей", "50 рублей", "10 рублей", "5 рублей", "500 рублей"] : [];
   const [opts] = useState(() => {
     const distract = Array.from(new Set([...pool.filter((a) => a !== item.aRu), ...generic])).filter((a) => a !== item.aRu);
     return shuffleOptions([item.aRu, ...shuffle(distract).slice(0, 3)]);

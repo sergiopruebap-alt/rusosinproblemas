@@ -238,7 +238,7 @@ export function LecturaView({ lang }: LecturaViewProps) {
           <button
             type="button"
             onClick={() => resetSession(level)}
-            className="text-[11px] text-zinc-600 underline-offset-2 hover:text-zinc-300 hover:underline"
+            className="tap-area text-[11px] text-zinc-600 underline-offset-2 hover:text-zinc-300 hover:underline"
           >
             {t("lecturaRestartSession", lang)}
           </button>

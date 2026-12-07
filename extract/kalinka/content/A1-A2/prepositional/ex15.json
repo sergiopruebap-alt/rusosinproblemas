@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex15",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p27|ex15|i1",
+      "promptRu": "В .................................. (на́ша страна́) есть больши́е города́.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на́шей стране́",
+      "acceptedAnswers": [
+        "на́шей стране́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex15|i2",
+      "promptRu": "Я ча́сто ду́маю о .................................. (моя́ подру́га).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "мое́й подру́ге",
+      "acceptedAnswers": [
+        "мое́й подру́ге"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex15|i3",
+      "promptRu": "Мы е́дем на .................................. (твоя́ маши́на).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "твое́й маши́не",
+      "acceptedAnswers": [
+        "твое́й маши́не"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex15|i4",
+      "promptRu": "Почему́ ты игра́ешь на .................................. (его́ скри́пка)?",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "его́ скри́пке",
+      "acceptedAnswers": [
+        "его́ скри́пке"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex15|i5",
+      "promptRu": "На .................................. (ва́ша у́лица) есть но́вая апте́ка.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ва́шей у́лице",
+      "acceptedAnswers": [
+        "ва́шей у́лице"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex15|i6",
+      "promptRu": "В .................................. (её ко́мната) спит соба́ка.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "её ко́мнате",
+      "acceptedAnswers": [
+        "её ко́мнате"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex15|i7",
+      "promptRu": "Кни́га лежи́т в .................................. (твоя́ су́мка).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "твое́й су́мке",
+      "acceptedAnswers": [
+        "твое́й су́мке"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex15|i8",
+      "promptRu": "Я ничего́ не зна́ю об .................................. (их мать).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "их ма́тери",
+      "acceptedAnswers": [
+        "их ма́тери"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|prepositional|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex15|i9",
+      "promptRu": "В .................................. (ва́ша пе́сня) есть тру́дные слова́.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ва́шей пе́сне",
+      "acceptedAnswers": [
+        "ва́шей пе́сне"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex15|i10",
+      "promptRu": "Де́душка расска́зывает о .................................. (его́ дере́вня).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "его́ дере́вне",
+      "acceptedAnswers": [
+        "его́ дере́вне"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex15",
+      "verification": "unverified"
+    }
+  ]
+}

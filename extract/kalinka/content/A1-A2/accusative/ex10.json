@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|accusative|ex10",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p37|ex10|i1",
+      "promptRu": "Он зна́ет ......................... (мой брат).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "моего́ бра́та",
+      "acceptedAnswers": [
+        "моего́ бра́та"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex10|i2",
+      "promptRu": "Ты ви́дел ......................... (мой дом)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "мой дом",
+      "acceptedAnswers": [
+        "мой дом"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex10|i3",
+      "promptRu": "........................ (Моя́ сестра́) зову́т Ната́ша.",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "мою́ сестру́",
+      "acceptedAnswers": [
+        "мою́ сестру́"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|accusative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex10|i4",
+      "promptRu": "Вы чита́ли ......................... (мои́ кни́ги)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "мои́ кни́ги",
+      "acceptedAnswers": [
+        "мои́ кни́ги"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex10|i5",
+      "promptRu": "Я жду ......................... (мои́ студе́нты).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "мои́х студе́нтов",
+      "acceptedAnswers": [
+        "мои́х студе́нтов"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex10|i6",
+      "promptRu": "......................... (Мой сын) зову́т Анто́н.",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "моего́ сы́на",
+      "acceptedAnswers": [
+        "моего́ сы́на"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|accusative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex10|i7",
+      "promptRu": "Я люблю́ слу́шать ......................... (мой де́душка).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "моего́ де́душку",
+      "acceptedAnswers": [
+        "моего́ де́душку"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex10|i8",
+      "promptRu": "Вы е́ли ......................... (моё блю́до)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "моё блю́до",
+      "acceptedAnswers": [
+        "моё блю́до"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex10|i9",
+      "promptRu": "Ты ви́дела ......................... (моя́ футбо́лка)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "мою́ футбо́лку",
+      "acceptedAnswers": [
+        "мою́ футбо́лку"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p37|ex10|i10",
+      "promptRu": "......................... (Мои́ друзья́) зову́т Ива́н и Са́ша.",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "мои́х друзе́й",
+      "acceptedAnswers": [
+        "мои́х друзе́й"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|accusative|ex10",
+      "verification": "unverified"
+    }
+  ]
+}

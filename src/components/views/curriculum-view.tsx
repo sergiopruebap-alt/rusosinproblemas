@@ -220,7 +220,7 @@ export function CurriculumView({ onLaunchLesson }: Props) {
               resetCurriculum();
             }
           }}
-          className="text-[10px] text-zinc-600 hover:text-rose-400 transition-colors"
+          className="tap-area text-[10px] text-zinc-600 hover:text-rose-400 transition-colors"
         >
           {lang === "es" ? "Reiniciar progreso de la ruta" : "Reset path progress"}
         </button>

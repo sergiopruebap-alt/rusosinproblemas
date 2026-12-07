@@ -877,7 +877,7 @@ export function TrkiExamRunner({ initialLevel = "A1" }: { initialLevel?: TrkiLev
                 </CardDescription>
                 <button
                   onClick={() => setShowMenuDetails((v) => !v)}
-                  className="mt-2 inline-flex items-center gap-1 text-[11px] text-amber-300/80 hover:text-amber-200"
+                  className="tap-area mt-2 inline-flex items-center gap-1 text-[11px] text-amber-300/80 hover:text-amber-200"
                   aria-expanded={showMenuDetails}
                 >
                   <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", showMenuDetails && "rotate-180")} />
@@ -1221,6 +1221,7 @@ export function TrkiExamRunner({ initialLevel = "A1" }: { initialLevel?: TrkiLev
                   onChange={(e) => setWritingDraft(e.target.value)}
                   disabled={!!trainingFeedback}
                   placeholder={lang === "es" ? "Escribe aquí tu respuesta en ruso…" : "Write your answer in Russian here…"}
+                  aria-label={lang === "es" ? "Escribe aquí tu respuesta en ruso…" : "Write your answer in Russian here…"}
                   className="w-full min-h-[140px] rounded-lg glass-strong border border-white/[0.08] p-3 font-serif text-base text-zinc-100 leading-relaxed resize-y focus:outline-none focus:border-amber-500/40 disabled:opacity-70"
                 />
                 <div className="text-[11px] text-zinc-500">
@@ -1999,7 +2000,7 @@ function ReadingTextsRunner({
           </div>
           <button
             onClick={() => setShowTra((v) => !v)}
-            className="mt-1.5 text-[11px] text-zinc-500 hover:text-amber-300 transition-colors"
+            className="tap-area mt-1.5 text-[11px] text-zinc-500 hover:text-amber-300 transition-colors"
           >
             {showTra ? (lang === "es" ? "Ocultar traducción" : "Hide translation") : (lang === "es" ? "Mostrar traducción" : "Show translation")}
           </button>

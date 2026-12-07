@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex10",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p25|ex10|i1",
+      "promptRu": "Лю́ди живу́т в ......................... (города́).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "города́х",
+      "acceptedAnswers": [
+        "города́х"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex10|i2",
+      "promptRu": "Студе́нты у́чатся в ......................... (университе́ты).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "университе́тах",
+      "acceptedAnswers": [
+        "университе́тах"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex10|i3",
+      "promptRu": "Ветерина́р чита́ет о ........................ (ко́шки).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ко́шках",
+      "acceptedAnswers": [
+        "ко́шках"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex10|i4",
+      "promptRu": "Учи́тель расска́зывает о ......................... (писа́тели).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "писа́телях",
+      "acceptedAnswers": [
+        "писа́телях"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex10|i5",
+      "promptRu": "Ма́льчик ду́мает об ......................... (игру́шки).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "игру́шках",
+      "acceptedAnswers": [
+        "игру́шках"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex10|i6",
+      "promptRu": "Мы занима́емся спо́ртом в ......................... (спортклу́бы).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "спортклу́бах",
+      "acceptedAnswers": [
+        "спортклу́бах"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex10|i7",
+      "promptRu": "По́вар гото́вит в ......................... (рестора́ны).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "рестора́нах",
+      "acceptedAnswers": [
+        "рестора́нах"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex10|i8",
+      "promptRu": "Мы говори́м о ......................... (бра́тья).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "бра́тьях",
+      "acceptedAnswers": [
+        "бра́тьях"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex10|i9",
+      "promptRu": "Ба́бушка спра́шивает о ......................... (вну́ки).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "вну́ках",
+      "acceptedAnswers": [
+        "вну́ках"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex10|i10",
+      "promptRu": "Де́ти гуля́ют в ......................... (па́рки).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "па́рках",
+      "acceptedAnswers": [
+        "па́рках"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex10",
+      "verification": "unverified"
+    }
+  ]
+}

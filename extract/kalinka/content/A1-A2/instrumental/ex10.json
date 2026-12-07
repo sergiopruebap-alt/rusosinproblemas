@@ -1,0 +1,140 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex10",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p61|ex10|i1",
+      "promptRu": "Мы еди́м суп ло́жкой. ............................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "Чем вы еди́те суп?",
+      "acceptedAnswers": [
+        "Чем вы еди́те суп?"
+      ],
+      "modelAnswer": "Чем вы еди́те суп?",
+      "ruleRef": "A1-A2|instrumental|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex10|i2",
+      "promptRu": "Она́ была́ в Росси́и зимо́й. ......................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "Когда́ она́ была́ в Росси́и?",
+      "acceptedAnswers": [
+        "Когда́ она́ была́ в Росси́и?"
+      ],
+      "modelAnswer": "Когда́ она́ была́ в Росси́и?",
+      "ruleRef": "A1-A2|instrumental|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex10|i3",
+      "promptRu": "Я иду́ в кино́ с дру́гом. .............................................................. ?",
+      "taskType": "open",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "С кем ты идёшь в кино́?",
+      "acceptedAnswers": [
+        "С кем ты идёшь в кино́?"
+      ],
+      "modelAnswer": "С кем ты идёшь в кино́?",
+      "ruleRef": "A1-A2|instrumental|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex10|i4",
+      "promptRu": "Су́мка лежи́т за шка́фом. .......................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "Где лежи́т су́мка?",
+      "acceptedAnswers": [
+        "Где лежи́т су́мка?"
+      ],
+      "modelAnswer": "Где лежи́т су́мка?",
+      "ruleRef": "A1-A2|instrumental|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex10|i5",
+      "promptRu": "Он пьёт чай с пече́ньем. ........................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "С чем он пьёт чай?",
+      "acceptedAnswers": [
+        "С чем он пьёт чай?"
+      ],
+      "modelAnswer": "С чем он пьёт чай?",
+      "ruleRef": "A1-A2|instrumental|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex10|i6",
+      "promptRu": "Я хочу́ быть инжене́ром. .......................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "Кем ты хо́чешь быть?",
+      "acceptedAnswers": [
+        "Кем ты хо́чешь быть?"
+      ],
+      "modelAnswer": "Кем ты хо́чешь быть?",
+      "ruleRef": "A1-A2|instrumental|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex10|i7",
+      "promptRu": "Стул сто́ит под столо́м. ............................................................. ?",
+      "taskType": "open",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "Где стои́т стул?",
+      "acceptedAnswers": [
+        "Где стои́т стул?"
+      ],
+      "modelAnswer": "Где стои́т стул?",
+      "ruleRef": "A1-A2|instrumental|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex10|i8",
+      "promptRu": "Он бе́гает в па́рке у́тром. ........................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "Когда́ он бе́гает в па́рке?",
+      "acceptedAnswers": [
+        "Когда́ он бе́гает в па́рке?"
+      ],
+      "modelAnswer": "Когда́ он бе́гает в па́рке?",
+      "ruleRef": "A1-A2|instrumental|ex10",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex10|i9",
+      "promptRu": "Я чи́щу зу́бы щёткой. ................................................................ ?",
+      "taskType": "open",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "Чем ты чи́стишь зу́бы?",
+      "acceptedAnswers": [
+        "Чем ты чи́стишь зу́бы?"
+      ],
+      "modelAnswer": "Чем ты чи́стишь зу́бы?",
+      "ruleRef": "A1-A2|instrumental|ex10",
+      "verification": "unverified"
+    }
+  ]
+}

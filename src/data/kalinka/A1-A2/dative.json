@@ -1,0 +1,4403 @@
+{
+  "book": "A1-A2",
+  "chapter": "dative",
+  "exercises": [
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex1",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 1,
+        "titleEs": "Dativo — Ejercicio 1",
+        "titleEn": "Dative — Exercise 1",
+        "instructionEs": "Pon los sustantivos entre paréntesis en dativo",
+        "instructionEn": "Put the nouns in brackets in the dative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "Dativo del destinario (¿a quién?): masculino/neutro -у/-ю (брату), femenino -е.",
+        "focusEn": "Dative of the recipient: masculine/neuter -у/-ю (брату), feminine -е."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p45|ex1|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 1,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы да́рим пода́рок ...................... (брат).",
+          "blankIndex": 3,
+          "keyAnswer": "бра́ту",
+          "acceptedAnswers": [
+            "бра́ту"
+          ],
+          "ruleRef": "A1-A2|dative|ex1",
+          "verification": "unverified",
+          "sourceHash": "11a5cf67be8915c9"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex1|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 1,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Продаве́ц даёт де́ньги ...................... (клие́нт).",
+          "blankIndex": 3,
+          "keyAnswer": "клие́нту",
+          "acceptedAnswers": [
+            "клие́нту"
+          ],
+          "ruleRef": "A1-A2|dative|ex1",
+          "verification": "unverified",
+          "sourceHash": "6f591eb2fe44bf66"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex1|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 1,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я дарю́ ...................... (ба́бушка) шарф.",
+          "blankIndex": 2,
+          "keyAnswer": "ба́бушке",
+          "acceptedAnswers": [
+            "ба́бушке"
+          ],
+          "ruleRef": "A1-A2|dative|ex1",
+          "verification": "unverified",
+          "sourceHash": "a8098073b16e2c84"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex1|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 1,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Преподава́тель объясня́ет пра́вило ...................... (студе́нт).",
+          "blankIndex": 3,
+          "keyAnswer": "студе́нту",
+          "acceptedAnswers": [
+            "студе́нту"
+          ],
+          "ruleRef": "A1-A2|dative|ex1",
+          "verification": "unverified",
+          "sourceHash": "7ceb84818d7ebc84"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex1|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 1,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я пока́зываю ..................... (подру́га) но́вые сапоги́.",
+          "blankIndex": 2,
+          "keyAnswer": "подру́ге",
+          "acceptedAnswers": [
+            "подру́ге"
+          ],
+          "ruleRef": "A1-A2|dative|ex1",
+          "verification": "unverified",
+          "sourceHash": "1525e48764027bed"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex1|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 1,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Муж да́рит ...................... (жена́) цветы́.",
+          "blankIndex": 2,
+          "keyAnswer": "жене́",
+          "acceptedAnswers": [
+            "жене́"
+          ],
+          "ruleRef": "A1-A2|dative|ex1",
+          "verification": "unverified",
+          "sourceHash": "476c40ec42a6ff67"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex1|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 1,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Врач даёт лека́рство ...................... (пацие́нт).",
+          "blankIndex": 3,
+          "keyAnswer": "пацие́нту",
+          "acceptedAnswers": [
+            "пацие́нту"
+          ],
+          "ruleRef": "A1-A2|dative|ex1",
+          "verification": "unverified",
+          "sourceHash": "50721f15085391eb"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex1|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 1,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы помога́ем ...................... (тётя) гото́вить обе́д.",
+          "blankIndex": 2,
+          "keyAnswer": "тёте",
+          "acceptedAnswers": [
+            "тёте"
+          ],
+          "ruleRef": "A1-A2|dative|ex1",
+          "verification": "unverified",
+          "sourceHash": "f5e9e654de5cf9d3"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex1|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 1,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́душка расска́зывает ...................... (внук) о жи́зни.",
+          "blankIndex": 2,
+          "keyAnswer": "вну́ку",
+          "acceptedAnswers": [
+            "вну́ку"
+          ],
+          "ruleRef": "A1-A2|dative|ex1",
+          "verification": "unverified",
+          "sourceHash": "affa2d4ccf727473"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex1|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 1,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мать покупа́ет ...................... (сын) конфе́ту.",
+          "blankIndex": 2,
+          "keyAnswer": "сы́ну",
+          "acceptedAnswers": [
+            "сы́ну"
+          ],
+          "ruleRef": "A1-A2|dative|ex1",
+          "verification": "unverified",
+          "sourceHash": "8160a278a873357b"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex2",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 2,
+        "titleEs": "Dativo — Ejercicio 2",
+        "titleEn": "Dative — Exercise 2",
+        "instructionEs": "Pon los sustantivos entre paréntesis en dativo",
+        "instructionEn": "Put the nouns in brackets in the dative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "по + dativo (по парку) y к + dativo (к врачу) — movimiento y dirección.",
+        "focusEn": "по and к both govern the dative (по парку, к врачу)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p45|ex2|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 2,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́ти гуля́ют по ...................... (парк).",
+          "blankIndex": 3,
+          "keyAnswer": "па́рку",
+          "acceptedAnswers": [
+            "па́рку"
+          ],
+          "ruleRef": "A1-A2|dative|ex2",
+          "verification": "unverified",
+          "sourceHash": "080482ff02d6df76"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex2|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 2,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "За́втра она́ идёт к ...................... (врач).",
+          "blankIndex": 4,
+          "keyAnswer": "врачу́",
+          "acceptedAnswers": [
+            "врачу́"
+          ],
+          "ruleRef": "A1-A2|dative|ex2",
+          "verification": "unverified",
+          "sourceHash": "8cc06962e1aa045a"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex2|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 2,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Кто вы по ...................... (профе́ссия)?",
+          "blankIndex": 3,
+          "keyAnswer": "профе́ссии",
+          "acceptedAnswers": [
+            "профе́ссии"
+          ],
+          "ruleRef": "A1-A2|dative|ex2",
+          "verification": "unverified",
+          "sourceHash": "2fbd37f0ef90d338"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex2|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 2,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мои́ роди́тели смо́трят футбо́л по ...................... (телеви́зор).",
+          "blankIndex": 5,
+          "keyAnswer": "телеви́зору",
+          "acceptedAnswers": [
+            "телеви́зору"
+          ],
+          "ruleRef": "A1-A2|dative|ex2",
+          "verification": "unverified",
+          "sourceHash": "7762618756914b29"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex2|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 2,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он по ..................... (национа́льность) не́мец.",
+          "blankIndex": 2,
+          "keyAnswer": "национа́льности",
+          "acceptedAnswers": [
+            "национа́льности"
+          ],
+          "ruleRef": "A1-A2|dative|ex2",
+          "verification": "unverified",
+          "sourceHash": "e6f2c7737cb39141"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex2|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 2,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я иду́ в го́сти к ...................... (друг).",
+          "blankIndex": 5,
+          "keyAnswer": "дру́гу",
+          "acceptedAnswers": [
+            "дру́гу"
+          ],
+          "ruleRef": "A1-A2|dative|ex2",
+          "verification": "unverified",
+          "sourceHash": "a470434926aeba7e"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex2|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 2,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Моя́ сестра́ лю́бит говори́ть по ...................... (телефо́н).",
+          "blankIndex": 5,
+          "keyAnswer": "телефо́ну",
+          "acceptedAnswers": [
+            "телефо́ну"
+          ],
+          "ruleRef": "A1-A2|dative|ex2",
+          "verification": "unverified",
+          "sourceHash": "1205827e1d51e0b9"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex2|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 2,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы идём на обе́д к ...................... (племя́нник).",
+          "blankIndex": 5,
+          "keyAnswer": "племя́ннику",
+          "acceptedAnswers": [
+            "племя́ннику"
+          ],
+          "ruleRef": "A1-A2|dative|ex2",
+          "verification": "unverified",
+          "sourceHash": "1feb8e82f2043d1a"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex2|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 2,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Тури́сты гуля́ют по ...................... (пло́щадь).",
+          "blankIndex": 3,
+          "keyAnswer": "пло́щади",
+          "acceptedAnswers": [
+            "пло́щади"
+          ],
+          "ruleRef": "A1-A2|dative|ex2",
+          "verification": "unverified",
+          "sourceHash": "518bcbd4b0080324"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex2|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 2,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Авто́бус е́дет по ...................... (у́лица).",
+          "blankIndex": 3,
+          "keyAnswer": "у́лице",
+          "acceptedAnswers": [
+            "у́лице"
+          ],
+          "ruleRef": "A1-A2|dative|ex2",
+          "verification": "unverified",
+          "sourceHash": "951d79354c037224"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex3",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 3,
+        "titleEs": "Dativo — Ejercicio 3",
+        "titleEn": "Dative — Exercise 3",
+        "instructionEs": "Pon los sustantivos entre paréntesis en dativo",
+        "instructionEn": "Put the nouns in brackets in the dative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "Con нравится el que siente va en dativo: Мальчику нравится…",
+        "focusEn": "With нравится the experiencer goes in the dative: Мальчику нравится…"
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p45|ex3|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 3,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "..................... (Ма́льчик) нра́вится ката́ться на велосипе́де.",
+          "blankIndex": 0,
+          "keyAnswer": "ма́льчику",
+          "acceptedAnswers": [
+            "ма́льчику"
+          ],
+          "ruleRef": "A1-A2|dative|ex3",
+          "verification": "unverified",
+          "sourceHash": "dfbaa64e6d8061cd"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex3|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 3,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "..................... (Студе́нтка) нра́вится изуча́ть ру́сский язы́к.",
+          "blankIndex": 0,
+          "keyAnswer": "студе́нтке",
+          "acceptedAnswers": [
+            "студе́нтке"
+          ],
+          "ruleRef": "A1-A2|dative|ex3",
+          "verification": "unverified",
+          "sourceHash": "a54398bf97a469b2"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex3|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 3,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "..................... (Преподава́тель) нра́вится дава́ть уро́ки.",
+          "blankIndex": 0,
+          "keyAnswer": "преподава́телю",
+          "acceptedAnswers": [
+            "преподава́телю"
+          ],
+          "ruleRef": "A1-A2|dative|ex3",
+          "verification": "unverified",
+          "sourceHash": "01b1180d8a953424"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex3|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 3,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "..................... (Пенсионе́р) нра́вится гуля́ть в па́рке.",
+          "blankIndex": 0,
+          "keyAnswer": "пенсионе́ру",
+          "acceptedAnswers": [
+            "пенсионе́ру"
+          ],
+          "ruleRef": "A1-A2|dative|ex3",
+          "verification": "unverified",
+          "sourceHash": "f9af07333161b89a"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex3|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 3,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "..................... (Соба́ка) нра́вится спать на дива́не.",
+          "blankIndex": 0,
+          "keyAnswer": "соба́ке",
+          "acceptedAnswers": [
+            "соба́ке"
+          ],
+          "ruleRef": "A1-A2|dative|ex3",
+          "verification": "unverified",
+          "sourceHash": "fa5e5ae6fc1e5cce"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex3|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 3,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "..................... (Писа́тель) нра́вится писа́ть расска́зы.",
+          "blankIndex": 0,
+          "keyAnswer": "писа́телю",
+          "acceptedAnswers": [
+            "писа́телю"
+          ],
+          "ruleRef": "A1-A2|dative|ex3",
+          "verification": "unverified",
+          "sourceHash": "256d9226d94bf4f0"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex3|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 3,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "..................... (Худо́жник) нра́вится рисова́ть карти́ны.",
+          "blankIndex": 0,
+          "keyAnswer": "худо́жнику",
+          "acceptedAnswers": [
+            "худо́жнику"
+          ],
+          "ruleRef": "A1-A2|dative|ex3",
+          "verification": "unverified",
+          "sourceHash": "3890db8c9e730923"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex3|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 3,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "..................... (По́вар) нра́вится гото́вить суп.",
+          "blankIndex": 0,
+          "keyAnswer": "по́вару",
+          "acceptedAnswers": [
+            "по́вару"
+          ],
+          "ruleRef": "A1-A2|dative|ex3",
+          "verification": "unverified",
+          "sourceHash": "812fadbdbbdc210f"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex3|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 3,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "..................... (Тётя) нра́вится смотре́ть телеви́зор.",
+          "blankIndex": 0,
+          "keyAnswer": "тёте",
+          "acceptedAnswers": [
+            "тёте"
+          ],
+          "ruleRef": "A1-A2|dative|ex3",
+          "verification": "unverified",
+          "sourceHash": "e130927f534355ca"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex3|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 3,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "..................... (Де́вочка) нра́вятся ко́шки.",
+          "blankIndex": 0,
+          "keyAnswer": "де́вочке",
+          "acceptedAnswers": [
+            "де́вочке"
+          ],
+          "ruleRef": "A1-A2|dative|ex3",
+          "verification": "unverified",
+          "sourceHash": "a6f8cf255a74bf43"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex4",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 4,
+        "titleEs": "Dativo — Ejercicio 4",
+        "titleEn": "Dative — Exercise 4",
+        "instructionEs": "Subraya la opción correcta",
+        "instructionEn": "Underline the correct option",
+        "expectedItems": 10,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "нужен/нужна/нужно concuerda con la COSA (género); la persona va en dativo (Переводчику, Мне).",
+        "focusEn": "нужен/нужна/нужно agrees with the THING; the person is in the dative (Переводчику, Мне)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p45|ex4|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 4,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "choice",
+          "promptRu": "Перево́дчику ................. слова́рь.",
+          "options": [
+            {
+              "value": "ну́жен",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "нужна́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "ну́жно",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужны́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "ну́жен",
+          "acceptedAnswers": [
+            "ну́жен"
+          ],
+          "ruleRef": "A1-A2|dative|ex4",
+          "verification": "unverified",
+          "sourceHash": "fff91cc10920f159"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex4|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 4,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "choice",
+          "promptRu": "Мне ................. футбо́лка.",
+          "options": [
+            {
+              "value": "ну́жен",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужна́",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "ну́жно",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужны́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "нужна́",
+          "acceptedAnswers": [
+            "нужна́"
+          ],
+          "ruleRef": "A1-A2|dative|ex4",
+          "verification": "unverified",
+          "sourceHash": "d4ac11a3ae5a695b"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex4|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 4,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "choice",
+          "promptRu": "Бизнесме́ну ................. клие́нты.",
+          "options": [
+            {
+              "value": "ну́жен",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужна́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "ну́жно",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужны́",
+              "correct": true,
+              "origin": "pdf"
+            }
+          ],
+          "keyAnswer": "нужны́",
+          "acceptedAnswers": [
+            "нужны́"
+          ],
+          "ruleRef": "A1-A2|dative|ex4",
+          "verification": "unverified",
+          "sourceHash": "ab57b54ec215b274"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex4|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 4,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "choice",
+          "promptRu": "Ему́ ................. пальто́.",
+          "options": [
+            {
+              "value": "ну́жен",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужна́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "ну́жно",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "нужны́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "ну́жно",
+          "acceptedAnswers": [
+            "ну́жно"
+          ],
+          "ruleRef": "A1-A2|dative|ex4",
+          "verification": "unverified",
+          "sourceHash": "62ceb74e5c340688"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex4|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 4,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "choice",
+          "promptRu": "Врачу́ ................. лека́рства.",
+          "options": [
+            {
+              "value": "ну́жен",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужна́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "ну́жно",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужны́",
+              "correct": true,
+              "origin": "pdf"
+            }
+          ],
+          "keyAnswer": "нужны́",
+          "acceptedAnswers": [
+            "нужны́"
+          ],
+          "ruleRef": "A1-A2|dative|ex4",
+          "verification": "unverified",
+          "sourceHash": "b776b73cdbc2802a"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex4|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 4,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "choice",
+          "promptRu": "Ната́ше ................. ша́пка.",
+          "options": [
+            {
+              "value": "ну́жен",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужна́",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "ну́жно",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужны́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "нужна́",
+          "acceptedAnswers": [
+            "нужна́"
+          ],
+          "ruleRef": "A1-A2|dative|ex4",
+          "verification": "unverified",
+          "sourceHash": "cc018091a6470eed"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex4|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 4,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "choice",
+          "promptRu": "Им ................. но́вый компью́тер.",
+          "options": [
+            {
+              "value": "ну́жен",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "нужна́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "ну́жно",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужны́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "ну́жен",
+          "acceptedAnswers": [
+            "ну́жен"
+          ],
+          "ruleRef": "A1-A2|dative|ex4",
+          "verification": "unverified",
+          "sourceHash": "0242ac9822481753"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex4|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 4,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "choice",
+          "promptRu": "Тури́сту ................. биле́ты в теа́тр.",
+          "options": [
+            {
+              "value": "ну́жен",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужна́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "ну́жно",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужны́",
+              "correct": true,
+              "origin": "pdf"
+            }
+          ],
+          "keyAnswer": "нужны́",
+          "acceptedAnswers": [
+            "нужны́"
+          ],
+          "ruleRef": "A1-A2|dative|ex4",
+          "verification": "unverified",
+          "sourceHash": "85992571c758c518"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex4|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 4,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "choice",
+          "promptRu": "Ей ................. краси́вое пла́тье.",
+          "options": [
+            {
+              "value": "ну́жен",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужна́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "ну́жно",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "нужны́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "ну́жно",
+          "acceptedAnswers": [
+            "ну́жно"
+          ],
+          "ruleRef": "A1-A2|dative|ex4",
+          "verification": "unverified",
+          "sourceHash": "d768cdc38eb7340f"
+        },
+        {
+          "sourceKey": "A1-A2|p45|ex4|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 45,
+          "exercise": 4,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "choice",
+          "promptRu": "Нам ................. маши́на.",
+          "options": [
+            {
+              "value": "ну́жен",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужна́",
+              "correct": true,
+              "origin": "pdf"
+            },
+            {
+              "value": "ну́жно",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            },
+            {
+              "value": "нужны́",
+              "correct": false,
+              "origin": "pdf",
+              "errorTag": "number"
+            }
+          ],
+          "keyAnswer": "нужна́",
+          "acceptedAnswers": [
+            "нужна́"
+          ],
+          "ruleRef": "A1-A2|dative|ex4",
+          "verification": "unverified",
+          "sourceHash": "9e5fed7f391976b2"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex5",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 5,
+        "titleEs": "Dativo — Ejercicio 5",
+        "titleEn": "Dative — Exercise 5",
+        "instructionEs": "Pon las palabras de abajo en dativo plural",
+        "instructionEn": "Put the words below in dative plural",
+        "expectedItems": 20,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "Dativo plural: -ам/-ям (матерям, улицам).",
+        "focusEn": "Dative plural: -ам/-ям (матерям, улицам)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p47|ex5|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "мать - ..................................",
+          "blankIndex": 1,
+          "keyAnswer": "матеря́м",
+          "acceptedAnswers": [
+            "матеря́м"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "a3024887299dc18e"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "у́лица - ................................",
+          "blankIndex": 1,
+          "keyAnswer": "у́лицам",
+          "acceptedAnswers": [
+            "у́лицам"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "ea8cb092a9129e08"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "магази́н - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "магази́нам",
+          "acceptedAnswers": [
+            "магази́нам"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "7105bf6638635bb7"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "друг - ...................................",
+          "blankIndex": 1,
+          "keyAnswer": "друзья́м",
+          "acceptedAnswers": [
+            "друзья́м"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "1990e32688e7561b"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "писа́тель - ...........................",
+          "blankIndex": 1,
+          "keyAnswer": "писа́телям",
+          "acceptedAnswers": [
+            "писа́телям"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "fded22e5a195a8ec"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "актри́са - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "актри́сам",
+          "acceptedAnswers": [
+            "актри́сам"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "f5c239bfb6eca589"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "брат - ..................................",
+          "blankIndex": 1,
+          "keyAnswer": "бра́тьям",
+          "acceptedAnswers": [
+            "бра́тьям"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "5eb075eada6fa1bf"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "же́нщина - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "же́нщинам",
+          "acceptedAnswers": [
+            "же́нщинам"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "91f1c9267c9ff360"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "челове́к - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "лю́дям",
+          "acceptedAnswers": [
+            "лю́дям"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "ddfd639c6ae3ecef"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "дере́вня - ...........................",
+          "blankIndex": 1,
+          "keyAnswer": "деревня́м",
+          "acceptedAnswers": [
+            "деревня́м"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "4bd48be2ed4d7dab"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i11",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 11,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "апте́ка - ...........................",
+          "blankIndex": 1,
+          "keyAnswer": "апте́кам",
+          "acceptedAnswers": [
+            "апте́кам"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "929e2760d1231950"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i12",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 12,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "ребёнок - ........................",
+          "blankIndex": 1,
+          "keyAnswer": "де́тям",
+          "acceptedAnswers": [
+            "де́тям"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "d7c09bebe522cc51"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i13",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 13,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "учи́тель - ........................",
+          "blankIndex": 1,
+          "keyAnswer": "учителя́м",
+          "acceptedAnswers": [
+            "учителя́м"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "27108018ef69670c"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i14",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 14,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "ку́хня - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "ку́хням",
+          "acceptedAnswers": [
+            "ку́хням"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "7507cf84738bdb69"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i15",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 15,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "кре́сло - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "кре́слам",
+          "acceptedAnswers": [
+            "кре́слам"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "05306981f02be8cd"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i16",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 16,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "рестора́н - ......................",
+          "blankIndex": 1,
+          "keyAnswer": "рестора́нам",
+          "acceptedAnswers": [
+            "рестора́нам"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "60a841854de13286"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i17",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 17,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "оте́ль - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "оте́лям",
+          "acceptedAnswers": [
+            "оте́лям"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "68e8e51f407e7cb3"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i18",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 18,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "эта́ж - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "этажа́м",
+          "acceptedAnswers": [
+            "этажа́м"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "452eaaeb4e4bc685"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i19",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 19,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "исто́рия - ........................",
+          "blankIndex": 1,
+          "keyAnswer": "исто́риям",
+          "acceptedAnswers": [
+            "исто́риям"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "ca3f8a35a43b4696"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex5|i20",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 5,
+          "itemNumber": 20,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "футболи́ст - ....................",
+          "blankIndex": 1,
+          "keyAnswer": "футболи́стам",
+          "acceptedAnswers": [
+            "футболи́стам"
+          ],
+          "ruleRef": "A1-A2|dative|ex5",
+          "verification": "unverified",
+          "sourceHash": "db4277b85ff98bd1"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex6",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 6,
+        "titleEs": "Dativo — Ejercicio 6",
+        "titleEn": "Dative — Exercise 6",
+        "instructionEs": "Pon las palabras entre paréntesis en dativo",
+        "instructionEn": "Put the words in brackets in the dative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "дети → детям (irregular); по + dativo plural (дорогам).",
+        "focusEn": "дети → детям (irregular); по + dative plural (дорогам)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p47|ex6|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 6,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................. (Де́ти) нра́вится игра́ть на у́лице.",
+          "blankIndex": 0,
+          "keyAnswer": "де́тям",
+          "acceptedAnswers": [
+            "де́тям"
+          ],
+          "ruleRef": "A1-A2|dative|ex6",
+          "verification": "unverified",
+          "sourceHash": "ffcff4d2862aaad8"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex6|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 6,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Маши́ны е́дут по .................................. (доро́ги).",
+          "blankIndex": 3,
+          "keyAnswer": "доро́гам",
+          "acceptedAnswers": [
+            "доро́гам"
+          ],
+          "ruleRef": "A1-A2|dative|ex6",
+          "verification": "unverified",
+          "sourceHash": "e4705743d13fd635"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex6|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 6,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы идём в го́сти к .................................. (роди́тели).",
+          "blankIndex": 5,
+          "keyAnswer": "роди́телям",
+          "acceptedAnswers": [
+            "роди́телям"
+          ],
+          "ruleRef": "A1-A2|dative|ex6",
+          "verification": "unverified",
+          "sourceHash": "976013106dd15289"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex6|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 6,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я покупа́ю пода́рки .................................. (колле́ги).",
+          "blankIndex": 3,
+          "keyAnswer": "колле́гам",
+          "acceptedAnswers": [
+            "колле́гам"
+          ],
+          "ruleRef": "A1-A2|dative|ex6",
+          "verification": "unverified",
+          "sourceHash": "14304eccde61b075"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex6|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 6,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Учи́тель объясня́ет пра́вило .................................. (ученики́).",
+          "blankIndex": 3,
+          "keyAnswer": "ученика́м",
+          "acceptedAnswers": [
+            "ученика́м"
+          ],
+          "ruleRef": "A1-A2|dative|ex6",
+          "verification": "unverified",
+          "sourceHash": "262256fa910a8cc3"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex6|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 6,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ идёт к .................................. (подру́ги).",
+          "blankIndex": 3,
+          "keyAnswer": "подру́гам",
+          "acceptedAnswers": [
+            "подру́гам"
+          ],
+          "ruleRef": "A1-A2|dative|ex6",
+          "verification": "unverified",
+          "sourceHash": "5f69d1f7303d501e"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex6|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 6,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "........................... (Фото́графы) нужны́ хоро́шие фотоаппара́ты.",
+          "blankIndex": 0,
+          "keyAnswer": "фото́графам",
+          "acceptedAnswers": [
+            "фото́графам"
+          ],
+          "ruleRef": "A1-A2|dative|ex6",
+          "verification": "unverified",
+          "sourceHash": "d611698107436ec1"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex6|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 6,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько лет .................................. (ма́льчики)?",
+          "blankIndex": 2,
+          "keyAnswer": "ма́льчикам",
+          "acceptedAnswers": [
+            "ма́льчикам"
+          ],
+          "ruleRef": "A1-A2|dative|ex6",
+          "verification": "unverified",
+          "sourceHash": "d52ce5661ddfce02"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex6|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 6,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "................................ (Де́вушки) нужна́ краси́вая оде́жда.",
+          "blankIndex": 0,
+          "keyAnswer": "де́вушкам",
+          "acceptedAnswers": [
+            "де́вушкам"
+          ],
+          "ruleRef": "A1-A2|dative|ex6",
+          "verification": "unverified",
+          "sourceHash": "26f96a37cdc238b5"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex6|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 6,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он даёт .................................. (музыка́нты) гита́ры.",
+          "blankIndex": 2,
+          "keyAnswer": "музыка́нтам",
+          "acceptedAnswers": [
+            "музыка́нтам"
+          ],
+          "ruleRef": "A1-A2|dative|ex6",
+          "verification": "unverified",
+          "sourceHash": "5d64634be6b7d9db"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex7",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 7,
+        "titleEs": "Dativo — Ejercicio 7",
+        "titleEn": "Dative — Exercise 7",
+        "instructionEs": "Pon los pronombres entre paréntesis en dativo",
+        "instructionEn": "Put the pronouns in brackets in the dative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "Pronombres dativos: мне, тебе (Сколько тебе лет?).",
+        "focusEn": "Dative pronouns: мне, тебе (Сколько тебе лет?)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p47|ex7|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 7,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько ......................... (ты) лет?",
+          "blankIndex": 1,
+          "keyAnswer": "тебе́",
+          "acceptedAnswers": [
+            "тебе́"
+          ],
+          "ruleRef": "A1-A2|dative|ex7",
+          "verification": "unverified",
+          "sourceHash": "d3d46e6fdb50c21d"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex7|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 7,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "......................... (Я) нра́вится рисова́ть.",
+          "blankIndex": 0,
+          "keyAnswer": "мне",
+          "acceptedAnswers": [
+            "мне"
+          ],
+          "ruleRef": "A1-A2|dative|ex7",
+          "verification": "unverified",
+          "sourceHash": "151f520c4d9613d4"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex7|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 7,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "........................ (Вы) ну́жен но́вый дом?",
+          "blankIndex": 0,
+          "keyAnswer": "вам",
+          "acceptedAnswers": [
+            "вам"
+          ],
+          "ruleRef": "A1-A2|dative|ex7",
+          "verification": "unverified",
+          "sourceHash": "1b5cc4404d064840"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex7|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 7,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "За́втра я иду́ к ......................... (ты) в го́сти.",
+          "blankIndex": 4,
+          "keyAnswer": "тебе́",
+          "acceptedAnswers": [
+            "тебе́"
+          ],
+          "ruleRef": "A1-A2|dative|ex7",
+          "verification": "unverified",
+          "sourceHash": "dfdfaebef4202889"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex7|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 7,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "......................... (Она́) 25 лет.",
+          "blankIndex": 0,
+          "keyAnswer": "ей",
+          "acceptedAnswers": [
+            "ей"
+          ],
+          "ruleRef": "A1-A2|dative|ex7",
+          "verification": "unverified",
+          "sourceHash": "95f8e128ecb7b4cd"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex7|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 7,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "......................... (Мы) нра́вится ру́сская ку́хня.",
+          "blankIndex": 0,
+          "keyAnswer": "нам",
+          "acceptedAnswers": [
+            "нам"
+          ],
+          "ruleRef": "A1-A2|dative|ex7",
+          "verification": "unverified",
+          "sourceHash": "25b24f71fd55017c"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex7|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 7,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "......................... (Он) нужны́ перча́тки.",
+          "blankIndex": 0,
+          "keyAnswer": "ему́",
+          "acceptedAnswers": [
+            "ему́"
+          ],
+          "ruleRef": "A1-A2|dative|ex7",
+          "verification": "unverified",
+          "sourceHash": "6197caa231170926"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex7|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 7,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то на́ша дочь. Мы да́рим ......................... (она́) пода́рок.",
+          "blankIndex": 5,
+          "keyAnswer": "ей",
+          "acceptedAnswers": [
+            "ей"
+          ],
+          "ruleRef": "A1-A2|dative|ex7",
+          "verification": "unverified",
+          "sourceHash": "b1ef7e8ce9f7770c"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex7|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 7,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́то твои́ де́ти? Ско́лько ......................... (они́) лет?",
+          "blankIndex": 4,
+          "keyAnswer": "им",
+          "acceptedAnswers": [
+            "им"
+          ],
+          "ruleRef": "A1-A2|dative|ex7",
+          "verification": "unverified",
+          "sourceHash": "c05219610e50192b"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex7|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 7,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "......................... (Вы) нра́вится Москва́?",
+          "blankIndex": 0,
+          "keyAnswer": "вам",
+          "acceptedAnswers": [
+            "вам"
+          ],
+          "ruleRef": "A1-A2|dative|ex7",
+          "verification": "unverified",
+          "sourceHash": "b866fcdfe5b5acce"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex8",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 8,
+        "titleEs": "Dativo — Ejercicio 8",
+        "titleEn": "Dative — Exercise 8",
+        "instructionEs": "Compón frases con las palabras de abajo",
+        "instructionEn": "Compose sentences using the words below",
+        "expectedItems": 10,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "El experiencer puede ir primero en dativo: Бабушке нравится гулять.",
+        "focusEn": "The experiencer can come first in the dative: Бабушке нравится гулять."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p47|ex8|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 8,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Ба́бушка / нра́виться / гуля́ть --> ................................................. .",
+          "keyAnswer": "Ба́бушке нра́вится гуля́ть.",
+          "acceptedAnswers": [
+            "Ба́бушке нра́вится гуля́ть."
+          ],
+          "modelAnswer": "Ба́бушке нра́вится гуля́ть.",
+          "ruleRef": "A1-A2|dative|ex8",
+          "verification": "unverified",
+          "sourceHash": "2b0010bd08aa418e"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex8|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 8,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Оте́ц / нра́виться / гото́вить --> ................................................... .",
+          "keyAnswer": "Отцу́ нра́вится гото́вить.",
+          "acceptedAnswers": [
+            "Отцу́ нра́вится гото́вить."
+          ],
+          "modelAnswer": "Отцу́ нра́вится гото́вить.",
+          "ruleRef": "A1-A2|dative|ex8",
+          "verification": "unverified",
+          "sourceHash": "878e9fa2b199e063"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex8|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 8,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Мать / нра́виться / цветы́ --> ....................................................... .",
+          "keyAnswer": "Ма́тери нра́вятся цветы́.",
+          "acceptedAnswers": [
+            "Ма́тери нра́вятся цветы́."
+          ],
+          "modelAnswer": "Ма́тери нра́вятся цветы́.",
+          "ruleRef": "A1-A2|dative|ex8",
+          "verification": "unverified",
+          "sourceHash": "25d45288df12e6e8"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex8|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 8,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Дочь / нра́виться / учи́ться --> ..................................................... .",
+          "keyAnswer": "До́чери нра́вится учи́ться.",
+          "acceptedAnswers": [
+            "До́чери нра́вится учи́ться."
+          ],
+          "modelAnswer": "До́чери нра́вится учи́ться.",
+          "ruleRef": "A1-A2|dative|ex8",
+          "verification": "unverified",
+          "sourceHash": "cfc815e17c916815"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex8|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 8,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Сестра́ / нра́виться / чита́ть --> ................................................... .",
+          "keyAnswer": "Сестре́ нра́вится чита́ть.",
+          "acceptedAnswers": [
+            "Сестре́ нра́вится чита́ть."
+          ],
+          "modelAnswer": "Сестре́ нра́вится чита́ть.",
+          "ruleRef": "A1-A2|dative|ex8",
+          "verification": "unverified",
+          "sourceHash": "a9e9decb611fd0ed"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex8|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 8,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Ко́шка / нра́виться / спать --> ...................................................... .",
+          "keyAnswer": "Ко́шке нра́вится спать.",
+          "acceptedAnswers": [
+            "Ко́шке нра́вится спать."
+          ],
+          "modelAnswer": "Ко́шке нра́вится спать.",
+          "ruleRef": "A1-A2|dative|ex8",
+          "verification": "unverified",
+          "sourceHash": "da3c6ddf7e8cc7c1"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex8|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 8,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Дя́дя / нра́виться / конфе́ты --> ................................................... .",
+          "keyAnswer": "Дя́де нра́вятся конфе́ты.",
+          "acceptedAnswers": [
+            "Дя́де нра́вятся конфе́ты."
+          ],
+          "modelAnswer": "Дя́де нра́вятся конфе́ты.",
+          "ruleRef": "A1-A2|dative|ex8",
+          "verification": "unverified",
+          "sourceHash": "e946c3f8fc643eb9"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex8|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 8,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Брат / нра́виться / рабо́тать --> ................................................... .",
+          "keyAnswer": "Бра́ту нра́вится рабо́тать.",
+          "acceptedAnswers": [
+            "Бра́ту нра́вится рабо́тать."
+          ],
+          "modelAnswer": "Бра́ту нра́вится рабо́тать.",
+          "ruleRef": "A1-A2|dative|ex8",
+          "verification": "unverified",
+          "sourceHash": "6a330879c7b062e8"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex8|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 8,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Жена́ / нра́виться / отдаха́ть --> .................................................. .",
+          "keyAnswer": "Жене́ нра́вится отдыха́ть.",
+          "acceptedAnswers": [
+            "Жене́ нра́вится отдыха́ть."
+          ],
+          "modelAnswer": "Жене́ нра́вится отдыха́ть.",
+          "ruleRef": "A1-A2|dative|ex8",
+          "verification": "unverified",
+          "sourceHash": "505a09cf95e364e8"
+        },
+        {
+          "sourceKey": "A1-A2|p47|ex8|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 47,
+          "exercise": 8,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Внук / нра́виться / видеои́гры --> ............................................... .",
+          "keyAnswer": "Вну́ку нра́вятся видеои́гры.",
+          "acceptedAnswers": [
+            "Вну́ку нра́вятся видеои́гры."
+          ],
+          "modelAnswer": "Вну́ку нра́вятся видеои́гры.",
+          "ruleRef": "A1-A2|dative|ex8",
+          "verification": "unverified",
+          "sourceHash": "85c7c2a1f10e4537"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex9",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 9,
+        "titleEs": "Dativo — Ejercicio 9",
+        "titleEn": "Dative — Exercise 9",
+        "instructionEs": "Rellena los huecos con las preposiciones correctas",
+        "instructionEn": "Fill the gaps with the right prepositions",
+        "expectedItems": 8,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "Preposiciones que rigen dativo: по (movimiento) y к (hacia persona).",
+        "focusEn": "Prepositions governing the dative: по (movement) and к (towards a person)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p49|ex9|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 9,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Тури́сты гуля́ют ......... у́лицам.",
+          "blankIndex": 2,
+          "keyAnswer": "по",
+          "acceptedAnswers": [
+            "по"
+          ],
+          "ruleRef": "A1-A2|dative|ex9",
+          "verification": "unverified",
+          "sourceHash": "a5e424b0086bf298"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex9|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 9,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "За́втра мы идём ......... данти́сту.",
+          "blankIndex": 3,
+          "keyAnswer": "к",
+          "acceptedAnswers": [
+            "к"
+          ],
+          "ruleRef": "A1-A2|dative|ex9",
+          "verification": "unverified",
+          "sourceHash": "17d6bc78f7164d97"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex9|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 9,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Кто вы ......... профе́ссии?",
+          "blankIndex": 2,
+          "keyAnswer": "по",
+          "acceptedAnswers": [
+            "по"
+          ],
+          "ruleRef": "A1-A2|dative|ex9",
+          "verification": "unverified",
+          "sourceHash": "6989be939384bb3d"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex9|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 9,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "На рабо́те он говори́т ......... телефо́ну.",
+          "blankIndex": 4,
+          "keyAnswer": "по",
+          "acceptedAnswers": [
+            "по"
+          ],
+          "ruleRef": "A1-A2|dative|ex9",
+          "verification": "unverified",
+          "sourceHash": "835e1acc7aef959d"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex9|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 9,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Студе́нты иду́т ......... преподава́телю.",
+          "blankIndex": 2,
+          "keyAnswer": "к",
+          "acceptedAnswers": [
+            "к"
+          ],
+          "ruleRef": "A1-A2|dative|ex9",
+          "verification": "unverified",
+          "sourceHash": "9fffa801e14ef6dc"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex9|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 9,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Кто она́ ......... национа́льности?",
+          "blankIndex": 2,
+          "keyAnswer": "по",
+          "acceptedAnswers": [
+            "по"
+          ],
+          "ruleRef": "A1-A2|dative|ex9",
+          "verification": "unverified",
+          "sourceHash": "a7383b90bf925ef1"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex9|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 9,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́вочка идёт ......... ма́тери.",
+          "blankIndex": 2,
+          "keyAnswer": "к",
+          "acceptedAnswers": [
+            "к"
+          ],
+          "ruleRef": "A1-A2|dative|ex9",
+          "verification": "unverified",
+          "sourceHash": "07e8a3e507df38c5"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex9|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 9,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы смо́трим но́вости ......... телеви́зору.",
+          "blankIndex": 3,
+          "keyAnswer": "по",
+          "acceptedAnswers": [
+            "по"
+          ],
+          "ruleRef": "A1-A2|dative|ex9",
+          "verification": "unverified",
+          "sourceHash": "7e105672b020466d"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex10",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 10,
+        "titleEs": "Dativo — Ejercicio 10",
+        "titleEn": "Dative — Exercise 10",
+        "instructionEs": "Escribe la forma de dativo de los pronombres de abajo",
+        "instructionEn": "Write the dative form of the pronouns below",
+        "expectedItems": 24,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "Paradigma: я→мне, мой→моему, твой→твоему, наш→нашему, ваш→вашему.",
+        "focusEn": "Paradigm: я→мне, мой→моему, твой→твоему, наш→нашему, ваш→вашему."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p49|ex10|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "я - ................................",
+          "blankIndex": 1,
+          "keyAnswer": "мне",
+          "acceptedAnswers": [
+            "мне"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "unverified",
+          "sourceHash": "bc437c17c967a542"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "мой - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "моему́",
+          "acceptedAnswers": [
+            "моему́"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "unverified",
+          "sourceHash": "b19abf09ae7a943c"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "наш - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "на́шему",
+          "acceptedAnswers": [
+            "на́шему"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "unverified",
+          "sourceHash": "abf79ad37821038c"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "его́ - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "его́",
+          "acceptedAnswers": [
+            "его́"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "unverified",
+          "sourceHash": "166b63c824acc59e"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "он - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "ему́",
+          "acceptedAnswers": [
+            "ему́"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "unverified",
+          "sourceHash": "3249f9e287c4054b"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "ва́ша - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "ва́шей",
+          "acceptedAnswers": [
+            "ва́шей"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "unverified",
+          "sourceHash": "46b9d36ff449cb3b"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "её - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "её",
+          "acceptedAnswers": [
+            "её"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "unverified",
+          "sourceHash": "fb173c6dec9e8305"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "на́ши - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "на́шим",
+          "acceptedAnswers": [
+            "на́шим"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "unverified",
+          "sourceHash": "2b944dcf97921d93"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "моя́ - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "мое́й",
+          "acceptedAnswers": [
+            "мое́й"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "ea88f57881ec3fc9"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "ты - ...........................",
+          "blankIndex": 1,
+          "keyAnswer": "тебе́",
+          "acceptedAnswers": [
+            "тебе́"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "012b18d3da4d02ce"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i11",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 11,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "ва́ше - ........................",
+          "blankIndex": 1,
+          "keyAnswer": "ва́шему",
+          "acceptedAnswers": [
+            "ва́шему"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "23022008e2c269af"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i12",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 12,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "они́ - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "им",
+          "acceptedAnswers": [
+            "им"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "b1e43672d552b7cb"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i13",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 13,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "их - .................................",
+          "blankIndex": 1,
+          "keyAnswer": "их",
+          "acceptedAnswers": [
+            "их"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "86e20fea8ba240e8"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i14",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 14,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "моё - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "моему́",
+          "acceptedAnswers": [
+            "моему́"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "5dadff181c3a8d7b"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i15",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 15,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "твои́ - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "твои́м",
+          "acceptedAnswers": [
+            "твои́м"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "c6bca692ff75b0f2"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i16",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 16,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "мы - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "нам",
+          "acceptedAnswers": [
+            "нам"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "b682c7c4762e2955"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i17",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 17,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "мои́ - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "мои́м",
+          "acceptedAnswers": [
+            "мои́м"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "d5947a0b5aafd074"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i18",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 18,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "они́ - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "им",
+          "acceptedAnswers": [
+            "им"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "1039d302a859946e"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i19",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 19,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "твоя́ - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "твое́й",
+          "acceptedAnswers": [
+            "твое́й"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "24cbe7a9409831a0"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i20",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 20,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "вы - ................................",
+          "blankIndex": 1,
+          "keyAnswer": "ва́м",
+          "acceptedAnswers": [
+            "ва́м"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "55b5b5dddd5dc084"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i21",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 21,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "твоё - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "твоему́",
+          "acceptedAnswers": [
+            "твоему́"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "64918202119342d4"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i22",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 22,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "она́ - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "ей",
+          "acceptedAnswers": [
+            "ей"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "566d4bf9e63b5a37"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i23",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 23,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "твой - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "твоему́",
+          "acceptedAnswers": [
+            "твоему́"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "b9b717b23ceef538"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex10|i24",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 10,
+          "itemNumber": 24,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "на́ше - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "на́шему",
+          "acceptedAnswers": [
+            "на́шему"
+          ],
+          "ruleRef": "A1-A2|dative|ex10",
+          "verification": "verified",
+          "sourceHash": "21eac98c658efbae"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex11",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 11,
+        "titleEs": "Dativo — Ejercicio 11",
+        "titleEn": "Dative — Exercise 11",
+        "instructionEs": "Pon las palabras entre paréntesis en dativo",
+        "instructionEn": "Put the words in brackets in the dative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "Posesivo мой en dativo: masculino/neutro -ому (моему другу), femenino -ей (моей подруге), plural -ым/-им (моим студентам).",
+        "focusEn": "Possessive мой in the dative: masculine/neuter -ому (моему другу), feminine -ей (моей подруге), plural -ым/-им (моим студентам)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p49|ex11|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 11,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (Мой друг) нра́вится танцева́ть.",
+          "blankIndex": 0,
+          "keyAnswer": "моему́ дру́гу",
+          "acceptedAnswers": [
+            "моему́ дру́гу"
+          ],
+          "ruleRef": "A1-A2|dative|ex11",
+          "verification": "unverified",
+          "sourceHash": "208de0474d37d3d0"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex11|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 11,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я объясня́ю пра́вило .................................... (мои́ студе́нты).",
+          "blankIndex": 3,
+          "keyAnswer": "мои́м студе́нтам",
+          "acceptedAnswers": [
+            "мои́м студе́нтам"
+          ],
+          "ruleRef": "A1-A2|dative|ex11",
+          "verification": "unverified",
+          "sourceHash": "c9fbf10fea0104d8"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex11|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 11,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (Моя́ подру́га) нужны́ часы́.",
+          "blankIndex": 0,
+          "keyAnswer": "мое́й подру́ге",
+          "acceptedAnswers": [
+            "мое́й подру́ге"
+          ],
+          "ruleRef": "A1-A2|dative|ex11",
+          "verification": "unverified",
+          "sourceHash": "9c3d3e9be084aa35"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex11|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 11,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы зна́ете, ско́лько лет .................................... (мой де́душка)?",
+          "blankIndex": 4,
+          "keyAnswer": "моему́ де́душке",
+          "acceptedAnswers": [
+            "моему́ де́душке"
+          ],
+          "ruleRef": "A1-A2|dative|ex11",
+          "verification": "unverified",
+          "sourceHash": "b0c564b958d330d1"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex11|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 11,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "................................ (Мои́ сыновья́) нра́вится игра́ть в футбо́л.",
+          "blankIndex": 0,
+          "keyAnswer": "мои́м сыновья́м",
+          "acceptedAnswers": [
+            "мои́м сыновья́м"
+          ],
+          "ruleRef": "A1-A2|dative|ex11",
+          "verification": "unverified",
+          "sourceHash": "dc5589a52dfc972e"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex11|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 11,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (Моя́ дочь) ну́жно де́лать упражне́ния.",
+          "blankIndex": 0,
+          "keyAnswer": "мое́й до́чери",
+          "acceptedAnswers": [
+            "мое́й до́чери"
+          ],
+          "ruleRef": "A1-A2|dative|ex11",
+          "verification": "unverified",
+          "sourceHash": "3abb53e62053d845"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex11|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 11,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я пока́зываю кни́ги .................................... (мои́ клие́нты).",
+          "blankIndex": 3,
+          "keyAnswer": "мои́м клие́нтам",
+          "acceptedAnswers": [
+            "мои́м клие́нтам"
+          ],
+          "ruleRef": "A1-A2|dative|ex11",
+          "verification": "unverified",
+          "sourceHash": "47bbbc851a2a1bf8"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex11|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 11,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Кто гуля́ет по .................................... (мой сад)?",
+          "blankIndex": 3,
+          "keyAnswer": "моему́ са́ду",
+          "acceptedAnswers": [
+            "моему́ са́ду"
+          ],
+          "ruleRef": "A1-A2|dative|ex11",
+          "verification": "unverified",
+          "sourceHash": "3b1bb1cccf338bcc"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex11|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 11,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (Моя́ фи́рма) уже́ мно́го лет.",
+          "blankIndex": 0,
+          "keyAnswer": "мое́й фи́рме",
+          "acceptedAnswers": [
+            "мое́й фи́рме"
+          ],
+          "ruleRef": "A1-A2|dative|ex11",
+          "verification": "unverified",
+          "sourceHash": "72593dc2dffe50ec"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex11|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 11,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы идём в го́сти к .................................... (мои́ друзья́).",
+          "blankIndex": 5,
+          "keyAnswer": "мои́м друзья́м",
+          "acceptedAnswers": [
+            "мои́м друзья́м"
+          ],
+          "ruleRef": "A1-A2|dative|ex11",
+          "verification": "unverified",
+          "sourceHash": "7f73eee216bcaf58"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex12",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 12,
+        "titleEs": "Dativo — Ejercicio 12",
+        "titleEn": "Dative — Exercise 12",
+        "instructionEs": "Pon las palabras entre paréntesis en dativo",
+        "instructionEn": "Put the words in brackets in the dative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "Posesivo твой en dativo: masculino/neutro -ему (твоему пациенту), femenino -ей (твоей бабушке), plural -им/-ям (твоим студенткам).",
+        "focusEn": "Possessive твой in the dative: masculine/neuter -ему (твоему пациенту), feminine -ей (твоей бабушке), plural -им/-ям (твоим студенткам)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p49|ex12|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 12,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько лет .................................... (твоя́ ба́бушка)?",
+          "blankIndex": 2,
+          "keyAnswer": "твое́й ба́бушке",
+          "acceptedAnswers": [
+            "твое́й ба́бушке"
+          ],
+          "ruleRef": "A1-A2|dative|ex12",
+          "verification": "unverified",
+          "sourceHash": "2e82cd7221c53977"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex12|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 12,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (Твой пацие́нт) ну́жно отдыха́ть.",
+          "blankIndex": 0,
+          "keyAnswer": "твоему́ пацие́нту",
+          "acceptedAnswers": [
+            "твоему́ пацие́нту"
+          ],
+          "ruleRef": "A1-A2|dative|ex12",
+          "verification": "unverified",
+          "sourceHash": "f64147580b935492"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex12|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 12,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Что нра́вится .................................... (твои́ студе́нтки)?",
+          "blankIndex": 2,
+          "keyAnswer": "твои́м студе́нткам",
+          "acceptedAnswers": [
+            "твои́м студе́нткам"
+          ],
+          "ruleRef": "A1-A2|dative|ex12",
+          "verification": "unverified",
+          "sourceHash": "9d22514d0b4d89a3"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex12|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 12,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "В пя́тницу мы идём к .................................... (твой юри́ст).",
+          "blankIndex": 5,
+          "keyAnswer": "твоему́ юри́сту",
+          "acceptedAnswers": [
+            "твоему́ юри́сту"
+          ],
+          "ruleRef": "A1-A2|dative|ex12",
+          "verification": "unverified",
+          "sourceHash": "d6a33ac46e699854"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex12|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 12,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я даю́ ................................ (твои́ официа́нты) чаевы́е.",
+          "blankIndex": 2,
+          "keyAnswer": "твои́м официа́нтам",
+          "acceptedAnswers": [
+            "твои́м официа́нтам"
+          ],
+          "ruleRef": "A1-A2|dative|ex12",
+          "verification": "unverified",
+          "sourceHash": "dda694bcbca2f68d"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex12|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 12,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он помога́ет .................................... (твоя́ жена́).",
+          "blankIndex": 2,
+          "keyAnswer": "твое́й жене́",
+          "acceptedAnswers": [
+            "твое́й жене́"
+          ],
+          "ruleRef": "A1-A2|dative|ex12",
+          "verification": "unverified",
+          "sourceHash": "3576d92db6e17015"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex12|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 12,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (Твой инжене́р) нра́вится прое́кт?",
+          "blankIndex": 0,
+          "keyAnswer": "твоему́ инжене́ру",
+          "acceptedAnswers": [
+            "твоему́ инжене́ру"
+          ],
+          "ruleRef": "A1-A2|dative|ex12",
+          "verification": "unverified",
+          "sourceHash": "2c22e3f3f0e8f4b9"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex12|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 12,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Авто́бус е́дет по .................................... (твоя́ у́лица).",
+          "blankIndex": 3,
+          "keyAnswer": "твое́й у́лице",
+          "acceptedAnswers": [
+            "твое́й у́лице"
+          ],
+          "ruleRef": "A1-A2|dative|ex12",
+          "verification": "unverified",
+          "sourceHash": "ff7a122ba52d7382"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex12|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 12,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (Твой зда́ние) уже́ 100 лет.",
+          "blankIndex": 0,
+          "keyAnswer": "твоему́ зда́нию",
+          "acceptedAnswers": [
+            "твоему́ зда́нию"
+          ],
+          "ruleRef": "A1-A2|dative|ex12",
+          "verification": "unverified",
+          "sourceHash": "5416734a118e915d"
+        },
+        {
+          "sourceKey": "A1-A2|p49|ex12|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 49,
+          "exercise": 12,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я иду́ к .................................... (твои́ племя́нники).",
+          "blankIndex": 3,
+          "keyAnswer": "твои́м племя́нникам",
+          "acceptedAnswers": [
+            "твои́м племя́нникам"
+          ],
+          "ruleRef": "A1-A2|dative|ex12",
+          "verification": "unverified",
+          "sourceHash": "65c802fb96b6a686"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex13",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 13,
+        "titleEs": "Dativo — Ejercicio 13",
+        "titleEn": "Dative — Exercise 13",
+        "instructionEs": "Pon las palabras entre paréntesis en dativo",
+        "instructionEn": "Put the words in brackets in the dative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "наш en dativo: наш/нашему (masculino), нашей (femenino), нашим (plural).",
+        "focusEn": "наш in the dative: наш/нашему (masculine), нашей (feminine), нашим (plural)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p51|ex13|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 13,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (На́ша соба́ка) не нра́вится наш сосе́д.",
+          "blankIndex": 0,
+          "keyAnswer": "на́шей соба́ке",
+          "acceptedAnswers": [
+            "на́шей соба́ке"
+          ],
+          "ruleRef": "A1-A2|dative|ex13",
+          "verification": "unverified",
+          "sourceHash": "e7c5502efbfaa483"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex13|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 13,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "................................... (На́ши актри́сы) ну́жен но́вый режиссёр.",
+          "blankIndex": 0,
+          "keyAnswer": "на́шим актри́сам",
+          "acceptedAnswers": [
+            "на́шим актри́сам"
+          ],
+          "ruleRef": "A1-A2|dative|ex13",
+          "verification": "unverified",
+          "sourceHash": "39a14c7ce2db14f3"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex13|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 13,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы да́рим пода́рки .................................... (на́ши колле́ги).",
+          "blankIndex": 3,
+          "keyAnswer": "на́шим колле́гам",
+          "acceptedAnswers": [
+            "на́шим колле́гам"
+          ],
+          "ruleRef": "A1-A2|dative|ex13",
+          "verification": "unverified",
+          "sourceHash": "c5a44462f45b23d8"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex13|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 13,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (Наш пило́т) нужна́ пра́ктика.",
+          "blankIndex": 0,
+          "keyAnswer": "на́шему пило́ту",
+          "acceptedAnswers": [
+            "на́шему пило́ту"
+          ],
+          "ruleRef": "A1-A2|dative|ex13",
+          "verification": "unverified",
+          "sourceHash": "25b24c240e2e2464"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex13|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 13,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я люблю́ гуля́ть по ................................ (на́ша дере́вня).",
+          "blankIndex": 4,
+          "keyAnswer": "на́шей дере́вне",
+          "acceptedAnswers": [
+            "на́шей дере́вне"
+          ],
+          "ruleRef": "A1-A2|dative|ex13",
+          "verification": "unverified",
+          "sourceHash": "4ba7939f16030475"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex13|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 13,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (Наш секрета́рь) ну́жен но́вый стол.",
+          "blankIndex": 0,
+          "keyAnswer": "на́шему секретарю́",
+          "acceptedAnswers": [
+            "на́шему секретарю́"
+          ],
+          "ruleRef": "A1-A2|dative|ex13",
+          "verification": "unverified",
+          "sourceHash": "d984ccadf17d82dd"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex13|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 13,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (На́ше вино́) уже́ 30 лет.",
+          "blankIndex": 0,
+          "keyAnswer": "на́шему вину́",
+          "acceptedAnswers": [
+            "на́шему вину́"
+          ],
+          "ruleRef": "A1-A2|dative|ex13",
+          "verification": "unverified",
+          "sourceHash": "c6ee178f60975cbf"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex13|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 13,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Они́ да́рят словари́ .................................. (на́ши перево́дчики).",
+          "blankIndex": 3,
+          "keyAnswer": "на́шим перево́дчикам",
+          "acceptedAnswers": [
+            "на́шим перево́дчикам"
+          ],
+          "ruleRef": "A1-A2|dative|ex13",
+          "verification": "unverified",
+          "sourceHash": "06d4e6ee11711aa8"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex13|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 13,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (Наш дя́дя) 45 лет.",
+          "blankIndex": 0,
+          "keyAnswer": "на́шему дя́де",
+          "acceptedAnswers": [
+            "на́шему дя́де"
+          ],
+          "ruleRef": "A1-A2|dative|ex13",
+          "verification": "unverified",
+          "sourceHash": "f0d761a66a4387f2"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex13|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 13,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (На́ша мать) нра́вится гото́вить суп.",
+          "blankIndex": 0,
+          "keyAnswer": "на́шей ма́тери",
+          "acceptedAnswers": [
+            "на́шей ма́тери"
+          ],
+          "ruleRef": "A1-A2|dative|ex13",
+          "verification": "unverified",
+          "sourceHash": "ed99810b924029a2"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex14",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 14,
+        "titleEs": "Dativo — Ejercicio 14",
+        "titleEn": "Dative — Exercise 14",
+        "instructionEs": "Pon las palabras entre paréntesis en dativo",
+        "instructionEn": "Put the words in brackets in the dative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "Posesivo ваш en dativo: вашему (masculino/neutro), вашей (femenino), вашим (plural); especial: ваш врач → вашему врачу.",
+        "focusEn": "Possessive ваш in the dative: вашему (masculine/neuter), вашей (feminine), вашим (plural); special: ваш врач → вашему врачу."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p51|ex14|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 14,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я путеше́ствую по .................................... (ва́ша страна́).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́шей стране́",
+          "acceptedAnswers": [
+            "ва́шей стране́"
+          ],
+          "ruleRef": "A1-A2|dative|ex14",
+          "verification": "unverified",
+          "sourceHash": "9c78904048c2b7a9"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex14|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 14,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы идём к .................................... (ваш экономи́ст).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́шему экономи́сту",
+          "acceptedAnswers": [
+            "ва́шему экономи́сту"
+          ],
+          "ruleRef": "A1-A2|dative|ex14",
+          "verification": "unverified",
+          "sourceHash": "6d55b57954f50fa0"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex14|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 14,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ско́лько лет .................................... (ва́ши роди́тели)?",
+          "blankIndex": 2,
+          "keyAnswer": "ва́шим роди́телям",
+          "acceptedAnswers": [
+            "ва́шим роди́телям"
+          ],
+          "ruleRef": "A1-A2|dative|ex14",
+          "verification": "unverified",
+          "sourceHash": "3545dbb0786e99f2"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex14|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 14,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (Ва́ша вну́чка) нра́вится наш пода́рок?",
+          "blankIndex": 0,
+          "keyAnswer": "ва́шей вну́чке",
+          "acceptedAnswers": [
+            "ва́шей вну́чке"
+          ],
+          "ruleRef": "A1-A2|dative|ex14",
+          "verification": "unverified",
+          "sourceHash": "e2c54010ed348dc5"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex14|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 14,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы помога́ем ................................ (ва́ши писа́тели).",
+          "blankIndex": 2,
+          "keyAnswer": "ва́шим писа́телям",
+          "acceptedAnswers": [
+            "ва́шим писа́телям"
+          ],
+          "ruleRef": "A1-A2|dative|ex14",
+          "verification": "unverified",
+          "sourceHash": "712f845d79f099c4"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex14|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 14,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я говорю́ “спаси́бо” .................................... (ваш врач).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́шему врачу́",
+          "acceptedAnswers": [
+            "ва́шему врачу́"
+          ],
+          "ruleRef": "A1-A2|dative|ex14",
+          "verification": "unverified",
+          "sourceHash": "43ac58de6fecf564"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex14|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 14,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": ".................................... (Ва́ша маши́на) ну́жен но́вый мото́р.",
+          "blankIndex": 0,
+          "keyAnswer": "ва́шей маши́не",
+          "acceptedAnswers": [
+            "ва́шей маши́не"
+          ],
+          "ruleRef": "A1-A2|dative|ex14",
+          "verification": "unverified",
+          "sourceHash": "a923b3a47948e8ae"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex14|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 14,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "По .................................... (ва́ши па́рки) гуля́ют де́ти.",
+          "blankIndex": 1,
+          "keyAnswer": "ва́шим па́ркам",
+          "acceptedAnswers": [
+            "ва́шим па́ркам"
+          ],
+          "ruleRef": "A1-A2|dative|ex14",
+          "verification": "unverified",
+          "sourceHash": "86bf0eea6f9aafcb"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex14|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 14,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ покупа́ет пла́тье .................................... (ва́ша де́вочка).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́шей де́вочке",
+          "acceptedAnswers": [
+            "ва́шей де́вочке"
+          ],
+          "ruleRef": "A1-A2|dative|ex14",
+          "verification": "unverified",
+          "sourceHash": "528eb7909a410e61"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex14|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 14,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы чита́ем ска́зки .................................... (ва́ши до́чери).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́шим дочеря́м",
+          "acceptedAnswers": [
+            "ва́шим дочеря́м"
+          ],
+          "ruleRef": "A1-A2|dative|ex14",
+          "verification": "unverified",
+          "sourceHash": "48c868c4cc435c3e"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex15",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 15,
+        "titleEs": "Dativo — Ejercicio 15",
+        "titleEn": "Dative — Exercise 15",
+        "instructionEs": "Forma preguntas con las palabras de abajo",
+        "instructionEn": "Make questions using the words below",
+        "expectedItems": 8,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "¿A quién? = Кому? — la pregunta y la respuesta van en dativo.",
+        "focusEn": "Кому? asks and answers in the dative."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p51|ex15|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 15,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Я дарю́ кни́гу дру́гу. .................................................................. ?",
+          "keyAnswer": "Кому́ ты да́ришь кни́гу?",
+          "acceptedAnswers": [
+            "Кому́ ты да́ришь кни́гу?"
+          ],
+          "modelAnswer": "Кому́ ты да́ришь кни́гу?",
+          "ruleRef": "A1-A2|dative|ex15",
+          "verification": "unverified",
+          "sourceHash": "76bffd03d9bbbeb5"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex15|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 15,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Актёру нра́вится фильм. ............................................................ ?",
+          "keyAnswer": "Что нра́вится актёру?",
+          "acceptedAnswers": [
+            "Что нра́вится актёру?"
+          ],
+          "modelAnswer": "Что нра́вится актёру?",
+          "ruleRef": "A1-A2|dative|ex15",
+          "verification": "unverified",
+          "sourceHash": "e323d4be552d6639"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex15|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 15,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Де́душке 86 лет. ....................................................................... ?",
+          "keyAnswer": "Ско́лько лет де́душке?",
+          "acceptedAnswers": [
+            "Ско́лько лет де́душке?"
+          ],
+          "modelAnswer": "Ско́лько лет де́душке?",
+          "ruleRef": "A1-A2|dative|ex15",
+          "verification": "unverified",
+          "sourceHash": "2d3b20015f6f89fd"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex15|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 15,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Мы да́рим футбо́лку бра́ту. ......................................................... ?",
+          "keyAnswer": "Кому́ вы да́рите футбо́лку?",
+          "acceptedAnswers": [
+            "Кому́ вы да́рите футбо́лку?"
+          ],
+          "modelAnswer": "Кому́ вы да́рите футбо́лку?",
+          "ruleRef": "A1-A2|dative|ex15",
+          "verification": "unverified",
+          "sourceHash": "2cc0dfe603a930e9"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex15|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 15,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Ма́льчик гуля́ет по па́рку. .......................................................... ?",
+          "keyAnswer": "Где гуля́ет ма́льчик?",
+          "acceptedAnswers": [
+            "Где гуля́ет ма́льчик?"
+          ],
+          "modelAnswer": "Где гуля́ет ма́льчик?",
+          "ruleRef": "A1-A2|dative|ex15",
+          "verification": "unverified",
+          "sourceHash": "ac24e8e9b361ad6d"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex15|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 15,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Де́тям нра́вится шокола́д. .......................................................... ?",
+          "keyAnswer": "Кому́ нра́вится шокола́д?",
+          "acceptedAnswers": [
+            "Кому́ нра́вится шокола́д?"
+          ],
+          "modelAnswer": "Кому́ нра́вится шокола́д?",
+          "ruleRef": "A1-A2|dative|ex15",
+          "verification": "unverified",
+          "sourceHash": "802e477122210b7e"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex15|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 15,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Они́ иду́т к подру́ге. .................................................................. ?",
+          "keyAnswer": "Куда́ они́ иду́т?",
+          "acceptedAnswers": [
+            "Куда́ они́ иду́т?"
+          ],
+          "modelAnswer": "Куда́ они́ иду́т?",
+          "ruleRef": "A1-A2|dative|ex15",
+          "verification": "unverified",
+          "sourceHash": "c4462b7dabecd509"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex15|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 15,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "open",
+          "promptRu": "Нам ну́жен но́вый шкаф. .......................................................... ?",
+          "keyAnswer": "Что нам ну́жно?",
+          "acceptedAnswers": [
+            "Что нам ну́жно?"
+          ],
+          "modelAnswer": "Что нам ну́жно?",
+          "ruleRef": "A1-A2|dative|ex15",
+          "verification": "unverified",
+          "sourceHash": "74e8f274ed4abb32"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|dative|ex16",
+        "book": "A1-A2",
+        "chapter": "dative",
+        "exercise": 16,
+        "titleEs": "Dativo — Ejercicio 16",
+        "titleEn": "Dative — Exercise 16",
+        "instructionEs": "Encuentra un error en cada frase y corrígelo",
+        "instructionEn": "Find one mistake in every sentence and correct it",
+        "expectedItems": 10,
+        "caseIds": [
+          "dative"
+        ],
+        "focusEs": "Correcciones: se escribe по (no па); tras дарить el destinario va en dativo (сестре, no сестру).",
+        "focusEn": "Fixes: spelled по (not па); after дарить the recipient takes the dative (сестре, not сестру)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p51|ex16|i1",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 16,
+          "itemNumber": 1,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Кто вы па профе́ссии? ............................................................... .",
+          "tokens": [
+            "Кто",
+            "вы",
+            "па",
+            "профессии"
+          ],
+          "errorTokenIndex": 2,
+          "keyAnswer": "по",
+          "acceptedAnswers": [
+            "по"
+          ],
+          "ruleRef": "A1-A2|dative|ex16",
+          "verification": "unverified",
+          "sourceHash": "2686875f2ad00707"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex16|i2",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 16,
+          "itemNumber": 2,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Я дарю́ ша́пку сестру́. ............................................................... .",
+          "tokens": [
+            "Я",
+            "дарю",
+            "шапку",
+            "сестру"
+          ],
+          "errorTokenIndex": 3,
+          "keyAnswer": "сестре́",
+          "acceptedAnswers": [
+            "сестре́"
+          ],
+          "ruleRef": "A1-A2|dative|ex16",
+          "verification": "unverified",
+          "sourceHash": "cd44494edb48d761"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex16|i3",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 16,
+          "itemNumber": 3,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Нам нра́вятся чай. ................................................................... .",
+          "tokens": [
+            "Нам",
+            "нравятся",
+            "чай"
+          ],
+          "errorTokenIndex": 1,
+          "keyAnswer": "нра́вится",
+          "acceptedAnswers": [
+            "нра́вится"
+          ],
+          "ruleRef": "A1-A2|dative|ex16",
+          "verification": "unverified",
+          "sourceHash": "df143392303fdd51"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex16|i4",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 16,
+          "itemNumber": 4,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Моему́ дя́дю 47 лет. ................................................................. .",
+          "tokens": [
+            "Моему",
+            "дядю",
+            "47",
+            "лет"
+          ],
+          "errorTokenIndex": 1,
+          "keyAnswer": "дя́де",
+          "acceptedAnswers": [
+            "дя́де"
+          ],
+          "ruleRef": "A1-A2|dative|ex16",
+          "verification": "unverified",
+          "sourceHash": "26824094efcde276"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex16|i5",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 16,
+          "itemNumber": 5,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Им ну́жен маши́на. .................................................................. .",
+          "tokens": [
+            "Им",
+            "нужен",
+            "машина"
+          ],
+          "errorTokenIndex": 1,
+          "keyAnswer": "нужна́",
+          "acceptedAnswers": [
+            "нужна́"
+          ],
+          "ruleRef": "A1-A2|dative|ex16",
+          "verification": "unverified",
+          "sourceHash": "c31b5fba4cc0fb1c"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex16|i6",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 16,
+          "itemNumber": 6,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "За́втра я иду́ по бра́ту. ............................................................. .",
+          "tokens": [
+            "Завтра",
+            "я",
+            "иду",
+            "по",
+            "брату"
+          ],
+          "errorTokenIndex": 3,
+          "keyAnswer": "к бра́ту",
+          "acceptedAnswers": [
+            "к бра́ту"
+          ],
+          "ruleRef": "A1-A2|dative|ex16",
+          "verification": "unverified",
+          "sourceHash": "e88191d14a9d88d1"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex16|i7",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 16,
+          "itemNumber": 7,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Во ско́лько тебе́ лет? ................................................................ .",
+          "tokens": [
+            "Во",
+            "сколько",
+            "тебе",
+            "лет"
+          ],
+          "errorTokenIndex": 0,
+          "keyAnswer": "Ско́лько тебе́ лет?",
+          "acceptedAnswers": [
+            "Ско́лько тебе́ лет?"
+          ],
+          "ruleRef": "A1-A2|dative|ex16",
+          "verification": "unverified",
+          "sourceHash": "79adb6e4bf839d14"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex16|i8",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 16,
+          "itemNumber": 8,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Я гуля́ю по пло́щаде. ............................................................... .",
+          "tokens": [
+            "Я",
+            "гуляю",
+            "по",
+            "площаде"
+          ],
+          "errorTokenIndex": 3,
+          "keyAnswer": "пло́щади",
+          "acceptedAnswers": [
+            "пло́щади"
+          ],
+          "ruleRef": "A1-A2|dative|ex16",
+          "verification": "unverified",
+          "sourceHash": "402f1feeb24fa260"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex16|i9",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 16,
+          "itemNumber": 9,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Нам нужна́ зе́ркало. ................................................................. .",
+          "tokens": [
+            "Нам",
+            "нужна",
+            "зеркало"
+          ],
+          "errorTokenIndex": 1,
+          "keyAnswer": "ну́жно",
+          "acceptedAnswers": [
+            "ну́жно"
+          ],
+          "ruleRef": "A1-A2|dative|ex16",
+          "verification": "unverified",
+          "sourceHash": "fe5694e8b4093672"
+        },
+        {
+          "sourceKey": "A1-A2|p51|ex16|i10",
+          "book": "A1-A2",
+          "chapter": "dative",
+          "page": 51,
+          "exercise": 16,
+          "itemNumber": 10,
+          "caseIds": [
+            "dative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Мне нра́вится зи́му. ................................................................ .",
+          "tokens": [
+            "Мне",
+            "нравится",
+            "зиму"
+          ],
+          "errorTokenIndex": 2,
+          "keyAnswer": "зима́",
+          "acceptedAnswers": [
+            "зима́"
+          ],
+          "ruleRef": "A1-A2|dative|ex16",
+          "verification": "unverified",
+          "sourceHash": "42b3bb7a2d86214d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "ruleRef": "A1-A2|genitive|ex1",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p69|ex1|i1",
+      "promptRu": "Э́то маши́на ................................................ (брат).",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "бра́та; Чья э́то маши́на?",
+      "acceptedAnswers": [
+        "бра́та; Чья э́то маши́на?"
+      ],
+      "modelAnswer": "бра́та; Чья э́то маши́на?",
+      "ruleRef": "A1-A2|genitive|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex1|i2",
+      "promptRu": "Э́то ру́чка ............................ (преподава́тель).",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "преподава́теля; Чья э́то ру́чка?",
+      "acceptedAnswers": [
+        "преподава́теля; Чья э́то ру́чка?"
+      ],
+      "modelAnswer": "преподава́теля; Чья э́то ру́чка?",
+      "ruleRef": "A1-A2|genitive|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex1|i3",
+      "promptRu": "Э́то дом ........................................ (сестра́).",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "сестры́; Чей э́то дом?",
+      "acceptedAnswers": [
+        "сестры́; Чей э́то дом?"
+      ],
+      "modelAnswer": "сестры́; Чей э́то дом?",
+      "ruleRef": "A1-A2|genitive|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex1|i4",
+      "promptRu": "Э́то велосипе́д ....................................... (ма́льчик).",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ма́льчика; Чей э́то велосипе́д?",
+      "acceptedAnswers": [
+        "ма́льчика; Чей э́то велосипе́д?"
+      ],
+      "modelAnswer": "ма́льчика; Чей э́то велосипе́д?",
+      "ruleRef": "A1-A2|genitive|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex1|i5",
+      "promptRu": "Э́то докуме́нты .......................................... (секрета́рь).",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "секретаря́; Чьи э́то докуме́нты?",
+      "acceptedAnswers": [
+        "секретаря́; Чьи э́то докуме́нты?"
+      ],
+      "modelAnswer": "секретаря́; Чьи э́то докуме́нты?",
+      "ruleRef": "A1-A2|genitive|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex1|i6",
+      "promptRu": "Э́то рестора́н ............................ (дя́дя).",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "дя́ди; Чей э́то рестора́н?",
+      "acceptedAnswers": [
+        "дя́ди; Чей э́то рестора́н?"
+      ],
+      "modelAnswer": "дя́ди; Чей э́то рестора́н?",
+      "ruleRef": "A1-A2|genitive|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex1|i7",
+      "promptRu": "Э́то часы́ ...................................................... (де́душка).",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "де́душки; Чьи э́то часы́?",
+      "acceptedAnswers": [
+        "де́душки; Чьи э́то часы́?"
+      ],
+      "modelAnswer": "де́душки; Чьи э́то часы́?",
+      "ruleRef": "A1-A2|genitive|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex1|i8",
+      "promptRu": "Э́то пла́тье ...................................... (мать).",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "ма́тери; Чьё э́то пла́тье?",
+      "acceptedAnswers": [
+        "ма́тери; Чьё э́то пла́тье?"
+      ],
+      "modelAnswer": "ма́тери; Чьё э́то пла́тье?",
+      "ruleRef": "A1-A2|genitive|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex1|i9",
+      "promptRu": "Э́то карти́на .................................... (худо́жник).",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "худо́жника; Чья э́то карти́на?",
+      "acceptedAnswers": [
+        "худо́жника; Чья э́то карти́на?"
+      ],
+      "modelAnswer": "худо́жника; Чья э́то карти́на?",
+      "ruleRef": "A1-A2|genitive|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex1|i10",
+      "promptRu": "Э́то библиоте́ка .................................... (университе́т).",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "университе́та; Чья э́то библиоте́ка?",
+      "acceptedAnswers": [
+        "университе́та; Чья э́то библиоте́ка?"
+      ],
+      "modelAnswer": "университе́та; Чья э́то библиоте́ка?",
+      "ruleRef": "A1-A2|genitive|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex1|i11",
+      "promptRu": "Э́то зе́ркало .................................... (актри́са).",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "актри́сы; Чьё э́то зе́ркало?",
+      "acceptedAnswers": [
+        "актри́сы; Чьё э́то зе́ркало?"
+      ],
+      "modelAnswer": "актри́сы; Чьё э́то зе́ркало?",
+      "ruleRef": "A1-A2|genitive|ex1",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p69|ex1|i12",
+      "promptRu": "Э́то сапоги́ .................................... (дочь).",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "до́чери; Чьи э́то сапоги́?",
+      "acceptedAnswers": [
+        "до́чери; Чьи э́то сапоги́?"
+      ],
+      "modelAnswer": "до́чери; Чьи э́то сапоги́?",
+      "ruleRef": "A1-A2|genitive|ex1",
+      "verification": "verified"
+    }
+  ]
+}

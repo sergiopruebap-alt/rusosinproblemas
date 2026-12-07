@@ -1,0 +1,140 @@
+{
+  "ruleRef": "A1-A2|genitive|ex8",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p73|ex8|i1",
+      "promptRu": "Э́то соба́ка бра́та. ....................................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "Чья э́то соба́ка?",
+      "acceptedAnswers": [
+        "Чья э́то соба́ка?"
+      ],
+      "modelAnswer": "Чья э́то соба́ка?",
+      "ruleRef": "A1-A2|genitive|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex8|i2",
+      "promptRu": "Я гото́влю суп для сы́на. ............................................................. ?",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "Для кого́ ты гото́вишь суп?",
+      "acceptedAnswers": [
+        "Для кого́ ты гото́вишь суп?"
+      ],
+      "modelAnswer": "Для кого́ ты гото́вишь суп?",
+      "ruleRef": "A1-A2|genitive|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex8|i3",
+      "promptRu": "В го́роде есть 5 теа́тров. ............................................................. ?",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "Ско́лько теа́тров есть в го́роде?",
+      "acceptedAnswers": [
+        "Ско́лько теа́тров есть в го́роде?"
+      ],
+      "modelAnswer": "Ско́лько теа́тров есть в го́роде?",
+      "ruleRef": "A1-A2|genitive|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex8|i4",
+      "promptRu": "Э́то компью́тер инжене́ра. ........................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "Чей э́то компью́тер?",
+      "acceptedAnswers": [
+        "Чей э́то компью́тер?"
+      ],
+      "modelAnswer": "Чей э́то компью́тер?",
+      "ruleRef": "A1-A2|genitive|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex8|i5",
+      "promptRu": "У меня́ нет ко́шки. ...................................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "У кого́ нет ко́шки?",
+      "acceptedAnswers": [
+        "У кого́ нет ко́шки?"
+      ],
+      "modelAnswer": "У кого́ нет ко́шки?",
+      "ruleRef": "A1-A2|genitive|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex8|i6",
+      "promptRu": "Э́то зе́ркало до́чери. ................................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "Чьё э́то зе́ркало?",
+      "acceptedAnswers": [
+        "Чьё э́то зе́ркало?"
+      ],
+      "modelAnswer": "Чьё э́то зе́ркало?",
+      "ruleRef": "A1-A2|genitive|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex8|i7",
+      "promptRu": "В дере́вне нет больни́цы. ............................................................. ?",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "Чего́ нет в дере́вне?",
+      "acceptedAnswers": [
+        "Чего́ нет в дере́вне?"
+      ],
+      "modelAnswer": "Чего́ нет в дере́вне?",
+      "ruleRef": "A1-A2|genitive|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex8|i8",
+      "promptRu": "У дя́ди нет сынове́й. ................................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "Кого́ нет у дя́ди?",
+      "acceptedAnswers": [
+        "Кого́ нет у дя́ди?"
+      ],
+      "modelAnswer": "Кого́ нет у дя́ди?",
+      "ruleRef": "A1-A2|genitive|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p73|ex8|i9",
+      "promptRu": "Э́то ту́фли мое́й сестры́. .............................................................. ?",
+      "taskType": "open",
+      "caseIds": [
+        "genitive"
+      ],
+      "keyAnswer": "Чьи э́то ту́фли?",
+      "acceptedAnswers": [
+        "Чьи э́то ту́фли?"
+      ],
+      "modelAnswer": "Чьи э́то ту́фли?",
+      "ruleRef": "A1-A2|genitive|ex8",
+      "verification": "unverified"
+    }
+  ]
+}

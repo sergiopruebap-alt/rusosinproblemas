@@ -96,7 +96,7 @@ export const L13_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige: «Yo leeré» (НСВ, я + читать).", en: "Pick: 'I will read' (НСВ, я + читать)." },
+          prompt: { es: "Completa con el auxiliar «быть».", en: "Complete with the auxiliary 'быть'." },
           ru: "Я ___ читать книгу.",
           options: ["буду", "будешь", "будет", "будут"],
           answer: "буду",
@@ -104,7 +104,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «будешь» es tú; «будет» es él/ella; «будут» es ellos. Con я → буду.", en: "Trap: 'будешь' is ты; 'будет' is он/она; 'будут' is они. With я → буду." },
         },
         {
-          prompt: { es: "Elige: «Ellos trabajarán» (они + работать).", en: "Pick: 'They will work' (они + работать)." },
+          prompt: { es: "Completa con el auxiliar «быть».", en: "Complete with the auxiliary 'быть'." },
           ru: "Они ___ работать в субботу.",
           options: ["будут", "будет", "будем", "буду"],
           answer: "будут",
@@ -112,7 +112,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «будет» es singular (él/ella); con они → будут.", en: "Trap: 'будет' is singular (he/she); with они → будут." },
         },
         {
-          prompt: { es: "Completa el auxiliar: «¿Qué harás mañana?» (ты + делать).", en: "Fill the auxiliary: 'What will you do tomorrow?' (ты + делать)." },
+          prompt: { es: "Completa con el auxiliar «быть».", en: "Complete with the auxiliary 'быть'." },
           ru: "Что ты ___ делать завтра?",
           options: ["будешь", "буду", "будет", "будете"],
           answer: "будешь",
@@ -120,7 +120,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «будете» es вы (formal/plural); con tú (ты) → будешь.", en: "Trap: 'будете' is вы (formal/plural); with ты → будешь." },
         },
         {
-          prompt: { es: "Negación: «No leeré» (я + читать).", en: "Negation: 'I won't read' (я + читать)." },
+          prompt: { es: "Completa con el auxiliar «быть» en negativo.", en: "Complete with the auxiliary 'быть' in the negative." },
           ru: "Я ___ ___ читать.",
           options: ["не буду", "буду не", "не был", "нет буду"],
           answer: "не буду",
@@ -128,16 +128,16 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «не» va delante del auxiliar «буду», no del infinitivo: не буду читать (no «буду не читать»).", en: "Trap: 'не' goes before the auxiliary 'буду', not the infinitive: не буду читать (not 'буду не читать')." },
         },
         {
-          prompt: { es: "Elige la forma correcta: «nosotros viviremos» (мы + жить).", en: "Pick the right form: 'we will live' (мы + жить)." },
+          prompt: { es: "Completa con el auxiliar «быть».", en: "Complete with the auxiliary 'быть'." },
           ru: "Мы ___ жить в Москве.",
-          options: ["будем", "будем", "будете", "будут"],
+          options: ["будем", "будете", "будут", "буду"],
           answer: "будем",
           explanation: { es: "мы → будем: Мы будем жить в Москве.", en: "мы → будем: Мы будем жить в Москве." },
           trap: { es: "Trampa: «будете» es вы; «будут» es они. Con мы → будем.", en: "Trap: 'будете' is вы; 'будут' is они. With мы → будем." },
         },
         {
-          prompt: { es: "TRAMPA: ¿«буду» se conjuga con el infinitivo o cambia el infinitivo?", en: "TRAP: does 'буду' conjugate with the infinitive or change the infinitive?" },
-          ru: "Я буду ___ (читать).",
+          prompt: { es: "Completa: «Leeré».", en: "Complete: 'I will read'." },
+          ru: "Я буду ___.",
           options: ["читать", "читаю", "читал", "прочитает"],
           answer: "читать",
           explanation: { es: "El infinitivo NO cambia: Я буду читать (infinitivo).", en: "The infinitive does NOT change: Я буду читать (infinitive)." },
@@ -207,7 +207,7 @@ export const L13_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige: «Yo habré leído» (я + прочитать, СВ).", en: "Pick: 'I will have read' (я + прочитать, СВ)." },
+          prompt: { es: "Completa: «Yo habré leído el libro».", en: "Complete: 'I will have read the book'." },
           ru: "Я ___ книгу завтра.",
           options: ["прочитаю", "читаю", "прочитал", "буду читать"],
           answer: "прочитаю",
@@ -215,7 +215,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «читаю» es presente НСВ; «прочитал» es pasado СВ; «буду читать» es futuro НСВ. СВ futuro → прочитаю.", en: "Trap: 'читаю' is НСВ present; 'прочитал' is СВ past; 'буду читать' is НСВ future. СВ future → прочитаю." },
         },
         {
-          prompt: { es: "Elige: «Él escribirá» (он + написать, СВ, cambio -пиш-).", en: "Pick: 'He will write' (он + написать, СВ, change -пиш-)." },
+          prompt: { es: "Completa: «Él escribirá la carta».", en: "Complete: 'He will write the letter'." },
           ru: "Он ___ письмо вечером.",
           options: ["напишет", "пишет", "написал", "будет писать"],
           answer: "напишет",
@@ -223,7 +223,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «пишет» es presente НСВ; «написал» es pasado СВ. СВ futuro → напишет.", en: "Trap: 'пишет' is НСВ present; 'написал' is СВ past. СВ future → напишет." },
         },
         {
-          prompt: { es: "Elige: «Te llamaré» (я + позвонить, СВ 2.ª).", en: "Pick: 'I'll call you' (я + позвонить, СВ 2nd)." },
+          prompt: { es: "Completa: «Te llamaré».", en: "Complete: 'I will call you'." },
           ru: "Я ___ тебе после обеда.",
           options: ["позвоню", "звоню", "позвонил", "буду звонить"],
           answer: "позвоню",
@@ -231,7 +231,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «звоню» es presente НСВ; «буду звонить» es futuro НСВ (llamaré habitualmente). СВ → позвоню.", en: "Trap: 'звоню' is НСВ present; 'буду звонить' is НСВ future (I'll call habitually). СВ → позвоню." },
         },
         {
-          prompt: { es: "¿Presente o futuro? «Они прочитают книгу» (СВ).", en: "Present or future? 'Они прочитают книгу' (СВ)." },
+          prompt: { es: "¿Presente o futuro?", en: "Present or future?" },
           ru: "Они прочитают книгу.",
           options: ["futuro", "presente", "pasado", "condicional"],
           answer: "futuro",
@@ -239,7 +239,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: las desinencias se parecen al presente НСВ, pero el prefijo «про-» marca СВ, y el СВ no tiene presente.", en: "Trap: the endings resemble the НСВ present, but the prefix 'про-' marks СВ, and СВ has no present." },
         },
         {
-          prompt: { es: "Negación СВ: «No llegaré a leerlo» (я + прочитать).", en: "СВ negation: 'I won't get to read it' (я + прочитать)." },
+          prompt: { es: "Completa: «No leeré este libro».", en: "Complete: 'I will not read this book'." },
           ru: "Я ___ ___ эту книгу.",
           options: ["не прочитаю", "прочитаю не", "не буду читать", "нет прочитаю"],
           answer: "не прочитаю",
@@ -247,7 +247,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «не буду читать» es futuro НСВ (no estaré leyendo); el СВ niega con «не» + forma conjugada: не прочитаю.", en: "Trap: 'не буду читать' is НСВ future (I won't be reading); СВ negates with 'не' + conjugated form: не прочитаю." },
         },
         {
-          prompt: { es: "TRAMPA: ¿«Я сделаю» es presente o futuro? (сделать, СВ).", en: "TRAP: is 'Я сделаю' present or future? (сделать, СВ)." },
+          prompt: { es: "¿Presente o futuro?", en: "Present or future?" },
           ru: "Я сделаю это.",
           options: ["futuro", "presente", "pasado", "infinitivo"],
           answer: "futuro",
@@ -317,15 +317,15 @@ export const L13_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige el aspecto: «Estaré leyendo toda la tarde» (proceso).", en: "Pick the aspect: 'I'll be reading all evening' (process)." },
+          prompt: { es: "Completa: «Estaré leyendo toda la tarde».", en: "Complete: 'I will be reading all evening'." },
           ru: "Я ___ журнал весь вечер.",
-          options: ["буду читать", "прочитаю", "читал", "прочитаю"],
+          options: ["буду читать", "прочитаю", "читал", "читаю"],
           answer: "буду читать",
           explanation: { es: "«весь вечер» (proceso prolongado) → НСВ: буду читать.", en: "'весь вечер' (prolonged process) → НСВ: буду читать." },
           trap: { es: "Trampa: «прочитаю» (СВ) sería «terminaré de leer»; el proceso continuo pide НСВ: буду читать.", en: "Trap: 'прочитаю' (СВ) would be 'I'll finish reading'; continuous process asks for НСВ: буду читать." },
         },
         {
-          prompt: { es: "Elige el aspecto: «Terminaré el libro mañana» (resultado).", en: "Pick the aspect: 'I'll finish the book tomorrow' (result)." },
+          prompt: { es: "Completa: «Terminaré el libro mañana».", en: "Complete: 'I will finish the book tomorrow'." },
           ru: "Я ___ книгу завтра.",
           options: ["прочитаю", "буду читать", "читаю", "прочитал"],
           answer: "прочитаю",
@@ -333,7 +333,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «буду читать» (НСВ) sería «estaré leyendo»; el cumplimiento pide СВ: прочитаю.", en: "Trap: 'буду читать' (НСВ) would be 'I'll be reading'; fulfillment asks for СВ: прочитаю." },
         },
         {
-          prompt: { es: "Elige el aspecto: «Te llamaré todos los días» (costumbre).", en: "Pick the aspect: 'I'll call you every day' (habit)." },
+          prompt: { es: "Completa: «Te llamaré todos los días».", en: "Complete: 'I will call you every day'." },
           ru: "Я ___ тебе каждый день.",
           options: ["буду звонить", "позвоню", "звоню", "позвонил"],
           answer: "буду звонить",
@@ -341,7 +341,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «позвоню» (СВ) sería una sola llamada; la costumbre pide НСВ: буду звонить.", en: "Trap: 'позвоню' (СВ) would be a single call; habit asks for НСВ: буду звонить." },
         },
         {
-          prompt: { es: "Elige el aspecto: «Haré una llamada esta tarde» (acción única).", en: "Pick the aspect: 'I'll make a call this evening' (single action)." },
+          prompt: { es: "Completa: «Haré una llamada esta tarde».", en: "Complete: 'I will make a call this evening'." },
           ru: "Я ___ тебе вечером.",
           options: ["позвоню", "буду звонить", "звоню", "позвонил"],
           answer: "позвоню",
@@ -349,15 +349,15 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «буду звонить» (НСВ) sería «estaré llamando»; una llamada concreta pide СВ: позвоню.", en: "Trap: 'буду звонить' (НСВ) would be 'I'll be calling'; a concrete call asks for СВ: позвоню." },
         },
         {
-          prompt: { es: "¿НСВ o СВ? «Что ты ___ делать завтра?» (pregunta por el plan).", en: "НСВ or СВ? 'Что ты ___ делать завтра?' (asks about the plan)." },
+          prompt: { es: "Completa con el auxiliar «быть».", en: "Complete with the auxiliary 'быть'." },
           ru: "Что ты ___ делать завтра?",
-          options: ["будешь", "сделаешь", "делал", "сделаешь"],
+          options: ["будешь", "сделаешь", "делал", "делаешь"],
           answer: "будешь",
           explanation: { es: "La pregunta por el plan/proceso → НСВ: будешь делать.", en: "The question about the plan/process → НСВ: будешь делать." },
           trap: { es: "Trampa: «сделаешь» (СВ) preguntaría por logros concretos; la pregunta abierta por el plan pide НСВ: будешь.", en: "Trap: 'сделаешь' (СВ) would ask about concrete achievements; the open question about the plan asks for НСВ: будешь." },
         },
         {
-          prompt: { es: "TRAMPA: mismo español «leeré», dos rusos. ¿Cuál es СВ?", en: "TRAP: same Spanish 'leeré', two Russian forms. Which is СВ?" },
+          prompt: { es: "Un mismo español «leeré», dos formas rusas. ¿Cuál es СВ?", en: "Same Spanish 'leeré', two Russian forms. Which is СВ?" },
           ru: "«Я буду читать» vs «Я прочитаю»",
           options: ["прочитаю", "буду читать", "ambos СВ", "ninguno"],
           answer: "прочитаю",
@@ -429,7 +429,7 @@ export const L13_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige el dativo: «Tengo 20 años» (я).", en: "Pick the dative: 'I'm 20' (я)." },
+          prompt: { es: "Completa con el pronombre («yo»).", en: "Complete with the pronoun ('I')." },
           ru: "___ 20 лет.",
           options: ["Мне", "Я", "Меня", "Мной"],
           answer: "Мне",
@@ -437,7 +437,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «Я 20 лет» es calco del español; la persona va en dativo: Мне.", en: "Trap: 'Я 20 лет' is a calque of Spanish; the person goes in the dative: Мне." },
         },
         {
-          prompt: { es: "Elige la forma de «год»: «Tengo 21 años» (1).", en: "Pick the form of 'год': 'I'm 21' (1)." },
+          prompt: { es: "Elige la forma correcta: «Tengo 21 años».", en: "Pick the correct form: 'I'm 21'." },
           ru: "Мне 21 ___.",
           options: ["год", "года", "лет", "годы"],
           answer: "год",
@@ -445,7 +445,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «года» (gen.sg) es para 2-4; «лет» (gen.pl) para 5+. Con 1 → год.", en: "Trap: 'года' (gen.sg) is for 2-4; 'лет' (gen.pl) for 5+. With 1 → год." },
         },
         {
-          prompt: { es: "Elige la forma: «Tengo 22 años» (2-4).", en: "Pick the form: 'I'm 22' (2-4)." },
+          prompt: { es: "Elige la forma correcta: «Tengo 22 años».", en: "Pick the correct form: 'I'm 22'." },
           ru: "Мне 22 ___.",
           options: ["года", "год", "лет", "годы"],
           answer: "года",
@@ -453,7 +453,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «22» acaba en 2 → года (no «лет»); «лет» sería para 5+ como 25.", en: "Trap: '22' ends in 2 → года (not 'лет'); 'лет' would be for 5+ like 25." },
         },
         {
-          prompt: { es: "Elige la forma: «Tengo 25 años» (5+).", en: "Pick the form: 'I'm 25' (5+)." },
+          prompt: { es: "Elige la forma correcta: «Tengo 25 años».", en: "Pick the correct form: 'I'm 25'." },
           ru: "Мне 25 ___.",
           options: ["лет", "год", "года", "годы"],
           answer: "лет",
@@ -461,7 +461,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «25» acaba en 5 → лет; «года» sería para 23, 24.", en: "Trap: '25' ends in 5 → лет; 'года' would be for 23, 24." },
         },
         {
-          prompt: { es: "Elige el dativo: «Él tiene 25 años» (он).", en: "Pick the dative: 'He is 25' (он)." },
+          prompt: { es: "Completa con el pronombre («él»).", en: "Complete with the pronoun ('he')." },
           ru: "___ 25 лет.",
           options: ["Ему", "Он", "Его", "Им"],
           answer: "Ему",
@@ -469,7 +469,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «Он 25 лет» es calco; el dativo de он es ему.", en: "Trap: 'Он 25 лет' is a calque; the dative of он is ему." },
         },
         {
-          prompt: { es: "TRAMPA: «Mi hermano tiene 18 años» (брат → dativo).", en: "TRAP: 'My brother is 18' (брат → dative)." },
+          prompt: { es: "Completa con «hermano».", en: "Complete with 'brother'." },
           ru: "Моему ___ 18 лет.",
           options: ["брату", "брат", "брата", "братом"],
           answer: "брату",
@@ -540,7 +540,7 @@ export const L13_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Elige: «Mañana trabajaré» (завтра + я + работать, НСВ).", en: "Pick: 'Tomorrow I'll work' (завтра + я + работать, НСВ)." },
+          prompt: { es: "Completa con el auxiliar «быть».", en: "Complete with the auxiliary 'быть'." },
           ru: "Завтра я ___ работать.",
           options: ["буду", "будешь", "будет", "будут"],
           answer: "буду",
@@ -548,7 +548,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «будешь» es tú; con я → буду.", en: "Trap: 'будешь' is ты; with я → буду." },
         },
         {
-          prompt: { es: "Elige: «Esta tarde te llamaré» (вечером + СВ позвонить).", en: "Pick: 'This evening I'll call you' (вечером + СВ позвонить)." },
+          prompt: { es: "Completa: «Esta tarde te llamaré».", en: "Complete: 'I will call you this evening'." },
           ru: "Сегодня вечером я ___ тебе.",
           options: ["позвоню", "звоню", "позвонил", "буду звонить"],
           answer: "позвоню",
@@ -556,7 +556,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «буду звонить» (НСВ) sería «estaré llamando»; una llamada concreta pide СВ: позвоню.", en: "Trap: 'буду звонить' (НСВ) would be 'I'll be calling'; a concrete call asks for СВ: позвоню." },
         },
         {
-          prompt: { es: "Negación НСВ: «No llegaré tarde» (я + опаздывать).", en: "НСВ negation: 'I won't be late' (я + опаздывать)." },
+          prompt: { es: "Completa con el auxiliar «быть» en negativo.", en: "Complete with the auxiliary 'быть' in the negative." },
           ru: "Я ___ ___ опаздывать.",
           options: ["не буду", "буду не", "не был", "нет буду"],
           answer: "не буду",
@@ -564,7 +564,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «не» va antes de «буду», no del infinitivo: не буду опаздывать.", en: "Trap: 'не' goes before 'буду', not the infinitive: не буду опаздывать." },
         },
         {
-          prompt: { es: "Negación СВ: «No olvidaré» (я + забыть, СВ).", en: "СВ negation: 'I won't forget' (я + забыть, СВ)." },
+          prompt: { es: "Completa: «No olvidaré tus palabras».", en: "Complete: 'I will not forget your words'." },
           ru: "Я ___ забуду твои слова.",
           options: ["не", "не буду", "нет", "не был"],
           answer: "не",
@@ -572,7 +572,7 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «не буду забуду» es incorrecto; con СВ basta «не» + forma conjugada: не забуду.", en: "Trap: 'не буду забуду' is wrong; with СВ 'не' + conjugated form suffices: не забуду." },
         },
         {
-          prompt: { es: "Secuencia: «Primero leeré (proceso), luego escribiré (resultado)».", en: "Sequence: 'First I'll read (process), then I'll write (result)'." },
+          prompt: { es: "Completa: «Primero leeré (proceso), luego escribiré (resultado)».", en: "Complete: 'First I will read (process), then I will write (result)'." },
           ru: "Сначала я ___ журнал, потом я ___ письмо.",
           options: ["буду читать ... напишу", "прочитаю ... буду писать", "читаю ... пишу", "прочитал ... написал"],
           answer: "буду читать ... напишу",
@@ -580,9 +580,9 @@ export const L13_MODULE: DorogaModule = {
           trap: { es: "Trampa: «прочитаю ... буду писать» invierte los aspectos (resultado primero, proceso después).", en: "Trap: 'прочитаю ... буду писать' reverses the aspects (result first, process after)." },
         },
         {
-          prompt: { es: "TRAMPA: «¿Qué harás el sábado?» (в субботу + НСВ).", en: "TRAP: 'What will you do on Saturday?' (в субботу + НСВ)." },
+          prompt: { es: "Completa con el auxiliar «быть».", en: "Complete with the auxiliary 'быть'." },
           ru: "Что вы ___ делать в субботу?",
-          options: ["будете", "сделаете", "делали", "сделаете"],
+          options: ["будете", "сделаете", "делали", "делаете"],
           answer: "будете",
           explanation: { es: "Pregunta por el plan/proceso → НСВ: будете делать.", en: "Question about the plan/process → НСВ: будете делать." },
           trap: { es: "TRAMPA: «сделаете» (СВ) preguntaría por logros concretos; la pregunta abierta por el plan pide НСВ: будете.", en: "TRAP: 'сделаете' (СВ) would ask about concrete achievements; the open question about the plan asks for НСВ: будете." },
@@ -1086,7 +1086,7 @@ export const L13_MODULE: DorogaModule = {
             id: "l13-a2",
             ruTemplate: "Мне 22 ___. (2-4)",
             answer: "года",
-            hint: { es: "Tras 2 (22 acaba en 2) → gen.sg. года.", en: "After 2 (22 ends in 2) → gen.sg. года." },
+            hint: { es: "Tras 2 (22 acaba en 2) → genitivosg. года.", en: "After 2 (22 ends in 2) → genitivesg. года." },
             options: ["года", "год", "лет", "годы"],
           },
           {
@@ -1199,7 +1199,7 @@ export const L13_MODULE: DorogaModule = {
             es: "¿Cuántos años tiene Ana? — Tiene 25. Mañana terminará de leer este libro.",
             answer: "Сколько лет Анне? — Ей 25 лет. Завтра она прочитает эту книгу.",
             accept: ["Сколько лет Анне? — Ей 25 лет. Завтра она прочитает эту книгу", "Сколько лет Анне? — Ей 25 лет. Завтра она прочитает эту книгу.", "Сколько Анне лет? — Ей 25 лет. Завтра она прочитает эту книгу."],
-            hint: { es: "Анна→Анне (dat.); ей (она→ей); 25→лет; СВ прочитает (resultado).", en: "Анна→Анне (dat.); ей (она→ей); 25→лет; СВ прочитает (result)." },
+            hint: { es: "Анна→Анне (dativo); ей (она→ей); 25→лет; СВ прочитает (resultado).", en: "Анна→Анне (dative); ей (она→ей); 25→лет; СВ прочитает (result)." },
           },
           {
             kind: "order",
@@ -1213,7 +1213,7 @@ export const L13_MODULE: DorogaModule = {
             sentenceRu: "Мне 22 лет.",
             errorWord: "лет",
             fixWord: "года",
-            explanation: { es: "22 acaba en 2 → gen.sg. года: Мне 22 года (no «лет», que es para 5+ como 25).", en: "22 ends in 2 → gen.sg. года: Мне 22 года (not 'лет', which is for 5+ like 25)." },
+            explanation: { es: "22 acaba en 2 → genitivosg. года: Мне 22 года (no «лет», que es para 5+ como 25).", en: "22 ends in 2 → genitivesg. года: Мне 22 года (not 'лет', which is for 5+ like 25)." },
           },
           {
             kind: "translate",
@@ -1254,9 +1254,9 @@ export const L13_MODULE: DorogaModule = {
       { id: "l13-q7", difficulty: "easy", category: "future", prompt: { es: "Futuro СВ, я + позвонить (2.ª).", en: "СВ future, я + позвонить (2nd)." }, answer: "позвоню", trap: { es: "позвонить (2.ª conj.) → я позвоню (СВ = futuro).", en: "позвонить (2nd conj.) → я позвоню (СВ = future)." } },
       { id: "l13-q8", difficulty: "easy", category: "age", prompt: { es: "Edad: «Tengo 20 años» (я, dativo).", en: "Age: 'I'm 20' (я, dative)." }, answer: "Мне", trap: { es: "я→мне (dativo): Мне 20 лет (no «Я 20 лет»).", en: "я→мне (dative): Мне 20 лет (not 'Я 20 лет')." } },
       { id: "l13-q9", difficulty: "easy", category: "age", prompt: { es: "Edad: «Él tiene 25 años» (он, dativo).", en: "Age: 'He is 25' (он, dative)." }, answer: "Ему", trap: { es: "он→ему (dativo): Ему 25 лет.", en: "он→ему (dative): Ему 25 лет." } },
-      { id: "l13-q10", difficulty: "easy", category: "age", prompt: { es: "Forma de «год»: «Tengo 21 años» (1).", en: "Form of 'год': 'I'm 21' (1)." }, answer: "год", trap: { es: "Tras 1 → nom.sg. год: Мне 21 год.", en: "After 1 → nom.sg. год: Мне 21 год." } },
-      { id: "l13-q11", difficulty: "easy", category: "age", prompt: { es: "Forma de «год»: «Tengo 22 años» (2-4).", en: "Form of 'год': 'I'm 22' (2-4)." }, answer: "года", trap: { es: "22 acaba en 2 → gen.sg. года: Мне 22 года.", en: "22 ends in 2 → gen.sg. года: Мне 22 года." } },
-      { id: "l13-q12", difficulty: "easy", category: "age", prompt: { es: "Forma de «год»: «Tengo 25 años» (5+).", en: "Form of 'год': 'I'm 25' (5+)." }, answer: "лет", trap: { es: "Tras 5+ → gen.pl. лет (suppletivo): Мне 25 лет.", en: "After 5+ → gen.pl. лет (suppletive): Мне 25 лет." } },
+      { id: "l13-q10", difficulty: "easy", category: "age", prompt: { es: "Forma de «год»: «Tengo 21 años» (1).", en: "Form of 'год': 'I'm 21' (1)." }, answer: "год", trap: { es: "Tras 1 → nominativosg. год: Мне 21 год.", en: "After 1 → nominativesg. год: Мне 21 год." } },
+      { id: "l13-q11", difficulty: "easy", category: "age", prompt: { es: "Forma de «год»: «Tengo 22 años» (2-4).", en: "Form of 'год': 'I'm 22' (2-4)." }, answer: "года", trap: { es: "22 acaba en 2 → genitivosg. года: Мне 22 года.", en: "22 ends in 2 → genitivesg. года: Мне 22 года." } },
+      { id: "l13-q12", difficulty: "easy", category: "age", prompt: { es: "Forma de «год»: «Tengo 25 años» (5+).", en: "Form of 'год': 'I'm 25' (5+)." }, answer: "лет", trap: { es: "Tras 5+ → genitivopl. лет (suppletivo): Мне 25 лет.", en: "After 5+ → genitivepl. лет (suppletive): Мне 25 лет." } },
       // --- MEDIO (13-26): completar / traducir corto ---
       { id: "l13-q13", difficulty: "medium", category: "future", prompt: { es: "Completa: «Я ___ читать книгу вечером» (НСВ, я + читать).", en: "Fill in: 'Я ___ читать книгу вечером' (НСВ, я + читать)." }, answer: "буду", trap: { es: "я → буду: Я буду читать.", en: "я → буду: Я буду читать." } },
       { id: "l13-q14", difficulty: "medium", category: "future", prompt: { es: "Completa: «Что ты ___ делать завтра?» (ты + делать).", en: "Fill in: 'Что ты ___ делать завтра?' (ты + делать)." }, answer: "будешь", trap: { es: "ты → будешь: Что ты будешь делать?", en: "ты → будешь: Что ты будешь делать?" } },
@@ -1270,16 +1270,16 @@ export const L13_MODULE: DorogaModule = {
       { id: "l13-q22", difficulty: "medium", category: "aspect", prompt: { es: "Elige aspecto: «Te llamaré todos los días» (costumbre). Forma rusa de «llamaré».", en: "Pick aspect: 'I'll call you every day' (habit). Russian form of 'I'll call'." }, answer: "буду звонить", trap: { es: "«каждый день» → НСВ: буду звонить (no СВ «позвоню» = una sola llamada).", en: "'каждый день' → НСВ: буду звонить (not СВ 'позвоню' = single call)." } },
       { id: "l13-q23", difficulty: "medium", category: "age", prompt: { es: "Completa: «___ 30 лет» (она, dativo).", en: "Fill in: '___ 30 лет' (она, dative)." }, answer: "Ей", trap: { es: "она→ей (dativo): Ей 30 лет.", en: "она→ей (dative): Ей 30 лет." } },
       { id: "l13-q24", difficulty: "medium", category: "age", prompt: { es: "Completa: «Сколько ___ лет?» (informal, ты).", en: "Fill in: 'Сколько ___ лет?' (informal, ты)." }, answer: "тебе", trap: { es: "ты→тебе (dativo): Сколько тебе лет? (informal; formal = вам).", en: "ты→тебе (dative): Сколько тебе лет? (informal; formal = вам)." } },
-      { id: "l13-q25", difficulty: "medium", category: "age", prompt: { es: "Completa: «Моему брату 21 ___» (1).", en: "Fill in: 'Моему брату 21 ___' (1)." }, answer: "год", trap: { es: "Tras 1 → nom.sg. год: Моему брату 21 год.", en: "After 1 → nom.sg. год: Моему брату 21 год." } },
-      { id: "l13-q26", difficulty: "medium", category: "age", prompt: { es: "Completa: «Анне 22 ___» (2-4).", en: "Fill in: 'Анне 22 ___' (2-4)." }, answer: "года", trap: { es: "22 acaba en 2 → gen.sg. года: Анне 22 года.", en: "22 ends in 2 → gen.sg. года: Анне 22 года." } },
+      { id: "l13-q25", difficulty: "medium", category: "age", prompt: { es: "Completa: «Моему брату 21 ___» (1).", en: "Fill in: 'Моему брату 21 ___' (1)." }, answer: "год", trap: { es: "Tras 1 → nominativosg. год: Моему брату 21 год.", en: "After 1 → nominativesg. год: Моему брату 21 год." } },
+      { id: "l13-q26", difficulty: "medium", category: "age", prompt: { es: "Completa: «Анне 22 ___» (2-4).", en: "Fill in: 'Анне 22 ___' (2-4)." }, answer: "года", trap: { es: "22 acaba en 2 → genitivosg. года: Анне 22 года.", en: "22 ends in 2 → genitivesg. года: Анне 22 года." } },
       // --- DIFÍCIL (27-35): frases multi-pieza ---
       { id: "l13-q27", difficulty: "hard", category: "future", prompt: { es: "Traduce: «Mañana trabajaré.» (НСВ, завтра + я + работать)", en: "Translate: 'Tomorrow I'll work.' (НСВ, завтра + я + работать)" }, answer: "Завтра я буду работать.", accept: ["Завтра я буду работать", "Завтра я буду работать."], trap: { es: "завтра + я → буду + работать (inf.).", en: "завтра + я → буду + работать (inf.)." } },
       { id: "l13-q28", difficulty: "hard", category: "future", prompt: { es: "Traduce: «Pronto hablaremos ruso.» (скоро + мы + говорить, НСВ)", en: "Translate: 'Soon we'll speak Russian.' (скоро + мы + говорить, НСВ)" }, answer: "Скоро мы будем говорить по-русски.", accept: ["Скоро мы будем говорить по-русски", "Скоро мы будем говорить по-русски."], trap: { es: "мы → будем + говорить + по-русски.", en: "мы → будем + говорить + по-русски." } },
       { id: "l13-q29", difficulty: "hard", category: "future", prompt: { es: "Traduce: «Mañana habré leído este libro.» (СВ, завтра + я + прочитать)", en: "Translate: 'Tomorrow I'll have read this book.' (СВ, завтра + я + прочитать)" }, answer: "Завтра я прочитаю эту книгу.", accept: ["Завтра я прочитаю эту книгу", "Завтра я прочитаю эту книгу."], trap: { es: "СВ conjugado (прочитаю) = futuro; «эту книгу» acusativo (Урок 8).", en: "Conjugated СВ (прочитаю) = future; 'эту книгу' accusative (Lesson 8)." } },
-      { id: "l13-q30", difficulty: "hard", category: "future", prompt: { es: "Traduce: «Esta tarde le escribiré una carta a Ana.» (СВ, написать + Анна dativo)", en: "Translate: 'This evening I'll write a letter to Anna.' (СВ, написать + Анна dative)" }, answer: "Сегодня вечером я напишу письмо Анне.", accept: ["Сегодня вечером я напишу письмо Анне", "Сегодня вечером я напишу письмо Анне.", "Я напишу Анне письмо сегодня вечером"], trap: { es: "СВ написать → я напишу; Анна→Анне (dativo); «письмо» acusativo/nom.", en: "СВ написать → я напишу; Анна→Анне (dative); 'письмо' acc./nom." } },
+      { id: "l13-q30", difficulty: "hard", category: "future", prompt: { es: "Traduce: «Esta tarde le escribiré una carta a Ana.» (СВ, написать + Анна dativo)", en: "Translate: 'This evening I'll write a letter to Anna.' (СВ, написать + Анна dative)" }, answer: "Сегодня вечером я напишу письмо Анне.", accept: ["Сегодня вечером я напишу письмо Анне", "Сегодня вечером я напишу письмо Анне.", "Я напишу Анне письмо сегодня вечером"], trap: { es: "СВ написать → я напишу; Анна→Анне (dativo); «письмо» acusativo/nominativo", en: "СВ написать → я напишу; Анна→Анне (dative); 'письмо' undefined/nominative" } },
       { id: "l13-q31", difficulty: "hard", category: "aspect", prompt: { es: "Traduce: «Primero leeré (proceso), luego terminaré de escribir una carta (resultado).»", en: "Translate: 'First I'll read (process), then I'll finish writing a letter (result).'." }, answer: "Сначала я буду читать, потом я напишу письмо.", accept: ["Сначала я буду читать, потом я напишу письмо", "Сначала я буду читать, потом я напишу письмо."], trap: { es: "proceso → НСВ (буду читать); resultado → СВ (напишу).", en: "process → НСВ (буду читать); result → СВ (напишу)." } },
       { id: "l13-q32", difficulty: "hard", category: "age", prompt: { es: "Traduce: «¿Cuántos años tiene? — Tengo 22 años.» (formal)", en: "Translate: 'How old are you? — I'm 22.' (formal)" }, answer: "Сколько вам лет? — Мне 22 года.", accept: ["Сколько вам лет? — Мне 22 года", "Сколько вам лет? Мне 22 года", "Сколько вам лет? — Мне 22 года."], trap: { es: "formal вы→вам; я→мне; 22 (2-4)→года (no «лет»).", en: "formal вы→вам; я→мне; 22 (2-4)→года (not 'лет')." } },
-      { id: "l13-q33", difficulty: "hard", category: "age", prompt: { es: "Traduce: «Mi hermano tiene 25 años y Ana tiene 30.»", en: "Translate: 'My brother is 25 and Anna is 30.'" }, answer: "Моему брату 25 лет, а Анне 30 лет.", accept: ["Моему брату 25 лет, а Анне 30 лет", "Моему брату 25 лет, а Анне 30 лет.", "Моему брату 25 лет, и Анне 30 лет"], trap: { es: "брат→брату (dat.); Анна→Анне (dat.); 25, 30 (5+)→лет.", en: "брат→брату (dat.); Анна→Анне (dat.); 25, 30 (5+)→лет." } },
+      { id: "l13-q33", difficulty: "hard", category: "age", prompt: { es: "Traduce: «Mi hermano tiene 25 años y Ana tiene 30.»", en: "Translate: 'My brother is 25 and Anna is 30.'" }, answer: "Моему брату 25 лет, а Анне 30 лет.", accept: ["Моему брату 25 лет, а Анне 30 лет", "Моему брату 25 лет, а Анне 30 лет.", "Моему брату 25 лет, и Анне 30 лет"], trap: { es: "брат→брату (dativo); Анна→Анне (dativo); 25, 30 (5+)→лет.", en: "брат→брату (dative); Анна→Анне (dative); 25, 30 (5+)→лет." } },
       { id: "l13-q34", difficulty: "hard", category: "order", prompt: { es: "Ordena las palabras y escribe la frase:", en: "Order the words and write the sentence:" }, answer: "Завтра я прочитаю эту книгу и напишу письмо.", accept: ["Завтра я прочитаю эту книгу и напишу письмо", "Завтра я прочитаю эту книгу и напишу письмо."], words: ["Завтра", "я", "прочитаю", "эту", "книгу", "и", "напишу", "письмо"], trap: { es: "СВ (прочитаю, напишу) = futuro; «эту книгу» acusativo.", en: "СВ (прочитаю, напишу) = future; 'эту книгу' accusative." } },
       { id: "l13-q35", difficulty: "hard", category: "future", prompt: { es: "Traduce: «No llegaré tarde: mañana me levantaré temprano, trabajaré por la mañana y por la tarde llamaré a mi hermano.»", en: "Translate: 'I won't be late: tomorrow I'll get up early, I'll work in the morning and in the afternoon I'll call my brother.'" }, answer: "Я не буду опаздывать: завтра я встану рано, утром я буду работать, а вечером я позвоню брату.", accept: ["Я не буду опаздывать: завтра я встану рано, утром я буду работать, а вечером я позвоню брату", "Я не буду опаздывать: завтра я встану рано, утром я буду работать, а вечером я позвоню брату."], trap: { es: "neg. НСВ (не буду опаздывать); СВ (встану, позвоню); НСВ proceso (буду работать); брату dativo.", en: "НСВ neg. (не буду опаздывать); СВ (встану, позвоню); НСВ process (буду работать); брату dative." } },
     ],

@@ -1,0 +1,185 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex3",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p57|ex3|i1",
+      "promptRu": "Я пишу́ ...................... (ру́чка).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ру́чкой",
+      "acceptedAnswers": [
+        "ру́чкой"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex3|i2",
+      "promptRu": "Худо́жник рису́ет ...................... (каранда́ш).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "карандашо́м",
+      "acceptedAnswers": [
+        "карандашо́м"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex3|i3",
+      "promptRu": "Он ест суп ...................... (ло́жка).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ло́жкой",
+      "acceptedAnswers": [
+        "ло́жкой"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex3|i4",
+      "promptRu": "Мы еди́м спаге́тти ...................... (ви́лка).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ви́лкой",
+      "acceptedAnswers": [
+        "ви́лкой"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex3|i5",
+      "promptRu": "...................... (У́тро) я за́втракаю и иду́ на рабо́ту.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "у́тром",
+      "acceptedAnswers": [
+        "у́тром"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|instrumental|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex3|i6",
+      "promptRu": "Что ты де́лаешь ...................... (ве́чер)?",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ве́чером",
+      "acceptedAnswers": [
+        "ве́чером"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex3|i7",
+      "promptRu": "...................... (Ночь) мы спим.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "но́чью",
+      "acceptedAnswers": [
+        "но́чью"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|instrumental|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex3|i8",
+      "promptRu": "Он занима́ется спо́ртом ...................... (день).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "днём",
+      "acceptedAnswers": [
+        "днём"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex3|i9",
+      "promptRu": "...................... (Зима́) в Москве́ холо́дная пого́да.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "зимо́й",
+      "acceptedAnswers": [
+        "зимо́й"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|instrumental|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex3|i10",
+      "promptRu": "Мы е́дем в о́тпуск ...................... (ле́то).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ле́том",
+      "acceptedAnswers": [
+        "ле́том"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex3|i11",
+      "promptRu": "...................... (Весна́) ча́сто идёт до́ждь.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "весно́й",
+      "acceptedAnswers": [
+        "весно́й"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|instrumental|ex3",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex3|i12",
+      "promptRu": "...................... (О́сень) бу́дет экза́мен.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "о́сенью",
+      "acceptedAnswers": [
+        "о́сенью"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|instrumental|ex3",
+      "verification": "unverified"
+    }
+  ]
+}

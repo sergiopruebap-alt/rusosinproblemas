@@ -1,0 +1,1 @@
+Si el usuario pide task-observer, lee agent-ctx/task-observer/SKILL.md y sigue estrictamente sus instrucciones, referencias y scripts.

@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex8",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p61|ex8|i1",
+      "promptRu": "Я люблю́ игра́ть с ......................... (ты).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "тобо́й",
+      "acceptedAnswers": [
+        "тобо́й"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex8|i2",
+      "promptRu": "Наш сын не хо́чет жить с ......................... (мы).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "на́ми",
+      "acceptedAnswers": [
+        "на́ми"
+      ],
+      "blankIndex": 6,
+      "ruleRef": "A1-A2|instrumental|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex8|i3",
+      "promptRu": "Э́то теа́тр. Пе́ред ........................ (он) есть музе́й.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ним",
+      "acceptedAnswers": [
+        "ним"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex8|i4",
+      "promptRu": "Э́то моя́ подру́га. Я учу́сь с ......................... (она́) в шко́ле.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ней",
+      "acceptedAnswers": [
+        "ней"
+      ],
+      "blankIndex": 6,
+      "ruleRef": "A1-A2|instrumental|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex8|i5",
+      "promptRu": "Ты хо́чешь рабо́тать со ......................... (я)?",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "мной",
+      "acceptedAnswers": [
+        "мной"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex8|i6",
+      "promptRu": "Мы идём на вы́ставку с ......................... (вы).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ва́ми",
+      "acceptedAnswers": [
+        "ва́ми"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex8|i7",
+      "promptRu": "Вот мои́ друзья́. Я ча́сто у́жинаю с ......................... (они́).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ни́ми",
+      "acceptedAnswers": [
+        "ни́ми"
+      ],
+      "blankIndex": 7,
+      "ruleRef": "A1-A2|instrumental|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex8|i8",
+      "promptRu": "Э́то моя́ ло́жка. Я ......................... (она́) ем.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ей",
+      "acceptedAnswers": [
+        "ей"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex8|i9",
+      "promptRu": "Э́то его́ каранда́ш. Он ......................... (он) рису́ет.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "им",
+      "acceptedAnswers": [
+        "им"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex8",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p61|ex8|i10",
+      "promptRu": "Э́то на́ши ру́чки. Мы ......................... (они́) пи́шем.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "и́ми",
+      "acceptedAnswers": [
+        "и́ми"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex8",
+      "verification": "unverified"
+    }
+  ]
+}

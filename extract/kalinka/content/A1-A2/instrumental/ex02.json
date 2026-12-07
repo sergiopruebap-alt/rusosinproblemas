@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex2",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p57|ex2|i1",
+      "promptRu": "Тури́сты гуля́ют с ...................... (гид).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ги́дом",
+      "acceptedAnswers": [
+        "ги́дом"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex2|i2",
+      "promptRu": "На за́втрак мы еди́м хлеб с ...................... (колбаса́).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "колбасо́й",
+      "acceptedAnswers": [
+        "колбасо́й"
+      ],
+      "blankIndex": 6,
+      "ruleRef": "A1-A2|instrumental|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex2|i3",
+      "promptRu": "Я де́лаю сала́т с ...................... (помидо́р).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "помидо́ром",
+      "acceptedAnswers": [
+        "помидо́ром"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex2|i4",
+      "promptRu": "Она́ лю́бит бутербро́ды с ..................... (сыр).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "сы́ром",
+      "acceptedAnswers": [
+        "сы́ром"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex2|i5",
+      "promptRu": "Ты ча́сто разгова́риваешь с ...................... (де́душка)?",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "де́душкой",
+      "acceptedAnswers": [
+        "де́душкой"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex2|i6",
+      "promptRu": "Вы хоти́те сала́т с ...................... (ветчина́)?",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ветчино́й",
+      "acceptedAnswers": [
+        "ветчино́й"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex2|i7",
+      "promptRu": "Я иду́ на вы́ставку с ...................... (брат).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "бра́том",
+      "acceptedAnswers": [
+        "бра́том"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex2|i8",
+      "promptRu": "Мы разгова́риваем с ...................... (дя́дя).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "дя́дей",
+      "acceptedAnswers": [
+        "дя́дей"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex2|i9",
+      "promptRu": "Де́вочка гуля́ет с ...................... (соба́ка).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "соба́кой",
+      "acceptedAnswers": [
+        "соба́кой"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex2|i10",
+      "promptRu": "Я не разгова́риваю с ...................... (сосе́д).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "сосе́дом",
+      "acceptedAnswers": [
+        "сосе́дом"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex2",
+      "verification": "unverified"
+    }
+  ]
+}

@@ -102,7 +102,7 @@ export function PlayButton({
       onClick={handleClick}
       disabled={loading}
       className={cn(
-        "inline-flex items-center justify-center rounded-md transition-all shrink-0",
+        "tap-area inline-flex items-center justify-center rounded-md transition-all shrink-0",
         "text-zinc-500 hover:text-amber-300 hover:bg-amber-500/15",
         pressed && "text-amber-300 bg-amber-500/20",
         loading && "opacity-60 cursor-wait",

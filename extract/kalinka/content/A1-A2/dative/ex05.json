@@ -1,0 +1,305 @@
+{
+  "ruleRef": "A1-A2|dative|ex5",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p47|ex5|i1",
+      "promptRu": "мать - ..................................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "матеря́м",
+      "acceptedAnswers": [
+        "матеря́м"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i2",
+      "promptRu": "у́лица - ................................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "у́лицам",
+      "acceptedAnswers": [
+        "у́лицам"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i3",
+      "promptRu": "магази́н - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "магази́нам",
+      "acceptedAnswers": [
+        "магази́нам"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i4",
+      "promptRu": "друг - ...................................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "друзья́м",
+      "acceptedAnswers": [
+        "друзья́м"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i5",
+      "promptRu": "писа́тель - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "писа́телям",
+      "acceptedAnswers": [
+        "писа́телям"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i6",
+      "promptRu": "актри́са - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "актри́сам",
+      "acceptedAnswers": [
+        "актри́сам"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i7",
+      "promptRu": "брат - ..................................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "бра́тьям",
+      "acceptedAnswers": [
+        "бра́тьям"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i8",
+      "promptRu": "же́нщина - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "же́нщинам",
+      "acceptedAnswers": [
+        "же́нщинам"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i9",
+      "promptRu": "челове́к - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "лю́дям",
+      "acceptedAnswers": [
+        "лю́дям"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i10",
+      "promptRu": "дере́вня - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "деревня́м",
+      "acceptedAnswers": [
+        "деревня́м"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i11",
+      "promptRu": "апте́ка - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "апте́кам",
+      "acceptedAnswers": [
+        "апте́кам"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i12",
+      "promptRu": "ребёнок - ........................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "де́тям",
+      "acceptedAnswers": [
+        "де́тям"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i13",
+      "promptRu": "учи́тель - ........................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "учителя́м",
+      "acceptedAnswers": [
+        "учителя́м"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i14",
+      "promptRu": "ку́хня - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ку́хням",
+      "acceptedAnswers": [
+        "ку́хням"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i15",
+      "promptRu": "кре́сло - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "кре́слам",
+      "acceptedAnswers": [
+        "кре́слам"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i16",
+      "promptRu": "рестора́н - ......................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "рестора́нам",
+      "acceptedAnswers": [
+        "рестора́нам"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i17",
+      "promptRu": "оте́ль - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "оте́лям",
+      "acceptedAnswers": [
+        "оте́лям"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i18",
+      "promptRu": "эта́ж - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "этажа́м",
+      "acceptedAnswers": [
+        "этажа́м"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i19",
+      "promptRu": "исто́рия - ........................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "исто́риям",
+      "acceptedAnswers": [
+        "исто́риям"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex5|i20",
+      "promptRu": "футболи́ст - ....................",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "футболи́стам",
+      "acceptedAnswers": [
+        "футболи́стам"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex5",
+      "verification": "unverified"
+    }
+  ]
+}

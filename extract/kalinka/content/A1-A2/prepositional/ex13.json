@@ -1,0 +1,305 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex13",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p27|ex13|i1",
+      "promptRu": "я - ................................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "мне",
+      "acceptedAnswers": [
+        "мне"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i2",
+      "promptRu": "мой - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "моём",
+      "acceptedAnswers": [
+        "моём"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i3",
+      "promptRu": "наш - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на́шем",
+      "acceptedAnswers": [
+        "на́шем"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i4",
+      "promptRu": "его́ - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "его́",
+      "acceptedAnswers": [
+        "его́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i5",
+      "promptRu": "он - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "нём",
+      "acceptedAnswers": [
+        "нём"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i6",
+      "promptRu": "ва́ша - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ва́шей",
+      "acceptedAnswers": [
+        "ва́шей"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i7",
+      "promptRu": "её - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "её",
+      "acceptedAnswers": [
+        "её"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i8",
+      "promptRu": "на́ши - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "на́ших",
+      "acceptedAnswers": [
+        "на́ших"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i9",
+      "promptRu": "моя́ - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "мое́й",
+      "acceptedAnswers": [
+        "мое́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i10",
+      "promptRu": "ты - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "тебе́",
+      "acceptedAnswers": [
+        "тебе́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i11",
+      "promptRu": "их - .................................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "их",
+      "acceptedAnswers": [
+        "их"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i12",
+      "promptRu": "моё - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "моём",
+      "acceptedAnswers": [
+        "моём"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i13",
+      "promptRu": "твои́ - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "твои́х",
+      "acceptedAnswers": [
+        "твои́х"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i14",
+      "promptRu": "ва́ше - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ва́шем",
+      "acceptedAnswers": [
+        "ва́шем"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i15",
+      "promptRu": "мои́ - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "мои́х",
+      "acceptedAnswers": [
+        "мои́х"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i16",
+      "promptRu": "они́ - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "них",
+      "acceptedAnswers": [
+        "них"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i17",
+      "promptRu": "твоя́ - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "твое́й",
+      "acceptedAnswers": [
+        "твое́й"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i18",
+      "promptRu": "вы - ................................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "вас",
+      "acceptedAnswers": [
+        "вас"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i19",
+      "promptRu": "твоё - .............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "твоём",
+      "acceptedAnswers": [
+        "твоём"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p27|ex13|i20",
+      "promptRu": "она́ - ..............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ней",
+      "acceptedAnswers": [
+        "ней"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex13",
+      "verification": "unverified"
+    }
+  ]
+}

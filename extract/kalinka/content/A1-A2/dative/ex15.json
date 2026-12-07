@@ -1,0 +1,125 @@
+{
+  "ruleRef": "A1-A2|dative|ex15",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p51|ex15|i1",
+      "promptRu": "Я дарю́ кни́гу дру́гу. .................................................................. ?",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Кому́ ты да́ришь кни́гу?",
+      "acceptedAnswers": [
+        "Кому́ ты да́ришь кни́гу?"
+      ],
+      "modelAnswer": "Кому́ ты да́ришь кни́гу?",
+      "ruleRef": "A1-A2|dative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex15|i2",
+      "promptRu": "Актёру нра́вится фильм. ............................................................ ?",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Что нра́вится актёру?",
+      "acceptedAnswers": [
+        "Что нра́вится актёру?"
+      ],
+      "modelAnswer": "Что нра́вится актёру?",
+      "ruleRef": "A1-A2|dative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex15|i3",
+      "promptRu": "Де́душке 86 лет. ....................................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Ско́лько лет де́душке?",
+      "acceptedAnswers": [
+        "Ско́лько лет де́душке?"
+      ],
+      "modelAnswer": "Ско́лько лет де́душке?",
+      "ruleRef": "A1-A2|dative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex15|i4",
+      "promptRu": "Мы да́рим футбо́лку бра́ту. ......................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Кому́ вы да́рите футбо́лку?",
+      "acceptedAnswers": [
+        "Кому́ вы да́рите футбо́лку?"
+      ],
+      "modelAnswer": "Кому́ вы да́рите футбо́лку?",
+      "ruleRef": "A1-A2|dative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex15|i5",
+      "promptRu": "Ма́льчик гуля́ет по па́рку. .......................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Где гуля́ет ма́льчик?",
+      "acceptedAnswers": [
+        "Где гуля́ет ма́льчик?"
+      ],
+      "modelAnswer": "Где гуля́ет ма́льчик?",
+      "ruleRef": "A1-A2|dative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex15|i6",
+      "promptRu": "Де́тям нра́вится шокола́д. .......................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Кому́ нра́вится шокола́д?",
+      "acceptedAnswers": [
+        "Кому́ нра́вится шокола́д?"
+      ],
+      "modelAnswer": "Кому́ нра́вится шокола́д?",
+      "ruleRef": "A1-A2|dative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex15|i7",
+      "promptRu": "Они́ иду́т к подру́ге. .................................................................. ?",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Куда́ они́ иду́т?",
+      "acceptedAnswers": [
+        "Куда́ они́ иду́т?"
+      ],
+      "modelAnswer": "Куда́ они́ иду́т?",
+      "ruleRef": "A1-A2|dative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex15|i8",
+      "promptRu": "Нам ну́жен но́вый шкаф. .......................................................... ?",
+      "taskType": "open",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "Что нам ну́жно?",
+      "acceptedAnswers": [
+        "Что нам ну́жно?"
+      ],
+      "modelAnswer": "Что нам ну́жно?",
+      "ruleRef": "A1-A2|dative|ex15",
+      "verification": "unverified"
+    }
+  ]
+}

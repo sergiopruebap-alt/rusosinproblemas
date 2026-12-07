@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|accusative|ex4",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p33|ex4|i1",
+      "promptRu": "Я встаю́ ра́но в ...................... (пя́тница).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "пя́тницу",
+      "acceptedAnswers": [
+        "пя́тницу"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex4|i2",
+      "promptRu": "Они́ занима́ются спо́ртом в ...................... (понеде́льник).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "понеде́льник",
+      "acceptedAnswers": [
+        "понеде́льник"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex4|i3",
+      "promptRu": "Врач не рабо́тает во ..................... (вто́рник).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "вто́рник",
+      "acceptedAnswers": [
+        "вто́рник"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex4|i4",
+      "promptRu": "Мой брат лю́бит игра́ть в ...................... (футбо́л).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "футбо́л",
+      "acceptedAnswers": [
+        "футбо́л"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|accusative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex4|i5",
+      "promptRu": "Ты идёшь в теа́тр в ...................... (воскресе́нье)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "воскресе́нье",
+      "acceptedAnswers": [
+        "воскресе́нье"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|accusative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex4|i6",
+      "promptRu": "Я смотрю́ телеви́зор в ...................... (выходны́е).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "выходны́е",
+      "acceptedAnswers": [
+        "выходны́е"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex4|i7",
+      "promptRu": "Мы идём в рестора́н в ..................... (четве́рг).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "четве́рг",
+      "acceptedAnswers": [
+        "четве́рг"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|accusative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex4|i8",
+      "promptRu": "Она́ чита́ет газе́ту в ...................... (суббо́та).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "суббо́ту",
+      "acceptedAnswers": [
+        "суббо́ту"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex4|i9",
+      "promptRu": "Наш оте́ц хорошо́ игра́ет в ...................... (ша́хматы).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "ша́хматы",
+      "acceptedAnswers": [
+        "ша́хматы"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|accusative|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex4|i10",
+      "promptRu": "Где вы бы́ли в ...................... (среда́)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "сре́ду",
+      "acceptedAnswers": [
+        "сре́ду"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex4",
+      "verification": "unverified"
+    }
+  ]
+}

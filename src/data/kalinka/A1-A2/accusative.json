@@ -1,0 +1,3984 @@
+{
+  "book": "A1-A2",
+  "chapter": "accusative",
+  "exercises": [
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex1",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 1,
+        "titleEs": "Acusativo — Ejercicio 1",
+        "titleEn": "Accusative — Exercise 1",
+        "instructionEs": "Pon los sustantivos entre paréntesis en acusativo",
+        "instructionEn": "Put the nouns in brackets in the accusative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Femeninos -а → -у en acusativo (газета → газету); masculinos inanimados no cambian (телевизор).",
+        "focusEn": "Feminine -а → -у in the accusative (газета → газету); inanimate masculines stay unchanged (телевизор)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p33|ex1|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 1,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Оте́ц чита́ет ...................... (газе́та).",
+          "blankIndex": 2,
+          "keyAnswer": "газе́ту",
+          "acceptedAnswers": [
+            "газе́ту"
+          ],
+          "ruleRef": "A1-A2|accusative|ex1",
+          "verification": "unverified",
+          "sourceHash": "9cc568d07825f2cc"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex1|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 1,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы смо́трим ...................... (телеви́зор).",
+          "blankIndex": 2,
+          "keyAnswer": "телеви́зор",
+          "acceptedAnswers": [
+            "телеви́зор"
+          ],
+          "ruleRef": "A1-A2|accusative|ex1",
+          "verification": "unverified",
+          "sourceHash": "9fe426259a7c46ee"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex1|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 1,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́вушка слу́шает ...................... (му́зыка).",
+          "blankIndex": 2,
+          "keyAnswer": "му́зыку",
+          "acceptedAnswers": [
+            "му́зыку"
+          ],
+          "ruleRef": "A1-A2|accusative|ex1",
+          "verification": "unverified",
+          "sourceHash": "d747f6a41976f0af"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex1|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 1,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я де́лаю ...................... (упражне́ние).",
+          "blankIndex": 2,
+          "keyAnswer": "упражне́ние",
+          "acceptedAnswers": [
+            "упражне́ние"
+          ],
+          "ruleRef": "A1-A2|accusative|ex1",
+          "verification": "unverified",
+          "sourceHash": "68cd13086cb777b8"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex1|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 1,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Студе́нты чита́ют ...................... (кни́га).",
+          "blankIndex": 2,
+          "keyAnswer": "кни́гу",
+          "acceptedAnswers": [
+            "кни́гу"
+          ],
+          "ruleRef": "A1-A2|accusative|ex1",
+          "verification": "unverified",
+          "sourceHash": "9947e47075ad81db"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex1|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 1,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я покупа́ю ...................... (молоко́).",
+          "blankIndex": 2,
+          "keyAnswer": "молоко́",
+          "acceptedAnswers": [
+            "молоко́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex1",
+          "verification": "unverified",
+          "sourceHash": "b57f7c7c06545513"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex1|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 1,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Наш сын не лю́бит ..................... (ры́ба).",
+          "blankIndex": 4,
+          "keyAnswer": "ры́бу",
+          "acceptedAnswers": [
+            "ры́бу"
+          ],
+          "ruleRef": "A1-A2|accusative|ex1",
+          "verification": "unverified",
+          "sourceHash": "b0355cc6c7fa232b"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex1|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 1,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он смо́трит ...................... (фильм).",
+          "blankIndex": 2,
+          "keyAnswer": "фильм",
+          "acceptedAnswers": [
+            "фильм"
+          ],
+          "ruleRef": "A1-A2|accusative|ex1",
+          "verification": "unverified",
+          "sourceHash": "4605744e24f27784"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex1|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 1,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Писа́тель пи́шет ...................... (расска́з).",
+          "blankIndex": 2,
+          "keyAnswer": "расска́з",
+          "acceptedAnswers": [
+            "расска́з"
+          ],
+          "ruleRef": "A1-A2|accusative|ex1",
+          "verification": "unverified",
+          "sourceHash": "1b158f2a6a0a19ed"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex1|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 1,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я люблю́ ...................... (ку́рица).",
+          "blankIndex": 2,
+          "keyAnswer": "ку́рицу",
+          "acceptedAnswers": [
+            "ку́рицу"
+          ],
+          "ruleRef": "A1-A2|accusative|ex1",
+          "verification": "unverified",
+          "sourceHash": "8105395d05f8cdc6"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex2",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 2,
+        "titleEs": "Acusativo — Ejercicio 2",
+        "titleEn": "Accusative — Exercise 2",
+        "instructionEs": "Pon los sustantivos entre paréntesis en acusativo",
+        "instructionEn": "Put the nouns in brackets in the accusative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Masculinos ANIMADOS (personas): -а/-я (брата, преподавателя) — solo los animados cambian en acusativo.",
+        "focusEn": "Animate masculines (people) take -а/-я: брата, преподавателя — only animate nouns change in the accusative."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p33|ex2|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 2,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я люблю́ ...................... (брат).",
+          "blankIndex": 2,
+          "keyAnswer": "бра́та",
+          "acceptedAnswers": [
+            "бра́та"
+          ],
+          "ruleRef": "A1-A2|accusative|ex2",
+          "verification": "unverified",
+          "sourceHash": "72e820b0da18410e"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex2|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 2,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Студе́нты слу́шают ...................... (преподава́тель).",
+          "blankIndex": 2,
+          "keyAnswer": "преподава́теля",
+          "acceptedAnswers": [
+            "преподава́теля"
+          ],
+          "ruleRef": "A1-A2|accusative|ex2",
+          "verification": "unverified",
+          "sourceHash": "0951a9b2cd7619bb"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex2|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 2,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы ждём ..................... (друг).",
+          "blankIndex": 2,
+          "keyAnswer": "дру́га",
+          "acceptedAnswers": [
+            "дру́га"
+          ],
+          "ruleRef": "A1-A2|accusative|ex2",
+          "verification": "unverified",
+          "sourceHash": "1d513d843f7902a7"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex2|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 2,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он зна́ет ...................... (писа́тель).",
+          "blankIndex": 2,
+          "keyAnswer": "писа́теля",
+          "acceptedAnswers": [
+            "писа́теля"
+          ],
+          "ruleRef": "A1-A2|accusative|ex2",
+          "verification": "unverified",
+          "sourceHash": "3af50170b047d1eb"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex2|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 2,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ лю́бит ...................... (де́душка).",
+          "blankIndex": 2,
+          "keyAnswer": "де́душку",
+          "acceptedAnswers": [
+            "де́душку"
+          ],
+          "ruleRef": "A1-A2|accusative|ex2",
+          "verification": "unverified",
+          "sourceHash": "a819bdd9d027aeed"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex2|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 2,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Преподава́тель спра́шивает ...................... (студе́нт).",
+          "blankIndex": 2,
+          "keyAnswer": "студе́нта",
+          "acceptedAnswers": [
+            "студе́нта"
+          ],
+          "ruleRef": "A1-A2|accusative|ex2",
+          "verification": "unverified",
+          "sourceHash": "f7c1258dca73c5fb"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex2|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 2,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я зна́ю ..................... (актёр).",
+          "blankIndex": 2,
+          "keyAnswer": "актёра",
+          "acceptedAnswers": [
+            "актёра"
+          ],
+          "ruleRef": "A1-A2|accusative|ex2",
+          "verification": "unverified",
+          "sourceHash": "91cdca808fc1f7c2"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex2|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 2,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы лю́бим ...................... (дя́дя).",
+          "blankIndex": 2,
+          "keyAnswer": "дя́дю",
+          "acceptedAnswers": [
+            "дя́дю"
+          ],
+          "ruleRef": "A1-A2|accusative|ex2",
+          "verification": "unverified",
+          "sourceHash": "6d1842492bccf4d2"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex2|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 2,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ ждёт ...................... (муж).",
+          "blankIndex": 2,
+          "keyAnswer": "му́жа",
+          "acceptedAnswers": [
+            "му́жа"
+          ],
+          "ruleRef": "A1-A2|accusative|ex2",
+          "verification": "unverified",
+          "sourceHash": "259c2b8ebeda5f27"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex2|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 2,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты зна́ешь ...................... (перево́дчик)?",
+          "blankIndex": 2,
+          "keyAnswer": "перево́дчика",
+          "acceptedAnswers": [
+            "перево́дчика"
+          ],
+          "ruleRef": "A1-A2|accusative|ex2",
+          "verification": "unverified",
+          "sourceHash": "ad5beadec0f7e08d"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex3",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 3,
+        "titleEs": "Acusativo — Ejercicio 3",
+        "titleEn": "Accusative — Exercise 3",
+        "instructionEs": "Pon los sustantivos entre paréntesis en acusativo",
+        "instructionEn": "Put the nouns in brackets in the accusative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Dirección con на/в: femeninos -а → -у (выставку, работу). Куда? pide acusativo.",
+        "focusEn": "Direction after на/в: feminine -а → -у (выставку, работу). Куда? requires the accusative."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p33|ex3|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 3,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "За́втра я иду́ на ...................... (вы́ставка).",
+          "blankIndex": 4,
+          "keyAnswer": "вы́ставку",
+          "acceptedAnswers": [
+            "вы́ставку"
+          ],
+          "ruleRef": "A1-A2|accusative|ex3",
+          "verification": "unverified",
+          "sourceHash": "ee54b952285e2831"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex3|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 3,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Когда́ ты идёшь на ...................... (рабо́та)?",
+          "blankIndex": 4,
+          "keyAnswer": "рабо́ту",
+          "acceptedAnswers": [
+            "рабо́ту"
+          ],
+          "ruleRef": "A1-A2|accusative|ex3",
+          "verification": "unverified",
+          "sourceHash": "465917d1d79f72ef"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex3|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 3,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Тури́сты иду́т в ...................... (музе́й).",
+          "blankIndex": 3,
+          "keyAnswer": "музе́й",
+          "acceptedAnswers": [
+            "музе́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex3",
+          "verification": "unverified",
+          "sourceHash": "0a5f795c43f3b483"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex3|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 3,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Бизнесме́н е́дет в ...................... (Москва́).",
+          "blankIndex": 3,
+          "keyAnswer": "Москву́",
+          "acceptedAnswers": [
+            "Москву́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex3",
+          "verification": "unverified",
+          "sourceHash": "653b926d1d414c5a"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex3|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 3,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Когда́ вы е́дете в ...................... (Росси́я)?",
+          "blankIndex": 4,
+          "keyAnswer": "Росси́ю",
+          "acceptedAnswers": [
+            "Росси́ю"
+          ],
+          "ruleRef": "A1-A2|accusative|ex3",
+          "verification": "unverified",
+          "sourceHash": "26403551b53535d1"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex3|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 3,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "В суббо́ту мы идём в ...................... (теа́тр).",
+          "blankIndex": 5,
+          "keyAnswer": "теа́тр",
+          "acceptedAnswers": [
+            "теа́тр"
+          ],
+          "ruleRef": "A1-A2|accusative|ex3",
+          "verification": "unverified",
+          "sourceHash": "574524708350651d"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex3|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 3,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Инжене́р идёт на ..................... (фа́брика).",
+          "blankIndex": 3,
+          "keyAnswer": "фа́брику",
+          "acceptedAnswers": [
+            "фа́брику"
+          ],
+          "ruleRef": "A1-A2|accusative|ex3",
+          "verification": "unverified",
+          "sourceHash": "0c669c001c15b789"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex3|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 3,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "В выходны́е мы е́дем в ...................... (дере́вня).",
+          "blankIndex": 5,
+          "keyAnswer": "дере́вню",
+          "acceptedAnswers": [
+            "дере́вню"
+          ],
+          "ruleRef": "A1-A2|accusative|ex3",
+          "verification": "unverified",
+          "sourceHash": "eae47a3da4907dc7"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex3|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 3,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Врач идёт в ...................... (больни́ца).",
+          "blankIndex": 3,
+          "keyAnswer": "больни́цу",
+          "acceptedAnswers": [
+            "больни́цу"
+          ],
+          "ruleRef": "A1-A2|accusative|ex3",
+          "verification": "unverified",
+          "sourceHash": "2c7aebec382e2cdd"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex3|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 3,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ле́том они́ е́дут на ...................... (мо́ре).",
+          "blankIndex": 4,
+          "keyAnswer": "мо́ре",
+          "acceptedAnswers": [
+            "мо́ре"
+          ],
+          "ruleRef": "A1-A2|accusative|ex3",
+          "verification": "unverified",
+          "sourceHash": "6a6214893e24bed2"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex4",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 4,
+        "titleEs": "Acusativo — Ejercicio 4",
+        "titleEn": "Accusative — Exercise 4",
+        "instructionEs": "Pon los sustantivos entre paréntesis en acusativo",
+        "instructionEn": "Put the nouns in brackets in the accusative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Días de la semana en acusativo tras в: в пятницу, в понедельник (inanimados sin cambio).",
+        "focusEn": "Days of the week take the accusative after в: в пятницу, в понедельник (inanimate = unchanged)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p33|ex4|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 4,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я встаю́ ра́но в ...................... (пя́тница).",
+          "blankIndex": 4,
+          "keyAnswer": "пя́тницу",
+          "acceptedAnswers": [
+            "пя́тницу"
+          ],
+          "ruleRef": "A1-A2|accusative|ex4",
+          "verification": "unverified",
+          "sourceHash": "83d6934f1b8520a0"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex4|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 4,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Они́ занима́ются спо́ртом в ...................... (понеде́льник).",
+          "blankIndex": 4,
+          "keyAnswer": "понеде́льник",
+          "acceptedAnswers": [
+            "понеде́льник"
+          ],
+          "ruleRef": "A1-A2|accusative|ex4",
+          "verification": "unverified",
+          "sourceHash": "921866615b54454f"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex4|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 4,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Врач не рабо́тает во ..................... (вто́рник).",
+          "blankIndex": 4,
+          "keyAnswer": "вто́рник",
+          "acceptedAnswers": [
+            "вто́рник"
+          ],
+          "ruleRef": "A1-A2|accusative|ex4",
+          "verification": "unverified",
+          "sourceHash": "88be740fc6af7ef8"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex4|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 4,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мой брат лю́бит игра́ть в ...................... (футбо́л).",
+          "blankIndex": 5,
+          "keyAnswer": "футбо́л",
+          "acceptedAnswers": [
+            "футбо́л"
+          ],
+          "ruleRef": "A1-A2|accusative|ex4",
+          "verification": "unverified",
+          "sourceHash": "7b8a259eeea5586c"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex4|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 4,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты идёшь в теа́тр в ...................... (воскресе́нье)?",
+          "blankIndex": 5,
+          "keyAnswer": "воскресе́нье",
+          "acceptedAnswers": [
+            "воскресе́нье"
+          ],
+          "ruleRef": "A1-A2|accusative|ex4",
+          "verification": "unverified",
+          "sourceHash": "6d20855235bb63e1"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex4|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 4,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я смотрю́ телеви́зор в ...................... (выходны́е).",
+          "blankIndex": 4,
+          "keyAnswer": "выходны́е",
+          "acceptedAnswers": [
+            "выходны́е"
+          ],
+          "ruleRef": "A1-A2|accusative|ex4",
+          "verification": "unverified",
+          "sourceHash": "447a1bec2827a192"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex4|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 4,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы идём в рестора́н в ..................... (четве́рг).",
+          "blankIndex": 5,
+          "keyAnswer": "четве́рг",
+          "acceptedAnswers": [
+            "четве́рг"
+          ],
+          "ruleRef": "A1-A2|accusative|ex4",
+          "verification": "unverified",
+          "sourceHash": "a3105830d58de93b"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex4|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 4,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ чита́ет газе́ту в ...................... (суббо́та).",
+          "blankIndex": 4,
+          "keyAnswer": "суббо́ту",
+          "acceptedAnswers": [
+            "суббо́ту"
+          ],
+          "ruleRef": "A1-A2|accusative|ex4",
+          "verification": "unverified",
+          "sourceHash": "0f5ed9d10656658e"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex4|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 4,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Наш оте́ц хорошо́ игра́ет в ...................... (ша́хматы).",
+          "blankIndex": 5,
+          "keyAnswer": "ша́хматы",
+          "acceptedAnswers": [
+            "ша́хматы"
+          ],
+          "ruleRef": "A1-A2|accusative|ex4",
+          "verification": "unverified",
+          "sourceHash": "aeda376d41c4e664"
+        },
+        {
+          "sourceKey": "A1-A2|p33|ex4|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 33,
+          "exercise": 4,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Где вы бы́ли в ...................... (среда́)?",
+          "blankIndex": 4,
+          "keyAnswer": "сре́ду",
+          "acceptedAnswers": [
+            "сре́ду"
+          ],
+          "ruleRef": "A1-A2|accusative|ex4",
+          "verification": "unverified",
+          "sourceHash": "0d8b022cd4140cfb"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex5",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 5,
+        "titleEs": "Acusativo — Ejercicio 5",
+        "titleEn": "Accusative — Exercise 5",
+        "instructionEs": "Forma preguntas con las palabras de abajo",
+        "instructionEn": "Make questions using the words below",
+        "expectedItems": 9,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Las preguntas de dirección Куда? / Во что? se responden con acusativo.",
+        "focusEn": "Direction questions Куда? / Во что? are answered in the accusative."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p35|ex5|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 5,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "open",
+          "promptRu": "Ма́ма идёт в магази́н. ............................................................... ?",
+          "keyAnswer": "Куда́ идёт ма́ма?",
+          "acceptedAnswers": [
+            "Куда́ идёт ма́ма?"
+          ],
+          "modelAnswer": "Куда́ идёт ма́ма?",
+          "ruleRef": "A1-A2|accusative|ex5",
+          "verification": "unverified",
+          "sourceHash": "b838fa7602301465"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex5|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 5,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "open",
+          "promptRu": "Ма́льчики игра́ют в футбо́л. ...................................................... ?",
+          "keyAnswer": "Во что игра́ют ма́льчики?",
+          "acceptedAnswers": [
+            "Во что игра́ют ма́льчики?"
+          ],
+          "modelAnswer": "Во что игра́ют ма́льчики?",
+          "ruleRef": "A1-A2|accusative|ex5",
+          "verification": "unverified",
+          "sourceHash": "1c3d8432847bb6da"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex5|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 5,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "open",
+          "promptRu": "Она́ не ест фру́кты. .................................................................. ?",
+          "keyAnswer": "Что она́ не ест?",
+          "acceptedAnswers": [
+            "Что она́ не ест?"
+          ],
+          "modelAnswer": "Что она́ не ест?",
+          "ruleRef": "A1-A2|accusative|ex5",
+          "verification": "unverified",
+          "sourceHash": "2490396e93524a98"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex5|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 5,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "open",
+          "promptRu": "Я гуля́ю в па́рке в суббо́ту. ........................................................ ?",
+          "keyAnswer": "Когда́ ты гуля́ешь в па́рке?",
+          "acceptedAnswers": [
+            "Когда́ ты гуля́ешь в па́рке?"
+          ],
+          "modelAnswer": "Когда́ ты гуля́ешь в па́рке?",
+          "ruleRef": "A1-A2|accusative|ex5",
+          "verification": "unverified",
+          "sourceHash": "ed8da6216f31fc77"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex5|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 5,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "open",
+          "promptRu": "Вчера́ я смотре́л фильм. ............................................................ ?",
+          "keyAnswer": "Что ты смотре́л вчера́?",
+          "acceptedAnswers": [
+            "Что ты смотре́л вчера́?"
+          ],
+          "modelAnswer": "Что ты смотре́л вчера́?",
+          "ruleRef": "A1-A2|accusative|ex5",
+          "verification": "unverified",
+          "sourceHash": "71be3bca03b81f39"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex5|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 5,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "open",
+          "promptRu": "Она́ лю́бит бра́та. ..................................................................... ?",
+          "keyAnswer": "Кого́ она́ лю́бит?",
+          "acceptedAnswers": [
+            "Кого́ она́ лю́бит?"
+          ],
+          "modelAnswer": "Кого́ она́ лю́бит?",
+          "ruleRef": "A1-A2|accusative|ex5",
+          "verification": "unverified",
+          "sourceHash": "28c9b347cebac077"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex5|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 5,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "open",
+          "promptRu": "Де́душку зову́т Ива́н. ................................................................. ?",
+          "keyAnswer": "Как зову́т де́душку?",
+          "acceptedAnswers": [
+            "Как зову́т де́душку?"
+          ],
+          "modelAnswer": "Как зову́т де́душку?",
+          "ruleRef": "A1-A2|accusative|ex5",
+          "verification": "unverified",
+          "sourceHash": "06c9241f0f302149"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex5|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 5,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "open",
+          "promptRu": "В пя́тницу он был в Москве́. ...................................................... ?",
+          "keyAnswer": "Когда́ он был в Москве́?",
+          "acceptedAnswers": [
+            "Когда́ он был в Москве́?"
+          ],
+          "modelAnswer": "Когда́ он был в Москве́?",
+          "ruleRef": "A1-A2|accusative|ex5",
+          "verification": "unverified",
+          "sourceHash": "7ac5aacfbfca9646"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex5|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 5,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "open",
+          "promptRu": "По́вар гото́вит блю́до. ............................................................... ?",
+          "keyAnswer": "Что гото́вит по́вар?",
+          "acceptedAnswers": [
+            "Что гото́вит по́вар?"
+          ],
+          "modelAnswer": "Что гото́вит по́вар?",
+          "ruleRef": "A1-A2|accusative|ex5",
+          "verification": "unverified",
+          "sourceHash": "da1f8f7eca7abe76"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex6",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 6,
+        "titleEs": "Acusativo — Ejercicio 6",
+        "titleEn": "Accusative — Exercise 6",
+        "instructionEs": "Pon los pronombres entre paréntesis en acusativo",
+        "instructionEn": "Put the pronouns in brackets in the accusative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Pronombres personales en acusativo: меня, тебя, его, её, нас, вас, их.",
+        "focusEn": "Personal pronouns in the accusative: меня, тебя, его, её, нас, вас, их."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p35|ex6|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 6,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я люблю́ ........... (ты)!",
+          "blankIndex": 2,
+          "keyAnswer": "тебя́",
+          "acceptedAnswers": [
+            "тебя́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex6",
+          "verification": "unverified",
+          "sourceHash": "cd8b9d5bf1a3949b"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex6|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 6,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы по́мните ........... (мы)?",
+          "blankIndex": 2,
+          "keyAnswer": "нас",
+          "acceptedAnswers": [
+            "нас"
+          ],
+          "ruleRef": "A1-A2|accusative|ex6",
+          "verification": "unverified",
+          "sourceHash": "5b3f6117a86c7855"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex6|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 6,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Как ........... (он) зову́т?",
+          "blankIndex": 1,
+          "keyAnswer": "его́",
+          "acceptedAnswers": [
+            "его́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex6",
+          "verification": "unverified",
+          "sourceHash": "56f63ac426b028ea"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex6|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 6,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Извини́те, я не зна́ю ........... (вы).",
+          "blankIndex": 4,
+          "keyAnswer": "вас",
+          "acceptedAnswers": [
+            "вас"
+          ],
+          "ruleRef": "A1-A2|accusative|ex6",
+          "verification": "unverified",
+          "sourceHash": "d4710400eadaffc8"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex6|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 6,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Это мои́ де́ти. Я люблю́ ........... (они́).",
+          "blankIndex": 5,
+          "keyAnswer": "их",
+          "acceptedAnswers": [
+            "их"
+          ],
+          "ruleRef": "A1-A2|accusative|ex6",
+          "verification": "unverified",
+          "sourceHash": "1d2d7b2bde8313c1"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex6|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 6,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты понима́ешь ........... (я)?",
+          "blankIndex": 2,
+          "keyAnswer": "меня́",
+          "acceptedAnswers": [
+            "меня́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex6",
+          "verification": "unverified",
+          "sourceHash": "897281f297ba672e"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex6|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 6,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я не зна́ю, как ........... (она́) зову́т.",
+          "blankIndex": 4,
+          "keyAnswer": "её",
+          "acceptedAnswers": [
+            "её"
+          ],
+          "ruleRef": "A1-A2|accusative|ex6",
+          "verification": "unverified",
+          "sourceHash": "01714ee4c916c061"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex6|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 6,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вчера́ я ви́дела ........... (ты) в па́рке.",
+          "blankIndex": 3,
+          "keyAnswer": "тебя́",
+          "acceptedAnswers": [
+            "тебя́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex6",
+          "verification": "unverified",
+          "sourceHash": "1b42547a86ecc4b8"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex6|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 6,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он пло́хо говори́т по-ру́сски. Я не понима́ю ........... (он).",
+          "blankIndex": 7,
+          "keyAnswer": "его́",
+          "acceptedAnswers": [
+            "его́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex6",
+          "verification": "unverified",
+          "sourceHash": "e7db50a85f6875ce"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex6|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 6,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Преподава́тель спра́шивает ........... (мы).",
+          "blankIndex": 2,
+          "keyAnswer": "нас",
+          "acceptedAnswers": [
+            "нас"
+          ],
+          "ruleRef": "A1-A2|accusative|ex6",
+          "verification": "unverified",
+          "sourceHash": "2b141642112f64f9"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex7",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 7,
+        "titleEs": "Acusativo — Ejercicio 7",
+        "titleEn": "Accusative — Exercise 7",
+        "instructionEs": "Pon los sustantivos entre paréntesis en acusativo",
+        "instructionEn": "Put the nouns in brackets in the accusative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Plural: animados → genitivo plural (инженеров, собак, подруг); inanimados = nominativo plural (журналы, слова).",
+        "focusEn": "Plural: animate → genitive plural (инженеров, собак, подруг); inanimate = nominative plural (журналы, слова)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p35|ex7|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 7,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы лю́бим чита́ть ......................... (журна́лы).",
+          "blankIndex": 3,
+          "keyAnswer": "журна́лы",
+          "acceptedAnswers": [
+            "журна́лы"
+          ],
+          "ruleRef": "A1-A2|accusative|ex7",
+          "verification": "unverified",
+          "sourceHash": "febe16ee87e740e1"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex7|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 7,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Дире́ктор ждёт ......................... (инжене́ры).",
+          "blankIndex": 2,
+          "keyAnswer": "инжене́ров",
+          "acceptedAnswers": [
+            "инжене́ров"
+          ],
+          "ruleRef": "A1-A2|accusative|ex7",
+          "verification": "unverified",
+          "sourceHash": "e9840f9d6260f30c"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex7|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 7,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́вочка лю́бит ........................ (соба́ки).",
+          "blankIndex": 2,
+          "keyAnswer": "соба́к",
+          "acceptedAnswers": [
+            "соба́к"
+          ],
+          "ruleRef": "A1-A2|accusative|ex7",
+          "verification": "unverified",
+          "sourceHash": "ddda2dd4f6ba8c96"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex7|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 7,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Студе́нт у́чит ......................... (слова́).",
+          "blankIndex": 2,
+          "keyAnswer": "слова́",
+          "acceptedAnswers": [
+            "слова́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex7",
+          "verification": "unverified",
+          "sourceHash": "6db2af926ab9b903"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex7|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 7,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы и́щем ......................... (перево́дчики).",
+          "blankIndex": 2,
+          "keyAnswer": "перево́дчиков",
+          "acceptedAnswers": [
+            "перево́дчиков"
+          ],
+          "ruleRef": "A1-A2|accusative|ex7",
+          "verification": "unverified",
+          "sourceHash": "59490a42177cc15f"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex7|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 7,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ребёнок не ест ......................... (о́вощи).",
+          "blankIndex": 3,
+          "keyAnswer": "о́вощи",
+          "acceptedAnswers": [
+            "о́вощи"
+          ],
+          "ruleRef": "A1-A2|accusative|ex7",
+          "verification": "unverified",
+          "sourceHash": "bf26621384488c91"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex7|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 7,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вчера́ я ви́дела ......................... (подру́ги).",
+          "blankIndex": 3,
+          "keyAnswer": "подру́г",
+          "acceptedAnswers": [
+            "подру́г"
+          ],
+          "ruleRef": "A1-A2|accusative|ex7",
+          "verification": "unverified",
+          "sourceHash": "1fa99c7cdd29b283"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex7|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 7,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я слу́шаю ......................... (музыка́нты).",
+          "blankIndex": 2,
+          "keyAnswer": "музыка́нтов",
+          "acceptedAnswers": [
+            "музыка́нтов"
+          ],
+          "ruleRef": "A1-A2|accusative|ex7",
+          "verification": "unverified",
+          "sourceHash": "71f9d248e55ce774"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex7|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 7,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Они́ лю́бят пить ......................... (со́ки).",
+          "blankIndex": 3,
+          "keyAnswer": "со́ки",
+          "acceptedAnswers": [
+            "со́ки"
+          ],
+          "ruleRef": "A1-A2|accusative|ex7",
+          "verification": "unverified",
+          "sourceHash": "1c5673766840545d"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex7|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 7,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́душка лю́бит ......................... (вну́ки).",
+          "blankIndex": 2,
+          "keyAnswer": "вну́ков",
+          "acceptedAnswers": [
+            "вну́ков"
+          ],
+          "ruleRef": "A1-A2|accusative|ex7",
+          "verification": "unverified",
+          "sourceHash": "0a6084ddf7a7e321"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex8",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 8,
+        "titleEs": "Acusativo — Ejercicio 8",
+        "titleEn": "Accusative — Exercise 8",
+        "instructionEs": "Escribe el acusativo plural de las palabras de abajo",
+        "instructionEn": "Write the accusative plural of the words below",
+        "expectedItems": 20,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Acusativo plural animado = genitivo plural: -ей/-ок (кошек, матерей).",
+        "focusEn": "Animate accusative plural = genitive plural: -ей/-ок (кошек, матерей)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p35|ex8|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "ко́шка - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "ко́шек",
+          "acceptedAnswers": [
+            "ко́шек"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "169e8f4ce8871bb2"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "мать - ................................",
+          "blankIndex": 1,
+          "keyAnswer": "матере́й",
+          "acceptedAnswers": [
+            "матере́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "9b434a5a1133d93d"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "брат - ................................",
+          "blankIndex": 1,
+          "keyAnswer": "бра́тьев",
+          "acceptedAnswers": [
+            "бра́тьев"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "8d8dc03585bc41b6"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "де́душка - .........................",
+          "blankIndex": 1,
+          "keyAnswer": "де́душек",
+          "acceptedAnswers": [
+            "де́душек"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "028b76d080aa2046"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "ма́льчик - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "ма́льчиков",
+          "acceptedAnswers": [
+            "ма́льчиков"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "cc3bb3f22ef1b177"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "дочь - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "дочере́й",
+          "acceptedAnswers": [
+            "дочере́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "521db24807d7df8d"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "врач - ...............................",
+          "blankIndex": 1,
+          "keyAnswer": "враче́й",
+          "acceptedAnswers": [
+            "враче́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "4422ecd9ca7f3b4d"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "студе́нтка - .......................",
+          "blankIndex": 1,
+          "keyAnswer": "студе́нток",
+          "acceptedAnswers": [
+            "студе́нток"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "cf7d925854d23499"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "ба́бушка - .........................",
+          "blankIndex": 1,
+          "keyAnswer": "ба́бушек",
+          "acceptedAnswers": [
+            "ба́бушек"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "2a1627c47668fccd"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "сын - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "сынове́й",
+          "acceptedAnswers": [
+            "сынове́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "45c0704d77eb7167"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i11",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 11,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "друг - ..................................",
+          "blankIndex": 1,
+          "keyAnswer": "друзе́й",
+          "acceptedAnswers": [
+            "друзе́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "60888d51920b7c7c"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i12",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 12,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "ребёнок - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "дете́й",
+          "acceptedAnswers": [
+            "дете́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "7c442b4662c3e63d"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i13",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 13,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "официа́нтка - ......................",
+          "blankIndex": 1,
+          "keyAnswer": "официа́нток",
+          "acceptedAnswers": [
+            "официа́нток"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "8da4d442d4194f76"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i14",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 14,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "челове́к - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "люде́й",
+          "acceptedAnswers": [
+            "люде́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "eb7e4b85ef7a94e3"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i15",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 15,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "де́вушка - ............................",
+          "blankIndex": 1,
+          "keyAnswer": "де́вушек",
+          "acceptedAnswers": [
+            "де́вушек"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "3b857c7283d123f7"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i16",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 16,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "учи́тель - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "учителе́й",
+          "acceptedAnswers": [
+            "учителе́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "54cdaa29ac198bb7"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i17",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 17,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "де́вочка - .............................",
+          "blankIndex": 1,
+          "keyAnswer": "де́вочек",
+          "acceptedAnswers": [
+            "де́вочек"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "1f80523507145455"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i18",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 18,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "писа́тель - ..........................",
+          "blankIndex": 1,
+          "keyAnswer": "писа́телей",
+          "acceptedAnswers": [
+            "писа́телей"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "8e4a54b30b30a51a"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i19",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 19,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "вну́чка - ..............................",
+          "blankIndex": 1,
+          "keyAnswer": "вну́чек",
+          "acceptedAnswers": [
+            "вну́чек"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "078da9eab5193381"
+        },
+        {
+          "sourceKey": "A1-A2|p35|ex8|i20",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 35,
+          "exercise": 8,
+          "itemNumber": 20,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "преподава́тель - .................",
+          "blankIndex": 1,
+          "keyAnswer": "преподава́телей",
+          "acceptedAnswers": [
+            "преподава́телей"
+          ],
+          "ruleRef": "A1-A2|accusative|ex8",
+          "verification": "unverified",
+          "sourceHash": "2f51989fc9620ba2"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex9",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 9,
+        "titleEs": "Acusativo — Ejercicio 9",
+        "titleEn": "Accusative — Exercise 9",
+        "instructionEs": "Pon los sustantivos entre paréntesis en acusativo",
+        "instructionEn": "Put the nouns in brackets in the accusative case",
+        "expectedItems": 23,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Acusativo: animados -а/-ей/-ов (журналиста, писателей, друзей); femenino -а/-я → -у/-ю (школу, пятницу); inanimados sin cambio (джинсы, молоко).",
+        "focusEn": "Accusative: animate -а/-ей/-ов (журналиста, писателей, друзей); feminine -а/-я → -у/-ю (школу, пятницу); inanimate unchanged (джинсы, молоко)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p37|ex9|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вчера́ я ви́дел ...................... (журнали́ст).",
+          "blankIndex": 3,
+          "keyAnswer": "журнали́ста",
+          "acceptedAnswers": [
+            "журнали́ста"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "e70b06d4f1beedec"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы зна́ем ...................... (писа́тели).",
+          "blankIndex": 2,
+          "keyAnswer": "писа́телей",
+          "acceptedAnswers": [
+            "писа́телей"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "8d0baeb183cd69ab"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Моя́ сестра́ о́чень лю́бит ...................... (ко́шки).",
+          "blankIndex": 4,
+          "keyAnswer": "ко́шек",
+          "acceptedAnswers": [
+            "ко́шек"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "8c8c7da3ac2f5558"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "За́втра они́ иду́т в ...................... (шко́ла).",
+          "blankIndex": 4,
+          "keyAnswer": "шко́лу",
+          "acceptedAnswers": [
+            "шко́лу"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "39d753bc19033ed3"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ ча́сто но́сит ...................... (джи́нсы).",
+          "blankIndex": 3,
+          "keyAnswer": "джи́нсы",
+          "acceptedAnswers": [
+            "джи́нсы"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "152a197c928b73b8"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Де́ти слу́шают ...................... (учи́тель).",
+          "blankIndex": 2,
+          "keyAnswer": "учи́теля",
+          "acceptedAnswers": [
+            "учи́теля"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "ee9fabbf0921cc2a"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вну́ки спра́шивают ...................... (де́душки) о войне́.",
+          "blankIndex": 2,
+          "keyAnswer": "де́душек",
+          "acceptedAnswers": [
+            "де́душек"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "dd3a234466705473"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Студе́нт чита́ет ...................... (исто́рия).",
+          "blankIndex": 2,
+          "keyAnswer": "исто́рию",
+          "acceptedAnswers": [
+            "исто́рию"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "59205fe4f1244a57"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "В выходны́е они́ е́дут на ...................... (ро́дина).",
+          "blankIndex": 5,
+          "keyAnswer": "ро́дину",
+          "acceptedAnswers": [
+            "ро́дину"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "88906aa16d38dff3"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Твой брат игра́ет в ...................... (баскетбо́л)?",
+          "blankIndex": 4,
+          "keyAnswer": "баскетбо́л",
+          "acceptedAnswers": [
+            "баскетбо́л"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "647f2d502526125c"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i11",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 11,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он де́лает дома́шнее зада́ние в ...................... (пя́тница).",
+          "blankIndex": 5,
+          "keyAnswer": "пя́тницу",
+          "acceptedAnswers": [
+            "пя́тницу"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "07db70ea8447ed5b"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i12",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 12,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Тури́сты спра́шивают ...................... (гид) о музе́е.",
+          "blankIndex": 2,
+          "keyAnswer": "ги́да",
+          "acceptedAnswers": [
+            "ги́да"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "ac6b3ea9b837125a"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i13",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 13,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ча́сто встреча́ю ...................... (друзья́).",
+          "blankIndex": 3,
+          "keyAnswer": "друзе́й",
+          "acceptedAnswers": [
+            "друзе́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "6e09a759b4a34ba0"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i14",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 14,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Роди́тели лю́бят ...................... (сын).",
+          "blankIndex": 2,
+          "keyAnswer": "сы́на",
+          "acceptedAnswers": [
+            "сы́на"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "9f9de10984bde6ce"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i15",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 15,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ба́бушка спра́шивает ...................... (вну́ки) о шко́ле.",
+          "blankIndex": 2,
+          "keyAnswer": "вну́ков",
+          "acceptedAnswers": [
+            "вну́ков"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "f0aacd095f3b70ad"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i16",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 16,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "В ...................... (среда́) магази́н не рабо́тает.",
+          "blankIndex": 1,
+          "keyAnswer": "сре́ду",
+          "acceptedAnswers": [
+            "сре́ду"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "e1d4f606b64862a4"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i17",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 17,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Э́та компа́ния и́щет ...................... (инжене́ры).",
+          "blankIndex": 3,
+          "keyAnswer": "инжене́ров",
+          "acceptedAnswers": [
+            "инжене́ров"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "9e8382f486c83142"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i18",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 18,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ребёнок не пьёт ...................... (молоко́).",
+          "blankIndex": 3,
+          "keyAnswer": "молоко́",
+          "acceptedAnswers": [
+            "молоко́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "f5f7a49969e859cb"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i19",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 19,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты лю́бишь ...................... (карто́шка).",
+          "blankIndex": 2,
+          "keyAnswer": "карто́шку",
+          "acceptedAnswers": [
+            "карто́шку"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "153b3d526175f22b"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i20",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 20,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я жду ...................... (бра́тья).",
+          "blankIndex": 2,
+          "keyAnswer": "бра́тьев",
+          "acceptedAnswers": [
+            "бра́тьев"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "184a3d9a8188af6a"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i21",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 21,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы приглаша́ем ...................... (врачи́) на конфере́нцию.",
+          "blankIndex": 2,
+          "keyAnswer": "враче́й",
+          "acceptedAnswers": [
+            "враче́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "1c2817f6c1fa47d7"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i22",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 22,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "У́тром лю́ди иду́т на ...................... (рабо́та).",
+          "blankIndex": 4,
+          "keyAnswer": "рабо́ту",
+          "acceptedAnswers": [
+            "рабо́ту"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "2569951480931088"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex9|i23",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 9,
+          "itemNumber": 23,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ма́льчики ждут ...................... (де́вочки) в па́рке.",
+          "blankIndex": 2,
+          "keyAnswer": "де́вочек",
+          "acceptedAnswers": [
+            "де́вочек"
+          ],
+          "ruleRef": "A1-A2|accusative|ex9",
+          "verification": "unverified",
+          "sourceHash": "9493d848a4d061d4"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex10",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 10,
+        "titleEs": "Acusativo — Ejercicio 10",
+        "titleEn": "Accusative — Exercise 10",
+        "instructionEs": "Pon las palabras entre paréntesis en acusativo",
+        "instructionEn": "Put the words in brackets in the accusative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Posesivos en acusativo: animado masculino → моего (моего брата); inanimado = nominativo (мой дом).",
+        "focusEn": "Possessives in the accusative: animate masculine → моего (моего брата); inanimate = nominative (мой дом)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p37|ex10|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 10,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он зна́ет ......................... (мой брат).",
+          "blankIndex": 2,
+          "keyAnswer": "моего́ бра́та",
+          "acceptedAnswers": [
+            "моего́ бра́та"
+          ],
+          "ruleRef": "A1-A2|accusative|ex10",
+          "verification": "unverified",
+          "sourceHash": "f7fcbab79d578a85"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex10|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 10,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты ви́дел ......................... (мой дом)?",
+          "blankIndex": 2,
+          "keyAnswer": "мой дом",
+          "acceptedAnswers": [
+            "мой дом"
+          ],
+          "ruleRef": "A1-A2|accusative|ex10",
+          "verification": "unverified",
+          "sourceHash": "aa53d2285210e6e1"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex10|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 10,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "........................ (Моя́ сестра́) зову́т Ната́ша.",
+          "blankIndex": 0,
+          "keyAnswer": "мою́ сестру́",
+          "acceptedAnswers": [
+            "мою́ сестру́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex10",
+          "verification": "unverified",
+          "sourceHash": "0d1937d8837359d0"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex10|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 10,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы чита́ли ......................... (мои́ кни́ги)?",
+          "blankIndex": 2,
+          "keyAnswer": "мои́ кни́ги",
+          "acceptedAnswers": [
+            "мои́ кни́ги"
+          ],
+          "ruleRef": "A1-A2|accusative|ex10",
+          "verification": "unverified",
+          "sourceHash": "acd28b40c2ffe03f"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex10|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 10,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я жду ......................... (мои́ студе́нты).",
+          "blankIndex": 2,
+          "keyAnswer": "мои́х студе́нтов",
+          "acceptedAnswers": [
+            "мои́х студе́нтов"
+          ],
+          "ruleRef": "A1-A2|accusative|ex10",
+          "verification": "unverified",
+          "sourceHash": "1740244ba6860de2"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex10|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 10,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "......................... (Мой сын) зову́т Анто́н.",
+          "blankIndex": 0,
+          "keyAnswer": "моего́ сы́на",
+          "acceptedAnswers": [
+            "моего́ сы́на"
+          ],
+          "ruleRef": "A1-A2|accusative|ex10",
+          "verification": "unverified",
+          "sourceHash": "76d68db950884afa"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex10|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 10,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я люблю́ слу́шать ......................... (мой де́душка).",
+          "blankIndex": 3,
+          "keyAnswer": "моего́ де́душку",
+          "acceptedAnswers": [
+            "моего́ де́душку"
+          ],
+          "ruleRef": "A1-A2|accusative|ex10",
+          "verification": "unverified",
+          "sourceHash": "88823a1687149876"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex10|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 10,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы е́ли ......................... (моё блю́до)?",
+          "blankIndex": 2,
+          "keyAnswer": "моё блю́до",
+          "acceptedAnswers": [
+            "моё блю́до"
+          ],
+          "ruleRef": "A1-A2|accusative|ex10",
+          "verification": "unverified",
+          "sourceHash": "3490b964f18c659f"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex10|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 10,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты ви́дела ......................... (моя́ футбо́лка)?",
+          "blankIndex": 2,
+          "keyAnswer": "мою́ футбо́лку",
+          "acceptedAnswers": [
+            "мою́ футбо́лку"
+          ],
+          "ruleRef": "A1-A2|accusative|ex10",
+          "verification": "unverified",
+          "sourceHash": "2ce983ead771ca9d"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex10|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 10,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "......................... (Мои́ друзья́) зову́т Ива́н и Са́ша.",
+          "blankIndex": 0,
+          "keyAnswer": "мои́х друзе́й",
+          "acceptedAnswers": [
+            "мои́х друзе́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex10",
+          "verification": "unverified",
+          "sourceHash": "d74b53850ba1313d"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex11",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 11,
+        "titleEs": "Acusativo — Ejercicio 11",
+        "titleEn": "Accusative — Exercise 11",
+        "instructionEs": "Pon las palabras entre paréntesis en acusativo",
+        "instructionEn": "Put the words in brackets in the accusative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Posesivo твой en acusativo: masculino animado твоего (друга), femenino твою (собаку), animado plural твоих (подруг); neutro e inanimado sin cambio (твоё письмо, твой дом).",
+        "focusEn": "Possessive твой in the accusative: animate masculine твоего (друга), feminine твою (собаку), animate plural твоих (подруг); neuter and inanimate unchanged (твоё письмо, твой дом)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p37|ex11|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 11,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Как зову́т ......................... (твой друг)?",
+          "blankIndex": 2,
+          "keyAnswer": "твоего́ дру́га",
+          "acceptedAnswers": [
+            "твоего́ дру́га"
+          ],
+          "ruleRef": "A1-A2|accusative|ex11",
+          "verification": "unverified",
+          "sourceHash": "aa755d655b83f5f8"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex11|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 11,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я чита́л ......................... (твоё письмо́).",
+          "blankIndex": 2,
+          "keyAnswer": "твоё письмо́",
+          "acceptedAnswers": [
+            "твоё письмо́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex11",
+          "verification": "unverified",
+          "sourceHash": "f981b9cd0277ceb4"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex11|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 11,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он зна́ет ........................ (твои́ подру́ги).",
+          "blankIndex": 2,
+          "keyAnswer": "твои́х подру́г",
+          "acceptedAnswers": [
+            "твои́х подру́г"
+          ],
+          "ruleRef": "A1-A2|accusative|ex11",
+          "verification": "unverified",
+          "sourceHash": "af79d71593455fb5"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex11|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 11,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ рису́ет ......................... (твоя́ соба́ка).",
+          "blankIndex": 2,
+          "keyAnswer": "твою́ соба́ку",
+          "acceptedAnswers": [
+            "твою́ соба́ку"
+          ],
+          "ruleRef": "A1-A2|accusative|ex11",
+          "verification": "unverified",
+          "sourceHash": "1b9afed8d824b7d5"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex11|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 11,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Как зову́т ......................... (твои́ роди́тели)?",
+          "blankIndex": 2,
+          "keyAnswer": "твои́х роди́телей",
+          "acceptedAnswers": [
+            "твои́х роди́телей"
+          ],
+          "ruleRef": "A1-A2|accusative|ex11",
+          "verification": "unverified",
+          "sourceHash": "8417a3fdd235789f"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex11|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 11,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я люблю́ ......................... (твоя́ улы́бка).",
+          "blankIndex": 2,
+          "keyAnswer": "твою́ улы́бку",
+          "acceptedAnswers": [
+            "твою́ улы́бку"
+          ],
+          "ruleRef": "A1-A2|accusative|ex11",
+          "verification": "unverified",
+          "sourceHash": "6bbc5a30a80bf45c"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex11|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 11,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "В теа́тре мы ви́дели ......................... (твой дя́дя).",
+          "blankIndex": 4,
+          "keyAnswer": "твоего́ дя́дю",
+          "acceptedAnswers": [
+            "твоего́ дя́дю"
+          ],
+          "ruleRef": "A1-A2|accusative|ex11",
+          "verification": "unverified",
+          "sourceHash": "475dbfc15f49fae2"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex11|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 11,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я спра́шиваю ......................... (твои́ студе́нтки).",
+          "blankIndex": 2,
+          "keyAnswer": "твои́х студе́нток",
+          "acceptedAnswers": [
+            "твои́х студе́нток"
+          ],
+          "ruleRef": "A1-A2|accusative|ex11",
+          "verification": "unverified",
+          "sourceHash": "e43c107057d32ab0"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex11|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 11,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы покупа́ем ......................... (твой дом).",
+          "blankIndex": 2,
+          "keyAnswer": "твой дом",
+          "acceptedAnswers": [
+            "твой дом"
+          ],
+          "ruleRef": "A1-A2|accusative|ex11",
+          "verification": "unverified",
+          "sourceHash": "4ee010b74d769174"
+        },
+        {
+          "sourceKey": "A1-A2|p37|ex11|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 37,
+          "exercise": 11,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Они́ ждут ......................... (твой преподава́тель).",
+          "blankIndex": 2,
+          "keyAnswer": "твоего́ преподава́теля",
+          "acceptedAnswers": [
+            "твоего́ преподава́теля"
+          ],
+          "ruleRef": "A1-A2|accusative|ex11",
+          "verification": "unverified",
+          "sourceHash": "3905f951bfb701c7"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex12",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 12,
+        "titleEs": "Acusativo — Ejercicio 12",
+        "titleEn": "Accusative — Exercise 12",
+        "instructionEs": "Pon las palabras entre paréntesis en acusativo",
+        "instructionEn": "Put the words in brackets in the accusative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Posesivo наш en acusativo: animados → нашего/наших (директора, сыновей), femenino → нашу (страну, игру); inanimados sin cambio (концерт, овощи).",
+        "focusEn": "Possessive наш in the accusative: animate → нашего/наших (директора, сыновей), feminine → нашу (страну, игру); inanimate unchanged (концерт, овощи)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p39|ex12|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 12,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы идёте на ......................... (наш конце́рт)?",
+          "blankIndex": 3,
+          "keyAnswer": "наш конце́рт",
+          "acceptedAnswers": [
+            "наш конце́рт"
+          ],
+          "ruleRef": "A1-A2|accusative|ex12",
+          "verification": "unverified",
+          "sourceHash": "47b566136f167c8d"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex12|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 12,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "......................... (Наш дире́ктор) зову́т Ива́н Ива́нович.",
+          "blankIndex": 0,
+          "keyAnswer": "на́шего дире́ктора",
+          "acceptedAnswers": [
+            "на́шего дире́ктора"
+          ],
+          "ruleRef": "A1-A2|accusative|ex12",
+          "verification": "unverified",
+          "sourceHash": "b783942b1a4b00ac"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex12|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 12,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы лю́бим ........................ (на́ша страна́).",
+          "blankIndex": 2,
+          "keyAnswer": "на́шу страну́",
+          "acceptedAnswers": [
+            "на́шу страну́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex12",
+          "verification": "unverified",
+          "sourceHash": "9cb550e84f283212"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex12|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 12,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты ешь ......................... (на́ши о́вощи).",
+          "blankIndex": 2,
+          "keyAnswer": "на́ши о́вощи",
+          "acceptedAnswers": [
+            "на́ши о́вощи"
+          ],
+          "ruleRef": "A1-A2|accusative|ex12",
+          "verification": "unverified",
+          "sourceHash": "7d4d59ac905167ac"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex12|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 12,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Как зову́т ......................... (наш по́вар)?",
+          "blankIndex": 2,
+          "keyAnswer": "на́шего по́вара",
+          "acceptedAnswers": [
+            "на́шего по́вара"
+          ],
+          "ruleRef": "A1-A2|accusative|ex12",
+          "verification": "unverified",
+          "sourceHash": "d9f5714da0335311"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex12|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 12,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Худо́жник рису́ет ......................... (на́ши сыновья́).",
+          "blankIndex": 2,
+          "keyAnswer": "на́ших сынове́й",
+          "acceptedAnswers": [
+            "на́ших сынове́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex12",
+          "verification": "unverified",
+          "sourceHash": "716e20334e971835"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex12|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 12,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я жду ......................... (наш официа́нт).",
+          "blankIndex": 2,
+          "keyAnswer": "на́шего официа́нта",
+          "acceptedAnswers": [
+            "на́шего официа́нта"
+          ],
+          "ruleRef": "A1-A2|accusative|ex12",
+          "verification": "unverified",
+          "sourceHash": "b4b898513e9ab9e0"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex12|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 12,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ покупа́ет ......................... (на́ша о́бувь).",
+          "blankIndex": 2,
+          "keyAnswer": "на́шу о́бувь",
+          "acceptedAnswers": [
+            "на́шу о́бувь"
+          ],
+          "ruleRef": "A1-A2|accusative|ex12",
+          "verification": "unverified",
+          "sourceHash": "a1128ed4b3501eec"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex12|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 12,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Учи́тель у́чит ......................... (на́ши де́ти).",
+          "blankIndex": 2,
+          "keyAnswer": "на́ших дете́й",
+          "acceptedAnswers": [
+            "на́ших дете́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex12",
+          "verification": "unverified",
+          "sourceHash": "06372945b6da4128"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex12|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 12,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Ты хо́чешь игра́ть в ......................... (на́ша игра́)?",
+          "blankIndex": 4,
+          "keyAnswer": "на́шу игру́",
+          "acceptedAnswers": [
+            "на́шу игру́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex12",
+          "verification": "unverified",
+          "sourceHash": "89937e763f06b07f"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex13",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 13,
+        "titleEs": "Acusativo — Ejercicio 13",
+        "titleEn": "Accusative — Exercise 13",
+        "instructionEs": "Pon las palabras entre paréntesis en acusativo",
+        "instructionEn": "Put the words in brackets in the accusative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Animado masculino: вашего юриста; plural inanimado: ваши продукты (= nominativo plural).",
+        "focusEn": "Animate masculine: вашего юриста; inanimate plural: ваши продукты (= nominative plural)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p39|ex13|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 13,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Как зову́т ......................... (ваш юри́ст)?",
+          "blankIndex": 2,
+          "keyAnswer": "ва́шего юри́ста",
+          "acceptedAnswers": [
+            "ва́шего юри́ста"
+          ],
+          "ruleRef": "A1-A2|accusative|ex13",
+          "verification": "unverified",
+          "sourceHash": "30a38e93e1bfe741"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex13|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 13,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы всегда́ покупа́ем ......................... (ва́ши проду́кты).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́ши проду́кты",
+          "acceptedAnswers": [
+            "ва́ши проду́кты"
+          ],
+          "ruleRef": "A1-A2|accusative|ex13",
+          "verification": "unverified",
+          "sourceHash": "3f534eab8bd22d4d"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex13|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 13,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы хорошо́ зна́ете ........................ (ва́ша исто́рия)?",
+          "blankIndex": 3,
+          "keyAnswer": "ва́шу исто́рию",
+          "acceptedAnswers": [
+            "ва́шу исто́рию"
+          ],
+          "ruleRef": "A1-A2|accusative|ex13",
+          "verification": "unverified",
+          "sourceHash": "587a805b563c846b"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex13|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 13,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "......................... (Ваш сосе́д) зову́т Никола́й?",
+          "blankIndex": 0,
+          "keyAnswer": "ва́шего сосе́да",
+          "acceptedAnswers": [
+            "ва́шего сосе́да"
+          ],
+          "ruleRef": "A1-A2|accusative|ex13",
+          "verification": "unverified",
+          "sourceHash": "7d2446b6cf33e403"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex13|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 13,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я иду́ на ......................... (ваш спекта́кль).",
+          "blankIndex": 3,
+          "keyAnswer": "ваш спекта́кль",
+          "acceptedAnswers": [
+            "ваш спекта́кль"
+          ],
+          "ruleRef": "A1-A2|accusative|ex13",
+          "verification": "unverified",
+          "sourceHash": "3d2523c479d43fab"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex13|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 13,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Он не лю́бит ......................... (ва́ши до́чери).",
+          "blankIndex": 3,
+          "keyAnswer": "ва́ших дочере́й",
+          "acceptedAnswers": [
+            "ва́ших дочере́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex13",
+          "verification": "unverified",
+          "sourceHash": "83ed6a5e16471f05"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex13|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 13,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "В суббо́ту я ви́дела ......................... (ваш врач).",
+          "blankIndex": 4,
+          "keyAnswer": "ва́шего врача́",
+          "acceptedAnswers": [
+            "ва́шего врача́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex13",
+          "verification": "unverified",
+          "sourceHash": "93205595729b396e"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex13|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 13,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Где вы покупа́ете ......................... (ва́ша оде́жда)?",
+          "blankIndex": 3,
+          "keyAnswer": "ва́шу оде́жду",
+          "acceptedAnswers": [
+            "ва́шу оде́жду"
+          ],
+          "ruleRef": "A1-A2|accusative|ex13",
+          "verification": "unverified",
+          "sourceHash": "0bbb5e1eb3433a46"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex13|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 13,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы слу́шаем ......................... (ваш перево́дчик).",
+          "blankIndex": 2,
+          "keyAnswer": "ва́шего перево́дчика",
+          "acceptedAnswers": [
+            "ва́шего перево́дчика"
+          ],
+          "ruleRef": "A1-A2|accusative|ex13",
+          "verification": "unverified",
+          "sourceHash": "93b7e95c8e9acc65"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex13|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 13,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я люблю́ ......................... (ва́ше пи́во).",
+          "blankIndex": 2,
+          "keyAnswer": "ва́ше пи́во",
+          "acceptedAnswers": [
+            "ва́ше пи́во"
+          ],
+          "ruleRef": "A1-A2|accusative|ex13",
+          "verification": "unverified",
+          "sourceHash": "a5c7b690c61efe14"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex14",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 14,
+        "titleEs": "Acusativo — Ejercicio 14",
+        "titleEn": "Accusative — Exercise 14",
+        "instructionEs": "Pon las palabras entre paréntesis en acusativo",
+        "instructionEn": "Put the words in brackets in the accusative case",
+        "expectedItems": 10,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Posesivos его, её, их nunca cambian; declina la cosa: femenino -а → -у (песню, собаку), animado plural (друзей, племянников), inanimado sin cambio (журнал, концерт); на́ша → на́шу (мебель).",
+        "focusEn": "Possessives его, её, их never change; the possessed noun declines: feminine -а → -у (песню, собаку), animate plural (друзей, племянников), inanimate unchanged (журнал, концерт); на́ша → на́шу (мебель)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p39|ex14|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 14,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы слу́шаем ......................... (его́ пе́сня).",
+          "blankIndex": 2,
+          "keyAnswer": "его́ пе́сню",
+          "acceptedAnswers": [
+            "его́ пе́сню"
+          ],
+          "ruleRef": "A1-A2|accusative|ex14",
+          "verification": "unverified",
+          "sourceHash": "d9fd273d3095bb9f"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex14|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 14,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ чита́ет ......................... (их журна́л).",
+          "blankIndex": 2,
+          "keyAnswer": "их журна́л",
+          "acceptedAnswers": [
+            "их журна́л"
+          ],
+          "ruleRef": "A1-A2|accusative|ex14",
+          "verification": "unverified",
+          "sourceHash": "6fd5f715ace239c7"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex14|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 14,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я зна́ю ........................ (её друзья́).",
+          "blankIndex": 2,
+          "keyAnswer": "её друзе́й",
+          "acceptedAnswers": [
+            "её друзе́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex14",
+          "verification": "unverified",
+          "sourceHash": "928e1dc5dd6ef282"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex14|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 14,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Они́ не смо́трят ......................... (его́ програ́мма).",
+          "blankIndex": 3,
+          "keyAnswer": "его́ програ́мму",
+          "acceptedAnswers": [
+            "его́ програ́мму"
+          ],
+          "ruleRef": "A1-A2|accusative|ex14",
+          "verification": "unverified",
+          "sourceHash": "20692a7065858bb3"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex14|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 14,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Она́ ждёт ......................... (её племя́нники).",
+          "blankIndex": 2,
+          "keyAnswer": "её племя́нников",
+          "acceptedAnswers": [
+            "её племя́нников"
+          ],
+          "ruleRef": "A1-A2|accusative|ex14",
+          "verification": "unverified",
+          "sourceHash": "6286a4e22232adae"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex14|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 14,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Я ещё не ви́дела ......................... (их роди́тели).",
+          "blankIndex": 4,
+          "keyAnswer": "их роди́телей",
+          "acceptedAnswers": [
+            "их роди́телей"
+          ],
+          "ruleRef": "A1-A2|accusative|ex14",
+          "verification": "unverified",
+          "sourceHash": "07ac27a2f1d61dba"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex14|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 14,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Мы не лю́бим ......................... (её соба́ка).",
+          "blankIndex": 3,
+          "keyAnswer": "её соба́ку",
+          "acceptedAnswers": [
+            "её соба́ку"
+          ],
+          "ruleRef": "A1-A2|accusative|ex14",
+          "verification": "unverified",
+          "sourceHash": "54074603f9b2c0d6"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex14|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 14,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Вы идёте на ......................... (их конце́рт)?",
+          "blankIndex": 3,
+          "keyAnswer": "их конце́рт",
+          "acceptedAnswers": [
+            "их конце́рт"
+          ],
+          "ruleRef": "A1-A2|accusative|ex14",
+          "verification": "unverified",
+          "sourceHash": "4951b122a5465185"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex14|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 14,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Клие́нты покупа́ют ......................... (на́ша ме́бель).",
+          "blankIndex": 2,
+          "keyAnswer": "на́шу ме́бель",
+          "acceptedAnswers": [
+            "на́шу ме́бель"
+          ],
+          "ruleRef": "A1-A2|accusative|ex14",
+          "verification": "unverified",
+          "sourceHash": "f40fe71424807903"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex14|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 14,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "fill",
+          "promptRu": "Врач ждёт ......................... (его́ пацие́нт).",
+          "blankIndex": 2,
+          "keyAnswer": "его́ пацие́нта",
+          "acceptedAnswers": [
+            "его́ пацие́нта"
+          ],
+          "ruleRef": "A1-A2|accusative|ex14",
+          "verification": "unverified",
+          "sourceHash": "3d42367589e36912"
+        }
+      ]
+    },
+    {
+      "rule": {
+        "ruleRef": "A1-A2|accusative|ex15",
+        "book": "A1-A2",
+        "chapter": "accusative",
+        "exercise": 15,
+        "titleEs": "Acusativo — Ejercicio 15",
+        "titleEn": "Accusative — Exercise 15",
+        "instructionEs": "Encuentra un error en cada frase y corrígelo",
+        "instructionEn": "Find one mistake in every sentence and correct it",
+        "expectedItems": 10,
+        "caseIds": [
+          "accusative"
+        ],
+        "focusEs": "Corrección de acusativo: animado masculino (дедушку, твоего брата, сыновей), femenino (мою деревню, дочь), sin cambio (обувь, воскресенье), en + acusativo (в футбол, во вторник).",
+        "focusEn": "Accusative corrections: animate masculine (дедушку, твоего брата, сыновей), feminine (мою деревню, дочь), unchanged (обувь, воскресенье), в + accusative (в футбол, во вторник)."
+      },
+      "items": [
+        {
+          "sourceKey": "A1-A2|p39|ex15|i1",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 15,
+          "itemNumber": 1,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Моего́ де́душка зову́т Анто́н. ...................................................... .",
+          "tokens": [
+            "Моего",
+            "дедушка",
+            "зовут",
+            "Антон"
+          ],
+          "errorTokenIndex": 1,
+          "keyAnswer": "де́душку",
+          "acceptedAnswers": [
+            "де́душку"
+          ],
+          "ruleRef": "A1-A2|accusative|ex15",
+          "verification": "unverified",
+          "sourceHash": "36fd2a484c9dca20"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex15|i2",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 15,
+          "itemNumber": 2,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Я покупа́ю о́бувью в магази́не. ................................................... .",
+          "tokens": [
+            "Я",
+            "покупаю",
+            "обувью",
+            "в",
+            "магазине"
+          ],
+          "errorTokenIndex": 2,
+          "keyAnswer": "о́бувь",
+          "acceptedAnswers": [
+            "о́бувь"
+          ],
+          "ruleRef": "A1-A2|accusative|ex15",
+          "verification": "unverified",
+          "sourceHash": "ddb013f8d9928581"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex15|i3",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 15,
+          "itemNumber": 3,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Как зову́т твои́х вну́чок? ........................................................... .",
+          "tokens": [
+            "Как",
+            "зовут",
+            "твоих",
+            "внучок"
+          ],
+          "errorTokenIndex": 3,
+          "keyAnswer": "вну́чек",
+          "acceptedAnswers": [
+            "вну́чек"
+          ],
+          "ruleRef": "A1-A2|accusative|ex15",
+          "verification": "unverified",
+          "sourceHash": "ec717e9f9d7c92fc"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex15|i4",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 15,
+          "itemNumber": 4,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Вчера́ я ви́дел твою́ бра́та. ....................................................... .",
+          "tokens": [
+            "Вчера",
+            "я",
+            "видел",
+            "твою",
+            "брата"
+          ],
+          "errorTokenIndex": 3,
+          "keyAnswer": "твоего́",
+          "acceptedAnswers": [
+            "твоего́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex15",
+          "verification": "unverified",
+          "sourceHash": "276abfcb3c40744e"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex15|i5",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 15,
+          "itemNumber": 5,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "В воскресе́нью мы отдыха́ем. .................................................... .",
+          "tokens": [
+            "В",
+            "воскресенью",
+            "мы",
+            "отдыхаем"
+          ],
+          "errorTokenIndex": 1,
+          "keyAnswer": "воскресе́нье",
+          "acceptedAnswers": [
+            "воскресе́нье"
+          ],
+          "ruleRef": "A1-A2|accusative|ex15",
+          "verification": "unverified",
+          "sourceHash": "b0eccc9c0596d8a8"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex15|i6",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 15,
+          "itemNumber": 6,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Де́ти игра́ют на футбо́л. ........................................................... .",
+          "tokens": [
+            "Дети",
+            "играют",
+            "на",
+            "футбол"
+          ],
+          "errorTokenIndex": 2,
+          "keyAnswer": "в футбо́л",
+          "acceptedAnswers": [
+            "в футбо́л"
+          ],
+          "ruleRef": "A1-A2|accusative|ex15",
+          "verification": "unverified",
+          "sourceHash": "fbc06be6ab118e85"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex15|i7",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 15,
+          "itemNumber": 7,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Я люблю́ мои́х сыно́в. ............................................................... .",
+          "tokens": [
+            "Я",
+            "люблю",
+            "моих",
+            "сынов"
+          ],
+          "errorTokenIndex": 3,
+          "keyAnswer": "сынове́й",
+          "acceptedAnswers": [
+            "сынове́й"
+          ],
+          "ruleRef": "A1-A2|accusative|ex15",
+          "verification": "unverified",
+          "sourceHash": "dcda1db288d8cdc4"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex15|i8",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 15,
+          "itemNumber": 8,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "За́втра мы е́дем в моё дере́вню. ................................................ .",
+          "tokens": [
+            "Завтра",
+            "мы",
+            "едем",
+            "в",
+            "моё",
+            "деревню"
+          ],
+          "errorTokenIndex": 4,
+          "keyAnswer": "мою́",
+          "acceptedAnswers": [
+            "мою́"
+          ],
+          "ruleRef": "A1-A2|accusative|ex15",
+          "verification": "unverified",
+          "sourceHash": "33198517f0950f38"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex15|i9",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 15,
+          "itemNumber": 9,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Он идёт на вы́ставку в вто́рник. ................................................ .",
+          "tokens": [
+            "Он",
+            "идёт",
+            "на",
+            "выставку",
+            "в",
+            "вторник"
+          ],
+          "errorTokenIndex": 4,
+          "keyAnswer": "во вто́рник",
+          "acceptedAnswers": [
+            "во вто́рник"
+          ],
+          "ruleRef": "A1-A2|accusative|ex15",
+          "verification": "unverified",
+          "sourceHash": "0d53651eb63b8fc9"
+        },
+        {
+          "sourceKey": "A1-A2|p39|ex15|i10",
+          "book": "A1-A2",
+          "chapter": "accusative",
+          "page": 39,
+          "exercise": 15,
+          "itemNumber": 10,
+          "caseIds": [
+            "accusative"
+          ],
+          "taskType": "correct_error",
+          "promptRu": "Ты зна́ешь мою́ до́черю? ......................................................... .",
+          "tokens": [
+            "Ты",
+            "знаешь",
+            "мою",
+            "дочерю"
+          ],
+          "errorTokenIndex": 3,
+          "keyAnswer": "дочь",
+          "acceptedAnswers": [
+            "дочь"
+          ],
+          "ruleRef": "A1-A2|accusative|ex15",
+          "verification": "unverified",
+          "sourceHash": "29aa285166c60e5c"
+        }
+      ]
+    }
+  ]
+}

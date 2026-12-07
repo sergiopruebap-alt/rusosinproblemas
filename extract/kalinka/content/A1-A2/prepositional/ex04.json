@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex4",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p21|ex4|i1",
+      "promptRu": "Она́ была́ в Росси́и в ................. (апре́ль).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "апре́ле",
+      "acceptedAnswers": [
+        "апре́ле"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|prepositional|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex4|i2",
+      "promptRu": "Я не рабо́тал в ................. (янва́рь).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "январе́",
+      "acceptedAnswers": [
+        "январе́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex4|i3",
+      "promptRu": "В ................. (ию́ль) всегда́ хоро́шая пого́да.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ию́ле",
+      "acceptedAnswers": [
+        "ию́ле"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex4|i4",
+      "promptRu": "Мы бы́ли в Москве́ в ................. (дека́брь).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "декабре́",
+      "acceptedAnswers": [
+        "декабре́"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|prepositional|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex4|i5",
+      "promptRu": "Ты рабо́таешь в ................. (а́вгуст)?",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "а́вгусте",
+      "acceptedAnswers": [
+        "а́вгусте"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex4|i6",
+      "promptRu": "Мы у́чимся в ................. (февра́ль).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "феврале́",
+      "acceptedAnswers": [
+        "феврале́"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|prepositional|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex4|i7",
+      "promptRu": "В ................. (май) я отдыха́ю.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ма́е",
+      "acceptedAnswers": [
+        "ма́е"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex4|i8",
+      "promptRu": "Они́ бы́ли в Герма́нии в ................. (март).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ма́рте",
+      "acceptedAnswers": [
+        "ма́рте"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|prepositional|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex4|i9",
+      "promptRu": "В ................. (ноя́брь) был экза́мен.",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ноябре́",
+      "acceptedAnswers": [
+        "ноябре́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|prepositional|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p21|ex4|i10",
+      "promptRu": "Я хочу́ рабо́тать в ................. (сентя́брь).",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "сентябре́",
+      "acceptedAnswers": [
+        "сентябре́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|prepositional|ex4",
+      "verification": "unverified"
+    }
+  ]
+}

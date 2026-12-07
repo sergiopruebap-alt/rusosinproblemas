@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|dative|ex6",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p47|ex6|i1",
+      "promptRu": ".................................. (Де́ти) нра́вится игра́ть на у́лице.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "де́тям",
+      "acceptedAnswers": [
+        "де́тям"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex6|i2",
+      "promptRu": "Маши́ны е́дут по .................................. (доро́ги).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "доро́гам",
+      "acceptedAnswers": [
+        "доро́гам"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex6|i3",
+      "promptRu": "Мы идём в го́сти к .................................. (роди́тели).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "роди́телям",
+      "acceptedAnswers": [
+        "роди́телям"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|dative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex6|i4",
+      "promptRu": "Я покупа́ю пода́рки .................................. (колле́ги).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "колле́гам",
+      "acceptedAnswers": [
+        "колле́гам"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex6|i5",
+      "promptRu": "Учи́тель объясня́ет пра́вило .................................. (ученики́).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ученика́м",
+      "acceptedAnswers": [
+        "ученика́м"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex6|i6",
+      "promptRu": "Она́ идёт к .................................. (подру́ги).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "подру́гам",
+      "acceptedAnswers": [
+        "подру́гам"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex6|i7",
+      "promptRu": "........................... (Фото́графы) нужны́ хоро́шие фотоаппара́ты.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "фото́графам",
+      "acceptedAnswers": [
+        "фото́графам"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex6|i8",
+      "promptRu": "Ско́лько лет .................................. (ма́льчики)?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ма́льчикам",
+      "acceptedAnswers": [
+        "ма́льчикам"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex6|i9",
+      "promptRu": "................................ (Де́вушки) нужна́ краси́вая оде́жда.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "де́вушкам",
+      "acceptedAnswers": [
+        "де́вушкам"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex6|i10",
+      "promptRu": "Он даёт .................................. (музыка́нты) гита́ры.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "музыка́нтам",
+      "acceptedAnswers": [
+        "музыка́нтам"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|dative|ex6",
+      "verification": "unverified"
+    }
+  ]
+}

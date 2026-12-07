@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|accusative|ex2",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p33|ex2|i1",
+      "promptRu": "Я люблю́ ...................... (брат).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "бра́та",
+      "acceptedAnswers": [
+        "бра́та"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex2|i2",
+      "promptRu": "Студе́нты слу́шают ...................... (преподава́тель).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "преподава́теля",
+      "acceptedAnswers": [
+        "преподава́теля"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex2|i3",
+      "promptRu": "Мы ждём ..................... (друг).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "дру́га",
+      "acceptedAnswers": [
+        "дру́га"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex2|i4",
+      "promptRu": "Он зна́ет ...................... (писа́тель).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "писа́теля",
+      "acceptedAnswers": [
+        "писа́теля"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex2|i5",
+      "promptRu": "Она́ лю́бит ...................... (де́душка).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "де́душку",
+      "acceptedAnswers": [
+        "де́душку"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex2|i6",
+      "promptRu": "Преподава́тель спра́шивает ...................... (студе́нт).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "студе́нта",
+      "acceptedAnswers": [
+        "студе́нта"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex2|i7",
+      "promptRu": "Я зна́ю ..................... (актёр).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "актёра",
+      "acceptedAnswers": [
+        "актёра"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex2|i8",
+      "promptRu": "Мы лю́бим ...................... (дя́дя).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "дя́дю",
+      "acceptedAnswers": [
+        "дя́дю"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex2|i9",
+      "promptRu": "Она́ ждёт ...................... (муж).",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "му́жа",
+      "acceptedAnswers": [
+        "му́жа"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex2",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p33|ex2|i10",
+      "promptRu": "Ты зна́ешь ...................... (перево́дчик)?",
+      "taskType": "fill",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "перево́дчика",
+      "acceptedAnswers": [
+        "перево́дчика"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex2",
+      "verification": "unverified"
+    }
+  ]
+}

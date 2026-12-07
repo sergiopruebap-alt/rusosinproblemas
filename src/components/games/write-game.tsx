@@ -167,6 +167,7 @@ export function WriteGame() {
             onKeyDown={(e) => { if (e.key === "Enter" && !submitted && answer.trim()) check(); }}
             disabled={submitted}
             placeholder={lang === "es" ? "Escribe aquí en ruso…" : "Type here in Russian…"}
+            aria-label={lang === "es" ? "Escribe aquí en ruso…" : "Type here in Russian…"}
             dir="auto"
             className={cn(
               "w-full rounded-lg px-4 py-3 font-serif text-lg bg-white/[0.04] border-2 outline-none transition-colors",
@@ -180,7 +181,7 @@ export function WriteGame() {
           {!submitted && (
             <div className="space-y-2">
               <button onClick={() => setShowKeyboard((s) => !s)}
-                className="text-xs text-zinc-500 hover:text-amber-300 underline underline-offset-2">
+                className="tap-area text-xs text-zinc-500 hover:text-amber-300 underline underline-offset-2">
                 {showKeyboard
                   ? (lang === "es" ? "Ocultar teclado cirílico" : "Hide Cyrillic keyboard")
                   : (lang === "es" ? "Mostrar teclado cirílico" : "Show Cyrillic keyboard")}

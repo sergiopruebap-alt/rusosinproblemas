@@ -1,0 +1,221 @@
+{
+  "ruleRef": "A1-A2|accusative|ex15",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p39|ex15|i1",
+      "promptRu": "Моего́ де́душка зову́т Анто́н. ...................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "де́душку",
+      "acceptedAnswers": [
+        "де́душку"
+      ],
+      "tokens": [
+        "Моего",
+        "дедушка",
+        "зовут",
+        "Антон"
+      ],
+      "errorTokenIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex15|i2",
+      "promptRu": "Я покупа́ю о́бувью в магази́не. ................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "о́бувь",
+      "acceptedAnswers": [
+        "о́бувь"
+      ],
+      "tokens": [
+        "Я",
+        "покупаю",
+        "обувью",
+        "в",
+        "магазине"
+      ],
+      "errorTokenIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex15|i3",
+      "promptRu": "Как зову́т твои́х вну́чок? ........................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "вну́чек",
+      "acceptedAnswers": [
+        "вну́чек"
+      ],
+      "tokens": [
+        "Как",
+        "зовут",
+        "твоих",
+        "внучок"
+      ],
+      "errorTokenIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex15|i4",
+      "promptRu": "Вчера́ я ви́дел твою́ бра́та. ....................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "твоего́",
+      "acceptedAnswers": [
+        "твоего́"
+      ],
+      "tokens": [
+        "Вчера",
+        "я",
+        "видел",
+        "твою",
+        "брата"
+      ],
+      "errorTokenIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex15|i5",
+      "promptRu": "В воскресе́нью мы отдыха́ем. .................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "воскресе́нье",
+      "acceptedAnswers": [
+        "воскресе́нье"
+      ],
+      "tokens": [
+        "В",
+        "воскресенью",
+        "мы",
+        "отдыхаем"
+      ],
+      "errorTokenIndex": 1,
+      "ruleRef": "A1-A2|accusative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex15|i6",
+      "promptRu": "Де́ти игра́ют на футбо́л. ........................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "в футбо́л",
+      "acceptedAnswers": [
+        "в футбо́л"
+      ],
+      "tokens": [
+        "Дети",
+        "играют",
+        "на",
+        "футбол"
+      ],
+      "errorTokenIndex": 2,
+      "ruleRef": "A1-A2|accusative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex15|i7",
+      "promptRu": "Я люблю́ мои́х сыно́в. ............................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "сынове́й",
+      "acceptedAnswers": [
+        "сынове́й"
+      ],
+      "tokens": [
+        "Я",
+        "люблю",
+        "моих",
+        "сынов"
+      ],
+      "errorTokenIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex15|i8",
+      "promptRu": "За́втра мы е́дем в моё дере́вню. ................................................ .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "мою́",
+      "acceptedAnswers": [
+        "мою́"
+      ],
+      "tokens": [
+        "Завтра",
+        "мы",
+        "едем",
+        "в",
+        "моё",
+        "деревню"
+      ],
+      "errorTokenIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex15|i9",
+      "promptRu": "Он идёт на вы́ставку в вто́рник. ................................................ .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "во вто́рник",
+      "acceptedAnswers": [
+        "во вто́рник"
+      ],
+      "tokens": [
+        "Он",
+        "идёт",
+        "на",
+        "выставку",
+        "в",
+        "вторник"
+      ],
+      "errorTokenIndex": 4,
+      "ruleRef": "A1-A2|accusative|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p39|ex15|i10",
+      "promptRu": "Ты зна́ешь мою́ до́черю? ......................................................... .",
+      "taskType": "correct_error",
+      "caseIds": [
+        "accusative"
+      ],
+      "keyAnswer": "дочь",
+      "acceptedAnswers": [
+        "дочь"
+      ],
+      "tokens": [
+        "Ты",
+        "знаешь",
+        "мою",
+        "дочерю"
+      ],
+      "errorTokenIndex": 3,
+      "ruleRef": "A1-A2|accusative|ex15",
+      "verification": "unverified"
+    }
+  ]
+}

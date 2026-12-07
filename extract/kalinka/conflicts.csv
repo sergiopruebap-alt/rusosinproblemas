@@ -1,0 +1,3 @@
+sourceKey,keyFromPdf,canonicalCandidate,evidencePage,reason,reviewer,resolution
+A1-A2|p69|ex1|i12,до́чери; Чьи э́то сапоги́?,до́чери; Чьи э́то сапоги́?,69,answer key prints item 13 but the body has only 12 items,transcription,remapped by body item numbering
+A1-A2|p79|ex4|i24,эконими́ст,экономи́ст,79,body prints the hint word with и instead of о; the key spells экономи́ста,transcription,body typo corrected in content so the hint shows the right word

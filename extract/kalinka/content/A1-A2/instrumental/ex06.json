@@ -1,0 +1,305 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex6",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p59|ex6|i1",
+      "promptRu": "дочь - .................................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "дочерьми́",
+      "acceptedAnswers": [
+        "дочерьми́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i2",
+      "promptRu": "о́вощ - ................................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "овоща́ми",
+      "acceptedAnswers": [
+        "овоща́ми"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i3",
+      "promptRu": "рестора́н - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "рестора́нами",
+      "acceptedAnswers": [
+        "рестора́нами"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i4",
+      "promptRu": "брат - ..................................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "бра́тьями",
+      "acceptedAnswers": [
+        "бра́тьями"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i5",
+      "promptRu": "секрета́рь - .........................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "секретаря́ми",
+      "acceptedAnswers": [
+        "секретаря́ми"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i6",
+      "promptRu": "актёр - ................................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "актёрами",
+      "acceptedAnswers": [
+        "актёрами"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i7",
+      "promptRu": "друг - ..................................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "друзья́ми",
+      "acceptedAnswers": [
+        "друзья́ми"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i8",
+      "promptRu": "мужчи́на - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "мужчи́нами",
+      "acceptedAnswers": [
+        "мужчи́нами"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i9",
+      "promptRu": "челове́к - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "людьми́",
+      "acceptedAnswers": [
+        "людьми́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i10",
+      "promptRu": "подру́га - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "подру́гами",
+      "acceptedAnswers": [
+        "подру́гами"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i11",
+      "promptRu": "мать - .................................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "матеря́ми",
+      "acceptedAnswers": [
+        "матеря́ми"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i12",
+      "promptRu": "мо́ре - ................................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "моря́ми",
+      "acceptedAnswers": [
+        "моря́ми"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i13",
+      "promptRu": "помидо́р - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "помидо́рами",
+      "acceptedAnswers": [
+        "помидо́рами"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i14",
+      "promptRu": "журнали́ст - .......................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "журнали́стами",
+      "acceptedAnswers": [
+        "журнали́стами"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i15",
+      "promptRu": "учи́тель - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "учителя́ми",
+      "acceptedAnswers": [
+        "учителя́ми"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i16",
+      "promptRu": "ко́шка - ...............................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ко́шками",
+      "acceptedAnswers": [
+        "ко́шками"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i17",
+      "promptRu": "слова́рь - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "словаря́ми",
+      "acceptedAnswers": [
+        "словаря́ми"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i18",
+      "promptRu": "дя́дя - .................................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "дя́дями",
+      "acceptedAnswers": [
+        "дя́дями"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i19",
+      "promptRu": "сын - ..................................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "сыновья́ми",
+      "acceptedAnswers": [
+        "сыновья́ми"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p59|ex6|i20",
+      "promptRu": "дере́вня - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "дере́внями",
+      "acceptedAnswers": [
+        "дере́внями"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|instrumental|ex6",
+      "verification": "unverified"
+    }
+  ]
+}

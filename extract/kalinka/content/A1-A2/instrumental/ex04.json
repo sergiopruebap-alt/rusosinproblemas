@@ -1,0 +1,127 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex4",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p57|ex4|i1",
+      "promptRu": "Мой де́душка был ...................... (инжене́р).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "инжене́ром",
+      "acceptedAnswers": [
+        "инжене́ром"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex4|i2",
+      "promptRu": "На́ша ба́бушка была́ ...................... (медсестра́).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "медсестро́й",
+      "acceptedAnswers": [
+        "медсестро́й"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex4|i3",
+      "promptRu": "Э́тот мужчи́на был ...................... (врач).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "врачо́м",
+      "acceptedAnswers": [
+        "врачо́м"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex4|i4",
+      "promptRu": "Ско́ро я бу́ду ...................... (студе́нтка).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "студе́нткой",
+      "acceptedAnswers": [
+        "студе́нткой"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex4|i5",
+      "promptRu": "Мой дя́дя был ...................... (секрета́рь).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "секретарём",
+      "acceptedAnswers": [
+        "секретарём"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex4|i6",
+      "promptRu": "Лев Толсто́й был ...................... (писа́тель).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "писа́телем",
+      "acceptedAnswers": [
+        "писа́телем"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex4",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex4|i7",
+      "promptRu": "Ра́ньше она́ была́ ...................... (официа́нтка).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "официа́нткой",
+      "acceptedAnswers": [
+        "официа́нткой"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex4",
+      "verification": "verified",
+      "noteEs": "La clave del libro imprime «официанкой», sin la т. La forma correcta del instrumental de «официантка» es «официанткой» (-а → -ой).",
+      "noteEn": "The book's answer key prints «официанкой», without the т. The correct instrumental of «официантка» is «официанткой» (-а → -ой)."
+    },
+    {
+      "sourceKey": "A1-A2|p57|ex4|i8",
+      "promptRu": "Я хочу́ быть ...................... (почтальо́н).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "почтальо́ном",
+      "acceptedAnswers": [
+        "почтальо́ном"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex4",
+      "verification": "unverified"
+    }
+  ]
+}

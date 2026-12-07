@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|dative|ex7",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p47|ex7|i1",
+      "promptRu": "Ско́лько ......................... (ты) лет?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "тебе́",
+      "acceptedAnswers": [
+        "тебе́"
+      ],
+      "blankIndex": 1,
+      "ruleRef": "A1-A2|dative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex7|i2",
+      "promptRu": "......................... (Я) нра́вится рисова́ть.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "мне",
+      "acceptedAnswers": [
+        "мне"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex7|i3",
+      "promptRu": "........................ (Вы) ну́жен но́вый дом?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "вам",
+      "acceptedAnswers": [
+        "вам"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex7|i4",
+      "promptRu": "За́втра я иду́ к ......................... (ты) в го́сти.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "тебе́",
+      "acceptedAnswers": [
+        "тебе́"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|dative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex7|i5",
+      "promptRu": "......................... (Она́) 25 лет.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ей",
+      "acceptedAnswers": [
+        "ей"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex7|i6",
+      "promptRu": "......................... (Мы) нра́вится ру́сская ку́хня.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "нам",
+      "acceptedAnswers": [
+        "нам"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex7|i7",
+      "promptRu": "......................... (Он) нужны́ перча́тки.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ему́",
+      "acceptedAnswers": [
+        "ему́"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex7|i8",
+      "promptRu": "Э́то на́ша дочь. Мы да́рим ......................... (она́) пода́рок.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "ей",
+      "acceptedAnswers": [
+        "ей"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|dative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex7|i9",
+      "promptRu": "Э́то твои́ де́ти? Ско́лько ......................... (они́) лет?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "им",
+      "acceptedAnswers": [
+        "им"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|dative|ex7",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p47|ex7|i10",
+      "promptRu": "......................... (Вы) нра́вится Москва́?",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "вам",
+      "acceptedAnswers": [
+        "вам"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex7",
+      "verification": "unverified"
+    }
+  ]
+}

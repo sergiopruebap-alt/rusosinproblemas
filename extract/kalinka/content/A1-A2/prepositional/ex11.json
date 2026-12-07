@@ -1,0 +1,305 @@
+{
+  "ruleRef": "A1-A2|prepositional|ex11",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p25|ex11|i1",
+      "promptRu": "в спа́льнях - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "спа́льня",
+      "acceptedAnswers": [
+        "спа́льня"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i2",
+      "promptRu": "на спекта́клях - .....................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "спекта́кль",
+      "acceptedAnswers": [
+        "спекта́кль"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i3",
+      "promptRu": "в шкафа́х - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "шкаф",
+      "acceptedAnswers": [
+        "шкаф"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i4",
+      "promptRu": "на у́лицах - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "у́лица",
+      "acceptedAnswers": [
+        "у́лица"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i5",
+      "promptRu": "в журна́лах - .........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "журна́л",
+      "acceptedAnswers": [
+        "журна́л"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i6",
+      "promptRu": "на крова́тях - ........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "крова́ть",
+      "acceptedAnswers": [
+        "крова́ть"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i7",
+      "promptRu": "в кре́слах - ............................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "кре́сло",
+      "acceptedAnswers": [
+        "кре́сло"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i8",
+      "promptRu": "на скри́пках - ........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "скри́пка",
+      "acceptedAnswers": [
+        "скри́пка"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i9",
+      "promptRu": "в телефо́нах - .......................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "телефо́н",
+      "acceptedAnswers": [
+        "телефо́н"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i10",
+      "promptRu": "в пе́снях - ...........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "пе́сня",
+      "acceptedAnswers": [
+        "пе́сня"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i11",
+      "promptRu": "о матеря́х - ......................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "мать",
+      "acceptedAnswers": [
+        "мать"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i12",
+      "promptRu": "об актёрах - .....................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "актёр",
+      "acceptedAnswers": [
+        "актёр"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i13",
+      "promptRu": "о карти́нах - .....................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "карти́на",
+      "acceptedAnswers": [
+        "карти́на"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i14",
+      "promptRu": "о лю́дях - .........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "челове́к",
+      "acceptedAnswers": [
+        "челове́к"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i15",
+      "promptRu": "о дочеря́х - ......................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "дочь",
+      "acceptedAnswers": [
+        "дочь"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i16",
+      "promptRu": "о ноча́х - .........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "ночь",
+      "acceptedAnswers": [
+        "ночь"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i17",
+      "promptRu": "о сёстрах - .......................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "сестра́",
+      "acceptedAnswers": [
+        "сестра́"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i18",
+      "promptRu": "о блю́дах - .......................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "блю́до",
+      "acceptedAnswers": [
+        "блю́до"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i19",
+      "promptRu": "о моря́х - ..........................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "мо́ре",
+      "acceptedAnswers": [
+        "мо́ре"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p25|ex11|i20",
+      "promptRu": "о зда́ниях - ......................",
+      "taskType": "fill",
+      "caseIds": [
+        "prepositional"
+      ],
+      "keyAnswer": "зда́ние",
+      "acceptedAnswers": [
+        "зда́ние"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|prepositional|ex11",
+      "verification": "unverified"
+    }
+  ]
+}

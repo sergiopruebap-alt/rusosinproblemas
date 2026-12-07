@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|dative|ex13",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p51|ex13|i1",
+      "promptRu": ".................................... (На́ша соба́ка) не нра́вится наш сосе́д.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "на́шей соба́ке",
+      "acceptedAnswers": [
+        "на́шей соба́ке"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex13|i2",
+      "promptRu": "................................... (На́ши актри́сы) ну́жен но́вый режиссёр.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "на́шим актри́сам",
+      "acceptedAnswers": [
+        "на́шим актри́сам"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex13|i3",
+      "promptRu": "Мы да́рим пода́рки .................................... (на́ши колле́ги).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "на́шим колле́гам",
+      "acceptedAnswers": [
+        "на́шим колле́гам"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex13|i4",
+      "promptRu": ".................................... (Наш пило́т) нужна́ пра́ктика.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "на́шему пило́ту",
+      "acceptedAnswers": [
+        "на́шему пило́ту"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex13|i5",
+      "promptRu": "Я люблю́ гуля́ть по ................................ (на́ша дере́вня).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "на́шей дере́вне",
+      "acceptedAnswers": [
+        "на́шей дере́вне"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|dative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex13|i6",
+      "promptRu": ".................................... (Наш секрета́рь) ну́жен но́вый стол.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "на́шему секретарю́",
+      "acceptedAnswers": [
+        "на́шему секретарю́"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex13|i7",
+      "promptRu": ".................................... (На́ше вино́) уже́ 30 лет.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "на́шему вину́",
+      "acceptedAnswers": [
+        "на́шему вину́"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex13|i8",
+      "promptRu": "Они́ да́рят словари́ .................................. (на́ши перево́дчики).",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "на́шим перево́дчикам",
+      "acceptedAnswers": [
+        "на́шим перево́дчикам"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|dative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex13|i9",
+      "promptRu": ".................................... (Наш дя́дя) 45 лет.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "на́шему дя́де",
+      "acceptedAnswers": [
+        "на́шему дя́де"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex13",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p51|ex13|i10",
+      "promptRu": ".................................... (На́ша мать) нра́вится гото́вить суп.",
+      "taskType": "fill",
+      "caseIds": [
+        "dative"
+      ],
+      "keyAnswer": "на́шей ма́тери",
+      "acceptedAnswers": [
+        "на́шей ма́тери"
+      ],
+      "blankIndex": 0,
+      "ruleRef": "A1-A2|dative|ex13",
+      "verification": "unverified"
+    }
+  ]
+}

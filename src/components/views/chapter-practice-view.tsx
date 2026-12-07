@@ -614,6 +614,7 @@ function WriteItem({ item, lang, onDone }: { item: WriteTask; lang: "es" | "en";
       <input
         value={val} onChange={(e) => setVal(e.target.value)} disabled={checked}
         placeholder={es ? "Escribe en ruso…" : "Type in Russian…"}
+        aria-label={es ? "Escribe en ruso…" : "Type in Russian…"}
         className="w-full rounded-md bg-white/[0.04] border border-white/[0.1] px-3 py-2 font-serif text-lg text-zinc-100 outline-none focus:border-amber-500/40"
       />
       {!checked ? (

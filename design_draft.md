@@ -1,397 +1,645 @@
-# Mejora de Escucha — diálogo por partes con opciones en audio
+# Red Kalinka — banco de ítems trazable y auditable
 
-* **Autor:** Síntesis EGM / Sergio Grata
-* **Estado:** Borrador
-* **Fecha:** 2026-11-28
+*   **Author:** Sergio Grata
+*   **Status:** In Review
+*   **Date:** 2026-12-04
 
 --------------------------------------------------------------------------------
 
 ## Overview
 
-El piloto se limita a `a1-znakomstvo`, dentro de la vista única `escucha`. El contexto deja de ser cinco frases sueltas y pasa a ser un diálogo continuo de 24 intervenciones, repartido en cuatro partes visibles de seis turnos. Cada parte termina en un ejercicio con cinco opciones reproducidas solo en audio. Después de las cuatro partes aparecen cinco preguntas finales sobre el diálogo completo, con el mismo formato de opciones en audio.
+La categoría «Red Kalinka» debe dejar de ser una colección parcial de 559 preguntas y convertirse en un banco que cubra **cada ítem o hueco** de los dos PDF de casos rusos: A1–A2 y B1–B2. El banco conservará la mecánica original de cada tarea, la respuesta de la clave, la página y el número de ejercicio, y una auditoría independiente comprobará que no falta ningún ítem ni sobra ninguno.
 
-La finalidad es medir comprensión auditiva, no reconocimiento de palabras sueltas. Las respuestas correctas son paráfrasis rusas de lo escuchado. Las incorrectas se parecen a lo escuchado y usan cambios mínimos para que el alumno tenga que apoyarse en el contexto. El texto ruso del diálogo y de las opciones no se muestra hasta después de responder.
+El objetivo no es solo tener más preguntas. Es poder responder, con evidencia, qué parte del PDF está cubierta, qué parte está verificada y qué parte sigue pendiente. Sin ese denominador independiente, un número grande en la interfaz no demuestra nada.
 
-El audio se sintetiza en vivo con `/api/tts` en modo estricto. No se generan MP3 versionados antes de la clase. La caché de memoria y disco evita repetir llamadas cuando el clip ya existe. Cada personaje tiene una voz asignada en los datos: Anna usa Tatyana, Dmitry usa Dmitry de Edge, y el narrador y las opciones usan Tatyana. Si la voz asignada falla, se muestra un error y la opción queda bloqueada; no se cambia de voz.
+La estimación inicial es de 2.500–3.000 ítems, pero el número real se fijará en la fase de inventario. A1–A2 tiene una extracción usable y clave de respuestas; B1–B2 tiene el texto entrelazado en dos columnas y necesitará extracción por coordenadas o transcripción manual.
 
 ## The Problem
 
-El ejercicio actual de Escucha permite marcar una frase porque contiene una palabra familiar. Las opciones están escritas en pantalla y la correcta repite de forma literal el audio. Eso premia el reconocimiento superficial y no obliga a entender lo dicho.
+La app actual contiene 559 ejercicios de Red Kalinka repartidos en cinco casos: preposicional, acusativo, genitivo, dativo e instrumental. El nominativo no existe en la categoría, aunque sí está en el PDF A1–A2. Tampoco existen los ejercicios mixtos ni las tareas que no consisten en elegir una forma.
 
-El formato tampoco sostiene un diálogo. Una sola petición TTS admite una voz, por lo que Anna y Dmitry suenan igual si se unen los 24 turnos en una cadena. Los fallbacks cambian además la voz por Google, Polly o z-ai, y el respaldo del navegador puede sonar en otro idioma. La nota depende entonces del proveedor que estuviera disponible, no de la comprensión.
+Cada pregunta actual guarda una frase, una palabra en nominativo, una respuesta y cuatro opciones. No guarda libro, página, número de ejercicio, número de ítem, tipo de tarea ni estado de revisión. Por eso no se puede demostrar cobertura: si el OCR pierde una frase, esa frase simplemente no existe para la app y el porcentaje sigue pareciendo completo.
 
-La compuerta actual solo comprueba aciertos sobre respondidos. Con ocho respuestas correctas de ocho ejercicios respondidos abre el siguiente contexto, aunque falte un ejercicio por responder. Además, la nota se escribe al hacer clic, antes de que termine el audio de la opción. Un reintento de síntesis o una precarga pueden contaminar el primer intento.
+Las opciones actuales tampoco son trampas útiles. En muchos casos tres opciones son formas imposibles, así que se acierta por descarte. El usuario quiere opciones que obliguen a pensar: formas rusas reales que cambian caso, número, género, aspecto o preposición, sin introducir faltas de ortografía inventadas fuera de las tareas de corrección.
 
-La paráfrasis exigida contradice el validador vigente, que pide que la respuesta correcta aparezca literalmente en los fragmentos citados. Sin separar la rama nueva de la rama clásica, el corpus A1 no pasaría las comprobaciones y A2-B2 quedarían expuestos a una regla que no les corresponde.
+La interfaz solo distingue entre elegir una opción y escribir una respuesta. No puede clasificar palabras en columnas, corregir un error, ordenar elementos ni evaluar una frase abierta. El progreso es de sesión: no hay estado por ítem, no se sabe qué falta, qué se intentó y qué se domina.
+
+El PDF A1–A2 tiene 182 ejercicios numerados y una clave de respuestas utilizable, aunque el OCR inserta espacios dentro de palabras acentuadas. El PDF B1–B2 tiene al menos 94 encabezados detectados con ruido, columnas entrelazadas y duplicados; su clave no se puede mapear con la extracción lineal actual.
 
 ## Goals
 
-1. Convertir `a1-znakomstvo` en 24 turnos repartidos en cuatro partes visibles de seis turnos.
-2. Crear nueve ejercicios puntuables: cuatro de parte y cinco finales. Cada ejercicio tiene cinco opciones; las 45 opciones no se puntúan por separado.
-3. Reproducir las opciones solo en audio hasta que el alumno responda. El texto ruso aparece después.
-4. Escribir respuestas correctas como paráfrasis rusas con evidencia declarada, e incorrectas con trampas de contexto y cambios mínimos. Revisar el sentido a mano.
-5. Asignar voces desde un registro de hablantes: Anna/Tatyana, Dmitry/Dmitry, narrador/Tatyana y opciones/Tatyana. El selector de voz queda oculto en este contexto.
-6. Sintetizar en vivo con modo estricto `escucha-v3`, caché de memoria y disco, y cero fallbacks que cambien la voz.
-7. Abrir el siguiente contexto solo con nueve ejercicios respondidos y ocho aciertos de primer intento. Un fallo en una parte no bloquea las preguntas finales.
-8. Separar reintento de audio, repetición de audio y nuevo intento de nota. La nota se escribe solo tras un `ended` válido y un proveedor verificado.
-9. Mantener español primero e inglés en `src/lib/i18n.ts`. Las frases rusas no se traducen.
-10. No crear rutas nuevas, no importar la store global desde Escucha y no escribir en `localStorage`, `sessionStorage`, SRS, flashcards, errores ni estadísticas.
-11. Dar una vía de práctica accesible no puntuable con transcripción previa, para que un lector de pantalla o una persona sin audífonos pueda participar sin alterar la nota.
+1.  **Cobertura trazable por ítem.** Todo ítem publicado tendrá `sourceKey`, libro, nivel, caso o casos, número de ejercicio, número de ítem, página, tipo de tarea, respuesta y estado de revisión.
+2.  **Auditoría con denominador independiente.** El manifiesto se construye aparte del banco. La auditoría falla si falta un ítem del manifiesto, si sobra un ítem que no está en el manifiesto, si hay duplicados o si queda un conflicto abierto.
+3.  **Fidelidad de mecánica.** Cada ítem usa el arquetipo que corresponde a su tarea original: elección, hueco, clasificación, corrección de error, orden o respuesta abierta. No se convierte todo a opción múltiple.
+4.  **Distractores válidos y exigentes.** Las opciones son formas rusas reales. Las opciones inválidas que ya existen en el PDF se reescriben con formas reales y la original se conserva como evidencia en el manifiesto.
+5.  **Corrección honesta.** Las tareas abiertas muestran una respuesta modelo y se autoevalúan; la autoevaluación nunca incrementa el contador de dominio objetivo.
+6.  **Progreso útil.** La app muestra dos contadores separados, intentado y dominado, por libro, caso y ejercicio, y conserva el estado entre sesiones.
+7.  **Retiro seguro del banco viejo.** Los 559 ítems actuales se congelan y se retiran solo después de una auditoría global en verde y una release de convivencia con el banco nuevo.
+8.  **Uso privado con atribución.** El contenido se usa para estudio personal, con atribución a Red Kalinka; la publicación pública queda bloqueada hasta aclarar la licencia.
 
 ## Non-Goals
 
-1. No migrar A2, B1 ni B2 al formato de diálogo en este cambio.
-2. No generar ni versionar MP3 como contenido previo a la clase.
-3. No quitar Google, Maxim ni Svetlana de las demás vistas. Solo se oculta el selector dentro de este contexto.
-4. No aceptar un proveedor distinto del canónico en la rama puntuable.
-5. No usar `speechSynthesis`, z-ai, Yandex ni la voz `tatiana` en el ejercicio puntuable.
-6. No contar las 45 opciones como 45 respuestas puntuables.
-7. No mostrar la transcripción rusa antes de responder en la versión puntuable.
-8. No depender de la velocidad global de la store. Toda llamada usa velocidad `1`.
-9. No registrar nota durante carga, reintento de voz, precarga de opciones ni error de audio.
-10. No añadir servicios de pago ni rutas nuevas.
+*   Generar distractores o explicaciones con IA.
+*   Introducir Prisma, base de datos remota o sincronización multidispositivo en la primera versión.
+*   Construir un CMS o editor de contenido; el banco se revisa como datos versionados.
+*   Implementar un SRS completo, audio por ítem, visor de PDF embebido o animaciones.
+*   Crear una interfaz distinta por cada etiqueta del PDF; se consolidan en un máximo de seis arquetipos.
+*   Publicar el contenido de los PDF en internet sin permiso.
+*   Migrar los 559 ítems actuales en bloque; sin `sourceKey` no cuentan para la cobertura.
+*   Reescribir las tablas teóricas de los PDF como parte de esta categoría.
+
+## Open Questions
+
+Dos hechos siguen sin medir y condicionan el esfuerzo, pero no bloquean el diseño:
+
+*   **Q1. Resultado del spike B1–B2.** La extracción por coordenadas puede funcionar o puede obligar a transcripción manual. El diseño sobrevive a ambos, pero E4 cambia de días a semanas.
+*   **Q2. Número real de ítems.** La estimación de 2.500–3.000 no se usará como compromiso hasta cerrar E0 y E2.
+
+Resueltas en este diseño: unidad de cobertura por tipo (Detailed Implementation), persistencia local con Zustand (Progreso), normalización de respuestas (E3.3), definición de «fallado» como último intento y política de autoevaluación.
+
+## Critical User Journeys (CUJs)
+
+### CUJ 1: Recorrer la cobertura por libro y caso
+
+*   **Given:** el banco nuevo está cargado y auditado para al menos un libro.
+*   **When:** el usuario abre «Red Kalinka» y elige un libro y un caso.
+*   **Then:** ve el total de ítems, cuántos están intentados, cuántos dominados y cuántos pendientes; también ve qué ejercicios están verificados y cuáles no.
+
+### CUJ 2: Resolver un ítem de opción múltiple
+
+*   **Given:** el usuario entra en un ejercicio de elegir la forma correcta.
+*   **When:** selecciona una de las opciones.
+*   **Then:** la app marca la respuesta, explica la regla del ejercicio y, si falló, guarda el error sin revelar la respuesta antes de tiempo.
+
+### CUJ 3: Resolver un ítem de escritura o hueco
+
+*   **Given:** el usuario entra en un ejercicio que exige escribir una forma.
+*   **When:** escribe la respuesta con el teclado cirílico y confirma.
+*   **Then:** la app normaliza la respuesta según las variantes aceptadas, muestra si coincide con la clave y explica la diferencia cuando no coincide.
+
+### CUJ 4: Clasificar, corregir u ordenar
+
+*   **Given:** el usuario entra en una tarea de clasificación, corrección de error u ordenación.
+*   **When:** asigna cada elemento a su columna, corrige el fragmento erróneo o reordena la secuencia.
+*   **Then:** la app valida la estructura completa, señala el primer error y conserva el intento para el contador de intentados.
+
+### CUJ 5: Responder una tarea abierta
+
+*   **Given:** el usuario entra en una tarea de componer una frase o una pregunta.
+*   **When:** escribe su respuesta y pulsa «ver respuesta modelo».
+*   **Then:** ve la respuesta modelo, puede autoevaluarse como correcta o para repasar, y la autoevaluación no incrementa el contador de dominados.
+
+### CUJ 6: Retomar el progreso
+
+*   **Given:** el usuario ya intentó parte de un libro en una sesión anterior.
+*   **When:** vuelve a abrir la categoría.
+*   **Then:** ve los mismos contadores, los ítems pendientes y los fallados, y puede continuar desde donde lo dejó.
+
+### CUJ 7: Auditar antes de publicar un cambio de contenido
+
+*   **Given:** un revisor añade o modifica ítems del banco.
+*   **When:** se ejecuta la auditoría.
+*   **Then:** el proceso falla si falta un ítem del manifiesto, sobra uno, hay un duplicado o queda un conflicto abierto; el reporte queda versionado y la interfaz no puede mostrar «verificado» si el reporte no está en verde.
 
 --------------------------------------------------------------------------------
 
-## Technical Plan (Architecture)
+## Technical Plan
 
-La vista sigue siendo la única superficie de Escucha. No se crea una ruta nueva y no se toca la store global. El cambio se reparte entre el corpus, el endpoint TTS existente, un hook nuevo de audio y la vista.
+### Forma general
+
+El trabajo se divide en dos cadenas que solo se unen en la auditoría: una cadena de **evidencia** (PDF → texto normalizado → manifiesto independiente) y una cadena de **contenido** (manifiesto + clave + reglas + distractores curados → banco de ítems). La interfaz consume solo el banco; el indicador «verificado» consume solo el reporte de auditoría. Mantenerlas separadas evita que un ítem perdido por OCR desaparezca también del denominador.
 
 ```text
-corpus v3 (a1-znakomstvo)
-  ├─ parts[]       4 partes × 6 segmentos
-  ├─ speakers[]    id, voiceId, role, expectedProvider
-  └─ items[]       4 de parte + 5 finales, 5 opciones cada una
-          │
-          ▼
-EscuchaView  →  useEscuchaAudio  →  POST /api/tts?scope=escucha-v3
-          │            │                  ├─ caché memoria/disco (solo canónica)
-          │            │                  ├─ proveedor canónico por voz
-          │            │                  └─ composición ordenada de segmentos
-          │            ▼
-          │      clip por clipKey + manifiesto
-          │      X-TTS-Cache / X-TTS-Provider / X-TTS-Failure
-          ▼
-   ended verificado  →  session.firstAttempts  →  feedback y texto revelado
+PDF A1–A2 ─┐
+           ├─► pypdf (layout / visitor por coordenadas) ─► extract/kalinka/raw/*.txt
+PDF B1–B2 ─┘            │  (B1–B2: spike de columnas; si falla, transcripción manual)
+                        ▼
+              extract/kalinka/manifest.jsonl   ← inventario independiente, 1 fila por ítem esperado
+              extract/kalinka/source-hashes.json
+                        │
+      clave PDF ────────┤
+      reglas ───────────┤
+      distractores ─────┤
+                        ▼
+              scripts/build-kalinka-bank.mjs
+                        ▼
+              src/data/kalinka/rules.json + <libro>/<caso>.json
+                 │                       │
+                 ▼                       ▼
+     scripts/check-kalinka.mjs      src/lib/kalinka/{types,normalize,coverage,config}.ts
+     → audit-report.json                       │
+     (exit 1 si hay fallo)                     ▼
+                                 src/components/views/kalinka/*
+                                 (selector + 6 renderers + feedback + progreso)
+                                       │
+                                       ▼
+                                 src/lib/store.ts → kalinkaProgress (zustand persist)
 ```
 
-### 1. Fuente de datos
+Las decisiones ya cerradas que fijan esta arquitectura son: sin base de datos en la primera versión, progreso persistente local con el mismo mecanismo que el resto de la app, máximo seis arquetipos de interfaz, y ningún contenido generado en tiempo de ejecución. No se reabren aquí.
 
-`src/lib/escucha-types.ts` pasa a `contentVersion: 3`. La rama antigua se conserva con `kind?: "classic" | "part" | "final"`; si falta `kind`, el ítem es `classic`. A2-B2 siguen compilando sin cambios.
+### Modelo de datos
 
-El contexto `a1-znakomstvo` lleva tres bloques nuevos:
+`src/lib/kalinka/types.ts` define la forma canónica. Esquema en pseudocódigo:
 
-* `parts`: cuatro entradas con `id`, etiqueta localizada y los seis `segmentIds` que las forman.
-* `speakers`: registro con `id`, `displayNameRu`, `voiceId`, `role` y `expectedProvider`. Los personajes son `anna` y `dmitry`; los roles `narrator` y `option` también se declaran aquí aunque no aparezcan como hablantes del diálogo.
-* `segments`: cada intervención guarda `speakerId`, no un nombre libre. La voz se resuelve desde `speakers`, nunca por inferencia del texto.
+```ts
+type Book = "A1-A2" | "B1-B2";
+type TaskType = "choice" | "fill" | "sort" | "correct_error" | "order" | "open";
+type VerifyState = "unverified" | "verified" | "conflict";
+type ErrorTag = "case" | "number" | "gender" | "aspect" | "preposition";
 
-Los ítems nuevos declaran `partId` o `promptAudioId`, `segmentIds` como evidencia, `paraphrase: true`, `audioKey` y `answerId`. Cada opción guarda `audioText` para sintetizar, `revealText` para mostrar después y `audioKey`. El campo `audio` de la rama clásica no se reutiliza para medir la paráfrasis.
+interface KalinkaRule {
+  ruleRef: string;              // "A1-A2|ex17"
+  book: Book;
+  exercise: number;
+  titleEs: string; titleEn: string;
+  instructionEs: string; instructionEn: string;
+  expectedItems: number;        // denominador de ese ejercicio
+}
 
-### 2. Endpoint TTS en modo estricto
+interface KalinkaOption {
+  value: string;
+  correct: boolean;
+  origin: "pdf" | "curated";
+  sourceOption?: string;        // opción inválida del PDF, conservada como evidencia
+  errorTag?: ErrorTag;
+  verifiedBy?: string;
+}
 
-Se amplía `POST /api/tts` sin crear una ruta nueva. El cuerpo acepta `scope: "escucha-v3"`. Dentro de ese modo:
+interface KalinkaItem {
+  sourceKey: string;            // "A1-A2|p42|ex17|i3"
+  book: Book;
+  page: number;
+  exercise: number;
+  itemNumber: number;
+  caseIds: CaseId[];            // nominativo incluido; array para ejercicios mixtos
+  taskType: TaskType;
+  promptRu: string;
+  promptEs?: string; promptEn?: string;
+  blankIndex?: number;          // fill
+  tokens?: string[];            // sort / order / correct_error
+  errorTokenIndex?: number;     // correct_error: índice del token erróneo
+  options?: KalinkaOption[];    // choice
+  keyAnswer: string;            // respuesta literal de la clave del PDF
+  acceptedAnswers: string[];    // variantes normalizadas aceptadas
+  modelAnswer?: string;         // open
+  ruleRef: string;
+  noteEs?: string; noteEn?: string;   // solo trampa, excepción o error frecuente
+  verification: VerifyState;
+  sourceHash: string;
+}
+```
 
-* Se ignoran las preferencias globales de voz y velocidad; toda petición usa `speed: 1`.
-* La voz declarada se traduce a un único proveedor: `tatyana → ttsmp3`, `dmitry → edge`. Quedan prohibidos Google, Yandex, z-ai, la voz `tatiana` y `speechSynthesis`.
-* Las cascadas de fallback existentes solo se aplican cuando no está activo este modo. En modo estricto, un fallo agota como máximo tres intentos de la misma voz con backoff acotado y devuelve `502` con `X-TTS-Failure: VOICE_UNAVAILABLE`.
-* El cuerpo puede traer `segments[]` con `id`, `text`, `voiceId`, `speakerId` y `role`. El servidor resuelve cada segmento desde caché o proveedor, comprueba su manifiesto y compone el clip de la parte en orden. La clave de la parte es el hash de la secuencia ordenada de claves de sus seis segmentos.
-* Un segmento servido por un proveedor distinto del canónico invalida la parte completa. No se publica audio compuesto con manifiesto sucio.
-* Las respuestas llevan `Cache-Control: no-store` y las cabeceras `X-TTS-Cache`, `X-TTS-Provider`, `X-TTS-Failure` y `Server-Timing`. El `immutable` de 24 horas actual no se aplica a este modo.
+Invariantes que comprueba la auditoría: `sourceKey` único; un solo `correct` por ítem `choice`; `keyAnswer` pertenece a `acceptedAnswers` tras normalizar; `noteEs` y `noteEn` aparecen juntos o no aparecen; `sourceOption` solo si `origin:"curated"`; faltas de ortografía deliberadas solo si `taskType:"correct_error"`.
 
-El modo normal de `/api/tts` queda intacto para Dictado, Lectura y las demás vistas.
+### Manifiesto y auditoría
 
-### 3. Caché de clips
+`extract/kalinka/manifest.jsonl` se produce con una pasada independiente sobre el PDF y revisión humana. Nunca se deriva del banco: si el banco pierde un ítem, el manifiesto lo sigue reclamando. `source-hashes.json` guarda el SHA-256 de ambos PDF y de los archivos `raw/`; si un hash cambia, la auditoría exige regenerar el manifiesto antes de seguir.
 
-La caché nueva usa el namespace `escucha-v3-cache-1` y no reutiliza entradas anteriores. La clave incluye versión de caché, `contentVersion`, `voiceId`, `role`, texto, velocidad fija `1`, proveedor esperado y proveedor real. En modo estricto, una entrada con proveedor real distinto del canónico cuenta como `miss` y se descarta.
+`scripts/check-kalinka.mjs` ejecuta, en este orden:
 
-La caché tiene dos capas:
+1. Manifiesto → banco: cada `sourceKey` esperado existe.
+2. Banco → manifiesto: ningún `sourceKey` huérfano.
+3. Unicidad de `sourceKey`, opciones y reglas.
+4. `expectedItems` de cada regla contra el número real de ítems.
+5. Invariantes del modelo de datos y conflictos abiertos.
 
-* Memoria del servidor, con sitio garantizado para 78 clips y deduplicación de peticiones en vuelo. Cinco opciones que llegan a la vez comparten una sola llamada.
-* Disco local del servidor bajo el namespace indicado, con escritura atómica, comprobación de tipo y tamaño, y lectura preferida antes de llamar al proveedor.
+Escribe `extract/kalinka/audit-report.json` con contadores por libro, caso y ejercicio. Termina con código de salida 1 ante cualquier fallo. `package.json` añade `check:kalinka`. La interfaz muestra «verificado» solo si el informe está en verde y los hashes coinciden; en cualquier otro caso muestra «sin verificar».
 
-El cliente guarda los blobs en el hook nuevo, también con capacidad para 78 y clave por `clipKey`. Un `cache hit` debe reconstruir `audioInfo` a partir de la cabecera `X-TTS-Provider`; el comportamiento actual deja `audioInfo` en `null` y dispara un error falso.
+### Extracción y normalización
 
-Si el despliegue es efímero o serverless, la frase «después de reinicio» no es cierta. En ese caso el precalentamiento antes de clase pasa a ser obligatorio y el riesgo queda documentado como open question.
+**A1–A2.** El texto de `extract/extra/text.txt` es usable. Se extraen los encabezados `Exercise N` y la sección «Answers to the exercises» (desde la línea ~3259). Normalización: unir palabras partidas por el acento (`го́ род` → `го́род`), eliminar guiones blandos U+00AD, colapsar espacios, conservar `ё` y U+0301. Cada línea de respuesta se asocia a un `sourceKey` con página y número de ítem.
 
-### 4. Hook `useEscuchaAudio`
+**B1–B2.** El texto lineal está entrelazado en dos columnas y duplicado. El spike usa el callback `visitor_text(text, cm, tm, fontDict, fontSize)` de pypdf para capturar posición x/y, reconstruir columnas y descartar líneas duplicadas por `(página, y)`. Si el spike no produce límites de ejercicio limpios, se activa la transcripción manual desde las páginas renderizadas, sin instalar herramientas nuevas. Las filas transcritas entran en `raw/` con el mismo esquema que las extraídas, para que el manifiesto no distinga su origen.
 
-Se crea `src/hooks/use-escucha-audio.ts` para dejar fuera de `useTTS` las reglas del piloto. Expone una función por `clipKey` y un estado por clip:
+Las respuestas que no se puedan mapear se escriben en `extract/kalinka/conflicts.csv` con columnas `sourceKey, keyFromPdf, canonicalCandidate, evidencePage, reason, reviewer, resolution`. Ninguna respuesta se adivina: un conflicto abierto bloquea el estado «verificado» de ese ítem.
 
-`idle | loading | ready | playing | played | error`, con `ttfaMs`, `provider`, `cache` y `audioRetryCount` como datos adjuntos.
+### Contenido y distractores
 
-Responsabilidades del hook:
+No hay generación en runtime. Cada distractor se cura a mano con `origin`, `errorTag` y `verifiedBy`. Las opciones inválidas que ya trae el PDF se reescriben con formas rusas reales y la original se guarda en `sourceOption`. Regla de oro: una sola respuesta correcta, sin duplicados tras normalizar, sin variantes aceptadas como distractor, sin faltas de ortografía salvo `correct_error`. Si no hay tres distractores verificados, se reduce el número de opciones o se convierte el ítem en `fill`.
 
-* Llamar a `/api/tts` con `scope: "escucha-v3"` y al body que corresponda: texto simple, `segments[]` de parte o enunciado.
-* Medir desde el inicio de `fetch` hasta `canplay`. La duración de la reproducción se mide por separado hasta `ended`.
-* Verificar `X-TTS-Provider` contra el proveedor canónico antes de reproducir el blob.
-* Mantener un token de reproducción por clip. Un `ended` tardío llega después de un `stop()` se ignora.
-* Asociar un `AbortController` a cada petición. Cambiar de opción, parte, ejercicio, contexto, nivel, salir o desmontar aborta la petición, descarta la escritura en caché y borra el estado temporal.
-* Permitir un reintento manual por clip tras `VOICE_UNAVAILABLE`. El reintento llama al endpoint, nunca a la sesión de notas.
-* No importar la store. No usar `speechSynthesis`. No aplicar la velocidad global.
+Las reglas y las instrucciones viven en `src/data/kalinka/rules.json`. La nota por ítem se escribe solo cuando hay una trampa, una excepción o un error frecuente; no se redacta una explicación nueva para cada uno de los ~2.700 ítems.
 
-El objetivo de latencia es p95 ≤ 2 s en `hit` y ≤ 6 s en frío, con timeout de 8 s y error visible. No es una puerta de nota.
+### Interfaz
 
-### 5. Flujo de la vista
+`src/components/views/exercises-view.tsx` pasa a ser un contenedor delgado que elige entre el banco legacy y la vista nueva, y deja de filtrar el nominativo. La vista nueva se organiza así:
 
-`src/components/views/escucha-view.tsx` pasa de una compuerta única a compuertas por fase.
+- `kalinka-view.tsx`: selector por libro, caso y ejercicio, con totales de intentados, dominados, pendientes y verificados.
+- `choice-item.tsx`: una respuesta correcta y distractores; selección simple.
+- `fill-item.tsx`: hueco con teclado cirílico existente y normalización de respuesta.
+- `sort-item.tsx`: asignar cada token a su columna o categoría.
+- `correct-error-item.tsx`: localizar y corregir el fragmento erróneo.
+- `order-item.tsx`: reordenar una secuencia con botones de subir/bajar y teclado, sin arrastrar.
+- `open-item.tsx`: respuesta libre, botón «ver respuesta modelo» y autoevaluación.
+- `item-feedback.tsx`: regla del ejercicio, nota opcional, respuesta de la clave y registro de error.
+- `progress-summary.tsx`: dos contadores y estado de verificación por libro/caso/ejercicio.
 
-* **Parte:** al entrar, solo se puede reproducir `part-N`. Cuando termina ese clip, se habilitan sus cinco botones de opción y se precargan los clips en concurrencia 1.
-* **Elección:** el clic pone `pendingChoice` y reproduce el clip de esa opción. No escribe nota. Cuando termina el clip con proveedor verificado, se registra el primer intento del ejercicio y se muestran texto ruso, respuesta correcta y explicación.
-* **Secuencia:** las cuatro partes se responden en orden. Las cinco preguntas finales se abren cuando las cuatro partes están respondidas, no cuando están aprobadas. Un fallo cuenta como intento, pero no bloquea.
-* **Finales:** cada pregunta tiene un enunciado en ruso con voz Tatyana. El enunciado termina antes de habilitar sus cinco opciones. El resto del flujo es igual al de las partes.
-* **Texto:** los fragmentos y las opciones muestran solo el hablante o el número hasta responder. Después se revela `revealText`. La práctica no puntuable puede mostrar la transcripción desde el inicio, con aviso propio y sin escribir `firstAttempts`.
-* **Parada:** cualquier cambio de opción, parte, ejercicio, contexto, nivel, voz global, salida o desmontaje llama a `stop()` del hook y limpia `pendingChoice`. No limpia `heardParts` ni la nota.
-* **Selector:** el selector de voz se oculta en este contexto. Las demás vistas conservan Google, Maxim, Tatyana, Dmitry y Svetlana.
+Se reutilizan `Card`, `Badge`, `Progress`, `CyrillicKeyboard`, `PlayButton` y `recordMistake`. No se añade librería de UI ni de drag-and-drop: @dnd-kit ya está instalada, pero los botones de movimiento son más accesibles y funcionan igual en móvil.
 
-### 6. Sesión y puerta
+### Progreso
 
-`src/lib/escucha-session.ts` mantiene `firstAttempts` y los contadores. El cambio principal es que `passed` exige dos condiciones: ocho aciertos y nueve ejercicios respondidos. Con ocho de ocho respondidos no abre.
+`src/lib/store.ts` añade un slice persistido `kalinkaProgress`:
 
-El texto visible dice «9 respondidos y 8 aciertos; permites 1 fallo». No se muestra `8/?`.
+```ts
+Record<string, {
+  attempts: number;
+  attempted: boolean;
+  mastered: boolean;
+  lastOutcome: "correct" | "wrong" | "self";
+  updatedAt: number;
+}>
+```
 
-Se separan tres acciones que hoy se mezclan:
+Acciones: `recordKalinkaAttempt(sourceKey, outcome)` y `resetKalinkaProgress()`. El store ya usa `persist`; se añade `version: 1` y `migrate` para no mezclar con estados antiguos. `attempted` se activa con cualquier respuesta; `mastered` solo con acierto a la primera y sin revelar la respuesta; la autoevaluación de `open` deja `lastOutcome:"self"` y nunca activa `mastered`. Los contadores se derivan en `src/lib/kalinka/coverage.ts` con `selectKalinkaCoverage(bank, progress)`. El tipo `Mistake` recibe un campo opcional `sourceKey` para trazar los fallos hasta el PDF.
 
-| Acción | Efecto |
-| --- | --- |
-| Repetir audio | Solo reproduce de nuevo. No toca nota. |
-| Reintentar voz | Solo vuelve a pedir el clip. No toca nota. |
-| Nuevo intento | Borra los `firstAttempts` de este contexto en memoria y avisa de que borra la nota. |
+`recordMistake` sigue usándose con `gameId: "kalinka"`. No se introduce SRS: eso pertenece a Flashcards y queda fuera de esta categoría.
 
-Un ítem sin audio válido queda sin responder. La puerta no se abre aunque haya ocho aciertos.
+### i18n
 
-### 7. Validador y presupuesto
+`src/lib/i18n.ts` recibe las claves nuevas: títulos, etiquetas de los dos contadores, estados de verificación, nombres de los seis arquetipos, «ver respuesta modelo», «correcto», «para repasar», «regla» y «nota». El texto español se escribe primero y la traducción inglesa se añade en el mismo archivo. Los textos de `rules.json` y de las notas llevan ambas variantes desde el momento de la carga.
 
-`scripts/check-escucha.mjs` mantiene la rama clásica para A2-B2 y añade una rama v3 para `a1-znakomstvo`. La rama v3 comprueba:
+### Transición del banco viejo
 
-* 24 fragmentos, cuatro partes de seis, nueve ítems y cinco opciones únicas por ítem.
-* Un solo `answerId`, explicaciones en español e inglés para cada incorrecta, `paraphrase: true` y evidencia declarada por `segmentIds`.
-* Registro `speakers` con `role`, `voiceId` y `expectedProvider` válidos; `speakerId` existente en cada segmento.
-* Claves de audio declaradas por parte, opción y enunciado. No comprueba archivos, porque no hay assets versionados.
-* La regla de longitud creciente se aplica solo a la rama clásica.
+`src/lib/redkalinka-data.ts` queda congelado y marcado como obsoleto; no se le añaden ítems. `src/lib/kalinka/config.ts` expone una constante de selección de banco. Solo después de auditoría en verde para los dos libros y una versión de convivencia se eliminan el archivo viejo y la constante. Los 559 ítems actuales no se migran: sin `sourceKey` no cuentan para la cobertura.
 
-Se añade un script de presupuesto que suma caracteres únicos por proveedor y falla si ttsMP3 supera 2.500 caracteres. Se añade un script de precalentamiento que llama al modo estricto y guarda un manifiesto con proveedor real por `clipKey`. Ninguno de los dos crea rutas nuevas.
+### Pruebas y verificación
 
-### 8. Textos de interfaz y documentación
+Orden de ejecución: `npx tsc --noEmit`, `npm run check:kalinka`, `npm run lint`, y comprobación manual de un ítem de cada arquetipo por libro. Casos manuales obligatorios: normalización de `ё`/acento/mayúsculas en `fill`; autoevaluación que no incrementa dominados; persistencia tras recargar; y auditoría en rojo al eliminar una fila del manifiesto. Antes de escribir código se leen las guías relevantes de `node_modules/next/dist/docs/`, como exige `AGENTS.md` para esta versión de Next.js.
 
-`src/lib/i18n.ts` incorpora las claves nuevas en español primero y con espejo en inglés: parte, pregunta final, opción, escuchar opción, cargando, lista, latencia, reintentar voz, voz no disponible, sin fallback, texto disponible, nuevo intento y error de audio. Se retira «Prueba otra voz» de la rama puntuable.
+### Entregas por etapas
 
-`docs/designs/escucha.md` pasa a enmienda del piloto D11. Debe reflejar conteo de nueve ejercicios, 100 ejercicios totales, modo TTS estricto, caché, voces por registro y política de cuota. El sitemap conserva la entrada y añade la referencia al diseño final cuando se publique.
+| Etapa | Entregable | Criterio de salida |
+| --- | --- | --- |
+| E0 | Spike de extracción, hashes, inventario preliminar | Número real de ítems y decisión spike/manual para B1–B2 |
+| E1 | Tipos, manifiesto y `check:kalinka` | Auditoría falla con manifiesto, banco o conflictos incompletos |
+| E2 | Banco A1–A2 verificado | Auditoría A1–A2 en verde, 0 conflictos abiertos |
+| E3 | Renderers, feedback y progreso | Seis arquetipos resolubles; dos contadores persistidos |
+| E4 | Banco B1–B2 verificado | Auditoría B1–B2 en verde por extracción o transcripción |
+| E5 | Conmutación y retiro del legacy | Una versión de convivencia sin regresiones; banco viejo eliminado |
 
-### Open Questions
+### Archivos que se tocan
 
-* **Persistencia real del disco:** el servidor actual corre con configuración `output: standalone`. Hay que confirmar que el directorio de caché sobrevive al reinicio en el entorno de despliegue. Si no sobrevive, el precalentamiento es obligatorio antes de cada sesión.
-* **Presupuesto de caracteres:** el guion definitivo todavía no está escrito. El límite de 2.500 caracteres únicos para ttsMP3 puede obligar a acortar paráfrasis o a cambiar la asignación de voces antes de implementar.
-* **Umbral del circuit breaker:** el número de 429 de Edge que abre el corte y el tiempo de espera se fijan durante la implementación. La regla cerrada es que nunca se cambia a otra voz.
+| Archivo | Acción | Motivo |
+| --- | --- | --- |
+| `scripts/kalinka_extract_spike.py` | crear | Spike de columnas por coordenadas en B1–B2. |
+| `scripts/kalinka_extract.py` | crear | Extracción y normalización de ambos PDF. |
+| `scripts/build-kalinka-bank.mjs` | crear | Unir manifiesto, clave, reglas y distractores en el banco. |
+| `scripts/check-kalinka.mjs` | crear | Auditoría fail-closed y reporte versionado. |
+| `extract/kalinka/raw/*.txt` | crear | Texto normalizado con página y columna. |
+| `extract/kalinka/manifest.jsonl` | crear | Denominador independiente de cobertura. |
+| `extract/kalinka/source-hashes.json` | crear | Detecta cambios en las fuentes. |
+| `extract/kalinka/conflicts.csv` | crear | Discrepancias clave vs respuesta canónica. |
+| `extract/kalinka/audit-report.json` | crear | Resultado de la auditoría; lo lee la UI. |
+| `src/data/kalinka/a1-a2/<caso>.json` | crear | Banco verificado del primer libro, partido por caso. |
+| `src/data/kalinka/b1-b2/<caso>.json` | crear | Banco verificado del segundo libro, partido por caso. |
+| `src/data/kalinka/rules.json` | crear | Reglas e instrucciones por ejercicio. |
+| `src/lib/kalinka/types.ts` | crear | Forma canónica del ítem, opción, regla y auditoría. |
+| `src/lib/kalinka/normalize.ts` | crear | Normalización compartida de respuestas escritas. |
+| `src/lib/kalinka/coverage.ts` | crear | Cálculo de intentados, dominados y pendientes. |
+| `src/lib/kalinka/config.ts` | crear | Selección de banco y umbral de «verificado». |
+| `src/components/views/kalinka/kalinka-view.tsx` | crear | Selector y navegación por libro/caso/ejercicio. |
+| `src/components/views/kalinka/choice-item.tsx` | crear | Renderer de opción múltiple. |
+| `src/components/views/kalinka/fill-item.tsx` | crear | Renderer de hueco con teclado cirílico. |
+| `src/components/views/kalinka/sort-item.tsx` | crear | Renderer de clasificación. |
+| `src/components/views/kalinka/correct-error-item.tsx` | crear | Renderer de corrección de errores. |
+| `src/components/views/kalinka/order-item.tsx` | crear | Renderer de ordenación. |
+| `src/components/views/kalinka/open-item.tsx` | crear | Renderer de respuesta abierta y autoevaluación. |
+| `src/components/views/kalinka/item-feedback.tsx` | crear | Regla, nota, clave y registro de error. |
+| `src/components/views/kalinka/progress-summary.tsx` | crear | Contadores y estado de verificación. |
+| `src/components/views/exercises-view.tsx` | modificar | Contenedor delgado; incluye nominativo y elige banco. |
+| `src/lib/store.ts` | modificar | Añadir `kalinkaProgress`, versión, migración y `sourceKey` en `Mistake`. |
+| `src/lib/i18n.ts` | modificar | Claves nuevas en español e inglés. |
+| `src/lib/redkalinka-data.ts` | modificar, después eliminar | Marcar obsoleto; retirar tras E5. |
+| `package.json` | modificar | Script `check:kalinka`. |
+| `extract/SOURCES.md` | modificar | Sustituir «integrado» por cobertura auditada. |
+| `docs/designs/SITEMAP.md` | modificar | Registrar el diseño final derivado de este borrador. |
+| `prisma/schema.prisma` | sin cambios | La primera versión no usa base de datos. |
+| `src/hooks/use-tts.ts` | sin cambios | Se reutiliza el TTS existente. |
 
 --------------------------------------------------------------------------------
 
-## Alternatives Considered
+## Alternativas consideradas
 
-Las opciones siguientes salen de la sección «Alternativas consideradas» de `concepts_brief.md`. Se conservan aquí con su razón para que una sesión posterior no vuelva a abrirlas sin contexto.
+Cada alternativa se evaluó contra la promesa central: cobertura demostrable de cada ítem, mecánica fiel y progreso que no se infle. Se rechazan por el motivo indicado, no por preferencia estética.
 
-### Opciones seleccionadas
+### 1. Parser regex sobre `extract/kalinka_b/text.txt`
 
-| Opción | Razón de selección |
-| --- | --- |
-| Síntesis en vivo con caché de memoria y disco | Mantiene un solo contenido versionado en el corpus. Evita repetir llamadas cuando el clip ya está caliente. |
-| Parte compuesta en servidor desde segmentos cacheados | Permite cuatro clips de parte con dos voces y sostiene el mínimo de 54 lecturas en caliente. |
-| Opciones y enunciados con Tatyana como narrador | Usa la misma regla estricta, concentra la cuota en un proveedor y deja un manifiesto verificable. |
+**Qué resolvía:** era la vía barata para B1–B2, sin herramientas nuevas.
 
-### MP3 versionados generados antes de clase
+**Por qué se rechaza:** el texto está entrelazado en dos columnas y duplicado. Un parser regex puede producir un banco que parece completo mientras pierde o mezcla ítems. El fallo sería silencioso y la auditoría sería circular si el manifiesto saliera del mismo parser.
 
-* **Pros:** coste de ejecución cero y voz revisada antes de publicar.
-* **Cons:** obliga a generar y versionar 78 archivos; el usuario rechazó crear assets previos.
-* **Reason for Rejection:** la decisión vigente es síntesis en vivo.
+**Se reconsidera si:** se obtiene una extracción limpia y verificable del PDF, con límites de ejercicio estables y sin duplicados.
 
-### Caché solo en memoria
+### 2. Migrar los 559 ítems actuales y parchearlos
 
-* **Pros:** implementación pequeña y sin disco.
-* **Cons:** 50 blobs en cliente y 200 en servidor no bastan para 54-78 clips; todo se pierde al reiniciar.
-* **Reason for Rejection:** no cubre el recorrido completo ni la segunda pasada.
+**Qué resolvía:** reutilizaba trabajo ya hecho y evitaba empezar de cero.
 
-### Caché en disco sin el proveedor esperado en la clave
+**Por qué se rechaza:** los ítems actuales no guardan libro, página, ejercicio, número de ítem ni tipo de tarea. Sin `sourceKey` no se pueden auditar contra el PDF. Arrastrarían además los defectos actuales: opciones imposibles, falta de nominativo y ejercicios convertidos a hueco.
 
-* **Pros:** menos campos en la clave.
-* **Cons:** una entrada de Google o Polly guardada como Tatyana se puede servir como si fuera la voz canónica.
-* **Reason for Rejection:** rompe la voz fija y la comprobación de proveedor.
+**Se reconsidera si:** existe un cruce manual ítem a ítem con ancla verificada en el manifiesto. Ese cruce es más caro que extraer de nuevo.
 
-### Buscar cualquier proveedor guardado para una clave
+### 3. Convertir todo a opción múltiple
 
-* **Pros:** aprovecha más entradas de caché.
-* **Cons:** es el comportamiento actual; un fallback queda permanente.
-* **Reason for Rejection:** la búsqueda solo puede aceptar el proveedor canónico.
+**Qué resolvía:** una sola interfaz y menos código.
 
-### Fallback Tatyana → Google, Dmitry → Polly → Google
+**Por qué se rechaza:** borra la diferencia entre clasificar, corregir, ordenar y componer. El usuario pidió conservar el tipo original; convertir todo a elección convierte tareas de producción en tareas de reconocimiento y cambia lo que se aprende.
 
-* **Pros:** el ejercicio sigue aunque falle el proveedor principal.
-* **Cons:** cambia timbre y fuente; la nota deja de medir el diálogo previsto.
-* **Reason for Rejection:** en la rama puntuable, un cambio de voz es error visible, no sustitución.
+**Se reconsidera si:** nunca como opción por defecto. Solo como modo de práctica etiquetado, nunca como sustituto de la mecánica original.
 
-### Playlist de seis fragmentos en vivo por parte
+### 4. Generar distractores con reglas o en runtime
 
-* **Pros:** no necesita composición en servidor.
-* **Cons:** 74 llamadas frías en lugar de 54; el estado de «parte oída» se reparte entre seis clips.
-* **Reason for Rejection:** más llamadas, más puntos de fallo y desaparece el mínimo de 54.
+**Qué resolvía:** escalaba a miles de ítems sin revisión manual.
 
-### SSML multi-voz en una petición
+**Por qué se rechaza:** no hay léxico morfológico ni validador de formas rusas en el proyecto. Una regla simple produce no-palabras o formas válidas en otro contexto, y la app las presentaría como opciones legítimas. El usuario exige formas reales casi correctas.
 
-* **Pros:** una sola respuesta con dos voces.
-* **Cons:** la ruta envía texto plano y `node-edge-tts` escapa las etiquetas; el resultado es un único elemento de voz.
-* **Reason for Rejection:** no produce el contraste Anna/Dmitry con la librería instalada.
+**Se reconsidera si:** existe un validador morfológico con revisión humana detrás, capaz de demostrar que cada distractor es una forma real y que no compite con la respuesta correcta.
 
-### Una sola petición para toda la historia
+### 5. Contar la autoevaluación como acierto
 
-* **Pros:** mínimas peticiones y una sola cadena.
-* **Cons:** una petición admite una voz; Anna y Dmitry suenan igual.
-* **Reason for Rejection:** contradice la voz fija por personaje.
+**Qué resolvía:** simplificaba la máquina de estados del progreso.
 
-### Opciones con la voz del hablante citado
+**Por qué se rechaza:** infla el contador de dominio. El usuario puede marcar «correcto» sin haber producido la respuesta. El diseño separa intentado de dominado y deja la autoevaluación como señal de repaso, no como evidencia de dominio.
 
-* **Pros:** mayor realismo cuando una opción nombra a un personaje.
-* **Cons:** 45 clips de Edge y riesgo de 429; la latencia de cinco opciones se vuelve inmanejable.
-* **Reason for Rejection:** el coste y la latencia no compensan el realismo.
+**Se reconsidera si:** nunca para el contador de dominado. Como mucho, para un contador aparte de «revisado».
 
-### Reintento de voz cableado sobre `choose()`
+### 6. Una única interfaz genérica para todos los tipos
 
-* **Pros:** una sola función para elegir y reintentar.
-* **Cons:** escribe `firstAttempts` y convierte un fallo de audio en intento de nota.
-* **Reason for Rejection:** el reintento de audio debe vivir fuera de la sesión de notas.
+**Qué resolvía:** menos componentes y menos superficie de mantenimiento.
 
-### `loading` global de `useTTS`
+**Por qué se rechaza:** una caja de texto no representa una clasificación en columnas ni una ordenación, y una lista de opciones no representa una corrección de error. La fidelidad exige seis arquetipos, no doce.
 
-* **Pros:** no requiere un hook nuevo.
-* **Cons:** no sirve para cinco clips y limpia el estado al empezar la reproducción, no al terminarla.
-* **Reason for Rejection:** impide medir latencia por opción y conservar `played`.
+**Se reconsidera si:** un tipo raro no encaja en ninguno de los seis; en ese caso se usa respuesta modelo con autoevaluación y se documenta la excepción, sin inventar una séptima interfaz.
 
-### Respuesta correcta literal
+### 7. Introducir Prisma o base de datos desde la v1
 
-* **Pros:** encaja con el validador actual y es fácil de comprobar.
-* **Cons:** premia el reconocimiento de una frase oída, justo el problema que se quiere corregir.
-* **Reason for Rejection:** contradice la hipótesis de paráfrasis y trampas de contexto.
+**Qué resolvía:** centralización y sincronización futura.
 
-### Fallo de parte que bloquea las finales
+**Por qué se rechaza:** la app ya persiste el progreso con Zustand y no hay requisito multidispositivo. Añadir base de datos multiplica la infraestructura, las migraciones y las pruebas sin mejorar la cobertura.
 
-* **Pros:** obliga a aprobar cada parte antes de seguir.
-* **Cons:** con primer intento inmutable, un fallo hace imposible llegar a 8/9.
-* **Reason for Rejection:** la parte fallada cuenta, pero no bloquea.
+**Se reconsidera si:** aparece un requisito real de sincronización entre dispositivos o de varias personas usando el mismo banco.
+
+### 8. Mostrar «100% del PDF» como afirmación de la interfaz
+
+**Qué resolvía:** un mensaje simple y atractivo.
+
+**Por qué se rechaza:** no es demostrable mientras el denominador dependa de la misma extracción que produce el banco. La interfaz mostrará «verificado por versión y por libro», con el estado real de la auditoría, no un porcentaje global sin evidencia.
+
+**Se reconsidera si:** nunca como afirmación sin manifiesto y auditoría en verde. El número puede mostrarse, pero acompañado de su estado de verificación.
+
+### 9. Dejar B1–B2 fuera de la v1
+
+**Qué resolvía:** reducía el alcance y permitía entregar antes.
+
+**Por qué se rechaza:** el usuario eligió cobertura total. Dejar B1–B2 fuera convierte «todos los ejercicios sin excepción» en una promesa parcial. El diseño asume transcripción manual si el spike de coordenadas falla.
+
+**Se reconsidera si:** el propietario decide recortar el alcance de forma explícita. Mientras no lo haga, B1–B2 es parte de la v1.
+
+### 10. Doce interfaces a medida, arrastrar y soltar pulido, audio por ítem y SRS completo
+
+**Qué resolvía:** máxima fidelidad y comodidad.
+
+**Por qué se rechaza:** el coste supera el valor en la primera versión. Seis arquetipos cubren las tareas; los botones de movimiento son suficientes para ordenar; el TTS existente se reutiliza donde aporta; el SRS pertenece a Flashcards y no a esta categoría.
+
+**Se reconsidera si:** la auditoría y los seis arquetipos ya están en verde y el uso real demuestra que una interacción concreta se queda corta.
 
 --------------------------------------------------------------------------------
 
-## Detailed Implementation Plan
+## Detailed Implementation
 
-Esta sección no contiene código de implementación. Describe contratos, archivos y comprobaciones. La decisión de interfaz que faltaba se cierra aquí: el modo práctica accesible se activa con un interruptor visible en el bloque de la historia, con aviso permanente de que no escribe nota.
+Esta sección ordena el trabajo para que pueda ejecutarse sin decisiones de diseño abiertas. Cada etapa produce un artefacto verificable y no avanza si su criterio de salida no se cumple. El banco se parte por libro y caso desde el primer día; el Technical Plan nombraba dos archivos por libro y aquí se concreta en `src/data/kalinka/<libro>/<caso>.json` para no cargar todo el banco en el bundle del cliente. El contrato de datos no cambia.
 
-### Target Files to Create/Modify
+### Reglas de ejecución
 
-#### 1. `src/hooks/use-escucha-audio.ts` (Create)
+1.  Antes de escribir código de la app, leer las guías relevantes de `node_modules/next/dist/docs/` (Next.js 16.1.1) como exige `AGENTS.md`. Si una guía contradice este plan, se anota la discrepancia y se resuelve antes de tocar el archivo afectado.
+2.  Ninguna etapa se da por terminada sin ejecutar `npx tsc --noEmit`, `npm run check:kalinka` y `npm run lint`.
+3.  La auditoría es fail-closed: cualquier fallo detiene la etapa. No se acepta «lo arreglamos luego» para un ítem perdido, duplicado o en conflicto.
+4.  Los archivos de `extract/kalinka/` son evidencia versionada. No se editan a mano salvo `conflicts.csv` (resolución) y `content/` (autoría).
+5.  Ningún texto generado por IA entra en el banco. La curación es humana y queda marcada con `verifiedBy`.
 
-* **Type / Scope:** Hook de React, estado de audio por clip.
-* **Proposed Changes:** Crear el hook elegido en el plan técnico. Debe ofrecer operaciones para pedir un clip simple, un clip de parte con `segments[]`, un enunciado, precargar las cinco opciones, reintentar una voz y detener toda reproducción. El estado se guarda por `clipKey` con `idle | loading | ready | playing | played | error`, `ttfaMs`, `provider`, `cache` y `audioRetryCount`. Toda petición usa `scope: "escucha-v3"` y velocidad `1`. El hook verifica `X-TTS-Provider`, mide hasta `canplay` y hasta `ended`, usa un token por reproducción y un `AbortController` por petición. No importa la store ni usa `speechSynthesis`. Su capacidad de caché en cliente es de 78 blobs.
-* **Rationale:** Aísla las reglas del piloto del hook global `useTTS`, que sirve a las demás vistas y no puede manejar cinco clips independientes ni modo estricto.
+### E0 — Inventario y spike
 
-#### 2. `src/app/api/tts/route.ts` (Modify)
+**E0.1. Herramienta de extracción.** Crear `scripts/kalinka_extract.py` con la CLI:
 
-* **Type / Scope:** Ruta existente `POST /api/tts`.
-* **Proposed Changes:** Añadir la rama `scope: "escucha-v3"` sin crear otra ruta. En esa rama se desactivan todos los fallbacks, se fija `speed: 1`, se mapean `tatyana → ttsmp3` y `dmitry → edge`, se acepta `segments[]` para composición ordenada y se devuelve el manifiesto de proveedores. Se implementa caché de memoria y disco bajo `.escucha-cache/escucha-v3-cache-1`, con clave que incluye proveedor esperado y real, escritura atómica y deduplicación de peticiones en vuelo. Las respuestas llevan `Cache-Control: no-store`, `X-TTS-Cache`, `X-TTS-Provider`, `X-TTS-Failure` y `Server-Timing`. Un fallo agota tres intentos de la misma voz y devuelve `502` con `VOICE_UNAVAILABLE`. La rama normal queda intacta.
-* **Rationale:** Es el punto único donde se puede garantizar la voz canónica, la composición multivoz y la política de cuota. El directorio de caché se crea en tiempo de ejecución y no se versiona.
+```text
+python scripts/kalinka_extract.py --book a1a2|b1b2|all \
+  --mode text|layout|visitor \
+  --out extract/kalinka/raw
+```
 
-#### 3. `src/lib/escucha-types.ts` (Modify)
+Salida: un JSONL por libro, una fila por línea física, con esta forma:
 
-* **Type / Scope:** Contrato del corpus.
-* **Proposed Changes:** Subir `ESCUCHA_CONTENT_VERSION` a `3`. Añadir `kind?: "classic" | "part" | "final"` a `EscuchaItem`; campos opcionales `partId`, `promptAudioId`, `paraphrase`, `audioKey` y `segmentIds` ampliados. Ampliar `EscuchaOption` con `audioText`, `revealText`, `role`, `voiceId` y `audioKey`, manteniendo `text` para la rama clásica. Sustituir el campo libre `speaker` de `EscuchaSegment` por `speakerId`, manteniendo compatibilidad con la rama clásica si hace falta. Añadir `EscuchaSpeaker`, `EscuchaPart` y `EscuchaRole`. `EscuchaContext` gana `parts?` y `speakers?`.
-* **Rationale:** Separa formalmente el formato viejo del nuevo y permite que A2-B2 sigan compilando sin migración.
+```json
+{"book":"A1-A2","page":42,"column":"full","x":0,"y":0,"exercise":17,"item":3,"text":"...","method":"text"}
+```
 
-#### 4. `src/lib/escucha-corpus-types.ts` (Modify)
+`method` vale `text`, `layout`, `visitor` o `manual`. La normalización se aplica antes de escribir: NFC, unir palabras partidas por el acento, eliminar guiones blandos U+00AD, colapsar espacios, conservar `ё` y U+0301.
 
-* **Type / Scope:** Helpers de construcción del corpus.
-* **Proposed Changes:** Conservar `makeItem`, `opt`, `src` y `txt` para la rama clásica. Añadir helpers para construir hablantes, partes, opciones v3, ítems de parte y ítems finales. Estos helpers calculan métricas sobre `audioText`, exigen que `answerId` exista y marcan `paraphrase: true`. No infieren voces por nombre.
-* **Rationale:** Evita que el corpus repita claves y deja comprobaciones centralizadas para el validador.
+**E0.2. Extracción A1–A2.** Ejecutar en modo `text` y, si la versión de pypdf lo soporta, comparar con `layout`. Detectar encabezados `Exercise N` y la sección «Answers to the exercises». Guardar `extract/kalinka/raw/a1-a2.jsonl` y `extract/kalinka/raw/a1-a2.answers.txt`. Criterio: 182 ejercicios detectados y numeración continua; si falta un número, se registra y se revisa la página antes de continuar.
 
-#### 5. `src/lib/escucha-corpus-a1.ts` (Modify)
+**E0.3. Spike B1–B2.** Ejecutar en modo `visitor`, capturando `(x, y, texto)` con `visitor_text`. Reconstruir dos columnas por el gutter de la página, ordenar por columna y luego por `y`, y deduplicar líneas con el mismo `(página, y)` y texto normalizado. Criterio de corte: tres ejercicios consecutivos (unos 60 ítems) con cero duplicados, numeración 1..N recuperable y menos del 2% de error en una revisión de un día. Si no se cumple, se activa E0.4.
 
-* **Type / Scope:** Corpus del piloto.
-* **Proposed Changes:** Sustituir el contenido actual de `a1-znakomstvo` por: registro de hablantes y roles, 24 segmentos en cuatro partes de seis, cuatro ítems `part` y cinco ítems `final` con cinco opciones cada uno. Las opciones llevan texto para sintetizar y texto para revelar. La correcta es paráfrasis; las incorrectas declaran trampa y explicación en español e inglés. Los enunciados finales declaran `promptAudioId` con voz Tatyana. La procedencia sigue marcada como adaptada, no oficial.
-* **Rationale:** Es el contenido que materializa el cambio y sirve de ejemplo para futuros contextos.
+**E0.4. Transcripción manual de B1–B2.** Transcribir desde las páginas renderizadas, sin instalar herramientas nuevas. Cada fila manual usa el mismo esquema JSONL y `method:"manual"`. Se transcribe por ejercicio completo, nunca por fragmentos sueltos. El transcriptor anota la página y el número de ejercicio al inicio de cada bloque. Criterio: cada ejercicio tiene su bloque cerrado y su número de ítems declarado.
 
-#### 6. `src/lib/escucha-session.ts` (Modify)
+**E0.5. Manifiesto independiente.** Crear `scripts/kalinka_build_manifest.py`. Lee `raw/*.jsonl`, agrupa por `(book, page, exercise)` y escribe `extract/kalinka/manifest.jsonl` con una fila por ítem esperado:
 
-* **Type / Scope:** Progreso en memoria.
-* **Proposed Changes:** `getEscuchaContextStats` debe exigir `answered === total` además del 80 %. Añadir una operación para borrar solo los `firstAttempts` de un contexto al pulsar «Nuevo intento». No añadir persistencia. Mantener `recordEscuchaAttempt` como escritura única del primer intento.
-* **Rationale:** Cierra el caso de ocho aciertos con ocho respondidos que hoy abre el contexto, y separa el nuevo intento de la repetición de audio.
+```json
+{"sourceKey":"A1-A2|p42|ex17|i3","book":"A1-A2","page":42,"exercise":17,"itemNumber":3,"rawHash":"...","caseIds":["prepositional"],"taskType":"fill"}
+```
 
-#### 7. `src/components/views/escucha-view.tsx` (Modify)
+El script no importa ni lee `src/data/kalinka/`. Si un ítem no se puede numerar, se escribe una fila `unresolved` y la etapa no se cierra.
 
-* **Type / Scope:** Vista existente de Escucha.
-* **Proposed Changes:** Sustituir el uso de `useTTS` por `useEscuchaAudio`. Mostrar cuatro partes con su audio compuesto; cada parte habilita cinco botones numerados solo después de `ended`. Precargar opciones en concurrencia 1. Registrar `pendingChoice` al clic y llamar a `recordEscuchaAttempt` solo cuando termine el clip elegido con proveedor verificado. Mostrar texto ruso y explicación después de responder. Abrir las cinco finales cuando las cuatro partes estén respondidas. Ocultar el selector de voz en este contexto. Añadir el interruptor «Modo práctica» con aviso de que no cuenta nota; en ese modo se muestra la transcripción antes de responder y no se escribe sesión. Llamar a `stop()` al cambiar de opción, parte, ejercicio, contexto, nivel, salida o desmontar.
-* **Rationale:** Es la superficie donde se aplican las compuertas por fase, la revelación posterior y la separación entre audio y nota.
+**E0.6. Hashes.** Crear `extract/kalinka/source-hashes.json` con SHA-256 de los dos PDF y de cada archivo `raw/*.jsonl`. Cualquier cambio posterior en un hash obliga a regenerar el manifiesto antes de auditar.
 
-#### 8. `src/lib/i18n.ts` (Modify)
+**E0.7. Primer barrido de conflictos.** Mapear la clave de respuestas a `sourceKey`. Las respuestas que no encajen se escriben en `extract/kalinka/conflicts.csv` con `sourceKey, keyFromPdf, canonicalCandidate, evidencePage, reason, reviewer, resolution`. No se adivina ninguna.
 
-* **Type / Scope:** Diccionario de interfaz.
-* **Proposed Changes:** Añadir claves nuevas en español primero y espejo en inglés para parte, pregunta final, opción, escuchar opción, cargando, lista, latencia, reintentar voz, voz no disponible, sin fallback, texto disponible, nuevo intento, modo práctica y aviso de modo práctica. Retirar de la rama puntuable el texto «Prueba otra voz».
-* **Rationale:** Mantiene la regla de español primero e inglés en el mismo archivo, sin traducir frases rusas.
+**Salida E0:** número real de ítems por libro, decisión documentada `visitor` o `manual` para B1–B2, manifiesto completo y lista inicial de conflictos.
 
-#### 9. `scripts/escucha-loader.mjs` (Create)
+### E1 — Tipos, banco y auditoría
 
-* **Type / Scope:** Utilidad de scripts.
-* **Proposed Changes:** Extraer de `scripts/check-escucha.mjs` la función que transpila módulos TypeScript con el compilador instalado y resuelve imports relativos. Exportarla para los tres scripts siguientes. No toca la store ni escribe archivos.
-* **Rationale:** Evita tres copias de la misma lógica de carga entre validación, presupuesto y precalentamiento.
+**E1.1. Tipos.** Crear `src/lib/kalinka/types.ts` con las interfaces del Technical Plan (`Book`, `TaskType`, `VerifyState`, `ErrorTag`, `KalinkaRule`, `KalinkaOption`, `KalinkaItem`, `AuditReport`). `CaseId` se importa de `src/lib/russian-data.ts`; no se duplica. Añadir `errorTokenIndex?: number` a `KalinkaItem` para `correct_error`.
 
-#### 10. `scripts/check-escucha.mjs` (Modify)
+**E1.2. Reglas.** Crear `src/data/kalinka/rules.json` con una entrada por ejercicio:
 
-* **Type / Scope:** Validador reproducible.
-* **Proposed Changes:** Importar el loader nuevo. Subir la aserción de versión a `3`. Mantener intacta la rama clásica. Añadir la rama v3 con comprobaciones de 24 segmentos, cuatro partes de seis, nueve ítems, cinco opciones únicas, una sola correcta, explicaciones en ambos idiomas, `paraphrase: true`, evidencia por `segmentIds`, roles y proveedores canónicos, y claves de audio declaradas. Eliminar para la rama v3 la exigencia de coincidencia literal y la regla de longitud creciente. Comprobar que `passed` requiere nueve respondidos y ocho aciertos.
-* **Rationale:** Impide que el contenido nuevo incumpla el contrato sin romper A2-B2.
+```json
+{"ruleRef":"A1-A2|ex17","book":"A1-A2","exercise":17,
+ "titleEs":"...","titleEn":"...","instructionEs":"...","instructionEn":"...",
+ "expectedItems":10,"caseIds":["prepositional"]}
+```
 
-#### 11. `scripts/check-escucha-budget.mjs` (Create)
+`expectedItems` es el denominador de ese ejercicio y debe coincidir con el manifiesto. Las reglas se escriben una vez por ejercicio, no por ítem.
 
-* **Type / Scope:** Script de presupuesto de cuota.
-* **Proposed Changes:** Cargar el corpus con el loader, separar caracteres únicos por proveedor canónico y fallar si ttsMP3 supera 2.500 caracteres. Imprimir el desglose por rol: doce fragmentos de Anna, 45 opciones y cinco enunciados como Tatyana; doce fragmentos de Dmitry como Edge.
-* **Rationale:** Cierra el riesgo de cuota antes de escribir o grabar contenido, no después.
+**E1.3. Autoría de contenido.** Crear `extract/kalinka/content/<libro>/ex<NNN>.json` por ejercicio:
 
-#### 12. `scripts/preheat-escucha.mjs` (Create)
+```json
+{"ruleRef":"A1-A2|ex17","items":[{"sourceKey":"...","promptRu":"...","keyAnswer":"...","acceptedAnswers":["..."],"taskType":"fill","caseIds":["prepositional"],"options":[],"noteEs":null,"noteEn":null}]}
+```
 
-* **Type / Scope:** Script de precalentamiento de caché.
-* **Proposed Changes:** Cargar el corpus con el loader, recorrer los 74 clips fríos en modo estricto contra un servidor en ejecución y guardar un manifiesto con `clipKey`, proveedor real y estado de caché. Fallar si aparece un proveedor distinto del canónico. No crear assets versionados ni nueva ruta.
-* **Rationale:** Hace verificable la afirmación de que la segunda pasada no llama a proveedores, y deja constancia si el disco es efímero.
+El autor no escribe `page`, `exercise`, `itemNumber` ni `sourceHash`: los inyecta el build desde el manifiesto. Esto evita que el contenido y la evidencia se desincronicen.
 
-#### 13. `package.json` (Modify)
+**E1.4. Build.** Crear `scripts/build-kalinka-bank.mjs`. Entradas: manifiesto, reglas, `content/` y `conflicts.csv`. Salidas: `src/data/kalinka/<libro>/<caso>.json` más `src/data/kalinka/index.json` (índice de cargas). El script:
 
-* **Type / Scope:** Scripts de desarrollo.
-* **Proposed Changes:** Añadir `check:escucha`, `check:escucha-budget` y `preheat:escucha` apuntando a los tres scripts. No cambiar dependencias.
-* **Rationale:** Hace repetibles las tres comprobaciones sin depender de comandos memorizados.
+1. Cruza cada `sourceKey` del manifiesto con su ítem de contenido.
+2. Inyecta página, ejercicio, número de ítem y hash.
+3. Valida el esquema con Zod (`zod` ya es dependencia).
+4. Falla si falta un ítem, sobra uno, hay dos correctas, hay opciones duplicadas, `keyAnswer` no está en `acceptedAnswers` o una nota está incompleta.
+5. No escribe nada si hay un error; deja el banco anterior intacto.
 
-#### 14. `docs/designs/escucha.md` (Modify)
+**E1.5. Auditoría.** Crear `scripts/check-kalinka.mjs` con los cinco controles del Technical Plan. Códigos de fallo: `MISSING_ITEM`, `ORPHAN_ITEM`, `DUPLICATE_KEY`, `RULE_COUNT_MISMATCH`, `NO_CORRECT_OPTION`, `MULTIPLE_CORRECT_OPTIONS`, `DUPLICATE_OPTIONS`, `ANSWER_NOT_ACCEPTED`, `INCOMPLETE_NOTE`, `INVALID_SOURCE_OPTION`, `OPEN_CONFLICT`, `STALE_HASH`, `INVALID_TASK_TYPE`. Salida `extract/kalinka/audit-report.json`:
 
-* **Type / Scope:** RFC vigente.
-* **Proposed Changes:** Convertir la sección del piloto en enmienda D11 con estado, conteo de nueve ejercicios y 100 totales, modo TTS estricto, caché, voces por registro, política de cuota y práctica accesible. Actualizar la lista de decisiones para que no contradiga el diseño final.
-* **Rationale:** El documento actual describe cinco preguntas, voz global y texto revelado al terminar la historia; esa descripción deja de ser cierta.
+```json
+{"generatedAt":"...","status":"green|red","sourceHashes":{},
+ "totals":{"byBook":{},"byCase":{},"byExercise":{}},
+ "failures":[{"code":"MISSING_ITEM","sourceKey":"...","message":"..."}]}
+```
 
-#### 15. `docs/designs/SITEMAP.md` (Modify)
+Exige `--write` para escribir el informe y sin ese flag solo valida. Código de salida 1 si `status:"red"`.
 
-* **Type / Scope:** Índice de documentos de diseño.
-* **Proposed Changes:** Añadir la entrada del diseño final con fecha, estado, componentes y descripción. Mantener la entrada de `escucha.md`.
-* **Rationale:** Deja localizable el nuevo diseño junto al RFC anterior.
+**E1.6. Script npm.** Añadir a `package.json`: `"check:kalinka": "node scripts/check-kalinka.mjs --write"`.
 
-### Archivos que NO se modifican
+**E1.7. Prueba de fallo.** Quitar temporalmente una fila del manifiesto y comprobar que la auditoría devuelve `MISSING_ITEM` y sale con código 1. Restaurar la fila. Repetir con un `sourceKey` duplicado y con un conflicto abierto.
 
-* `src/hooks/use-tts.ts`: sigue sirviendo a Dictado, Lectura y las demás vistas. El modo estricto vive en el hook nuevo.
-* `src/lib/escucha-corpus.ts`: el catálogo agrega contextos sin conocer los campos nuevos.
-* `src/app/page.tsx`: la vista `escucha` ya está cableada; no se crea ruta ni `ViewId`.
-* `src/lib/store.ts`: no se añaden claves ni se cambia la voz por defecto global.
-* `src/components/shared/voice-selector.tsx`: solo se oculta su uso dentro de `EscuchaView`.
-* Dependencias de TTS: no se añade ni se sustituye ningún paquete.
+**Salida E1:** esquema, build reproducible, auditoría fail-closed y prueba de que el rojo funciona.
 
-### Verification Plan
+### E2 — Contenido A1–A2 verificado
 
-* **Compilación:** `npx.cmd tsc --noEmit -p tsconfig.json`.
-* **Lint:** `npx.cmd eslint src/hooks/use-escucha-audio.ts src/app/api/tts/route.ts src/lib/escucha-types.ts src/lib/escucha-corpus-types.ts src/lib/escucha-corpus-a1.ts src/lib/escucha-session.ts src/components/views/escucha-view.tsx src/lib/i18n.ts scripts/escucha-loader.mjs scripts/check-escucha.mjs scripts/check-escucha-budget.mjs scripts/preheat-escucha.mjs`.
-* **Corpus:** `node scripts/check-escucha.mjs` debe pass con A1 v3 y A2-B2 clásicos sin cambios de regla.
-* **Presupuesto:** `node scripts/check-escucha-budget.mjs` debe imprimir menos de 2.500 caracteres únicos para ttsMP3.
-* **Build:** `npx.cmd next build`.
-* **Smoke de caché:** repetir una parte y cinco opciones; la segunda respuesta debe traer `X-TTS-Cache: hit` y no registrar llamadas al proveedor.
-* **Smoke de voz:** forzar fallo de ttsMP3 y 429 de Edge; la respuesta debe ser `502 VOICE_UNAVAILABLE`, sin Google, Polly, z-ai, Yandex ni `speechSynthesis`. La opción queda bloqueada y `firstAttempts` no cambia.
-* **Smoke de nota:** reproducir y elegir una opción incorrecta, repetir audio y reintentar voz; debe existir un solo `firstAttempts` para ese ítem.
-* **Smoke de compuerta:** responder ocho aciertos de ocho ítems; el contexto siguiente no se abre. Responder todos con ocho aciertos; sí se abre. Fallar una parte; las finales siguen disponibles.
-* **Smoke de texto:** antes de responder, el DOM no contiene `revealText` ni el texto de los fragmentos. Después de responder, aparecen texto ruso, correcta y explicación ES/EN.
-* **Smoke de accesibilidad:** los cinco botones se anuncian como «Opción 1, escuchar» y así sucesivamente; tabulación y Enter funcionan; el interruptor de modo práctica muestra aviso visible y no escribe nota.
+**E2.1. Por ejercicio.** Para cada uno de los 182 ejercicios: transcribir los enunciados, asignar `taskType`, mapear la clave y escribir `acceptedAnswers`. Los ejercicios mixtos llevan varios `caseIds`; el nominativo se incluye sin filtro.
+
+**E2.2. Distractores.** Para cada ítem `choice`, curar hasta tres distractores con `errorTag`. Si el PDF trae una opción inválida, se reescribe con una forma real y la original se guarda en `sourceOption`. Si no hay tres distractores verificados, se reduce el número de opciones o se convierte el ítem en `fill`.
+
+**E2.3. Notas.** Escribir `noteEs`/`noteEn` solo cuando haya trampa, excepción o error frecuente. Si no hay nota, ambos campos quedan fuera; nunca uno solo.
+
+**E2.4. Conflictos.** Resolver cada fila de `conflicts.csv` con evidencia de página. Un conflicto sin resolver impide el verde de A1–A2.
+
+**E2.5. Auditoría.** Ejecutar build y auditoría hasta `status:"green"` para A1–A2. Revisar manualmente una muestra de 20 ítems contra el PDF, cinco por tipo de tarea.
+
+**Salida E2:** A1–A2 completo, auditado y sin conflictos abiertos.
+
+### E3 — Interfaz y progreso
+
+**E3.1. Store.** Modificar `src/lib/store.ts`:
+
+- Añadir `kalinkaProgress: Record<string, KalinkaProgressEntry>` con `attempts`, `attempted`, `mastered`, `lastOutcome`, `updatedAt`.
+- Añadir `recordKalinkaAttempt(sourceKey, outcome)` y `resetKalinkaProgress()`.
+- Añadir `version: 1` y `migrate` al `persist` existente, conservando el estado de las demás categorías.
+- Añadir `sourceKey?: string` a `Mistake`.
+
+Regla de dominio: `attempted` se activa con cualquier envío; `mastered` solo con acierto al primer intento y sin haber revelado la respuesta; `lastOutcome:"self"` nunca activa `mastered`.
+
+**E3.2. Cobertura.** Crear `src/lib/kalinka/coverage.ts` con `selectKalinkaCoverage(items, progress)` que devuelve `{total, attempted, mastered, pending, failed}`. `pending = total - attempted`; `failed` cuenta `lastOutcome:"wrong"`. La función es pura y se prueba con un objeto de progreso fijo.
+
+**E3.3. Normalización.** Crear `src/lib/kalinka/normalize.ts` con `normalizeAnswer(value)`: NFC, quitar U+0301 y U+00B4, `ё`→`е` solo para comparar, minúsculas, colapsar espacios, quitar puntuación final `.,!?;:`. No se transliteran letras latinas a cirílicas: el teclado cirílico ya está en la app. `isAcceptedAnswer(input, acceptedAnswers)` compara la entrada normalizada contra cada variante normalizada.
+
+**E3.4. Configuración.** Crear `src/lib/kalinka/config.ts` con `KALINKA_BANK_VERSION: "legacy" | "v1"`, `KALINKA_REQUIRE_GREEN_AUDIT: boolean` y la ruta del informe. En E3 el valor por defecto sigue siendo `legacy`; el cambio ocurre en E5.
+
+**E3.5. Vista principal.** Crear `src/components/views/kalinka/kalinka-view.tsx`:
+
+- Pestañas de libro (A1–A2, B1–B2).
+- Filas por caso, incluido nominativo y un grupo «Mixto».
+- Cada ejercicio muestra `intentados/total`, `dominados/total` y un badge `verificado` o `sin verificar` leído de `audit-report.json`.
+- Carga el fragmento `<libro>/<caso>.json` con `import()` dinámico al seleccionar; no precarga todos los casos.
+- Si el JSON no valida o el informe falta, muestra un estado de error con el motivo; no rompe la vista.
+
+**E3.6. Renderers.** Crear un componente por arquetipo con el mismo contrato: `{item, onAnswer(outcome, payload), disabled}`.
+
+- `choice-item.tsx`: botones de opción; al enviar, marca acierto o error y llama a `onAnswer`.
+- `fill-item.tsx`: input controlado, Enter para enviar, botón de teclado cirílico; usa `isAcceptedAnswer`.
+- `sort-item.tsx`: tokens y columnas; el usuario asigna cada token; al enviar valida el mapa completo y señala el primer error.
+- `correct-error-item.tsx`: tokens clicables; el usuario selecciona `errorTokenIndex` y escribe la corrección; se compara con `keyAnswer`.
+- `order-item.tsx`: lista con botones subir/bajar y soporte de teclado; al enviar compara la secuencia exacta con `tokens` correctos.
+- `open-item.tsx`: textarea, botón «ver respuesta modelo», y dos botones de autoevaluación que emiten `outcome:"self"`.
+
+**E3.7. Feedback.** Crear `src/components/views/kalinka/item-feedback.tsx`: muestra la regla del ejercicio, la instrucción, la respuesta de la clave y la nota si existe. En `open`, muestra `modelAnswer`. Usa `aria-live="polite"` para anunciar el resultado.
+
+**E3.8. Progreso visible.** Crear `src/components/views/kalinka/progress-summary.tsx` con los dos contadores y el estado de verificación, por libro, caso y ejercicio.
+
+**E3.9. Contenedor.** Modificar `src/components/views/exercises-view.tsx` para que sea un contenedor delgado: si `KALINKA_BANK_VERSION === "legacy"` renderiza el comportamiento actual; si es `v1`, renderiza `KalinkaView`. Eliminar el filtro `CASES.filter((c) => c.id !== "nominative")` de la ruta nueva. Mantener `recordMistake` con `gameId:"kalinka"` y `sourceKey`.
+
+**E3.10. i18n.** Añadir a `src/lib/i18n.ts` las claves: `kalinkaTitle`, `kalinkaDesc`, `kalinkaBookA1A2`, `kalinkaBookB1B2`, `kalinkaCaseNominative`, `kalinkaCaseMixed`, `kalinkaAttempted`, `kalinkaMastered`, `kalinkaPending`, `kalinkaFailed`, `kalinkaVerified`, `kalinkaUnverified`, `kalinkaTaskChoice`, `kalinkaTaskFill`, `kalinkaTaskSort`, `kalinkaTaskCorrectError`, `kalinkaTaskOrder`, `kalinkaTaskOpen`, `kalinkaShowModel`, `kalinkaSelfCorrect`, `kalinkaSelfReview`, `kalinkaRule`, `kalinkaNote`, `kalinkaCheck`, `kalinkaNext`, `kalinkaExit`, `kalinkaContentError`. Español primero, inglés en el mismo archivo.
+
+**E3.11. Pruebas manuales.** Un ítem de cada arquetipo; `ё`/acento/mayúsculas en `fill`; autoevaluación que no sube dominados; persistencia tras recargar; badge «sin verificar» cuando el informe está en rojo.
+
+**Salida E3:** los seis arquetipos funcionan, el progreso persiste y la UI no miente sobre la verificación.
+
+### E4 — Contenido B1–B2 verificado
+
+**E4.1. Misma tubería.** Usar el resultado de E0 (`visitor` o `manual`) y repetir E2 para B1–B2. No se crea un banco paralelo ni un formato distinto.
+
+**E4.2. Conflictos.** Resolver `conflicts.csv` con evidencia de página. Si la clave del PDF no se puede reconstruir para un ejercicio, ese ejercicio queda `unverified` y la etapa no se cierra.
+
+**E4.3. Auditoría.** `status:"green"` para B1–B2 y muestra manual de 20 ítems contra el PDF.
+
+**Salida E4:** B1–B2 completo y auditado, por extracción o por transcripción manual.
+
+### E5 — Conmutación y retiro del legacy
+
+**E5.1. Cambio de banco.** Poner `KALINKA_BANK_VERSION = "v1"` en `src/lib/kalinka/config.ts`.
+
+**E5.2. Convivencia.** Mantener una versión con el archivo legacy presente pero sin usarse, para poder revertir con un cambio de constante. No se borra nada todavía.
+
+**E5.3. Retiro.** Tras una versión sin regresiones: eliminar `src/lib/redkalinka-data.ts`, quitar sus imports y borrar la constante de selección si ya no aporta. Actualizar `extract/SOURCES.md` con el resultado de la auditoría y `docs/designs/SITEMAP.md` con el diseño final.
+
+**E5.4. Cierre.** Ejecutar la batería completa y adjuntar `audit-report.json` en verde.
+
+**Salida E5:** un solo banco, trazable, sin legacy.
+
+### Matriz de verificación
+
+| Comprobación | Comando o acción | Esperado |
+| --- | --- | --- |
+| Tipos | `npx tsc --noEmit` | Sin errores |
+| Auditoría | `npm run check:kalinka` | `status:"green"`, código 0 |
+| Lint | `npm run lint` | Sin errores nuevos |
+| Cobertura | Quitar una fila del manifiesto | `MISSING_ITEM`, código 1 |
+| Duplicados | Duplicar un `sourceKey` | `DUPLICATE_KEY`, código 1 |
+| Conflicto | Dejar una fila abierta | `OPEN_CONFLICT`, código 1 |
+| Opciones | Dos `correct:true` | `MULTIPLE_CORRECT_OPTIONS`, código 1 |
+| Fill | `ё` vs `е`, acento y mayúsculas | Acepta la variante normalizada |
+| Progreso | Fallar y luego acertar | `attempted` sube; `mastered` solo con el acierto limpio |
+| Autoevaluación | Marcar «correcto» en `open` | No sube `mastered` |
+| Persistencia | Recargar tras avanzar | Contadores intactos |
+| Verificación | Informe en rojo | Badge «sin verificar» |
+
+### Riesgos de implementación y mitigación
+
+| Riesgo | Mitigación |
+| --- | --- |
+| El spike B1–B2 no reconstruye columnas | Activación inmediata de transcripción manual; el esquema no cambia. |
+| El manifiesto hereda el mismo error que el banco | El manifiesto se genera desde `raw/` con hash y revisión humana; nunca desde `src/data`. |
+| El bundle crece con el banco | Carga dinámica por libro y caso; un caso como máximo en memoria. |
+| El progreso viejo se corrompe al añadir el slice | `version: 1` + `migrate` que conserva el resto del estado. |
+| Notas y reglas se desincronizan del ejercicio | `ruleRef` obligatorio y auditoría de `expectedItems`. |
+| Una opción reescrita cambia el sentido del ítem | `sourceOption` conserva la original y la revisión humana firma con `verifiedBy`. |
+
+### Definición de terminado
+
+- [ ] Manifiesto independiente con hash y revisión humana.
+- [ ] Auditoría bidireccional en verde para A1–A2 y B1–B2.
+- [ ] Cero conflictos abiertos.
+- [ ] Seis arquetipos resolubles y accesibles por teclado.
+- [ ] `attempted` y `mastered` separados y persistentes.
+- [ ] Autoevaluación sin efecto sobre `mastered`.
+- [ ] Legacy retirado solo tras convivencia sin regresiones.
+- [ ] `extract/SOURCES.md` y `docs/designs/SITEMAP.md` actualizados.
+
+--------------------------------------------------------------------------------
+
+## Reconciliación con el RFC
+
+Comparación entre `docs/designs/red-kalinka-cobertura-total.md` (predecesor) y este borrador. Las diferencias se listan antes de guardar el diseño; ninguna se aplica sin decisión del propietario.
+
+| # | Punto | El RFC dice | El borrador dice | Tipo | Estado |
+| --- | --- | --- | --- | --- | --- |
+| R1 | Crosswalk del legacy | E2: «crosswalk legacy»; E5: «crosswalk completo» | «Los 559 ítems actuales no se migran: sin `sourceKey` no cuentan para la cobertura» | Contradicción interna del RFC | Cerrada: se mantiene el borrador |
+| R2 | B1–B2 en la v1 | Riesgo: «B1–B2 fuera de v1 si falla»; D4: transcripción manual aprobada | B1–B2 obligatorio en la v1, manual si falla el spike | Contradicción interna resuelta por D4 | Cerrada por el usuario |
+| R3 | Artefacto de reglas de cobertura | D1: salida `coverage-rules.md` | Reglas de unidad inline en el plan; no se crea el archivo | Omisión | Cerrada: se mantiene el borrador |
+| R4 | Pruebas de normalización | D8: `normalizeRu()` + tests | `normalizeAnswer()` + pruebas manuales | Divergencia | Cerrada: se mantiene el borrador |
+| R5 | Lookalikes latinos en extracción | §3: «normalizar lookalikes latinos→cirílicos» | No se menciona en E0 | Omisión | Cerrada: se mantiene el borrador |
+| R6 | Modelo de datos | `Exercise` + `Item`, `canonicalAnswer`, `answerStatus`, 7 estados | `KalinkaRule` + `KalinkaItem`, `acceptedAnswers[]`, `verification`, 3 campos | Refinamiento | Cerrada: se mantiene el borrador |
+
+Notas de lectura:
+
+- **R1.** El RFC se contradice: el no-objetivo prohíbe migrar el legacy en bloque, pero las etapas E2/E5 piden un crosswalk. El borrador sigue el no-objetivo. **Decisión:** se mantiene; el crosswalk no forma parte del alcance y el legacy se retira sin mapeo.
+- **R3.** El RFC exige `coverage-rules.md` antes de E1. El borrador define la unidad por tipo dentro del plan, pero no produce ese archivo. **Decisión:** se mantiene; la regla queda en el diseño y no como artefacto separado.
+- **R4.** El RFC pide `normalizeRu()` con tests. El borrador define `normalizeAnswer()` y verifica con la matriz manual. **Decisión:** se mantiene; no hay test automatizado de normalización y la matriz manual es la única verificación.
+- **R5.** El RFC indica normalizar lookalikes latinos a cirílicos durante la extracción de B1–B2. El borrador no lo incluye. **Decisión:** se mantiene; el OCR puede dejar palabras con letras latinas, la auditoría no las convierte y la revisión manual debe detectarlas.
+- **R6.** El borrador simplifica el modelo: reglas separadas del ítem, `acceptedAnswers[]` en lugar de `canonicalAnswer` único, `verification` en lugar de `answerStatus`, y tres campos de progreso en lugar de siete estados. **Decisión:** se mantiene; el comportamiento externo es el mismo y el esquema interno queda simplificado.

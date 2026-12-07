@@ -1,0 +1,155 @@
+{
+  "ruleRef": "A1-A2|instrumental|ex15",
+  "items": [
+    {
+      "sourceKey": "A1-A2|p63|ex15|i1",
+      "promptRu": "Вы уже́ говори́ли с ......................... (его́ врач)?",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "его́ врачо́м",
+      "acceptedAnswers": [
+        "его́ врачо́м"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex15|i2",
+      "promptRu": "Она́ рабо́тает ......................... (день и ночь).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "днём и но́чью",
+      "acceptedAnswers": [
+        "днём и но́чью"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex15|i3",
+      "promptRu": "Ря́дом с ........................ (её шко́ла) есть библиоте́ка.",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "её шко́лой",
+      "acceptedAnswers": [
+        "её шко́лой"
+      ],
+      "blankIndex": 2,
+      "ruleRef": "A1-A2|instrumental|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex15|i4",
+      "promptRu": "В пя́тницу мы обе́дали с ......................... (их юри́сты).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "их юри́стами",
+      "acceptedAnswers": [
+        "их юри́стами"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex15|i5",
+      "promptRu": "Он чи́стит зу́бы ......................... (у́тро и ве́чер).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "у́тром и ве́чером",
+      "acceptedAnswers": [
+        "у́тром и ве́чером"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex15|i6",
+      "promptRu": "Я не хочу́ разгова́ривать с ......................... (вы).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "ва́ми",
+      "acceptedAnswers": [
+        "ва́ми"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex15|i7",
+      "promptRu": "Э́тот челове́к был ......................... (её оте́ц).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "её отцо́м",
+      "acceptedAnswers": [
+        "её отцо́м"
+      ],
+      "blankIndex": 3,
+      "ruleRef": "A1-A2|instrumental|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex15|i8",
+      "promptRu": "Что ты хо́чешь де́лать с ........................ (твой велосипе́д)?",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "твои́м велосипе́дом",
+      "acceptedAnswers": [
+        "твои́м велосипе́дом"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex15|i9",
+      "promptRu": "Вы бу́дете рабо́тать с ......................... (мы).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "на́ми",
+      "acceptedAnswers": [
+        "на́ми"
+      ],
+      "blankIndex": 4,
+      "ruleRef": "A1-A2|instrumental|ex15",
+      "verification": "unverified"
+    },
+    {
+      "sourceKey": "A1-A2|p63|ex15|i10",
+      "promptRu": "Э́то де́ти. Учи́тель говори́т с ......................... (их ма́тери).",
+      "taskType": "fill",
+      "caseIds": [
+        "instrumental"
+      ],
+      "keyAnswer": "их матеря́ми",
+      "acceptedAnswers": [
+        "их матеря́ми"
+      ],
+      "blankIndex": 5,
+      "ruleRef": "A1-A2|instrumental|ex15",
+      "verification": "unverified"
+    }
+  ]
+}

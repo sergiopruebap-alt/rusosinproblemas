@@ -412,7 +412,7 @@ export function MemoryGame({ stageId, onExit }: Props) {
             {currentPhrase.note && (
               <button
                 onClick={() => setShowTranslation((v) => !v)}
-                className="text-[10px] text-zinc-500 hover:text-amber-300 transition-colors inline-flex items-center gap-1"
+                className="tap-area text-[10px] text-zinc-500 hover:text-amber-300 transition-colors inline-flex items-center gap-1"
               >
                 <HelpCircle className="h-3 w-3" />
                 {showTranslation
@@ -536,7 +536,7 @@ export function MemoryGame({ stageId, onExit }: Props) {
                     <button
                       onClick={() => setUseVoice(false)}
                       className={cn(
-                        "rounded-full px-2.5 py-0.5 text-[10px] font-medium transition-all border inline-flex items-center gap-1",
+                        "rounded-full px-2.5 py-1.5 text-[10px] font-medium transition-all border inline-flex items-center gap-1 sm:py-0.5",
                         !useVoice
                           ? "bg-amber-500 text-zinc-900 border-amber-500"
                           : "bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:border-amber-500/40 hover:text-zinc-100"
@@ -548,7 +548,7 @@ export function MemoryGame({ stageId, onExit }: Props) {
                     <button
                       onClick={() => setUseVoice(true)}
                       className={cn(
-                        "rounded-full px-2.5 py-0.5 text-[10px] font-medium transition-all border inline-flex items-center gap-1",
+                        "rounded-full px-2.5 py-1.5 text-[10px] font-medium transition-all border inline-flex items-center gap-1 sm:py-0.5",
                         useVoice
                           ? "bg-amber-500 text-zinc-900 border-amber-500"
                           : "bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:border-amber-500/40 hover:text-zinc-100"
@@ -584,6 +584,7 @@ export function MemoryGame({ stageId, onExit }: Props) {
                         disabled={!!feedback}
                         autoFocus
                         placeholder={lang === "es" ? "Escribe la frase en ruso…" : "Type the phrase in Russian…"}
+                        aria-label={lang === "es" ? "Escribe la frase en ruso…" : "Type the phrase in Russian…"}
                         className="flex-1 rounded-lg glass border-white/[0.08] px-3 py-2.5 font-serif text-base text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-amber-500/40 focus:ring-2 focus:ring-amber-500/15 disabled:opacity-70"
                       />
                       <Button
@@ -671,7 +672,7 @@ export function MemoryGame({ stageId, onExit }: Props) {
       <div className="flex justify-center">
         <button
           onClick={restartStage}
-          className="text-[10px] text-zinc-600 hover:text-amber-300 transition-colors inline-flex items-center gap-1"
+          className="tap-area text-[10px] text-zinc-600 hover:text-amber-300 transition-colors inline-flex items-center gap-1"
         >
           <RotateCcw className="h-3 w-3" />
           {lang === "es" ? "Reiniciar etapa" : "Restart stage"}
