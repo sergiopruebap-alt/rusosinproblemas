@@ -162,11 +162,12 @@ export function dorogaBookClass(book: number): string {
   return BOOK_TONES[book]?.label ?? "text-zinc-300 hover:text-zinc-200";
 }
 
-/** Color del selector interno de libros en la vista de Gramática. */
+/** Color del selector interno de libros en la vista de Gramática.
+ *  `py-2 sm:py-1`: en teléfono la pestaña mide 32 px de alto (con `py-1` quedaba en 24). */
 export function dorogaBookButtonClass(book: number, active: boolean): string {
   const tone = BOOK_TONES[book];
   const state = active ? tone?.active : tone?.idle;
-  return `px-3 py-1 text-xs transition-colors ${state ?? ""} ${
+  return `px-3 py-2 sm:py-1 text-xs transition-colors ${state ?? ""} ${
     active ? "font-semibold" : "font-medium"
   }`;
 }

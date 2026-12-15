@@ -98,9 +98,10 @@ export function GrammarView({
                   onClick={() => selectModule(book, m.lesson)}
                   title={`${dorogaIndexTooltip(m, lang)} · ${lang === "es" ? m.urokTitleEs : m.urokTitleRu}`}
                   className={
+                    /* `py-2 sm:py-1`: 32 px de alto en teléfono (con `py-1` quedaban en 24). */
                     lesson === m.lesson
-                      ? "px-3 py-1 text-xs font-medium bg-amber-500/20 text-amber-200 transition-colors"
-                      : "px-3 py-1 text-xs font-medium text-zinc-400 hover:text-amber-300 hover:bg-white/[0.04] transition-colors"
+                      ? "px-3 py-2 sm:py-1 text-xs font-medium bg-amber-500/20 text-amber-200 transition-colors"
+                      : "px-3 py-2 sm:py-1 text-xs font-medium text-zinc-400 hover:text-amber-300 hover:bg-white/[0.04] transition-colors"
                   }
                 >
                   <span className="font-mono text-[10px] opacity-60 mr-1">
