@@ -135,7 +135,7 @@ const APPROVED_LABEL_PROMPTS = new Set([
   'Pregunta del Творительный (5):',
   '¿Tiene pareja НСВ?',
   'Aspecto de «приехать»: ¿СВ o НСВ?',
-  'Un mismo español «leeré», dos formas rusas. ¿Cuál es СВ?',
+  'Un mismo español «leeré», dos formas rusas. ¿Cuál es la forma perfectiva?',
   '¿Por qué es СВ si la regla dice que приставка + II = НСВ?',
   '¿Cuántas formas de presente tiene el ruso (como «sé» / «estoy sabiendo» en español)?',
 ]);

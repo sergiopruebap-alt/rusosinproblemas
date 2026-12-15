@@ -20,7 +20,13 @@
 //   lessonTest · (escritura libre) ids únicos; claves tipoables; el hueco pegado a una raíz no
 //                exige la palabra entera; «ordenar» muestra las mismas palabras que la clave;
 //                ES y EN piden la misma frase; la clave no está escrita en el enunciado ni se
-//                avisa de trampa.
+//                avisa de trampa;
+//   mejoradas  · en las lecciones del libro 1 de la lista IMPROVED (entra una a una, con
+//                el contenido que las cumple): los niveles del test van de fácil a avanzado y
+//                el último de cada nivel es una frase para componer; ninguna pregunta sin
+//                justificación; lo que se ve al responder no lleva siglas que haya que
+//                descifrar (НСВ, СВ, I спр.) ni la etiqueta «Trampa:»; cada punto de la regla
+//                lo practica al menos un ítem de micro-repaso.
 // Al final prueba el comparador de respuestas escritas (src/lib/doroga-answer.ts) contra
 // las claves reales.
 // Uso:  npm run check:grammar-exercises                → sale con código 1 si hay hallazgos
@@ -150,6 +156,61 @@ const BY_VEHICLE = /^(?:ед|еха|езд|поезд|приез|уез|вез|�
 const MEANS = /a pie|en vehículo|en tren|en coche|en autobús|de la mano|transporte|transport|on foot|by vehicle|by car|by train|by bus|by hand|ходить|идти|ездить|ехать/;
 // Repasados a mano: entre las opciones hay un verbo del otro medio, pero no encaja en la frase.
 const MEANS_OK = new Set(['doroga3-grammar-l5.ts|ex-ig-f1', 'doroga3-grammar-l6.ts|ex-fg-f1']);
+// Lecciones del libro 1 ya trabajadas con la mejora de tests, micro-repasos y
+// justificaciones. Cada lección entra en una lista junto con el contenido que la
+// cumple, así la guarda está verde en cada paso: en TESTS_DONE cuando su test ya
+// cierra cada nivel con una frase y no deja preguntas sin justificar; en
+// IMPROVED, además, cuando sus micro-repasos, ejercicios y justificaciones están.
+const TESTS_DONE = new Set([
+  'l1',
+  'l2',
+  'l3',
+  'l4',
+  'l5',
+  'l6',
+  'l7',
+  'l8',
+  'l9',
+  'l10',
+  'l11',
+  'l12',
+  'l13',
+  'l14',
+  'l15',
+]);
+const IMPROVED = new Set([
+  'l1',
+  'l2',
+  'l3',
+  'l4',
+  'l5',
+  'l6',
+  'l7',
+  'l8',
+  'l9',
+  'l10',
+  'l11',
+  'l12',
+  'l13',
+  'l14',
+  'l15',
+]);
+const testDone = (mod, book) => book === 1 && (TESTS_DONE.has(mod.id) || IMPROVED.has(mod.id));
+const improved = (mod, book) => book === 1 && IMPROVED.has(mod.id);
+// Siglas que el alumno tiene que descifrar en lo que se ve al responder. La de
+// aspecto solo se admite cuando va detrás de la palabra entera, entre paréntesis:
+// «imperfectivo (НСВ)».
+const SIGLA = /(?<![\p{L}])(?:НСВ|СВ|I спр|II спр|I conj|II conj)(?![\p{L}])/gu;
+const siglaHits = (t) => {
+  if (typeof t !== 'string') return [];
+  return [...t.matchAll(SIGLA)].filter((m) => !/perfectiv\p{L}*\s*\($/iu.test(t.slice(0, m.index))).map((m) => m[0]);
+};
+const checkStyle = (add, w, name, obj) => {
+  for (const l of ['es', 'en']) {
+    const hits = siglaHits(obj?.[l]);
+    if (hits.length) add('commentSigla', w, `${name}.${l} con siglas que hay que descifrar: ${hits.map(quote).join(', ')}`);
+  }
+};
 // Siglas de género/número sueltas en comentarios: el principiante no sabe qué es «m» o «pl».
 // No cuentan el «'s» posesivo inglés ni las transcripciones IPA [ ... ].
 const stripIPA = (s) => s.replace(/\[[^\]\n]*\]/g, ' ');
@@ -182,6 +243,10 @@ for (const { mod, book, file } of modules) {
     if (idCount[it.id] > 1) add('dupId', w, 'id repetido dentro del módulo');
     checkComment(add, w, 'comentario', it.hint);
     checkComment(add, w, 'comentario', it.explanation);
+    if (improved(mod, book)) {
+      checkStyle(add, w, 'comentario', it.hint);
+      checkStyle(add, w, 'comentario', it.explanation);
+    }
 
     if (it.kind === 'fill') {
       const bs = blanks(it.ruTemplate);
@@ -326,6 +391,10 @@ for (const { mod, book, file } of modules) {
     if (!q.answer?.trim()) add('testEmptyAnswer', w, 'respuesta vacía');
     else if (!/[\p{L}\p{N}]/u.test(q.answer)) add('testKeyUntypeable', w, `clave sin letras ni cifras (no se puede teclear): ${quote(q.answer)}`);
     checkComment(add, w, 'corrección', q.trap);
+    // Sin justificación: en cuanto el test de la lección está cerrado. Siglas: cuando la
+    // lección entra en IMPROVED, junto con la reescritura de sus justificaciones.
+    if (testDone(mod, book) && (!q.trap?.es?.trim() || !q.trap?.en?.trim())) add('testTrapMissing', w, 'sin justificación en ES o EN: al fallarla, el resultado no explica nada');
+    if (improved(mod, book)) checkStyle(add, w, 'corrección', q.trap);
     const pEs = q.prompt?.es ?? '';
     const pEn = q.prompt?.en ?? '';
     if (!pEs.trim() || !pEn.trim()) add('testEmptyPrompt', w, 'enunciado vacío en ES o EN');
@@ -398,6 +467,39 @@ for (const { mod, book, file } of modules) {
       if (loose(q.words.join(' ')) !== loose(q.answer ?? '')) add('testOrderMismatch', w, `palabras mostradas ${q.words.map(quote).join(' ')} ≠ clave ${quote(q.answer ?? '')}`);
       for (const x of q.words) for (const issue of scriptIssues(x)) add('testScript', w, `palabra mostrada con ${issue}`);
     }
+  }
+
+  if (testDone(mod, book)) {
+    // Niveles del test: de fácil a avanzado, sin volver atrás, y el cierre de cada
+    // nivel es una frase para componer (tiene `words`).
+    const RANK = { easy: 0, medium: 1, hard: 2 };
+    qs.forEach((q, i) => {
+      if (i && RANK[q.difficulty] < RANK[qs[i - 1].difficulty]) add('testLevelCloser', at(q.id), 'la dificultad vuelve atrás: los niveles van de fácil a avanzado, sin repetirse');
+      const lastOfLevel = i === qs.length - 1 || qs[i + 1].difficulty !== q.difficulty;
+      if (lastOfLevel && !q.words?.length) add('testLevelCloser', at(q.id), `última pregunta del nivel ${q.difficulty} sin palabras para ordenar`);
+    });
+  }
+
+  // ================= Micro-repasos de las sub-tarjetas (lecciones mejoradas) =================
+  for (const sc of mod.subCards ?? []) {
+    if (!improved(mod, book)) continue;
+    const points = sc.ruleStructured?.points ?? [];
+    const micro = sc.microCheck ?? [];
+    micro.forEach((m, i) => {
+      const w = at(`${sc.id} · ítem ${i + 1}`);
+      checkStyle(add, w, 'explicación', m.explanation);
+      checkStyle(add, w, 'nota', m.trap);
+      for (const l of ['es', 'en']) {
+        if (/^(?:TRAMPA|Trampa|Trap)\b[^:]*:\s*/.test(m.trap?.[l] ?? '')) add('trapLabel', w, `la nota (${l}) empieza por «Trampa:»; el recuadro ámbar ya la distingue`);
+      }
+      if (points.length && !Number.isInteger(m.point)) add('microUntagged', w, 'ítem sin `point`: no se sabe qué punto de la regla practica');
+      if (Number.isInteger(m.point) && (m.point < 1 || m.point > points.length)) add('microPointRange', w, `\`point\` ${m.point} fuera de 1..${points.length}`);
+    });
+    // Cada punto de la regla lo practica al menos un ítem.
+    const covered = new Set(micro.map((m) => m.point));
+    points.forEach((p, k) => {
+      if (!covered.has(k + 1)) add('microPointUncovered', at(`${sc.id} · punto ${k + 1}`), `«${p.tag?.es ?? ''}» no lo practica ningún ítem`);
+    });
   }
 }
 
@@ -495,6 +597,13 @@ const CHECKS = {
   choiceInterchangeable: 'choice: dos opciones son intercambiables (las dos valen)',
   choiceMeansAmbiguous: 'ejercicio con opciones: cabe un verbo a pie y otro en vehículo y no se dice el medio',
   commentAbbrev: 'comentario que se ve al responder con siglas de género/número («m», «pl»…) que el principiante no interpreta',
+  commentSigla: 'comentario que se ve al responder con una sigla que hay que descifrar (НСВ, СВ, I спр.): solo vale detrás de la palabra entera, «imperfectivo (НСВ)»',
+  trapLabel: 'micro-repaso: la nota ámbar empieza por «Trampa:»',
+  microUntagged: 'micro-repaso: ítem sin `point` (no se sabe qué punto de la regla practica)',
+  microPointRange: 'micro-repaso: `point` fuera de la cantidad de puntos de la regla',
+  microPointUncovered: 'micro-repaso: punto de la regla que ningún ítem practica',
+  testLevelCloser: 'test: los niveles no van de fácil a avanzado, o la última pregunta de un nivel no es una frase para componer',
+  testTrapMissing: 'test: pregunta sin justificación en ES o EN (al fallarla, el resultado no explica nada)',
   choiceStemFullWord: 'choice: hueco pegado a la raíz con opciones de palabra completa',
   choiceTrampaLabel: 'choice: la etiqueta avisa de «TRAMPA» antes de responder',
   choiceScript: 'choice: letras de otro alfabeto coladas',
