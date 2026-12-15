@@ -952,7 +952,7 @@ export const B3L1_MODULE: DorogaModule = {
             sentence: { es: "___ a volar.", en: "I ___ to fly." },
             options: ["боюсь", "боится", "боялся", "бояться"],
             answer: "боюсь",
-            explanation: { es: "Tipo 5: «бояться» (1.ª persona singular «боюсь»), + infinitivo «летать».", en: "Type 5: «бояться» (1st persona singular «боюсь») + infinitive." },
+            explanation: { es: "Tipo 5: «бояться» (1.ª persona singular «боюсь»), + infinitivo «летать».", en: "Type 5: «бояться» (1st person singular «боюсь») + infinitive." },
           },
           {
             kind: "error", id: "ex-iv-e1",

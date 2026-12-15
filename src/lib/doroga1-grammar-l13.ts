@@ -207,7 +207,7 @@ export const L13_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Completa: «Yo habré leído el libro».", en: "Complete: 'I will have read the book'." },
+          prompt: { es: "Completa: «Leeré el libro».", en: "Complete: 'I will read the book'." },
           ru: "Я ___ книгу завтра.",
           options: ["прочитаю", "читаю", "прочитал", "буду читать"],
           answer: "прочитаю",
@@ -240,7 +240,7 @@ export const L13_MODULE: DorogaModule = {
         },
         {
           prompt: { es: "Completa: «No leeré este libro».", en: "Complete: 'I will not read this book'." },
-          ru: "Я ___ ___ эту книгу.",
+          ru: "Я ___ ___ эту книгу. (прочитать)",
           options: ["не прочитаю", "прочитаю не", "не буду читать", "нет прочитаю"],
           answer: "не прочитаю",
           explanation: { es: "«не» antes del verbo conjugado СВ: Я не прочитаю.", en: "'не' before the conjugated СВ verb: Я не прочитаю." },
@@ -377,12 +377,12 @@ export const L13_MODULE: DorogaModule = {
     {
       id: "l13-age",
       ruleStructured: {
-        lead: { es: "La edad se construye con el DATIVO de la persona (я→мне, ты→тебе, он→ему, она→ей, вы→вам) + numeral + год/года/лет (1→год, 2-4→года, 5+→лет, suppletivo). «Мне 20 лет», «Сколько вам лет?».", en: "Age is built with the DATIVE of the person (я→мне, ты→тебе, он→ему, она→ей, вы→вам) + numeral + год/года/лет (1→год, 2-4→года, 5+→лет, suppletive). 'Мне 20 лет', 'Сколько вам лет?'." },
+        lead: { es: "La edad se construye con el DATIVO de la persona (я→мне, ты→тебе, он→ему, она→ей, вы→вам) + numeral + год/года/лет (1→год, 2-4→года, 5+→лет, supletivo). «Мне 20 лет», «Сколько вам лет?».", en: "Age is built with the DATIVE of the person (я→мне, ты→тебе, он→ему, она→ей, вы→вам) + numeral + год/года/лет (1→год, 2-4→года, 5+→лет, suppletive). 'Мне 20 лет', 'Сколько вам лет?'." },
         points: [
           { tag: { es: "dativo", en: "dative" }, text: { es: "я→мне, ты→тебе, он→ему, она→ей, оно→ему, мы→нам, вы→вам, они→им. La persona que tiene la edad va en dativo.", en: "я→мне, ты→тебе, он→ему, она→ей, оно→ему, мы→нам, вы→вам, они→им. The person whose age it is goes in the dative." } },
           { tag: { es: "1 → год", en: "1 → год" }, text: { es: "Tras 1 (y 21, 31...): nominativo singular год: «Мне 21 год», «Ему 1 год»", en: "After 1 (and 21, 31...): nominative singular год: 'Мне 21 год', 'Ему 1 год'" } },
           { tag: { es: "2-4 → года", en: "2-4 → года" }, text: { es: "Tras 2, 3, 4 (y 22-24, 32-34...): genitivo singular года: «Мне 22 года», «Ей 3 года»", en: "After 2, 3, 4 (and 22-24, 32-34...): genitive singular года: 'Мне 22 года', 'Ей 3 года'" } },
-          { tag: { es: "5+ → лет", en: "5+ → лет" }, text: { es: "Tras 5-20, 25-30, 35-40...: genitivo plural лет (suppletivo, de год): «Мне 20 лет», «Ему 25 лет»", en: "After 5-20, 25-30, 35-40...: genitive plural лет (suppletive, from год): 'Мне 20 лет', 'Ему 25 лет'" } },
+          { tag: { es: "5+ → лет", en: "5+ → лет" }, text: { es: "Tras 5-20, 25-30, 35-40...: genitivo plural лет (supletivo, de год): «Мне 20 лет», «Ему 25 лет»", en: "After 5-20, 25-30, 35-40...: genitive plural лет (suppletive, from год): 'Мне 20 лет', 'Ему 25 лет'" } },
           { tag: { es: "pregunta", en: "question" }, text: { es: "«Сколько вам лет?» (formal, вы→вам) / «Сколько тебе лет?» (informal, ты→тебе).", en: "'Сколько вам лет?' (formal, вы→вам) / 'Сколько тебе лет?' (informal, ты→тебе)." } },
           { tag: { es: "= Урок 8/12", en: "= Lesson 8/12" }, text: { es: "Misma regla 1/2-4/5+ que год/года/лет (Урок 8) y час/часа/часов (Урок 11). El dativo es la novedad del Урок 13.", en: "Same 1/2-4/5+ rule as год/года/лет (Lesson 8) and час/часа/часов (Lesson 11). The dative is the novelty of Lesson 13." } },
         ],
@@ -457,7 +457,7 @@ export const L13_MODULE: DorogaModule = {
           ru: "Мне 25 ___.",
           options: ["лет", "год", "года", "годы"],
           answer: "лет",
-          explanation: { es: "Tras 5+ → gen.pl. лет (suppletivo): Мне 25 лет.", en: "After 5+ → gen.pl. лет (suppletive): Мне 25 лет." },
+          explanation: { es: "Tras 5+ → gen.pl. лет (supletivo): Мне 25 лет.", en: "After 5+ → gen.pl. лет (suppletive): Мне 25 лет." },
           trap: { es: "Trampa: «25» acaba en 5 → лет; «года» sería para 23, 24.", en: "Trap: '25' ends in 5 → лет; 'года' would be for 23, 24." },
         },
         {
@@ -666,7 +666,7 @@ export const L13_MODULE: DorogaModule = {
       },
       patternRu: "{dativo: мне / тебе / ему / ей / вам / им / брату / Анне} + {numeral} + {год / года / лет}.",
       pattern: {
-        es: "Dativo de la persona (я→мне, ты→тебе, он→ему, она→ей, вы→вам, они→им; nombres брат→брату, Анна→Анне) + numeral + год/года/лет (1→год, 2-4→года, 5+→лет suppletivo). Sin verbo.",
+        es: "Dativo de la persona (я→мне, ты→тебе, он→ему, она→ей, вы→вам, они→им; nombres брат→брату, Анна→Анне) + numeral + год/года/лет (1→год, 2-4→года, 5+→лет supletivo). Sin verbo.",
         en: "Dative of the person (я→мне, ты→тебе, он→ему, она→ей, вы→вам, они→им; nouns брат→брату, Анна→Анне) + numeral + год/года/лет (1→год, 2-4→года, 5+→лет suppletive). No verb.",
       },
       slots: [
@@ -695,12 +695,12 @@ export const L13_MODULE: DorogaModule = {
       },
       patternRu: "Сколько {вам (formal) / тебе (informal)} лет?",
       pattern: {
-        es: "Сколько + dativo de la persona (вам = formal вы→вам; тебе = informal ты→тебе) + лет (gen.pl suppletivo de год, fijo en la pregunta).",
+        es: "Сколько + dativo de la persona (вам = formal вы→вам; тебе = informal ты→тебе) + лет (gen.pl supletivo de год, fijo en la pregunta).",
         en: "Сколько + dative of the person (вам = formal вы→вам; тебе = informal ты→тебе) + лет (suppletive gen.pl of год, fixed in the question).",
       },
       slots: [
         { es: "«Сколько» (¿cuántos?) + dativo: вам (formal, вы→вам) o тебе (informal, ты→тебе)", en: "'Сколько' (how many) + dative: вам (formal, вы→вам) or тебе (informal, ты→тебе)" },
-        { es: "«лет» (fijo, gen.pl suppletivo de год): Сколько вам лет? / Сколько тебе лет?", en: "'лет' (fixed, suppletive gen.pl of год): Сколько вам лет? / Сколько тебе лет?" },
+        { es: "«лет» (fijo, gen.pl supletivo de год): Сколько вам лет? / Сколько тебе лет?", en: "'лет' (fixed, suppletive gen.pl of год): Сколько вам лет? / Сколько тебе лет?" },
       ],
       examples: [
         { ru: "Сколько вам лет? — Мне 25 лет.", es: "¿Cuántos años tiene? — Tengo 25.", en: "How old are you? — I'm 25." },
@@ -860,7 +860,7 @@ export const L13_MODULE: DorogaModule = {
         steps: [
           { ru: "Мне", es: "a mí (я → мне, dativo)", en: "to me (я → мне, dative)" },
           { ru: "20", es: "veinte (numeral 5+)", en: "twenty (5+ numeral)" },
-          { ru: "лет", es: "años (год → лет, gen.pl suppletivo)", en: "years (год → лет, suppletive gen.pl)" },
+          { ru: "лет", es: "años (год → лет, gen.pl supletivo)", en: "years (год → лет, suppletive gen.pl)" },
           { ru: "Мне 20 лет.", es: "Tengo 20 años.", en: "I'm 20." },
         ],
         coloredExample: [
@@ -932,7 +932,7 @@ export const L13_MODULE: DorogaModule = {
             es: "Viviremos en Moscú. (мы + жить, НСВ)",
             answer: "Мы будем жить в Москве.",
             accept: ["Мы будем жить в Москве", "Мы будем жить в Москве."],
-            hint: { es: "мы → будем + жить (inf.) + в Москве (prepositional, Урок 8).", en: "мы → будем + жить (inf.) + в Москве (prepositional, Lesson 8)." },
+            hint: { es: "мы → будем + жить (inf.) + в Москве (preposicional, Урок 8).", en: "мы → будем + жить (inf.) + в Москве (prepositional, Lesson 8)." },
           },
           {
             kind: "match",
@@ -1086,7 +1086,7 @@ export const L13_MODULE: DorogaModule = {
             id: "l13-a2",
             ruTemplate: "Мне 22 ___. (2-4)",
             answer: "года",
-            hint: { es: "Tras 2 (22 acaba en 2) → genitivosg. года.", en: "After 2 (22 ends in 2) → genitivesg. года." },
+            hint: { es: "Tras 2 (22 acaba en 2) → genitivo singular года.", en: "After 2 (22 ends in 2) → genitive singular года." },
             options: ["года", "год", "лет", "годы"],
           },
           {
@@ -1213,7 +1213,7 @@ export const L13_MODULE: DorogaModule = {
             sentenceRu: "Мне 22 лет.",
             errorWord: "лет",
             fixWord: "года",
-            explanation: { es: "22 acaba en 2 → genitivosg. года: Мне 22 года (no «лет», que es para 5+ como 25).", en: "22 ends in 2 → genitivesg. года: Мне 22 года (not 'лет', which is for 5+ like 25)." },
+            explanation: { es: "22 acaba en 2 → genitivo singular года: Мне 22 года (no «лет», que es para 5+ como 25).", en: "22 ends in 2 → genitive singular года: Мне 22 года (not 'лет', which is for 5+ like 25)." },
           },
           {
             kind: "translate",
@@ -1254,9 +1254,9 @@ export const L13_MODULE: DorogaModule = {
       { id: "l13-q7", difficulty: "easy", category: "future", prompt: { es: "Futuro СВ, я + позвонить (2.ª).", en: "СВ future, я + позвонить (2nd)." }, answer: "позвоню", trap: { es: "позвонить (2.ª conj.) → я позвоню (СВ = futuro).", en: "позвонить (2nd conj.) → я позвоню (СВ = future)." } },
       { id: "l13-q8", difficulty: "easy", category: "age", prompt: { es: "Edad: «Tengo 20 años» (я, dativo).", en: "Age: 'I'm 20' (я, dative)." }, answer: "Мне", trap: { es: "я→мне (dativo): Мне 20 лет (no «Я 20 лет»).", en: "я→мне (dative): Мне 20 лет (not 'Я 20 лет')." } },
       { id: "l13-q9", difficulty: "easy", category: "age", prompt: { es: "Edad: «Él tiene 25 años» (он, dativo).", en: "Age: 'He is 25' (он, dative)." }, answer: "Ему", trap: { es: "он→ему (dativo): Ему 25 лет.", en: "он→ему (dative): Ему 25 лет." } },
-      { id: "l13-q10", difficulty: "easy", category: "age", prompt: { es: "Forma de «год»: «Tengo 21 años» (1).", en: "Form of 'год': 'I'm 21' (1)." }, answer: "год", trap: { es: "Tras 1 → nominativosg. год: Мне 21 год.", en: "After 1 → nominativesg. год: Мне 21 год." } },
-      { id: "l13-q11", difficulty: "easy", category: "age", prompt: { es: "Forma de «год»: «Tengo 22 años» (2-4).", en: "Form of 'год': 'I'm 22' (2-4)." }, answer: "года", trap: { es: "22 acaba en 2 → genitivosg. года: Мне 22 года.", en: "22 ends in 2 → genitivesg. года: Мне 22 года." } },
-      { id: "l13-q12", difficulty: "easy", category: "age", prompt: { es: "Forma de «год»: «Tengo 25 años» (5+).", en: "Form of 'год': 'I'm 25' (5+)." }, answer: "лет", trap: { es: "Tras 5+ → genitivopl. лет (suppletivo): Мне 25 лет.", en: "After 5+ → genitivepl. лет (suppletive): Мне 25 лет." } },
+      { id: "l13-q10", difficulty: "easy", category: "age", prompt: { es: "Forma de «год»: «Tengo 21 años» (1).", en: "Form of 'год': 'I'm 21' (1)." }, answer: "год", trap: { es: "Tras 1 → nominativo singular год: Мне 21 год.", en: "After 1 → nominative singular год: Мне 21 год." } },
+      { id: "l13-q11", difficulty: "easy", category: "age", prompt: { es: "Forma de «год»: «Tengo 22 años» (2-4).", en: "Form of 'год': 'I'm 22' (2-4)." }, answer: "года", trap: { es: "22 acaba en 2 → genitivo singular года: Мне 22 года.", en: "22 ends in 2 → genitive singular года: Мне 22 года." } },
+      { id: "l13-q12", difficulty: "easy", category: "age", prompt: { es: "Forma de «год»: «Tengo 25 años» (5+).", en: "Form of 'год': 'I'm 25' (5+)." }, answer: "лет", trap: { es: "Tras 5+ → genitivo plural лет (supletivo): Мне 25 лет.", en: "After 5+ → genitive plural лет (suppletive): Мне 25 лет." } },
       // --- MEDIO (13-26): completar / traducir corto ---
       { id: "l13-q13", difficulty: "medium", category: "future", prompt: { es: "Completa: «Я ___ читать книгу вечером» (НСВ, я + читать).", en: "Fill in: 'Я ___ читать книгу вечером' (НСВ, я + читать)." }, answer: "буду", trap: { es: "я → буду: Я буду читать.", en: "я → буду: Я буду читать." } },
       { id: "l13-q14", difficulty: "medium", category: "future", prompt: { es: "Completa: «Что ты ___ делать завтра?» (ты + делать).", en: "Fill in: 'Что ты ___ делать завтра?' (ты + делать)." }, answer: "будешь", trap: { es: "ты → будешь: Что ты будешь делать?", en: "ты → будешь: Что ты будешь делать?" } },
@@ -1270,13 +1270,13 @@ export const L13_MODULE: DorogaModule = {
       { id: "l13-q22", difficulty: "medium", category: "aspect", prompt: { es: "Elige aspecto: «Te llamaré todos los días» (costumbre). Forma rusa de «llamaré».", en: "Pick aspect: 'I'll call you every day' (habit). Russian form of 'I'll call'." }, answer: "буду звонить", trap: { es: "«каждый день» → НСВ: буду звонить (no СВ «позвоню» = una sola llamada).", en: "'каждый день' → НСВ: буду звонить (not СВ 'позвоню' = single call)." } },
       { id: "l13-q23", difficulty: "medium", category: "age", prompt: { es: "Completa: «___ 30 лет» (она, dativo).", en: "Fill in: '___ 30 лет' (она, dative)." }, answer: "Ей", trap: { es: "она→ей (dativo): Ей 30 лет.", en: "она→ей (dative): Ей 30 лет." } },
       { id: "l13-q24", difficulty: "medium", category: "age", prompt: { es: "Completa: «Сколько ___ лет?» (informal, ты).", en: "Fill in: 'Сколько ___ лет?' (informal, ты)." }, answer: "тебе", trap: { es: "ты→тебе (dativo): Сколько тебе лет? (informal; formal = вам).", en: "ты→тебе (dative): Сколько тебе лет? (informal; formal = вам)." } },
-      { id: "l13-q25", difficulty: "medium", category: "age", prompt: { es: "Completa: «Моему брату 21 ___» (1).", en: "Fill in: 'Моему брату 21 ___' (1)." }, answer: "год", trap: { es: "Tras 1 → nominativosg. год: Моему брату 21 год.", en: "After 1 → nominativesg. год: Моему брату 21 год." } },
-      { id: "l13-q26", difficulty: "medium", category: "age", prompt: { es: "Completa: «Анне 22 ___» (2-4).", en: "Fill in: 'Анне 22 ___' (2-4)." }, answer: "года", trap: { es: "22 acaba en 2 → genitivosg. года: Анне 22 года.", en: "22 ends in 2 → genitivesg. года: Анне 22 года." } },
+      { id: "l13-q25", difficulty: "medium", category: "age", prompt: { es: "Completa: «Моему брату 21 ___» (1).", en: "Fill in: 'Моему брату 21 ___' (1)." }, answer: "год", trap: { es: "Tras 1 → nominativo singular год: Моему брату 21 год.", en: "After 1 → nominative singular год: Моему брату 21 год." } },
+      { id: "l13-q26", difficulty: "medium", category: "age", prompt: { es: "Completa: «Анне 22 ___» (2-4).", en: "Fill in: 'Анне 22 ___' (2-4)." }, answer: "года", trap: { es: "22 acaba en 2 → genitivo singular года: Анне 22 года.", en: "22 ends in 2 → genitive singular года: Анне 22 года." } },
       // --- DIFÍCIL (27-35): frases multi-pieza ---
       { id: "l13-q27", difficulty: "hard", category: "future", prompt: { es: "Traduce: «Mañana trabajaré.» (НСВ, завтра + я + работать)", en: "Translate: 'Tomorrow I'll work.' (НСВ, завтра + я + работать)" }, answer: "Завтра я буду работать.", accept: ["Завтра я буду работать", "Завтра я буду работать."], trap: { es: "завтра + я → буду + работать (inf.).", en: "завтра + я → буду + работать (inf.)." } },
       { id: "l13-q28", difficulty: "hard", category: "future", prompt: { es: "Traduce: «Pronto hablaremos ruso.» (скоро + мы + говорить, НСВ)", en: "Translate: 'Soon we'll speak Russian.' (скоро + мы + говорить, НСВ)" }, answer: "Скоро мы будем говорить по-русски.", accept: ["Скоро мы будем говорить по-русски", "Скоро мы будем говорить по-русски."], trap: { es: "мы → будем + говорить + по-русски.", en: "мы → будем + говорить + по-русски." } },
       { id: "l13-q29", difficulty: "hard", category: "future", prompt: { es: "Traduce: «Mañana habré leído este libro.» (СВ, завтра + я + прочитать)", en: "Translate: 'Tomorrow I'll have read this book.' (СВ, завтра + я + прочитать)" }, answer: "Завтра я прочитаю эту книгу.", accept: ["Завтра я прочитаю эту книгу", "Завтра я прочитаю эту книгу."], trap: { es: "СВ conjugado (прочитаю) = futuro; «эту книгу» acusativo (Урок 8).", en: "Conjugated СВ (прочитаю) = future; 'эту книгу' accusative (Lesson 8)." } },
-      { id: "l13-q30", difficulty: "hard", category: "future", prompt: { es: "Traduce: «Esta tarde le escribiré una carta a Ana.» (СВ, написать + Анна dativo)", en: "Translate: 'This evening I'll write a letter to Anna.' (СВ, написать + Анна dative)" }, answer: "Сегодня вечером я напишу письмо Анне.", accept: ["Сегодня вечером я напишу письмо Анне", "Сегодня вечером я напишу письмо Анне.", "Я напишу Анне письмо сегодня вечером"], trap: { es: "СВ написать → я напишу; Анна→Анне (dativo); «письмо» acusativo/nominativo", en: "СВ написать → я напишу; Анна→Анне (dative); 'письмо' undefined/nominative" } },
+      { id: "l13-q30", difficulty: "hard", category: "future", prompt: { es: "Traduce: «Esta tarde le escribiré una carta a Ana.» (СВ, написать + Анна dativo)", en: "Translate: 'This evening I'll write a letter to Anna.' (СВ, написать + Анна dative)" }, answer: "Сегодня вечером я напишу письмо Анне.", accept: ["Сегодня вечером я напишу письмо Анне", "Сегодня вечером я напишу письмо Анне.", "Я напишу Анне письмо сегодня вечером"], trap: { es: "СВ написать → я напишу; Анна→Анне (dativo); «письмо» acusativo/nominativo", en: "СВ написать → я напишу; Анна→Анне (dative); 'письмо' accusative/nominative" } },
       { id: "l13-q31", difficulty: "hard", category: "aspect", prompt: { es: "Traduce: «Primero leeré (proceso), luego terminaré de escribir una carta (resultado).»", en: "Translate: 'First I'll read (process), then I'll finish writing a letter (result).'." }, answer: "Сначала я буду читать, потом я напишу письмо.", accept: ["Сначала я буду читать, потом я напишу письмо", "Сначала я буду читать, потом я напишу письмо."], trap: { es: "proceso → НСВ (буду читать); resultado → СВ (напишу).", en: "process → НСВ (буду читать); result → СВ (напишу)." } },
       { id: "l13-q32", difficulty: "hard", category: "age", prompt: { es: "Traduce: «¿Cuántos años tiene? — Tengo 22 años.» (formal)", en: "Translate: 'How old are you? — I'm 22.' (formal)" }, answer: "Сколько вам лет? — Мне 22 года.", accept: ["Сколько вам лет? — Мне 22 года", "Сколько вам лет? Мне 22 года", "Сколько вам лет? — Мне 22 года."], trap: { es: "formal вы→вам; я→мне; 22 (2-4)→года (no «лет»).", en: "formal вы→вам; я→мне; 22 (2-4)→года (not 'лет')." } },
       { id: "l13-q33", difficulty: "hard", category: "age", prompt: { es: "Traduce: «Mi hermano tiene 25 años y Ana tiene 30.»", en: "Translate: 'My brother is 25 and Anna is 30.'" }, answer: "Моему брату 25 лет, а Анне 30 лет.", accept: ["Моему брату 25 лет, а Анне 30 лет", "Моему брату 25 лет, а Анне 30 лет.", "Моему брату 25 лет, и Анне 30 лет"], trap: { es: "брат→брату (dativo); Анна→Анне (dativo); 25, 30 (5+)→лет.", en: "брат→брату (dative); Анна→Анне (dative); 25, 30 (5+)→лет." } },

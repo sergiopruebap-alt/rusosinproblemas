@@ -967,7 +967,7 @@ export const B3L2_MODULE: DorogaModule = {
             kind: "fill", id: "ex-ca-f1",
             ruTemplate: "Он ___ картину за 30 минут. (СВ, resultado: нарисовать)",
             answer: "нарисовал",
-            hint: { es: "СВ + за + В.(4): «нарисовал за 30 минут» (resultado).", en: "Perfective + за + undefined: «нарисовал за 30 минут»." },
+            hint: { es: "СВ + за + В.(4): «нарисовал за 30 минут» (resultado).", en: "Perfective + за + accusative: «нарисовал за 30 минут»." },
             options: ["нарисовал", "рисовал", "рисует", "нарисовать"],
           },
           {
@@ -1095,7 +1095,7 @@ export const B3L2_MODULE: DorogaModule = {
       { id: "t23", difficulty: "medium", category: "aspect",
         prompt: { es: "СВ resultado: «Он ___ картину за 30 минут» (нарисовать).", en: "Perfective result: «Он ___ картину за 30 минут» (нарисовать)." },
         answer: "нарисовал",
-        trap: { es: "СВ + за + В.(4): «нарисовал за 30 минут».", en: "Perfective + за + undefined: «нарисовал за 30 минут»." } },
+        trap: { es: "СВ + за + В.(4): «нарисовал за 30 минут».", en: "Perfective + за + accusative: «нарисовал за 30 минут»." } },
       { id: "t24", difficulty: "medium", category: "connector",
         prompt: { es: "Traduce (causa): «Gracias a la ayuda de Chéjov se construyeron bibliotecas.»", en: "Translate (cause): «Thanks to Chekhov's help libraries were built.»" },
         answer: "Благодаря помощи Чехова были построены библиотеки.",

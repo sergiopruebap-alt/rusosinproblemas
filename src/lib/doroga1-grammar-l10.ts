@@ -111,7 +111,7 @@ export const L10_MODULE: DorogaModule = {
         },
         {
           prompt: { es: "Completa con «libro».", en: "Complete with 'book'." },
-          ru: "Я пишу новой ___. (книга)",
+          ru: "Я любуюсь новой ___. (книга)",
           options: ["книгой", "книге", "книгу", "книгами"],
           answer: "книгой",
           explanation: { es: "f -а → -ой: книгой (con el adj. новой, también -ой).", en: "f -а → -ой: книгой (with the adj. новой, also -ой)." },
@@ -143,7 +143,7 @@ export const L10_MODULE: DorogaModule = {
         },
         {
           prompt: { es: "Completa con «diccionario».", en: "Complete with 'dictionary'." },
-          ru: "Я пишу новым ___. (словарь)",
+          ru: "Преподаватель доволен новым ___. (словарь)",
           options: ["словарём", "словарю", "словаре", "словарями"],
           answer: "словарём",
           explanation: { es: "m -ь con acento en la terminación → -ём: словарём.", en: "m -ь with stress on the ending → -ём: словарём." },
@@ -231,7 +231,7 @@ export const L10_MODULE: DorogaModule = {
           trap: { es: "Trampa: «метро» no se declina, así que la forma no cambia, pero la preposición correcta es НА (no «в»).", en: "Trap: 'метро' is indeclinable, so the form doesn't change, but the right preposition is НА (not 'в')." },
         },
         {
-          prompt: { es: "Completa con «coche».", en: "Complete with 'car'." },
+          prompt: { es: "Completa con «coche» (medio de transporte).", en: "Complete with 'car' (means of transport)." },
           ru: "Он едет ___. (машина)",
           options: ["на машине", "в машине", "на машиною", "машиной"],
           answer: "на машине",
@@ -249,10 +249,10 @@ export const L10_MODULE: DorogaModule = {
         {
           prompt: { es: "Completa: «en tren».", en: "Complete: 'by train'." },
           ru: "Мы ездили в Москву ___. (поезд)",
-          options: ["на поезде", "на поезд", "в поезде", "поездом"],
+          options: ["на поезде", "на поезд", "в поезде", "на поезда"],
           answer: "на поезде",
           explanation: { es: "НА + instrumental: поезд → на поезде.", en: "НА + instrumental: поезд → на поезде." },
-          trap: { es: "TRAMPA: «поездом» es el instrumental puro, pero el transporte se construye con НА + instrumental, no con el instrumental solo. «в поезде» sería ubicación (dentro del tren).", en: "TRAP: 'поездом' is the bare instrumental, but transport is built with НА + instrumental, not the instrumental alone. 'в поезде' would be location (inside the train)." },
+          trap: { es: "TRAMPA: «в поезде» sería ubicación (dentro del tren) y «на поезд» es acusativo (dirección); para el medio de transporte, НА + instrumental.", en: "TRAP: 'в поезде' would be location (inside the train) and 'на поезд' is accusative (direction); for the means of transport, НА + instrumental." },
         },
         {
           prompt: { es: "Elige: «en taxi».", en: "Pick: 'by taxi'." },
@@ -467,7 +467,7 @@ export const L10_MODULE: DorogaModule = {
           options: ["врачом", "врачем", "врачу", "врачи"],
           answer: "врачом",
           explanation: { es: "была (f) + врач → -ом (sibilante con acento): врачом.", en: "была (f) + врач → -ом (sibilant stressed): врачом." },
-          trap: { es: "TRAMPA: aunque «мама» sea femenino, «врач» es m y su instrumental es врачом (con acento, no «врачем»). El predicado concuerda con la palabra, no con el sujeto.", en: "TRAP: although 'мама' is feminine, 'врач' is m and its instrumental is врачом (stressed, not 'врачем'). The predicate agrees with the word, not the subject." },
+          trap: { es: "TRAMPA: aunque «мама» sea femenina, «врач» es m y su instrumental es врачом (con acento, no «врачем»). El predicado concuerda con la palabra, no con el sujeto.", en: "TRAP: although 'мама' is feminine, 'врач' is m and its instrumental is врачом (stressed, not 'врачем'). The predicate agrees with the word, not the subject." },
         },
         {
           prompt: { es: "Completa con «amigos».", en: "Complete with 'friends'." },
@@ -1030,7 +1030,7 @@ export const L10_MODULE: DorogaModule = {
             es: "Voy al trabajo en metro.",
             answer: "Я езжу на работу на метро.",
             accept: ["Я езжу на работу на метро", "Езжу на работу на метро"],
-            hint: { es: "«al trabajo» = на работу (НА + acusativo, dirección); «en metro» = на метро (НА + instrumental, medio).", en: "'to work' = на работу (НА + undefined, direction); 'by metro' = на метро (НА + instrumental, means)." },
+            hint: { es: "«al trabajo» = на работу (НА + acusativo, dirección); «en metro» = на метро (НА + instrumental, medio).", en: "'to work' = на работу (НА + accusative, direction); 'by metro' = на метро (НА + instrumental, means)." },
           },
           {
             kind: "order",
@@ -1233,7 +1233,7 @@ export const L10_MODULE: DorogaModule = {
             es: "Ayer fui a la universidad en autobús con un amigo.",
             answer: "Вчера я ездил в университет на автобусе с другом.",
             accept: ["Вчера я ездил в университет на автобусе с другом", "Я ездил вчера в университет на автобусе с другом"],
-            hint: { es: "ездил (L9, masculino) + в университет (acusativo) + на автобусе (НА+instrumental) + с другом (С+instrumental).", en: "ездил (L9, masculine) + в университет (undefined) + на автобусе (НА+instrumental) + с другом (С+instrumental)." },
+            hint: { es: "ездил (L9, masculino) + в университет (acusativo) + на автобусе (НА+instrumental) + с другом (С+instrumental).", en: "ездил (L9, masculine) + в университет (accusative) + на автобусе (НА+instrumental) + с другом (С+instrumental)." },
           },
           {
             kind: "translate",
@@ -1241,7 +1241,7 @@ export const L10_MODULE: DorogaModule = {
             es: "En verano mi hermana fue a Moscú en tren.",
             answer: "Летом моя сестра ездила в Москву на поезде.",
             accept: ["Летом моя сестра ездила в Москву на поезде", "Моя сестра ездила летом в Москву на поезде"],
-            hint: { es: "летом (estación instrumental) + ездила (femenino, L9) + в Москву (acusativo femenino -а→-у) + на поезде (НА+instrumental).", en: "летом (season instrumental) + ездила (feminine, L9) + в Москву (undefined feminine -а→-у) + на поезде (НА+instrumental)." },
+            hint: { es: "летом (estación instrumental) + ездила (femenino, L9) + в Москву (acusativo femenino -а→-у) + на поезде (НА+instrumental).", en: "летом (season instrumental) + ездила (feminine, L9) + в Москву (accusative feminine -а→-у) + на поезде (НА+instrumental)." },
           },
           {
             kind: "order",
@@ -1313,18 +1313,18 @@ export const L10_MODULE: DorogaModule = {
       { id: "l10-q22", difficulty: "medium", category: "predicate", prompt: { es: "Completa: «Он был ___» (студент).", en: "Fill in: 'Он был ___' (студент)." }, answer: "студентом", trap: { es: "Tras «был» el predicado va en instrumental (-ом), no en nominativo «студент».", en: "After 'был' the predicate is in the instrumental (-ом), not the nominative 'студент'." } },
       { id: "l10-q23", difficulty: "medium", category: "predicate", prompt: { es: "Completa: «Она была ___» (студентка).", en: "Fill in: 'Она была ___' (студентка)." }, answer: "студенткой" },
       { id: "l10-q24", difficulty: "medium", category: "predicate", prompt: { es: "Completa: «Они были ___» (друзья).", en: "Fill in: 'Они были ___' (друзья)." }, answer: "друзьями", trap: { es: "Plural blando → -ями: друзьями (no «друзей» ni «другьями»).", en: "Soft plural → -ями: друзьями (not 'друзей' or 'другьями')." } },
-      { id: "l10-q25", difficulty: "medium", category: "profession", prompt: { es: "Completa: «Моя мама работает ___» (врач).", en: "Fill in: 'Моя мама работает ___' (врач)." }, answer: "врачом", trap: { es: "Aunque «мама» sea femenino, «врач» es masculino → врачом. El género lo da la palabra-profesión.", en: "Although 'мама' is feminine, 'врач' is masculine → врачом. Gender comes from the profession word." } },
+      { id: "l10-q25", difficulty: "medium", category: "profession", prompt: { es: "Completa: «Моя мама работает ___» (врач).", en: "Fill in: 'Моя мама работает ___' (врач)." }, answer: "врачом", trap: { es: "Aunque «мама» sea femenina, «врач» es masculino → врачом. El género lo da la palabra-profesión.", en: "Although 'мама' is feminine, 'врач' is masculine → врачом. Gender comes from the profession word." } },
       { id: "l10-q26", difficulty: "medium", category: "profession", prompt: { es: "Completa: «Он работает ___» (инженер).", en: "Fill in: 'Он работает ___' (инженер)." }, answer: "инженером" },
       // --- DIFÍCIL (27-35): frases multi-pieza (pasado L9 + instrumental L10) ---
-      { id: "l10-q27", difficulty: "hard", category: "transport", prompt: { es: "Traduce: «Voy a la universidad en autobús.»", en: "Translate: 'I go to the university by bus.'" }, answer: "Я езжу в университет на автобусе.", accept: ["Я езжу в университет на автобусе", "Езжу в университет на автобусе"], trap: { es: "езжу (vehículo, hábito); в университет (acusativo masculino inanimado, sin cambio); на автобусе (НА + instrumental).", en: "езжу (vehicle, habit); в университет (undefined inanimate masculine, no change); на автобусе (НА + instrumental)." } },
-      { id: "l10-q28", difficulty: "hard", category: "company", prompt: { es: "Traduce: «Ayer estuve en el cine con un amigo.»", en: "Translate: 'Yesterday I was at the cinema with a friend.'" }, answer: "Вчера я был в кино с другом.", accept: ["Вчера я был в кино с другом", "Я был вчера в кино с другом"], trap: { es: "был (pasado, masculino — L9); в кино (acusativo, inanimado); с другом (С + instrumental).", en: "был (past, masculine — L9); в кино (undefined, inanimate); с другом (С + instrumental)." } },
+      { id: "l10-q27", difficulty: "hard", category: "transport", prompt: { es: "Traduce: «Voy a la universidad en autobús.»", en: "Translate: 'I go to the university by bus.'" }, answer: "Я езжу в университет на автобусе.", accept: ["Я езжу в университет на автобусе", "Езжу в университет на автобусе"], trap: { es: "езжу (vehículo, hábito); в университет (acusativo masculino inanimado, sin cambio); на автобусе (НА + instrumental).", en: "езжу (vehicle, habit); в университет (accusative inanimate masculine, no change); на автобусе (НА + instrumental)." } },
+      { id: "l10-q28", difficulty: "hard", category: "company", prompt: { es: "Traduce: «Ayer estuve en el cine con un amigo.»", en: "Translate: 'Yesterday I was at the cinema with a friend.'" }, answer: "Вчера я был в кино с другом.", accept: ["Вчера я был в кино с другом", "Я был вчера в кино с другом"], trap: { es: "был (pasado, masculino — L9); в кино (acusativo, inanimado); с другом (С + instrumental).", en: "был (past, masculine — L9); в кино (accusative, inanimate); с другом (С + instrumental)." } },
       { id: "l10-q29", difficulty: "hard", category: "predicate", prompt: { es: "Traduce: «Mi padre era ingeniero.»", en: "Translate: 'My father was an engineer.'" }, answer: "Мой папа был инженером.", accept: ["Мой папа был инженером", "Папа был инженером"], trap: { es: "был (masculino) + predicado instrumental: инженер → инженером.", en: "был (masculine) + predicate instrumental: инженер → инженером." } },
       { id: "l10-q30", difficulty: "hard", category: "profession", prompt: { es: "Traduce: «Mi madre trabaja como médica.»", en: "Translate: 'My mother works as a doctor.'" }, answer: "Моя мама работает врачом.", accept: ["Моя мама работает врачом", "Мама работает врачом"], trap: { es: "работать + instrumental; el ruso no usa «como»: врач → врачом.", en: "работать + instrumental; Russian doesn't use 'as': врач → врачом." } },
-      { id: "l10-q31", difficulty: "hard", category: "transport", prompt: { es: "Traduce: «En verano mi hermana fue a Moscú en tren.»", en: "Translate: 'In summer my sister went to Moscow by train.'" }, answer: "Летом моя сестра ездила в Москву на поезде.", accept: ["Летом моя сестра ездила в Москву на поезде", "Моя сестра ездила летом в Москву на поезде"], trap: { es: "летом (estación instrumental); ездила (femenino, L9); в Москву (acusativo femenino -а→-у); на поезде (НА + instrumental).", en: "летом (season instrumental); ездила (feminine, L9); в Москву (undefined feminine -а→-у); на поезде (НА + instrumental)." } },
+      { id: "l10-q31", difficulty: "hard", category: "transport", prompt: { es: "Traduce: «En verano mi hermana fue a Moscú en tren.»", en: "Translate: 'In summer my sister went to Moscow by train.'" }, answer: "Летом моя сестра ездила в Москву на поезде.", accept: ["Летом моя сестра ездила в Москву на поезде", "Моя сестра ездила летом в Москву на поезде"], trap: { es: "летом (estación instrumental); ездила (femenino, L9); в Москву (acusativo femenino -а→-у); на поезде (НА + instrumental).", en: "летом (season instrumental); ездила (feminine, L9); в Москву (accusative feminine -а→-у); на поезде (НА + instrumental)." } },
       { id: "l10-q32", difficulty: "hard", category: "instr", prompt: { es: "Traduce: «¿Con qué escribes? — Escribo con bolígrafo.»", en: "Translate: 'What do you write with? — I write with a pen.'" }, answer: "Чем ты пишешь? — Я пишу ручкой.", accept: ["Чем ты пишешь? — Я пишу ручкой", "Чем ты пишешь? Я пишу ручкой"], trap: { es: "Чем? pide instrumental SIN «с»: ручкой (no «с ручкой»).", en: "Чем? takes the instrumental WITHOUT 'с': ручкой (not 'с ручкой')." } },
       { id: "l10-q33", difficulty: "hard", category: "profession", prompt: { es: "Traduce: «Antes yo era estudiante, y ahora trabajo como programador.»", en: "Translate: 'I used to be a student, and now I work as a programmer.'" }, answer: "Раньше я был студентом, а теперь работаю программистом.", accept: ["Раньше я был студентом, а теперь работаю программистом", "Я был студентом, а теперь работаю программистом"], trap: { es: "был студентом (predicado instrumental) + работаю программистом (profesión instrumental); sin «como».", en: "был студентом (predicate instrumental) + работаю программистом (profession instrumental); no 'as'." } },
-      { id: "l10-q34", difficulty: "hard", category: "order", prompt: { es: "Ordena las palabras y escribe la frase:", en: "Order the words and write the sentence:" }, answer: "Я езжу в университет на автобусе с другом.", accept: ["Я езжу в университет на автобусе с другом", "Я езжу в университет на автобусе с другом."], words: ["Я", "езжу", "в", "университет", "на", "автобусе", "с", "другом"], trap: { es: "Sujeto + verbo (езжу, vehículo) + dirección (в университет) + medio (на автобусе) + compañía (с другом).", en: "Subject + verb (езжу, vehicle) + direction (в университет) + means (на автобусе) + company (с другом)." } },
-      { id: "l10-q35", difficulty: "hard", category: "predicate", prompt: { es: "Traduce: «Ayer fui a la universidad en metro con un amigo y era estudiante.»", en: "Translate: 'Yesterday I went to the university by metro with a friend and was a student.'" }, answer: "Вчера я ездил в университет на метро с другом и был студентом.", accept: ["Вчера я ездил в университет на метро с другом и был студентом", "Я ездил вчера в университет на метро с другом и был студентом"], trap: { es: "ездил (L9, masculino) + в университет (acusativo) + на метро (НА + indeclinable) + с другом (С + instrumental) + был студентом (predicado instrumental).", en: "ездил (L9, masculine) + в университет (undefined) + на метро (НА + indeclinable) + с другом (С + instrumental) + был студентом (predicate instrumental)." } },
+      { id: "l10-q34", difficulty: "hard", category: "order", prompt: { es: "Ordena las palabras y escribe la frase:", en: "Order the words and write the sentence:" }, answer: "Я езжу в университет на автобусе с другом.", accept: ["Я езжу в университет на автобусе с другом", "Я езжу в университет на автобусе с другом.", "Я езжу с другом в университет на автобусе", "Я езжу в университет с другом на автобусе", "Я с другом езжу в университет на автобусе"], words: ["Я", "езжу", "в", "университет", "на", "автобусе", "с", "другом"], trap: { es: "Sujeto + verbo (езжу, vehículo) + dirección (в университет) + medio (на автобусе) + compañía (с другом).", en: "Subject + verb (езжу, vehicle) + direction (в университет) + means (на автобусе) + company (с другом)." } },
+      { id: "l10-q35", difficulty: "hard", category: "predicate", prompt: { es: "Traduce: «Ayer fui a la universidad en metro con un amigo y era estudiante.»", en: "Translate: 'Yesterday I went to the university by metro with a friend and was a student.'" }, answer: "Вчера я ездил в университет на метро с другом и был студентом.", accept: ["Вчера я ездил в университет на метро с другом и был студентом", "Я ездил вчера в университет на метро с другом и был студентом"], trap: { es: "ездил (L9, masculino) + в университет (acusativo) + на метро (НА + indeclinable) + с другом (С + instrumental) + был студентом (predicado instrumental).", en: "ездил (L9, masculine) + в университет (accusative) + на метро (НА + indeclinable) + с другом (С + instrumental) + был студентом (predicate instrumental)." } },
     ],
   },
 };

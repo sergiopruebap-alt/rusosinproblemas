@@ -1115,7 +1115,7 @@ export const B3L5_MODULE: DorogaModule = {
             sentence: { es: "Igor entró ___ el autobús.", en: "Igor entered ___ the bus." },
             options: ["в", "из", "к", "на"],
             answer: "в",
-            explanation: { es: "«войти» (в-/во-) = entrar de fuera a dentro, con «в + В.(4)»: «в автобус».", en: "«войти» (в-) = enter, with «в + undefined(4)»." },
+            explanation: { es: "«войти» (в-/во-) = entrar de fuera a dentro, con «в + В.(4)»: «в автобус».", en: "«войти» (в-) = enter, with «в + accusative (4)»." },
           },
           {
             kind: "fill", id: "ex-pm-f1",
@@ -1145,7 +1145,7 @@ export const B3L5_MODULE: DorogaModule = {
             sentenceRu: "Игорь зашёл из кафе и выпил кофе.",
             errorWord: "зашёл из кафе",
             fixWord: "зашёл в кафе",
-            explanation: { es: "«зайти» (за- = entrar de paso) rige «в + В.(4)»: «зашёл в кафе» (entró en el café). «из кафе» iría con «вышел из кафе» (вы- = salir).", en: "«зайти» (за-) takes «в + undefined(4)»: «зашёл в кафе». «из кафе» goes with «вышел»." },
+            explanation: { es: "«зайти» (за- = entrar de paso) rige «в + В.(4)»: «зашёл в кафе» (entró en el café). «из кафе» iría con «вышел из кафе» (вы- = salir).", en: "«зайти» (за-) takes «в + accusative (4)»: «зашёл в кафе». «из кафе» goes with «вышел»." },
           },
           {
             kind: "translate", id: "ex-pm-t1",

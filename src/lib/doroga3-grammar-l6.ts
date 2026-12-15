@@ -982,7 +982,7 @@ export const B3L6_MODULE: DorogaModule = {
             sentence: { es: "Nuestra familia se muda ___ un piso nuevo.", en: "Our family moves ___ a new apartment." },
             options: ["в", "через", "из", "от"],
             answer: "в",
-            explanation: { es: "«пере-» sentido «mudarse» rige «в + В.(4)»: «переезжаем в новую квартиру».", en: "«пере-» (move) takes «в + undefined(4)»." },
+            explanation: { es: "«пере-» sentido «mudarse» rige «в + В.(4)»: «переезжаем в новую квартиру».", en: "«пере-» (move) takes «в + accusative (4)»." },
           },
           {
             kind: "error", id: "ex-t2-e1",
