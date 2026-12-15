@@ -596,6 +596,53 @@ function ExampleLine({
 }
 
 // ============================================================
+//  Justification (lo que se ve al responder: qué pasó, la regla, el ojo)
+// ============================================================
+// Una justificación puede traer varias líneas separadas por salto de línea.
+// La que empieza por una etiqueta («Regla:», «Así se ve:», «Ojo:») sale con la
+// etiqueta en negrita, para que la estructura se lea de un vistazo. Sin saltos
+// de línea se pinta igual que un texto plano.
+const JUST_LABEL = /^(Regla|Así se ve|Ojo|Ejemplo|Rule|Like this|Watch out|Example):/;
+
+function Justification({ text }: { text: string }) {
+  const lines = text.split("\n");
+  return (
+    <>
+      {lines.map((line, i) => {
+        const m = line.match(JUST_LABEL);
+        return (
+          <span key={i} className={lines.length > 1 ? "block" : undefined}>
+            {m ? (
+              <>
+                <span className="font-semibold">{m[1]}:</span>
+                {line.slice(m[0].length)}
+              </>
+            ) : (
+              line
+            )}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+// Línea «qué pasó»: la opción elegida (o la palabra señalada) cuando no es la
+// correcta. Va antes de la regla, así la justificación empieza por lo que hizo
+// el alumno y no solo por la teoría.
+function PickedLine({ picked, verb = "elegir" }: { picked: string; verb?: "elegir" | "señalar" }) {
+  const { lang } = useLang();
+  return (
+    <p className="text-xs text-rose-300">
+      {lang === "es" ? (verb === "elegir" ? "Elegiste" : "Señalaste") : (verb === "elegir" ? "You chose" : "You marked")}{" "}
+      {lang === "es" ? "«" : "'"}
+      <span className="font-serif">{picked}</span>
+      {lang === "es" ? "»." : "'."}
+    </p>
+  );
+}
+
+// ============================================================
 //  Micro-check (repaso constante, 6 ítems; opciones mezcladas)
 // ============================================================
 function MicroCheck({
@@ -660,16 +707,18 @@ function MicroCheckItemView({
       </div>
       {done && (
         <div className="space-y-1.5">
+          {/* Qué pasó: la opción elegida cuando no es la correcta */}
+          {!correct && picked !== null && <PickedLine picked={picked} />}
           {/* Veredicto + explicación */}
           <div className={cn("flex items-start gap-1.5 text-xs", correct ? "text-emerald-300" : "text-rose-300")}>
             {correct ? <CheckCircle2 className="h-3.5 w-3.5 mt-0.5 shrink-0" /> : <XCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" />}
-            <span>{loc(item.explanation)}</span>
+            <span><Justification text={loc(item.explanation)} /></span>
           </div>
           {/* Trampa ligera (tarea 7): nota aparte con icono Lightbulb */}
           {item.trap && (
             <div className="flex items-start gap-1.5 text-xs rounded-md border border-amber-500/20 bg-amber-500/[0.06] px-2 py-1.5">
               <Lightbulb className="h-3.5 w-3.5 mt-0.5 shrink-0 text-amber-300" />
-              <span className="text-amber-200/90 leading-relaxed">{loc(item.trap)}</span>
+              <span className="text-amber-200/90 leading-relaxed"><Justification text={loc(item.trap)} /></span>
             </div>
           )}
         </div>
@@ -1352,6 +1401,9 @@ function LessonTestBlock({
 
   // ── Modo focus: overlay fijo que nubla el resto de la página ──
   const cur = test.questions[idx];
+  // Posición de la pregunta actual dentro de su nivel (fácil / medio / avanzado).
+  const sameLevel = cur ? test.questions.filter((q) => q.difficulty === cur.difficulty) : [];
+  const levelPos = { n: sameLevel.indexOf(cur) + 1, total: sameLevel.length };
 
   return (
     <>
@@ -1379,6 +1431,7 @@ function LessonTestBlock({
               q={cur}
               idx={idx}
               total={total}
+              levelPos={levelPos}
               value={answers[cur.id] ?? ""}
               onChange={(v) => setAnswers((a) => ({ ...a, [cur.id]: v }))}
               onPrev={() => idx > 0 && setIdx((n) => n - 1)}
@@ -1413,6 +1466,7 @@ function TestRunner({
   q,
   idx,
   total,
+  levelPos,
   value,
   onChange,
   onPrev,
@@ -1427,6 +1481,7 @@ function TestRunner({
   q: TestQuestion;
   idx: number;
   total: number;
+  levelPos: { n: number; total: number }; // pregunta n de su nivel, sobre total del nivel
   value: string;
   onChange: (v: string) => void;
   onPrev: () => void;
@@ -1474,8 +1529,10 @@ function TestRunner({
     () => (q.words && q.words.length > 1 ? shuffleDistinct(q.words) : []),
   );
 
+  // La tarjeta sigue el tema (`bg-background`): en tema claro el texto se reasigna a tonos
+  // oscuros (globals.css), así que ahí no puede ser oscura como en el modo oscuro.
   return (
-    <Card className="border-amber-500/25 bg-zinc-950 shadow-2xl shadow-black/50">
+    <Card className="border-amber-500/25 bg-background dark:bg-zinc-950 shadow-2xl shadow-black/50">
       <CardContent className="p-4 sm:p-6 space-y-4">
         {/* Barra superior: salir + progreso + finalizar anticipado */}
         <div className="flex items-center justify-between gap-2">
@@ -1488,12 +1545,12 @@ function TestRunner({
             </span>
           </div>
           <div className="flex items-center gap-2">
-            {/* Finalizar test antes de completar las 35 (con confirmación) */}
+            {/* Finalizar test antes de responder todas (con confirmación) */}
             {!isLast && !confirmFinish && (
               <button
                 type="button"
                 onClick={() => setConfirmFinish(true)}
-                className="tap-area inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold text-zinc-400 hover:text-rose-300 hover:border-rose-500/30 transition-colors"
+                className="tap-area inline-flex items-center gap-1 rounded-md border border-white/20 bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold text-zinc-400 hover:text-rose-300 hover:border-rose-500/30 transition-colors"
                 title={lang === "es" ? "Terminar el test ahora y ver tu resultado" : "End the test now and see your result"}
               >
                 <Flag className="h-3 w-3" />
@@ -1505,12 +1562,19 @@ function TestRunner({
             </span>
           </div>
         </div>
-        {/* Barra de progreso */}
-        <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-          <div
-            className="h-full bg-amber-500/70 transition-all duration-300"
-            style={{ width: `${((idx + 1) / total) * 100}%` }}
-          />
+        {/* Barra de progreso + nivel: en qué nivel va y en qué pregunta de ese nivel */}
+        <div className="space-y-1.5">
+          <div className="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
+            <div
+              className="h-full bg-amber-500/70 transition-all duration-300"
+              style={{ width: `${((idx + 1) / total) * 100}%` }}
+            />
+          </div>
+          <p className="text-[11px] text-zinc-500 tabular-nums">
+            {lang === "es"
+              ? `Nivel ${diff.labelEs.toLowerCase()} · pregunta ${levelPos.n} de ${levelPos.total}`
+              : `${diff.labelEn} level · question ${levelPos.n} of ${levelPos.total}`}
+          </p>
         </div>
         {/* Enunciado */}
         <div className="space-y-2">
@@ -1541,7 +1605,7 @@ function TestRunner({
             spellCheck={false}
             placeholder={lang === "es" ? "Escribe tu respuesta en ruso…" : "Write your answer in Russian…"}
             aria-label={lang === "es" ? "Escribe tu respuesta en ruso…" : "Write your answer in Russian…"}
-            className="w-full rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2.5 font-serif text-base text-zinc-100 outline-none focus:border-amber-500/50 focus:bg-white/[0.06] transition-colors"
+            className="w-full rounded-lg border border-white/20 bg-white/[0.04] px-3 py-2.5 font-serif text-base text-zinc-100 outline-none focus:border-amber-500/50 focus:bg-white/[0.06] transition-colors"
           />
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <p className="text-[10px] text-zinc-500">
@@ -1557,7 +1621,7 @@ function TestRunner({
                 "tap-area inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-semibold transition-colors",
                 kbOpen
                   ? "border-amber-500/40 bg-amber-500/15 text-amber-200"
-                  : "border-white/15 bg-white/[0.04] text-zinc-400 hover:text-zinc-200",
+                  : "border-white/20 bg-white/[0.04] text-zinc-400 hover:text-zinc-200",
               )}
               aria-pressed={kbOpen}
             >
@@ -1679,7 +1743,7 @@ function TestResults({
   const wrongItems = checked.filter((c) => !c.correct);
 
   return (
-    <Card className="border-amber-500/25 bg-zinc-950 shadow-2xl shadow-black/50 max-h-[90vh] overflow-y-auto">
+    <Card className="border-amber-500/25 bg-background dark:bg-zinc-950 shadow-2xl shadow-black/50 max-h-[90vh] overflow-y-auto">
       <CardContent className="p-4 sm:p-6 space-y-5">
         {/* Puntaje */}
         <div className="text-center space-y-2">
@@ -1727,7 +1791,7 @@ function TestResults({
                         <span>{v.wrong} / {v.total} {lang === "es" ? "falladas" : "missed"}</span>
                         <span className="tabular-nums text-rose-300 font-semibold">{ratio}%</span>
                       </div>
-                      <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                      <div className="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
                         <div className="h-full bg-rose-500/70" style={{ width: `${ratio}%` }} />
                       </div>
                     </div>
@@ -1771,7 +1835,7 @@ function TestResults({
                     {c.q.trap && (
                       <p className="text-[11px] text-amber-200/80 italic leading-relaxed flex items-start gap-1.5 pt-0.5">
                         <Lightbulb className="h-3 w-3 mt-0.5 shrink-0 text-amber-400" />
-                        {loc(c.q.trap)}
+                        <Justification text={loc(c.q.trap)} />
                       </p>
                     )}
                   </div>
@@ -2045,7 +2109,9 @@ function ChoiceItemView({
           );
         })}
       </div>
-      {answered && <p className="text-xs text-zinc-400 leading-relaxed">{loc(item.explanation)}</p>}
+      {/* Qué pasó: la opción elegida cuando no es la correcta, y luego la regla */}
+      {answered && picked !== null && picked !== item.answer && <PickedLine picked={picked} />}
+      {answered && <p className="text-xs text-zinc-400 leading-relaxed"><Justification text={loc(item.explanation)} /></p>}
     </div>
   );
 }
@@ -2105,7 +2171,9 @@ function FillItemView({
           );
         })}
       </div>
-      {answered && <p className="text-xs text-zinc-400 leading-relaxed">{loc(item.hint)}</p>}
+      {/* Qué pasó: la opción elegida cuando no es la correcta, y luego la regla */}
+      {answered && picked !== null && picked !== item.answer && <PickedLine picked={picked} />}
+      {answered && <p className="text-xs text-zinc-400 leading-relaxed"><Justification text={loc(item.hint)} /></p>}
     </div>
   );
 }
@@ -2170,6 +2238,8 @@ function MatchItemView({
           );
         })}
       </div>
+      {/* Qué pasó: la opción elegida cuando no es la correcta */}
+      {answered && picked !== null && picked !== item.adjRu && <PickedLine picked={picked} />}
     </div>
   );
 }
@@ -2281,7 +2351,7 @@ function TranslateItemView({
   return (
     <div className="space-y-2">
       <div className="text-[11px] text-amber-300/80 uppercase tracking-wide">{lang === "es" ? "Traducí al ruso" : "Translate into Russian"}</div>
-      <div className="font-serif text-lg text-zinc-100">{item.es}</div>
+      <div className="font-serif text-lg text-zinc-100">{lang === "es" ? item.es : (item.en ?? item.es)}</div>
       {/* En móvil la casilla va sola en su fila: junto al botón quedaba en ~190 px. */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <input
@@ -2330,7 +2400,7 @@ function TranslateItemView({
               {lang === "es" ? "Tu respuesta: " : "Your answer: "}<span className="font-serif text-zinc-300">{input}</span>
             </div>
           )}
-          {item.hint && <p className="text-[11px] text-zinc-400 leading-relaxed">{loc(item.hint)}</p>}
+          {item.hint && <p className="text-[11px] text-zinc-400 leading-relaxed"><Justification text={loc(item.hint)} /></p>}
         </div>
       )}
     </div>
@@ -2397,6 +2467,8 @@ function ErrorItemView({
           );
         })}
       </div>
+      {/* Qué pasó: la palabra señalada cuando no es la incorrecta */}
+      {answered && picked !== null && !errorAt.includes(picked) && <PickedLine picked={tokens[picked]} verb="señalar" />}
       {answered && (
         <div className="rounded-md border border-white/10 bg-white/[0.02] p-2.5 space-y-1">
           <div className="text-xs text-zinc-300">
@@ -2404,7 +2476,7 @@ function ErrorItemView({
             <span className="mx-1.5 text-zinc-500">→</span>
             <span className="text-emerald-300 font-serif">{item.fixWord || (lang === "es" ? "(quitar)" : "(delete)")}</span>
           </div>
-          <p className="text-xs text-zinc-400 leading-relaxed">{loc(item.explanation)}</p>
+          <p className="text-xs text-zinc-400 leading-relaxed"><Justification text={loc(item.explanation)} /></p>
         </div>
       )}
     </div>
@@ -2470,6 +2542,8 @@ function QaItemView({
           );
         })}
       </div>
+      {/* Qué pasó: la respuesta elegida cuando no es la correcta */}
+      {answered && picked !== null && picked !== item.aRu && <PickedLine picked={picked} />}
       {answered && (
         <div className="text-[11px] text-zinc-500 italic">{loc(item.aGloss)}</div>
       )}
