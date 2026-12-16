@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { useSrs } from "@/lib/store";
 import { useLang } from "@/lib/i18n";
 import { useTTS } from "@/hooks/use-tts";
+import { STATIC_HOST } from "@/lib/static-host";
 import { cn } from "@/lib/utils";
 
 // ============================================================
@@ -80,10 +81,13 @@ export function VoiceSelector() {
   const { play } = useTTS();
   const [open, setOpen] = useState(false);
   const [provider, setProvider] = useState<"yandex" | "google" | "zai-fallback">("google");
-  const [checking, setChecking] = useState(true);
+  // En un hosting estático no hay nada que consultar: nunca queda «comprobando».
+  const [checking, setChecking] = useState(!STATIC_HOST);
 
   // Check which TTS provider is active
   useEffect(() => {
+    // En un hosting estático no hay servidor de voz que consultar.
+    if (STATIC_HOST) return;
     fetch("/api/tts", { method: "GET" })
       .then((r) => r.json())
       .then((data) => {
@@ -105,12 +109,16 @@ export function VoiceSelector() {
     provider === "google" ? GOOGLE_VOICES :
     [...ZAI_VOICES, ...GOOGLE_VOICES];
   const voices = [...baseVoices, ...POLLY_VOICES, ...EDGE_VOICES];
-  const currentVoice = voices.find((v) => v.id === ttsVoice) ?? voices[0];
+  // En un hosting estático suena la voz del dispositivo, no una de la lista.
+  const currentVoice = STATIC_HOST
+    ? { id: "device", nameRu: lang === "es" ? "Del dispositivo" : "Device", nameEs: "", gender: "X" as const, tier: "standard" as const, descEs: "" }
+    : voices.find((v) => v.id === ttsVoice) ?? voices[0];
   const yandexActive = provider === "yandex";
   const googleActive = provider === "google";
   const pollyActive = POLLY_VOICES.some((v) => v.id === ttsVoice);
   const edgeActive = EDGE_VOICES.some((v) => v.id === ttsVoice);
-  const speedSupported = provider !== "google" && !pollyActive && !edgeActive && ttsVoice !== "google";
+  // La voz del navegador sí respeta la velocidad.
+  const speedSupported = STATIC_HOST || (provider !== "google" && !pollyActive && !edgeActive && ttsVoice !== "google");
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -138,6 +146,10 @@ export function VoiceSelector() {
             <span className="text-zinc-500 uppercase tracking-label">TTS Provider</span>
             {checking ? (
               <span className="text-zinc-500">...</span>
+            ) : STATIC_HOST ? (
+              <Badge variant="outline" className="border-zinc-500/30 bg-white/[0.04] text-zinc-300 text-[9px] px-1.5 py-0">
+                Voz del dispositivo
+              </Badge>
             ) : edgeActive ? (
               <Badge variant="outline" className="border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-[9px] px-1.5 py-0">
                 Microsoft Edge · Ruso neural · Gratis
@@ -167,7 +179,14 @@ export function VoiceSelector() {
             </div>
           )}
 
-          {/* Voice list */}
+          {/* Voice list. En un hosting estático no hay voces de servidor que elegir. */}
+          {STATIC_HOST ? (
+            <div className="rounded-md bg-white/[0.04] border border-white/10 p-2 text-[10px] text-zinc-400 leading-relaxed">
+              {lang === "es"
+                ? "La versión web no tiene servidor de voz: suena la voz rusa del dispositivo. Si no se oye, instala una voz rusa en los ajustes de idioma del sistema."
+                : "The web version has no voice server: it plays the device's Russian voice. If it stays silent, install a Russian voice in the system language settings."}
+            </div>
+          ) : (
           <div className="space-y-1 max-h-64 overflow-y-auto custom-scroll">
             {voices.map((v) => (
               <button
@@ -220,6 +239,7 @@ export function VoiceSelector() {
               </button>
             ))}
           </div>
+          )}
 
           {/* Speed slider: Google, Polly and Edge endpoints do not expose speed control */}
           {speedSupported && (

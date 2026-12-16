@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef } from "react";
 import { useSrs } from "@/lib/store";
+import { STATIC_HOST } from "@/lib/static-host";
 
 // ============================================================
 //  Hook useTTS — reproductor de audio TTS para texto ruso.
@@ -194,6 +195,8 @@ export function useTTS() {
       audioRef.current = null;
 
       try {
+        // En un hosting estático no hay servidor de voz: se va directo a la del navegador.
+        if (STATIC_HOST) throw new Error("TTS_SERVERLESS");
         let url = blobCache.get(key);
         if (!url) {
           setLoading(true);

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { EscuchaRole, EscuchaVoiceId } from "@/lib/escucha-types";
+import { STATIC_HOST } from "@/lib/static-host";
 
 // Reproductor aislado para el piloto v3 de Escucha. No usa la store, no
 // aplica la velocidad global y nunca recurre a speechSynthesis ni a otra voz.
@@ -172,6 +173,16 @@ export function useEscuchaAudio() {
           audioRetryCount: retryCountsRef.current.get(clipKey) ?? 0,
         });
         return cached;
+      }
+
+      // En un hosting estático no hay servidor de voz, y este modo no admite otra.
+      if (STATIC_HOST) {
+        setClipState(clipKey, {
+          status: "error",
+          error: "VOICE_UNAVAILABLE",
+          audioRetryCount: retryCountsRef.current.get(clipKey) ?? 0,
+        });
+        return null;
       }
 
       const controller = new AbortController();
