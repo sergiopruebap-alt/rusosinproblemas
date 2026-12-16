@@ -97,11 +97,16 @@ const promptRepeats = (prompt, ru) => {
 //    distractores difieren en FORMA (¿, ли, orden), no en palabras.
 //  - l2 (dos ítems): la palabra «это» forma parte de la pregunta mostrada; no es la respuesta.
 //  - l13: el ítem pregunta cuál de las dos formas mostradas es СВ; ambas deben verse.
+//  - l5: el plural de un indeclinable es la misma palabra; el enunciado tiene que
+//    mostrar el sustantivo, y la respuesta es forzosamente esa palabra.
+//  - D3-L8: la posición de la segunda «бы» (en la principal); la primera («Если бы») es el modelo que da la premisa.
 const ALLOW_ANSWER_IN_RU = new Set([
   'doroga1-grammar-l1.ts|— ___? — Да, это Иван.|Это Иван',
   'doroga1-grammar-l2.ts|Кто это? — ___ студент.|Это',
   'doroga1-grammar-l2.ts|___ Анна. / ___ книга.|Это',
   'doroga1-grammar-l13.ts|«Я буду читать» vs «Я прочитаю»|прочитаю',
+  'doroga1-grammar-l5.ts|метро → ___|метро',
+  'doroga3-grammar-l8.ts|Если бы я купил билеты, то мы ___ пошли на концерт.|бы',
 ]);
 
 // Etiqueta gramatical en el prompt (ES ‖ EN). Dar el género, el número, el
@@ -114,7 +119,6 @@ const LABEL =
 // de concepto. Cualquier otra etiqueta es un hallazgo.
 const APPROVED_LABEL_PROMPTS = new Set([
   'Pasa a plural.',
-  'Completa con el plural.',
   'Completa en presente.',
   'Completa con «знать» en presente.',
   'Completa con el verbo en presente.',
@@ -122,21 +126,16 @@ const APPROVED_LABEL_PROMPTS = new Set([
   'Completa con «быть» en pasado.',
   'Completa con el verbo entre paréntesis, en pasado.',
   'Completa con el verbo en pasado.',
-  '¿Presente o futuro?',
-  'Completa con el participio activo de «читать» (pasado).',
-  'Completa con el participio activo de «нести» (pasado).',
-  'Completa con el participio activo de «окончить» (pasado).',
   'Completa con el auxiliar «быть» en negativo.',
-  'Completa: «Primero leeré (proceso), luego escribiré (resultado)».',
   'Completa: «Voy en autobús» (hábito).',
   'Completa: «Yo (mujer) estudié ruso».',
   '¿Es animado o inanimado?',
   '¿Qué persona del verbo es?',
   'Pregunta del Творительный (5):',
-  '¿Tiene pareja НСВ?',
-  'Aspecto de «приехать»: ¿СВ o НСВ?',
+  '¿El verbo «приехать» es perfectivo o imperfectivo?',
+  'Completa: «El ordenador se rompió, como resultado de lo cual se perdió la información».',
   'Un mismo español «leeré», dos formas rusas. ¿Cuál es la forma perfectiva?',
-  '¿Por qué es СВ si la regla dice que приставка + II = НСВ?',
+  'La regla dice que un prefijo sobre «ходить» da un verbo imperfectivo. ¿Por qué «походить» es perfectivo?',
   '¿Cuántas formas de presente tiene el ruso (como «sé» / «estoy sabiendo» en español)?',
 ]);
 const usedApproved = new Set();

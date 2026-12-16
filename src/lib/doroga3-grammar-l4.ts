@@ -119,7 +119,7 @@ export const B3L4_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Forma el comparativo.", en: "Form the comparative." },
+          prompt: { es: "Forma el comparativo simple.", en: "Form the simple comparative." },
           ru: "лёгкий → ___",
           options: ["легче", "лёгче", "лёгкее", "более лёгкий"],
           answer: "легче",
@@ -127,7 +127,7 @@ export const B3L4_MODULE: DorogaModule = {
           trap: { es: "Trampa: no es *лёгче (la ё desaparece tras la mutación) ni *лёгкее.", en: "Trap: not *лёгче nor *лёгкее." },
         },
         {
-          prompt: { es: "Forma el comparativo.", en: "Form the comparative." },
+          prompt: { es: "Forma el comparativo simple.", en: "Form the simple comparative." },
           ru: "хороший → ___",
           options: ["лучше", "хорошее", "более хороший", "хороше"],
           answer: "лучше",
@@ -135,9 +135,9 @@ export const B3L4_MODULE: DorogaModule = {
           trap: { es: "Trampa: no se forma con sufijo, hay que memorizarlo.", en: "Trap: not formed with a suffix, must be memorized." },
         },
         {
-          prompt: { es: "Forma el comparativo.", en: "Form the comparative." },
+          prompt: { es: "Forma el comparativo simple.", en: "Form the simple comparative." },
           ru: "простой → ___",
-          options: ["проще", "простее", "простеее", "более простой"],
+          options: ["проще", "простее", "более проще", "более простой"],
           answer: "проще",
           explanation: { es: "Radical en -ст- → sufijo -е con mutación ст→щ: «проще».", en: "Root in -ст- → suffix -е with mutation ст→щ: «проще»." },
           trap: { es: "Trampa: «сложный → сложнее» (sin mutación, porque -жный no la exige), pero «простой → проще» sí muta.", en: "Trap: «сложный → сложнее» (no mutation), but «простой → проще» mutates." },
@@ -217,19 +217,19 @@ export const B3L4_MODULE: DorogaModule = {
         },
         {
           prompt: { es: "Forma el superlativo compuesto.", en: "Form the compound superlative." },
-          ru: "хороший → ___",
-          options: ["самый лучший", "наилучший", "самый хороший", "ambas: самый лучший y самый хороший"],
-          answer: "ambas: самый лучший y самый хороший",
-          explanation: { es: "En habla: «самый лучший» o «самый хороший»; «наилучший» es literario/solemne.", en: "In speech: «самый лучший» or «самый хороший»; «наилучший» is literary." },
-          trap: { es: "Trampa: «самый лучший» usa el comparativo irregular «лучше» como base; es la forma más frecuente.", en: "Trap: «самый лучший» uses the irregular comparative «лучше» as base; most frequent form." },
+          ru: "важный → ___",
+          options: ["самый важный", "важнейший", "более важный", "самый важнейший"],
+          answer: "самый важный",
+          explanation: { es: "Regla: el superlativo compuesto se forma con «самый» delante del adjetivo, que concuerda con el sustantivo: «самый важный».\nAsí se ve: «важный → самый важный»", en: "Rule: the compound superlative is formed with «самый» before the adjective, which agrees with the noun: «самый важный».\nLike this: 'важный → самый важный'" },
+          trap: { es: "Ojo: «важнейший» es el superlativo simple, «более важный» es comparativo y «самый важнейший» junta las dos formas.", en: "Watch out: «важнейший» is the simple superlative, «более важный» is a comparative and «самый важнейший» puts both forms together." },
         },
         {
-          prompt: { es: "¿Cuál es la vía MÁS frecuente en prensa para «el más importante»?", en: "Which is the MOST frequent route in press for «the most important»?" },
-          ru: "___ важный",
-          options: ["самый", "наиболее", "важнейший", "более"],
-          answer: "самый",
-          explanation: { es: "«самый + adj» es la vía dominante en habla y prensa; «наиболее» es formal; «-ейший» es literario.", en: "«самый + adj» is the dominant route in speech and press; «наиболее» is formal; «-ейший» is literary." },
-          trap: { es: "Trampa: «более» es comparativo, no superlativo.", en: "Trap: «более» is comparative, not superlative." },
+          prompt: { es: "Elige la forma que no es correcta para «el más importante».", en: "Pick the form that is not correct for “the most important”." },
+          ru: "___",
+          options: ["самый важнейший", "самый важный", "наиболее важный", "важнейший"],
+          answer: "самый важнейший",
+          explanation: { es: "Regla: el superlativo se marca una sola vez: con «самый» o «наиболее» delante del adjetivo, o con el sufijo «-ейший»; «самый важнейший» lo marca dos veces.\nAsí se ve: «самый важный = наиболее важный = важнейший»", en: "Rule: the superlative is marked once: with «самый» or «наиболее» before the adjective, or with the suffix «-ейший»; «самый важнейший» marks it twice.\nLike this: 'самый важный = наиболее важный = важнейший'" },
+          trap: { es: "Ojo: «самый важный», «наиболее важный» y «важнейший» son las tres vías correctas; la errónea es la que las junta.", en: "Watch out: «самый важный», «наиболее важный» and «важнейший» are the three correct routes; the wrong one is the one that joins them." },
         },
       ],
     },
@@ -313,7 +313,7 @@ export const B3L4_MODULE: DorogaModule = {
         {
           prompt: { es: "Completa: «La noche es más larga que el día».", en: "Complete: 'The night is longer than the day'." },
           ru: "Ночь ___.",
-          options: ["длиннее дня", "длиннее день", "длиннее деньа", "длиннее денью"],
+          options: ["длиннее дня", "длиннее день", "длиннее дню", "длинная дня"],
           answer: "длиннее дня",
           explanation: { es: "Sin «чем», el 2º término DEBE ir en Р.(2): «длиннее дня». Con «чем» sería «длиннее, чем день».", en: "Without «чем», the 2nd term MUST be in gen.(2): «длиннее дня». With «чем» it would be «длиннее, чем день»." },
           trap: { es: "Trampa: el calco del español «más larga (que) el día» produce *«длиннее день», incorrecto.", en: "Trap: the Spanish calque «más larga (que) el día» produces *«длиннее день», wrong." },
@@ -401,8 +401,8 @@ export const B3L4_MODULE: DorogaModule = {
         {
           prompt: { es: "Completa con «mundo» y «descubrimiento».", en: "Complete with 'world' and 'discovery'." },
           ru: "Учёный известен ___.",
-          options: ["миру (Д.3) / открытием (Т.5)", "мир (И.1) / открытие (И.1)", "мира (Р.2) / открытия (Р.2)", "миру (Д.3) / открытия (Р.2)"],
-          answer: "миру (Д.3) / открытием (Т.5)",
+          options: ["миру / открытием", "мир / открытие", "мира / открытия", "миру / открытия"],
+          answer: "миру / открытием",
           explanation: { es: "«известен кому?(3) / чем?(5)»: «известен миру открытием» = conocido por el mundo por su descubrimiento.", en: "«известен кому?(3) / чем?(5)»: «известен миру открытием»." },
           trap: { es: "Trampa: el español «conocido POR» no es «по + П.(6)»; es caso directo Д.(3) (a quién) y Т.(5) (por qué).", en: "Trap: Spanish «conocido POR» is not «по + П.(6)»; it is dative Д.(3) and instrumental Т.(5)." },
         },
@@ -478,7 +478,7 @@ export const B3L4_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "«libro de tapa blanda» → какой книга?", en: "«soft-cover book» → which book?" },
+          prompt: { es: "Completa: «libro de tapa blanda».", en: "Complete: 'soft-cover book'." },
           ru: "книга ___",
           options: ["в мягкой обложке", "из мягкой обложки", "с мягкой обложкой", "по мягкой обложке"],
           answer: "в мягкой обложке",
@@ -494,7 +494,7 @@ export const B3L4_MODULE: DorogaModule = {
           trap: { es: "Trampa: «de ruso» no es Р.(2) aquí; la disciplina exige по+Д.(3).", en: "Trap: discipline requires по + dat.(3)." },
         },
         {
-          prompt: { es: "«la tradición de reunirse toda la familia» →", en: "«the tradition of the whole family gathering» →" },
+          prompt: { es: "Completa: «la tradición de reunirse toda la familia».", en: "Complete: 'the tradition of the whole family gathering'." },
           ru: "традиция ___",
           options: ["собираться всей семьёй", "собирания всей семьёй", "к собиранию всей семьёй", "о собирании всей семьёй"],
           answer: "собираться всей семьёй",
@@ -839,7 +839,7 @@ export const B3L4_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-co-c1",
-            context: { es: "Comparativo simple de «лёгкий» (radical en -кий, velar к).", en: "Simple comparative of «лёгкий» (root in -кий, velar к)." },
+            context: { es: "Esta tarea es más fácil que aquella", en: "This task is easier than that one" },
             sentenceRu: "Эта задача ___ , чем та. (лёгкий)",
             sentence: { es: "Esta tarea es ___ que aquella.", en: "This task is ___ than that one." },
             options: ["легче", "лёгче", "лёгкее", "более лёгкий"],
@@ -848,7 +848,7 @@ export const B3L4_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-co-f1",
-            ruTemplate: "Наш дом ___ к центру, чем ваш. (близкий, зк→ж)",
+            ruTemplate: "Наш дом ___ к центру, чем ваш. (близкий)",
             answer: "ближе",
             hint: { es: "Radical en -зкий → sufijo -е con mutación зк→ж: «ближе».", en: "Root in -зкий → -е with mutation зк→ж: «ближе»." },
             options: ["ближе", "близже", "близкее", "более близкий"],
@@ -864,7 +864,7 @@ export const B3L4_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-co-c3",
-            context: { es: "Superlativo SIMPLE de «великий» (radical en -кий).", en: "SIMPLE superlative of «великий»." },
+            context: { es: "Superlativo SIMPLE de «великий».", en: "SIMPLE superlative of «великий»." },
             sentenceRu: "Ломоносов — один из ___ учёных России. (великий)",
             sentence: { es: "Lomonósov es uno de los ___ científicos de Rusia.", en: "Lomonosov is one of the ___ scientists of Russia." },
             options: ["величайших", "великейших", "самых великих", "великихших"],
@@ -873,10 +873,10 @@ export const B3L4_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-co-f2",
-            ruTemplate: "Татьянин день — это ___ праздник студентов. (любимый, compuesta)",
+            ruTemplate: "Татьянин день — это ___ праздник студентов. (любимый)",
             answer: "самый любимый",
             hint: { es: "Superlativo compuesta (más frecuente en habla): «самый + прил.» concordado.", en: "Compound superlative: «самый + adjective»." },
-            options: ["самый любимый", "любимейший", "наилучший", "более любимый"],
+            options: ["самый любимый", "более любимый", "любимее", "самый любимейший"],
           },
           {
             kind: "error", id: "ex-co-e1",
@@ -901,7 +901,7 @@ export const B3L4_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-fs-c1",
-            context: { es: "Predicado presente m: «La ciudad es bonita» (sin verbo «ser»).", en: "Present predicate m: «The city is beautiful» (no verb)." },
+            context: { es: "Por la tarde esta ciudad es muy bonita", en: "In the evening this city is very beautiful" },
             sentenceRu: "Вечером этот город очень ___. (красивый)",
             sentence: { es: "Por la tarde esta ciudad es muy ___.", en: "In the evening this city is very ___." },
             options: ["красив", "красивый", "есть красивый", "красивый есть"],
@@ -910,14 +910,14 @@ export const B3L4_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-fs-f1",
-            ruTemplate: "Путь был очень ___. (длинный, краткая m, -нн-→-н-)",
+            ruTemplate: "Путь был очень ___. (длинный)",
             answer: "длинен",
-            hint: { es: "Краткая masculino: suprimir -ый; -нн- pierde una -н-: «длинный → длинен».", en: "Short masculine: drop -ый; -нн- loses one -н-: «длинен»." },
-            options: ["длинен", "длинн", "длинный", "длиненый"],
+            hint: { es: "Regla: en predicado con «был» se usa la forma corta del adjetivo: el masculino termina en «-ен» y «-нн-» pasa a «-н-».\nAsí se ve: «Путь был очень длинен.»", en: "Rule: as a predicate after «был» the short form of the adjective is used: the masculine ends in «-ен» and «-нн-» becomes «-н-».\nLike this: 'Путь был очень длинен.'" },
+            options: ["длинен", "длинн", "длинна", "длиненый"],
           },
           {
             kind: "choice", id: "ex-fs-c2",
-            context: { es: "Régimen fijo: «rica en petróleo» (богат + qué caso?).", en: "Fixed government: «rich in oil» (богат + which case?)." },
+            context: { es: "Este país es rico en petróleo y gas", en: "This country is rich in oil and gas" },
             sentenceRu: "Эта страна богата ___ и газом. (нефть)",
             sentence: { es: "Este país es rico en ___ y gas.", en: "This country is rich in ___ and gas." },
             options: ["нефтью", "нефть", "нефти", "нефту"],
@@ -926,7 +926,7 @@ export const B3L4_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-fs-f2",
-            ruTemplate: "Девушка ___ очень красива. (pasado)",
+            ruTemplate: "Девушка ___ очень красива. (era)",
             answer: "была",
             hint: { es: "Pasado: «была» (femenino) + краткая «красива»; presente sería solo «красива».", en: "Past: «была» (feminine) + short «красива»." },
             options: ["была", "был", "есть", "будет"],
@@ -954,8 +954,8 @@ export const B3L4_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-as-c1",
-            context: { es: "«libro de tapa blanda» — formato físico.", en: "«soft-cover book» — physical format." },
-            sentenceRu: "Мне нужна книга ___. (в мягкой обложке)",
+            context: { es: "Necesito un libro de tapa blanda", en: "I need a soft-cover book" },
+            sentenceRu: "Мне нужна книга ___.",
             sentence: { es: "Necesito un libro ___.", en: "I need a ___ book." },
             options: ["в мягкой обложке", "из мягкой обложки", "с мягкой обложкой", "по мягкой обложке"],
             answer: "в мягкой обложке",
@@ -963,8 +963,8 @@ export const B3L4_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-as-c2",
-            context: { es: "«manual de ruso» — tema/disciplina académica.", en: "«Russian textbook» — academic topic." },
-            sentenceRu: "Я купил учебник ___. (по русскому языку)",
+            context: { es: "Compré un manual de ruso", en: "I bought a Russian textbook" },
+            sentenceRu: "Я купил учебник ___.",
             sentence: { es: "Compré un manual ___.", en: "I bought a ___ textbook." },
             options: ["по русскому языку", "из русского языка", "о русском языке", "русского языка"],
             answer: "по русскому языку",
@@ -979,15 +979,15 @@ export const B3L4_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-as-f2",
-            ruTemplate: "Это памятник ___ Ломоносову. (основатель, Д.3)",
+            ruTemplate: "Это памятник ___ Ломоносову. (основатель)",
             answer: "основателю",
             hint: { es: "Destinatario (a quién) = Д.(3) sin preposición: «основателю» (al fundador).", en: "Addressee = dative(3) without preposition: «основателю»." },
             options: ["основателю", "основателя", "основатель", "основателем"],
           },
           {
             kind: "choice", id: "ex-as-c3",
-            context: { es: "«libro en ruso» — idioma/soporte.", en: "«book in Russian» — language." },
-            sentenceRu: "Я хочу читать книги ___. (на русском языке)",
+            context: { es: "Quiero leer libros en ruso", en: "I want to read books in Russian" },
+            sentenceRu: "Я хочу читать книги ___.",
             sentence: { es: "Quiero leer libros ___.", en: "I want to read ___ books." },
             options: ["на русском языке", "в русском языке", "по русскому языку", "русского языка"],
             answer: "на русском языке",
@@ -1010,7 +1010,7 @@ export const B3L4_MODULE: DorogaModule = {
           {
             kind: "choice", id: "ex-re-c1",
             context: { es: "Reescribe con adverbio: «лаборатории, в которых проводят эксперименты».", en: "Rewrite with adverb: «лаборатории, в которых...»." },
-            sentenceRu: "лаборатории, ___ проводят эксперименты (= в которых)",
+            sentenceRu: "лаборатории, ___ проводят эксперименты",
             sentence: { es: "laboratorios ___ hacen experimentos (= en los cuales).", en: "laboratories ___ experiments are conducted." },
             options: ["где", "куда", "откуда", "когда"],
             answer: "где",
@@ -1018,7 +1018,7 @@ export const B3L4_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-re-c2",
-            context: { es: "Caso de «который»: «книга, ___ я читаю» (objeto directo).", en: "Case of «который»: direct object." },
+            context: { es: "El libro que leo cada noche", en: "The book I read every night" },
             sentenceRu: "книга, ___ я читаю каждый вечер",
             sentence: { es: "el libro que leo cada noche.", en: "the book I read every night." },
             options: ["которую", "который", "которой", "о которой"],
@@ -1080,7 +1080,7 @@ export const B3L4_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-mi-c2",
-            context: { es: "Proverbio: «В гостях хорошо, а дома ___».", en: "Proverb: «Away is good, but home is ___»." },
+            context: { es: "Proverbio: en casa de otro se está bien, pero en la propia, mejor", en: "Proverb: it is good to be a guest, but at home it is better" },
             sentenceRu: "В гостях хорошо, а дома ___.",
             sentence: { es: "En casa de otros se está bien, pero en casa ___.", en: "Away is good, but home is ___." },
             options: ["лучше", "хуже", "больше", "меньше"],

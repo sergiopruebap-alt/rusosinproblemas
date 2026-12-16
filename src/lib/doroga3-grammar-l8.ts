@@ -348,12 +348,12 @@ export const B3L8_MODULE: DorogaModule = {
           trap: { es: "Trampa: «пока нарисовал» (sin «не») es incorrecto; «пока не рисовал» (НСВ) también incorrecto.", en: "Trap: «пока нарисовал» (without «не») is incorrect." },
         },
         {
-          prompt: { es: "¿Niega algo la «не» de esta construcción?", en: "Does the 'не' of this construction negate anything?" },
+          prompt: { es: "¿Qué hace aquí la partícula «не»?", en: "What does the particle «не» do here?" },
           ru: "В конструкции «пока не нарисовал» частица «не» ___.",
-          options: ["грамматическая, не отрицает", "отрицает", "усиливает", "вопросительная"],
-          answer: "грамматическая, не отрицает",
-          explanation: { es: "La «не» en «пока не» es una partícula gramatical OBLIGATORIA sin valor negativo: «пока не нарисовал» = hasta que terminó (afirmativo).", en: "The «не» in «пока не» is an obligatory grammatical particle with no negative meaning." },
-          trap: { es: "Trampa: NO es negación; la acción SÍ ocurrió (el pintor terminó).", en: "Trap: NOT negation; the action DID occur." },
+          options: ["gramatical: no niega nada", "negativa: la acción no ocurrió", "opcional: se puede quitar", "enfática: subraya el resultado"],
+          answer: "gramatical: no niega nada",
+          explanation: { es: "Regla: con «пока не» la partícula «не» es obligatoria y no niega nada: la frase significa que la acción llegó a su fin.\nAsí se ve: «Девушка сидела, пока художник не нарисовал портрет.»", en: "Rule: with «пока не» the particle «не» is obligatory and negates nothing: the sentence means that the action reached its end.\nLike this: 'Девушка сидела, пока художник не нарисовал портрет.'" },
+          trap: { es: "Ojo: si «не» negara de verdad, el pintor no habría terminado el retrato; aquí lo terminó.", en: "Watch out: if «не» really negated, the painter would not have finished the portrait; here he did finish it." },
         },
         {
           prompt: { es: "Completa con las dos conjunciones.", en: "Complete with both conjunctions." },
@@ -428,7 +428,7 @@ export const B3L8_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Completa con la conjunción temporal.", en: "Complete with the time conjunction." },
+          prompt: { es: "Completa: «Antes de ser director, Spivakov actuaba como violinista».", en: "Complete: 'Before becoming a conductor, Spivakov played as a violinist'." },
           ru: "___ стать дирижёром, Спиваков выступал как скрипач.",
           options: ["до того как", "после того как", "как только", "пока не"],
           answer: "до того как",
@@ -529,7 +529,7 @@ export const B3L8_MODULE: DorogaModule = {
           trap: { es: "Trampa: «Если куплю» es personal (1.ª sg.); la impersonal usa infinitivo «купить».", en: "Trap: «Если куплю» is personal; impersonal uses infinitive." },
         },
         {
-          prompt: { es: "Condición en or. simple: «si hace falta, usad Internet» →", en: "Condition in simple sentence →" },
+          prompt: { es: "Completa: «Usad Internet si hace falta conseguir información».", en: "Complete: 'Use the Internet if you need to get information'." },
           ru: "Пользуйтесь Интернетом ___ необходимости получить информацию.",
           options: ["при", "если", "до", "после"],
           answer: "при",
@@ -607,9 +607,9 @@ export const B3L8_MODULE: DorogaModule = {
           trap: { es: "Trampa: falta una «бы» o un pasado → incorrecto. Ambas «бы» y ambos pasados son obligatorios.", en: "Trap: both «бы» and both pasts obligatory." },
         },
         {
-          prompt: { es: "Completa con la partícula.", en: "Complete with the particle." },
+          prompt: { es: "Completa: «Si hubiera comprado las entradas, habríamos ido al concierto».", en: "Complete: 'If I had bought the tickets, we would have gone to the concert'." },
           ru: "Если бы я купил билеты, то мы ___ пошли на концерт.",
-          options: ["бы", "то", "пошли", "на"],
+          options: ["бы", "не", "же", "ли"],
           answer: "бы",
           explanation: { es: "2.ª posición válida: «то мы бы пошли» («бы» después de «то мы»). Equivale a «то мы пошли бы».", en: "2nd valid position: «то мы бы пошли» («бы» after «то мы»)." },
           trap: { es: "Trampa: «то мы пошли бы» y «то мы бы пошли» son ambas correctas y equivalentes.", en: "Trap: both positions are correct and equivalent." },
@@ -873,7 +873,7 @@ export const B3L8_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-tp-c1",
-            context: { es: "Preposición «antes de» (general, + Р.2).", en: "Preposition «before» (general, + gen.2)." },
+            context: { es: "Completa: «Con antelación, antes de Año Nuevo, hay que decidir dónde celebrar la fiesta».", en: "Complete: 'Well in advance, before New Year, you have to decide where to celebrate the holiday'." },
             sentenceRu: "___ Нового года нужно решить, где отмечать праздник.",
             sentence: { es: "___ de Año Nuevo hay que decidir dónde celebrar.", en: "___ New Year, decide where to celebrate." },
             options: ["до", "перед", "после", "через"],
@@ -882,7 +882,7 @@ export const B3L8_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-tp-c2",
-            context: { es: "Preposición «justo antes de» (+ Т.5).", en: "Preposition «right before» (+ inst.5)." },
+            context: { es: "Completa: «Justo antes de Año Nuevo todos compran adornos para el árbol».", en: "Complete: 'Right before New Year everyone buys decorations for the tree'." },
             sentenceRu: "___ Новым годом все покупают ёлочные игрушки.",
             sentence: { es: "Justo ___ de Año Nuevo todos compran adornos.", en: "Right ___ New Year everyone buys decorations." },
             options: ["перед", "до", "накануне", "за"],
@@ -898,14 +898,14 @@ export const B3L8_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-tp-f2",
-            ruTemplate: "Экзамены начались два часа ___. (hace dos horas, pospuesto)",
+            ruTemplate: "Экзамены начались два часа ___. (hace dos horas)",
             answer: "назад",
             hint: { es: "«... назад» = hace (pospuesto): «два часа назад» = hace dos horas.", en: "«... ago» = назад (postposed)." },
             options: ["назад", "через", "перед", "после"],
           },
           {
             kind: "choice", id: "ex-tp-c3",
-            context: { es: "«dentro de un año»", en: "'in a year's time'" },
+            context: { es: "Completa: «Dentro de un año la gente volverá a prepararse para Año Nuevo».", en: "Complete: 'In a year people will get ready for New Year again'." },
             sentenceRu: "___ год люди снова будут готовиться к Новому году.",
             sentence: { es: "___ de un año la gente volverá a prepararse.", en: "___ a year people will prepare again." },
             options: ["через", "за", "после", "назад"],
@@ -935,8 +935,8 @@ export const B3L8_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-sm-c1",
-            context: { es: "Conjunción + aspecto: «mientras el pintor pintaba» (simultáneo, НСВ).", en: "Conjunction + aspect: «while the painter painted»." },
-            sentenceRu: "___ художник ___ портрет, девушка сидела неподвижно. (mientras)",
+            context: { es: "Completa: «Mientras el pintor pintaba el retrato, la chica estaba inmóvil».", en: "Complete: 'While the painter was painting the portrait, the girl sat motionless'." },
+            sentenceRu: "___ художник ___ портрет, девушка сидела неподвижно.",
             sentence: { es: "Mientras el pintor ___ el retrato, la chica estaba inmóvil.", en: "While the painter ___ the portrait, the girl sat still." },
             options: ["пока / рисовал", "пока не / нарисовал", "когда / нарисовал", "после того как / рисовал"],
             answer: "пока / рисовал",
@@ -944,8 +944,8 @@ export const B3L8_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-sm-c2",
-            context: { es: "«hasta que terminó»: la «не» no niega.", en: "'until he finished': «не» does not negate." },
-            sentenceRu: "Девушка сидела, ___ художник ___ портрет. (hasta que terminó)",
+            context: { es: "Completa: «La chica estuvo sentada hasta que el pintor terminó el retrato».", en: "Complete: 'The girl sat until the painter finished the portrait'." },
+            sentenceRu: "Девушка сидела, ___ художник ___ портрет.",
             sentence: { es: "La chica estuvo sentada ___ el pintor ___ el retrato.", en: "The girl sat ___ the painter ___ the portrait." },
             options: ["пока не / нарисовал", "пока / нарисовал", "пока не / рисовал", "когда / нарисовал"],
             answer: "пока не / нарисовал",
@@ -967,9 +967,9 @@ export const B3L8_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-sm-c3",
-            context: { es: "Futuro en la subordinada temporal: «cuando actúe en España» (sin subjuntivo).", en: "Future in the temporal subordinate: 'when it performs in Spain' (no subjunctive)." },
-            sentenceRu: "___ российский оркестр ___ в Испании, зрители смогут познакомиться. (cuando actúe)",
-            sentence: { es: "___ la orquesta ___ en España, los espectadores podrán conocer.", en: "___ the orchestra ___ in Spain, audiences will learn." },
+            context: { es: "Completa: «Cuando la orquesta rusa actúe en España, el público podrá conocer su arte».", en: "Complete: 'When the Russian orchestra performs in Spain, the audience will get to know its art'." },
+            sentenceRu: "___ российский оркестр ___ в Испании, зрители смогут познакомиться с его искусством.",
+            sentence: { es: "Cuando la orquesta ___ en España, los espectadores podrán conocer su arte.", en: "When the orchestra ___ in Spain, the audience will get to know its art." },
             options: ["когда / будет выступать", "когда / выступает", "когда / выступил", "если / выступит"],
             answer: "когда / будет выступать",
             explanation: { es: "Futuro indicativo en la subordinada temporal: «когда будет выступать» (cuando actúe). El ruso no usa subjuntivo.", en: "Future indicative in temporal subordinate (no subjunctive)." },
@@ -997,7 +997,7 @@ export const B3L8_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-sq-c1",
-            context: { es: "Antes con mismo sujeto (infinitivo): «antes de convertirse en director».", en: "Before with same subject (infinitive)." },
+            context: { es: "Completa: «Antes de convertirse en director, Spivakov actuaba como violinista».", en: "Complete: 'Before becoming a conductor, Spivakov played as a violinist'." },
             sentenceRu: "___ стать дирижёром, Спиваков выступал как скрипач.",
             sentence: { es: "___ de convertirse en director, Spivakov actuaba como violinista.", en: "___ becoming a conductor, Spivakov played violin." },
             options: ["до того как", "после того как", "как только", "пока"],
@@ -1006,7 +1006,7 @@ export const B3L8_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-sq-c2",
-            context: { es: "Después con СВ: «después de que interpretó el papel».", en: "After with perfective." },
+            context: { es: "Completa: «Después de que el actor interpretó el papel principal, se hizo muy popular».", en: "Complete: 'After the actor played the main role, he became very popular'." },
             sentenceRu: "___ актёр сыграл главную роль, он стал очень популярен.",
             sentence: { es: "___ de que el actor interpretó el papel, se hizo famoso.", en: "___ the actor played the role, he became famous." },
             options: ["после того как", "до того как", "прежде чем", "пока"],
@@ -1029,7 +1029,7 @@ export const B3L8_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-sq-c3",
-            context: { es: "Justo antes + infinitivo: «justo antes de dar el concierto».", en: "Right before + infinitive." },
+            context: { es: "Completa: «Justo antes de dar el concierto, los artistas ensayaron muchísimo».", en: "Complete: 'Right before giving the concert, the artists rehearsed a lot'." },
             sentenceRu: "___ дать концерт, артисты очень много репетировали.",
             sentence: { es: "Justo ___ de dar el concierto, los artistas ensayaron mucho.", en: "Right ___ giving the concert, artists rehearsed a lot." },
             options: ["перед тем как", "после того как", "как только", "пока не"],
@@ -1059,8 +1059,8 @@ export const B3L8_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-cr-c1",
-            context: { es: "Tiempo en la subordinada: «si compro entradas» (condición real futura).", en: "Tense in subordinate: «if I buy tickets»." },
-            sentenceRu: "___ я ___ билеты, то мы пойдём сегодня на концерт. (si compro entradas)",
+            context: { es: "Completa: «Si compro entradas, hoy iremos al concierto».", en: "Complete: 'If I buy tickets, we will go to the concert today'." },
+            sentenceRu: "___ я ___ билеты, то мы пойдём сегодня на концерт.",
             sentence: { es: "Si ___ entradas, iremos hoy al concierto.", en: "If I ___ tickets, we'll go today." },
             options: ["если / куплю", "если / покупаю", "если / купил", "если / покупал"],
             answer: "если / куплю",
@@ -1068,8 +1068,8 @@ export const B3L8_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-cr-c2",
-            context: { es: "Forma impersonal: «si se compran entradas, se puede ir».", en: "Impersonal form." },
-            sentenceRu: "___ билеты, то можно пойти на концерт. (si + infinitivo)",
+            context: { es: "Completa: «Si se compran entradas, se puede ir al concierto».", en: "Complete: 'If tickets are bought, one can go to the concert'." },
+            sentenceRu: "___ билеты, то можно пойти на концерт.",
             sentence: { es: "Si se ___ entradas, se puede ir al concierto.", en: "If one ___ tickets, one can go." },
             options: ["Если купить", "Если куплю", "Если покупаю", "Если купил"],
             answer: "Если купить",
@@ -1077,7 +1077,7 @@ export const B3L8_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-cr-f1",
-            ruTemplate: "___ хочешь, пойдём в кино. (si quieres, breve sin «то»)",
+            ruTemplate: "___ хочешь, пойдём в кино. (si quieres)",
             answer: "Если",
             hint: { es: "Forma breve sin «то»: «Если хочешь, пойдём» (si quieres, vamos).", en: "Brief without «то»." },
             options: ["Если", "Если бы", "При", "Когда"],
@@ -1091,8 +1091,8 @@ export const B3L8_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-cr-c3",
-            context: { es: "Aspecto en subordinada habitual: «si sueles escuchar música» (НСВ presente).", en: "Aspect in habitual subordinate." },
-            sentenceRu: "___ вы часто и с удовольствием ___ музыку, то вы знаете много песен. (si sueles escuchar música)",
+            context: { es: "Completa: «Si soléis escuchar música a menudo y con gusto, conocéis muchas canciones».", en: "Complete: 'If you often listen to music with pleasure, you know many songs'." },
+            sentenceRu: "___ вы часто и с удовольствием ___ музыку, то вы знаете много песен.",
             sentence: { es: "Si ___ a menudo música, conocéis muchas canciones.", en: "If you ___ music often, you know many songs." },
             options: ["Если / слушаете", "Если / послушаете", "Если / слушали", "Если бы / слушали"],
             answer: "Если / слушаете",
@@ -1121,8 +1121,8 @@ export const B3L8_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-ci-c1",
-            context: { es: "Estructura irreal: «si hubiera comprado, habríamos ido».", en: "Irreal structure." },
-            sentenceRu: "___ я ___ билеты, то мы ___ на концерт. (si hubiera comprado, habríamos ido)",
+            context: { es: "Completa: «Si hubiera comprado las entradas, habríamos ido al concierto».", en: "Complete: 'If I had bought the tickets, we would have gone to the concert'." },
+            sentenceRu: "___ я ___ билеты, то мы ___ на концерт.",
             sentence: { es: "Si ___ entradas, habríamos ido al concierto.", en: "If I ___ tickets, we would have gone." },
             options: ["Если бы / купил / пошли бы", "Если / куплю / пойдём", "Если бы / купил / пошли", "Если / купил / пошли бы"],
             answer: "Если бы / купил / пошли бы",
@@ -1130,30 +1130,30 @@ export const B3L8_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-ci-c2",
-            context: { es: "2.ª posición de «бы»: «entonces nosotros ___ iríamos».", en: "2nd position of «бы»." },
-            sentenceRu: "Если бы я купил билеты, то мы ___ пошли на концерт. (variante de posición)",
+            context: { es: "Completa: «Si hubiera comprado las entradas, habríamos ido al concierto».", en: "Complete: 'If I had bought the tickets, we would have gone to the concert'." },
+            sentenceRu: "Если бы я купил билеты, то мы ___ пошли на концерт.",
             sentence: { es: "Si hubiera comprado entradas, nosotros ___ iríamos.", en: "If I had bought, we ___ would go." },
-            options: ["бы", "то", "пошли", "на"],
+            options: ["бы", "не", "же", "ли"],
             answer: "бы",
             explanation: { es: "2.ª posición válida: «то мы бы пошли» («бы» después de «то мы»). Equivale a «то мы пошли бы».", en: "2nd valid position: «то мы бы пошли»." },
           },
           {
             kind: "fill", id: "ex-ci-f1",
-            ruTemplate: "___ в субботу была хорошая погода, мы поехали бы за город. (si el sábado hubiera hecho buen tiempo — contrafactual)",
+            ruTemplate: "___ в субботу была хорошая погода, мы поехали бы за город. (si el sábado hubiera hecho buen tiempo)",
             answer: "Если бы",
             hint: { es: "«Если бы + pasado» = contrafactual: «Если бы была хорошая погода» (si hubiera hecho buen tiempo).", en: "«Если бы + past» = counterfactual." },
             options: ["Если бы", "Если", "При", "Когда"],
           },
           {
             kind: "fill", id: "ex-ci-f2",
-            ruTemplate: "Если бы я ___ богат, я бы купил большой дом. (si fuera rico — contrafactual presente, pasado modal)",
+            ruTemplate: "Если бы я ___ богат, я бы купил большой дом. (si fuera rico)",
             answer: "был",
             hint: { es: "Contrafactual presente: pasado modal + бы: «Если бы я был богат» (literalmente «si yo era rico»).", en: "Present counterfactual: modal past + бы." },
             options: ["был", "буду", "есть", "стал"],
           },
           {
             kind: "choice", id: "ex-ci-c3",
-            context: { es: "Breve irreal sin «то»: «si supiera cantar, sería músico».", en: "Brief irreal without «то»." },
+            context: { es: "Completa: «Si supiera cantar y tocar la guitarra, sería músico».", en: "Complete: 'If I could sing and play the guitar, I would become a musician'." },
             sentenceRu: "___ я умел петь и играть на гитаре, я ___ стал музыкантом.",
             sentence: { es: "Si ___ cantar y tocar la guitarra, ___ músico.", en: "If I ___ sing and play guitar, I ___ a musician." },
             options: ["Если бы / бы", "Если / бы", "Если бы / то", "При / бы"],

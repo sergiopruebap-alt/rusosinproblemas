@@ -181,7 +181,7 @@ export const B3L9_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Completa con la preposición causal.", en: "Complete with the causal preposition." },
+          prompt: { es: "Completa: «La salud se fortalece gracias a hacer deporte».", en: "Complete: 'Health gets stronger thanks to doing sports'." },
           ru: "Здоровье укрепляется ___ занятиям спортом.",
           options: ["благодаря", "из-за", "в результате", "от"],
           answer: "благодаря",
@@ -189,7 +189,7 @@ export const B3L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «из-за» sería negativo (a causa de); aquí el resultado es bueno → «благодаря».", en: "Trap: «из-за» is negative; good result → «благодаря»." },
         },
         {
-          prompt: { es: "Completa con la preposición causal.", en: "Complete with the causal preposition." },
+          prompt: { es: "Completa: «Por el mal tiempo no salimos a pasear».", en: "Complete: 'Because of the bad weather we did not go for a walk'." },
           ru: "___ плохой погоды мы не пошли гулять.",
           options: ["из-за", "благодаря", "в результате", "от"],
           answer: "из-за",
@@ -197,7 +197,7 @@ export const B3L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «благодаря» sería positivo; aquí el resultado es malo → «из-за».", en: "Trap: good result → благодаря; bad → из-за." },
         },
         {
-          prompt: { es: "Causa de emoción: «reír de alegría» →", en: "Emotion cause: «laugh from joy» →" },
+          prompt: { es: "Completa: «reír de alegría».", en: "Complete: 'to laugh with joy'." },
           ru: "смеяться ___ радости.",
           options: ["от", "из-за", "благодаря", "в результате"],
           answer: "от",
@@ -282,12 +282,12 @@ export const B3L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «из-за того что» sería negativo; aquí el resultado es bueno → «благодаря того что».", en: "Trap: «из-за того что» is negative." },
         },
         {
-          prompt: { es: "Completa con «porque».", en: "Complete with 'because'." },
+          prompt: { es: "Completa: «Todos debemos cuidar la salud, porque la salud es la vida».", en: "Complete: 'We all must take care of health, because health is life'." },
           ru: "Каждый человек должен заботиться о здоровье, ___ здоровье — это жизнь.",
-          options: ["потому что", "так как", "поэтому", "несмотря на"],
+          options: ["потому что", "поэтому", "несмотря на то что", "так что"],
           answer: "потому что",
-          explanation: { es: "«потому что» = porque (DESPUÉS, neutral): «должен заботиться, потому что здоровье — это жизнь».", en: "«потому что» = because (AFTER, neutral)." },
-          trap: { es: "Trampa: «поэтому» = por eso (consecuencia, no causa); «несмотря на» = a pesar de (concesión).", en: "Trap: «поэтому» = consequence; «несмотря на» = concession." },
+          explanation: { es: "Regla: «потому что» introduce la causa y solo puede ir después de la principal; la consecuencia se expresa con «поэтому».\nAsí se ve: «Каждый человек должен заботиться о здоровье, потому что здоровье — это жизнь.»", en: "Rule: «потому что» introduces the cause and can only come after the main clause; the consequence is expressed with «поэтому».\nLike this: 'Каждый человек должен заботиться о здоровье, потому что здоровье — это жизнь.'" },
+          trap: { es: "Ojo: «поэтому» y «так что» anuncian una consecuencia y «несмотря на то что», una concesión; aquí la segunda parte explica la causa.", en: "Watch out: «поэтому» and «так что» announce a consequence and «несмотря на то что» a concession; here the second part explains the cause." },
         },
       ],
     },
@@ -349,7 +349,7 @@ export const B3L9_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Completa con el conectivo («por eso»).", en: "Complete with the connective ('that is why')." },
+          prompt: { es: "Completa: «El científico quería conocer los secretos de la medicina, por eso fue al Tíbet».", en: "Complete: 'The scientist wanted to learn the secrets of medicine, so he went to Tibet'." },
           ru: "Учёный хотел узнать секреты медицины, ___ отправился на Тибет.",
           options: ["поэтому", "потому что", "так как", "несмотря на"],
           answer: "поэтому",
@@ -367,7 +367,7 @@ export const B3L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: la dirección lógica distingue: principal=resultado + потому что+causa / principal=causa + поэтому+resultado.", en: "Trap: logical direction distinguishes." },
         },
         {
-          prompt: { es: "Completa con el conectivo (registro formal).", en: "Complete with the connective (formal register)." },
+          prompt: { es: "Completa: «El ordenador se rompió, como resultado de lo cual se perdió la información».", en: "Complete: 'The computer broke down, as a result of which the information was lost'." },
           ru: "Компьютер сломался, ___ была потеряна информация.",
           options: ["в результате чего", "поэтому", "так что", "потому что"],
           answer: "в результате чего",
@@ -439,9 +439,9 @@ export const B3L9_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Mismo sujeto: «yo iré para ver la ciudad» →", en: "Same subject: «I'll go to see the city» →" },
+          prompt: { es: "Completa: «Iré sin falta de excursión para ver esta ciudad».", en: "Complete: 'I will certainly go on an excursion to see this city'." },
           ru: "Я обязательно поеду на экскурсию, ___ увидеть этот город.",
-          options: ["чтобы", "для того чтобы", "поэтому", "потому что"],
+          options: ["чтобы", "что", "поэтому", "потому что"],
           answer: "чтобы",
           explanation: { es: "Mismo sujeto «я» → «чтобы + INFINITIVO»: «чтобы увидеть». El sujeto de «поеду» y «увидеть» es el mismo «я».", en: "Same subject → «чтобы + infinitive»." },
           trap: { es: "Trampa: con mismo sujeto se usa infinitivo, no pasado-subjuntivo.", en: "Trap: same subject → infinitive, not past-subjunctive." },
@@ -455,9 +455,9 @@ export const B3L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: NO «чтобы принимать» (inf., sería mismo suj.); NO «чтобы принимаю» (presente, incorrecto). Pasado-subjuntivo.", en: "Trap: not infinitive, not present; past-subjunctive." },
         },
         {
-          prompt: { es: "Oración simple: «para el viaje» →", en: "Simple sentence: «for the trip» →" },
+          prompt: { es: "Completa: «Hizo la maleta para el viaje».", en: "Complete: 'He packed his things for the trip'." },
           ru: "Он собрал вещи ___ путешествия.",
-          options: ["для", "чтобы", "ради", "благодаря"],
+          options: ["для", "чтобы", "благодаря", "из-за"],
           answer: "для",
           explanation: { es: "«для + Р.(2)» = para (oración simple): «для путешествия» (para el viaje). «чтобы» introduciría una subordinada.", en: "«для + gen.» = for (simple sentence)." },
           trap: { es: "Trampa: «чтобы» + sustantivo es incorrecto; «для + Р.» expresa el propósito en or. simple.", en: "Trap: «для + gen.» for simple sentence." },
@@ -524,7 +524,7 @@ export const B3L9_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Simple + sustantivo: «a pesar del peligro» →", en: "Simple + noun: «despite the danger» →" },
+          prompt: { es: "Completa: «A pesar del peligro, los alpinistas suben a las cumbres».", en: "Complete: 'Despite the danger, climbers ascend the peaks'." },
           ru: "___ опасность, альпинисты поднимаются на вершины.",
           options: ["несмотря на", "хотя", "потому что", "благодаря"],
           answer: "несмотря на",
@@ -532,7 +532,7 @@ export const B3L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «хотя» iría seguido de cláusula con verbo; «несмотря на» + sustantivo en or. simple.", en: "Trap: «несмотря на» + noun in simple sentence." },
         },
         {
-          prompt: { es: "Compuesta: «aunque el deportista actuó bien» →", en: "Complex: «although the athlete performed well» →" },
+          prompt: { es: "Completa: «Aunque el deportista actuó bien, recibió una nota muy baja».", en: "Complete: 'Although the athlete performed well, he got a very low score'." },
           ru: "___ спортсмен выступал хорошо, он получил очень низкую оценку.",
           options: ["хотя", "несмотря на", "поэтому", "так как"],
           answer: "хотя",
@@ -540,12 +540,12 @@ export const B3L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: «несмотря на» iría + «то что» para una cláusula; «хотя» va directo + cláusula.", en: "Trap: «хотя» directly + clause." },
         },
         {
-          prompt: { es: "Modo después de «хотя»: ¿indicativo o subjuntivo? →", en: "Mood after «хотя»: indicative or subjunctive?" },
+          prompt: { es: "¿En qué modo va el verbo después de «хотя»?", en: "In which mood does the verb go after «хотя»?" },
           ru: "В конструкции «хотя идёт дождь» el verbo va en ___.",
-          options: ["indicativo", "subjuntivo", "pasado-subjuntivo", "futuro"],
+          options: ["indicativo", "subjuntivo", "condicional", "imperativo"],
           answer: "indicativo",
-          explanation: { es: "«хотя» SIEMPRE va con INDICATIVO: «хотя идёт дождь» (aunque llueve/lloverá). El ruso NO distingue modo después de «хотя».", en: "«хотя» ALWAYS with indicative." },
-          trap: { es: "Trampa: el español distingue «aunque llueve/llueva»; el ruso siempre indicativo.", en: "Trap: Russian always indicative, no mood distinction." },
+          explanation: { es: "Regla: después de «хотя» el verbo va siempre en indicativo: el ruso no tiene subjuntivo aquí, ni para un hecho ni para una hipótesis.\nAsí se ve: «Хотя идёт дождь, я выйду.»", en: "Rule: after «хотя» the verb always stands in the indicative: Russian has no subjunctive here, neither for a fact nor for a hypothesis.\nLike this: 'Хотя идёт дождь, я выйду.'" },
+          trap: { es: "Ojo: el español distingue «aunque llueve» y «aunque llueva»; el ruso usa la misma forma en los dos casos.", en: "Watch out: Spanish distinguishes «aunque llueve» and «aunque llueva»; Russian uses the same form in both." },
         },
       ],
     },
@@ -625,7 +625,7 @@ export const B3L9_MODULE: DorogaModule = {
           trap: { es: "Trampa: no infinitivo (mismo suj.); no presente; pasado-subjuntivo.", en: "Trap: not infinitive, not present; past-subjunctive." },
         },
         {
-          prompt: { es: "Modo verbal tras la concesiva: «aunque llueve/lloverá».", en: "Verb mood after the concessive: 'although it rains/will rain'." },
+          prompt: { es: "Completa: «Aunque llueve, saldré».", en: "Complete: 'Although it is raining, I will go out'." },
           ru: "___ идёт дождь, я выйду.",
           options: ["хотя", "несмотря на", "потому что", "поэтому"],
           answer: "хотя",
@@ -885,7 +885,7 @@ export const B3L9_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-ca-c1",
-            context: { es: "Polaridad: «gracias a hacer deporte» (positivo).", en: "Polarity: 'thanks to sports' (positive)." },
+            context: { es: "Completa: «La salud se fortalece gracias a hacer deporte».", en: "Complete: 'Health gets stronger thanks to doing sports'." },
             sentenceRu: "Здоровье укрепляется ___ занятиям спортом.",
             sentence: { es: "La salud se fortalece ___ hacer deporte.", en: "Health strengthens ___ sports." },
             options: ["благодаря", "из-за", "в результате", "от"],
@@ -894,7 +894,7 @@ export const B3L9_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-ca-c2",
-            context: { es: "Polaridad: «a causa del mal tiempo» (negativo).", en: "Polarity: 'because of bad weather' (negative)." },
+            context: { es: "Completa: «Por el mal tiempo no salimos a pasear».", en: "Complete: 'Because of the bad weather we did not go for a walk'." },
             sentenceRu: "___ плохой погоды мы не пошли гулять.",
             sentence: { es: "___ del mal tiempo no salimos.", en: "___ bad weather we didn't go out." },
             options: ["из-за", "благодаря", "в результате", "от"],
@@ -910,14 +910,14 @@ export const B3L9_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-ca-f2",
-            ruTemplate: "Каждый человек должен заботиться о здоровье, ___ здоровье — это жизнь. (porque, después)",
+            ruTemplate: "Каждый человек должен заботиться о здоровье, ___ здоровье — это жизнь. (porque)",
             answer: "потому что",
             hint: { es: "«потому что» = porque (DESPUÉS, neutral): «должен заботиться, потому что здоровье — это жизнь».", en: "«потому что» = because (AFTER)." },
-            options: ["потому что", "так как", "поэтому", "хотя"],
+            options: ["потому что", "поэтому", "хотя", "несмотря на то что"],
           },
           {
             kind: "choice", id: "ex-ca-c3",
-            context: { es: "Causa de emoción: «reír de alegría».", en: "Cause of emotion: 'to laugh with joy'." },
+            context: { es: "Completa: «reír de alegría».", en: "Complete: 'to laugh with joy'." },
             sentenceRu: "смеяться ___ радости.",
             sentence: { es: "reír ___ alegría.", en: "laugh ___ joy." },
             options: ["от", "из-за", "благодаря", "в результате"],
@@ -947,7 +947,7 @@ export const B3L9_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-cq-c1",
-            context: { es: "Consecuencia: «por eso fue al Tíbet» (consecuencia, DESPUÉS).", en: "Consequence: 'that's why he went to Tibet' (consequence, AFTER)." },
+            context: { es: "Completa: «El científico quería conocer los secretos de la medicina, por eso fue al Tíbet».", en: "Complete: 'The scientist wanted to learn the secrets of medicine, so he went to Tibet'." },
             sentenceRu: "Учёный хотел узнать секреты медицины, ___ отправился на Тибет.",
             sentence: { es: "El científico quería conocer los secretos, ___ fue al Tíbet.", en: "The scientist wanted to learn secrets, ___ went to Tibet." },
             options: ["поэтому", "потому что", "так как", "несмотря на"],
@@ -956,8 +956,8 @@ export const B3L9_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-cq-c2",
-            context: { es: "Distinción: «actuó bien PORQUE entrenó» vs «entrenó, POR TANTO actuó bien».", en: "Distinction: because vs so." },
-            sentenceRu: "«выступил хорошо, ___ тренировался» (PORQUE) vs «тренировался, ___ выступил хорошо» (POR TANTO).",
+            context: { es: "Dos frases con los mismos verbos: elige el par de conectivos.", en: "Two sentences with the same verbs: choose the pair of connectives." },
+            sentenceRu: "«Выступил хорошо, ___ тренировался» vs «Тренировался, ___ выступил хорошо».",
             sentence: { es: "«actuó bien ___ entrenó» vs «entrenó, ___ actuó bien».", en: "«performed well ___ trained» vs «trained, ___ performed well»." },
             options: ["потому что / поэтому", "поэтому / потому что", "так как / поэтому", "потому что / так как"],
             answer: "потому что / поэтому",
@@ -965,7 +965,7 @@ export const B3L9_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-cq-f1",
-            ruTemplate: "Компьютер сломался, ___ была потеряна информация. (como resultado de lo cual, formal)",
+            ruTemplate: "Компьютер сломался, ___ была потеряна информация. (como resultado de lo cual)",
             answer: "в результате чего",
             hint: { es: "«в результате чего» = como resultado de lo cual (formal): «компьютер сломался, в результате чего потеряна информация».", en: "«в результате чего» = as a result of which (formal)." },
             options: ["в результате чего", "поэтому", "потому что", "так как"],
@@ -975,14 +975,14 @@ export const B3L9_MODULE: DorogaModule = {
             ruTemplate: "Был сильный ветер, ___ самолёт не смог прилететь. (de modo que)",
             answer: "так что",
             hint: { es: "«так что» = de modo que / así que: «был сильный ветер, так что самолёт не прилетел».", en: "«так что» = so that." },
-            options: ["так что", "поэтому", "хотя", "если"],
+            options: ["так что", "потому что", "хотя", "если"],
           },
           {
             kind: "choice", id: "ex-cq-c3",
-            context: { es: "Consecuencia formal: «los jueces le pusieron notas bajas, como resultado no recibió medalla».", en: "Formal consequence." },
-            sentenceRu: "Судьи поставили низкие оценки, ___ он не получил золотой медали. (formal)",
+            context: { es: "Completa: «Los jueces le pusieron notas bajas, como resultado de lo cual no recibió la medalla».", en: "Complete: 'The judges gave him low scores, as a result of which he did not receive the medal'." },
+            sentenceRu: "Судьи поставили низкие оценки, ___ он не получил золотой медали.",
             sentence: { es: "Los jueces le pusieron notas bajas, ___ no recibió medalla.", en: "Judges gave low scores, ___ he got no medal." },
-            options: ["в результате чего", "поэтому", "так что", "потому что"],
+            options: ["в результате чего", "благодаря чему", "из-за того что", "несмотря на то что"],
             answer: "в результате чего",
             explanation: { es: "«в результате чего» = como resultado de lo cual (formal): «поставили оценки, в результате чего не получил медали».", en: "«в результате чего» = as a result of which (formal)." },
           },
@@ -1009,7 +1009,7 @@ export const B3L9_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-pu-c1",
-            context: { es: "Mismo sujeto (la misma persona en los dos verbos): «yo iré para ver la ciudad».", en: "Same subject (the same person in both verbs): «I'll go to see the city»." },
+            context: { es: "Completa: «Iré sin falta de excursión para ver esta ciudad tan bonita».", en: "Complete: 'I will certainly go on an excursion to see this beautiful city'." },
             sentenceRu: "Я обязательно поеду на экскурсию, ___ увидеть этот прекрасный город.",
             sentence: { es: "Yo iré de excursión ___ ver esta hermosa ciudad.", en: "I'll go on the excursion ___ see this beautiful city." },
             options: ["чтобы", "что", "поэтому", "потому что"],
@@ -1018,8 +1018,8 @@ export const B3L9_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-pu-c2",
-            context: { es: "Sujetos distintos: «el médico dijo que yo tomara» (sujetos distintos).", en: "Different subjects: 'the doctor said that I should take' (different subjects)." },
-            sentenceRu: "Врач сказал, ___ я ___ лекарство каждый день. (para que yo tomara)",
+            context: { es: "Completa: «El médico dijo que yo tomara la medicina cada día».", en: "Complete: 'The doctor said that I should take the medicine every day'." },
+            sentenceRu: "Врач сказал, ___ я ___ лекарство каждый день.",
             sentence: { es: "El médico dijo que yo ___ la medicina cada día.", en: "The doctor said I ___ the medicine every day." },
             options: ["чтобы / принимал", "чтобы / принимать", "чтобы / принимаю", "поэтому / принимал"],
             answer: "чтобы / принимал",
@@ -1037,12 +1037,12 @@ export const B3L9_MODULE: DorogaModule = {
             ruTemplate: "Он собрал вещи ___ путешествия. (para el viaje)",
             answer: "для",
             hint: { es: "«для + Р.(2)» = para (oración simple): «для путешествия» (para el viaje). Sin conjunción, con sustantivo.", en: "«для + genitive» = for (simple sentence)." },
-            options: ["для", "чтобы", "ради", "благодаря"],
+            options: ["для", "чтобы", "из-за", "благодаря"],
           },
           {
             kind: "choice", id: "ex-pu-c3",
-            context: { es: "Mismo sujeto con para того чтобы: «él lleva un magnetófono para escuchar música».", en: "Same subject with для того чтобы." },
-            sentenceRu: "Путешественник берёт магнитофон, для того чтобы ___ музыку. (mismo suj., inf.)",
+            context: { es: "Completa: «El viajero lleva un magnetófono para escuchar música».", en: "Complete: 'The traveller takes a tape recorder to listen to music'." },
+            sentenceRu: "Путешественник берёт магнитофон, для того чтобы ___ музыку.",
             sentence: { es: "El viajero lleva un magnetófono para ___ música.", en: "The traveler takes a recorder to ___ music." },
             options: ["слушать", "слушал", "слушает", "послушал"],
             answer: "слушать",
@@ -1071,7 +1071,7 @@ export const B3L9_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-co-c1",
-            context: { es: "Simple + sustantivo: «a pesar del peligro» (несмотря на + В.4).", en: "Simple + noun: «despite the danger»." },
+            context: { es: "Completa: «A pesar del peligro, los alpinistas suben a las cumbres».", en: "Complete: 'Despite the danger, climbers ascend the peaks'." },
             sentenceRu: "___ опасность, альпинисты поднимаются на вершины.",
             sentence: { es: "___ el peligro, los alpinistas suben a las cumbres.", en: "___ the danger, climbers ascend." },
             options: ["несмотря на", "хотя", "потому что", "благодаря"],
@@ -1080,7 +1080,7 @@ export const B3L9_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-co-c2",
-            context: { es: "Compuesta: «aunque el deportista actuó bien» (compuesta).", en: "Compound: 'although the athlete performed well' (compound)." },
+            context: { es: "Completa: «Aunque el deportista actuó bien, recibió una nota muy baja».", en: "Complete: 'Although the athlete performed well, he got a very low score'." },
             sentenceRu: "___ спортсмен выступал хорошо, он получил очень низкую оценку.",
             sentence: { es: "___ el deportista actuó bien, recibió una nota muy baja.", en: "___ the athlete performed well, he got a very low score." },
             options: ["хотя", "несмотря на", "поэтому", "так как"],
@@ -1089,24 +1089,24 @@ export const B3L9_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-co-f1",
-            ruTemplate: "___ то что учёные создают много лекарств, лекарство от СПИДа ещё не найдено. (a pesar de que, compuesta)",
+            ruTemplate: "___ то что учёные создают много лекарств, лекарство от СПИДа ещё не найдено. (a pesar de que)",
             answer: "Несмотря на",
             hint: { es: "«несмотря на то что + cláusula» = a pesar de que (compuesta): «несмотря на то что учёные создают, не найдено».", en: "«несмотря на то что + clause» = despite the fact that." },
             options: ["Несмотря на", "Хотя", "Потому что", "Благодаря"],
           },
           {
             kind: "fill", id: "ex-co-f2",
-            ruTemplate: "Путешественник продолжил путь, ___ жизнью. (arriesgando la vida, деепр. concesivo)",
+            ruTemplate: "Путешественник продолжил путь, ___ жизнью. (arriesgando la vida)",
             answer: "рискуя",
             hint: { es: "Деепр. НСВ concesivo: «рискуя жизнью» = a pesar de arriesgar la vida (= несмотря на то что рисковал).", en: "Concessive gerund: «рискуя» = despite risking." },
             options: ["рискуя", "рисковал", "рискуешь", "рискнул"],
           },
           {
             kind: "choice", id: "ex-co-c3",
-            context: { es: "Modo después de «хотя»: «aunque llueve/lloverá».", en: "Mood after «хотя»." },
+            context: { es: "¿En qué modo va el verbo después de «хотя»?", en: "In which mood does the verb go after «хотя»?" },
             sentenceRu: "В конструкции «хотя идёт дождь» el verbo va en ___.",
             sentence: { es: "En «хотя идёт дождь» el verbo va en ___.", en: "In «хотя идёт дождь» the verb is in ___." },
-            options: ["indicativo", "subjuntivo", "pasado-subjuntivo", "futuro"],
+            options: ["indicativo", "subjuntivo", "condicional", "imperativo"],
             answer: "indicativo",
             explanation: { es: "«хотя» SIEMPRE va con INDICATIVO. El ruso NO distingue modo después de «хотя» (no hay «aunque llueva» subjuntivo).", en: "«хотя» ALWAYS indicative." },
           },
@@ -1133,7 +1133,7 @@ export const B3L9_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-tr-c1",
-            context: { es: "Polaridad ТРКИ-2: «gracias al entrenador logró resultados» (positivo).", en: "Polarity: «thanks to the coach»." },
+            context: { es: "Completa: «El deportista logró buenos resultados gracias a su entrenador».", en: "Complete: 'The athlete achieved good results thanks to his coach'." },
             sentenceRu: "Спортсмен добился результатов ___ своему тренеру.",
             sentence: { es: "El deportista logró resultados ___ su entrenador.", en: "The athlete achieved results ___ his coach." },
             options: ["благодаря", "из-за", "в результате", "от"],
@@ -1142,8 +1142,8 @@ export const B3L9_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-tr-c2",
-            context: { es: "Sujeto en чтобы ТРКИ-2: «lo enviaron para que se hiciera traductor» (suj. dist., pasado).", en: "Subject in чтобы." },
-            sentenceRu: "Его послали в Россию, для того чтобы он ___ переводчиком. (suj. dist., pasado)",
+            context: { es: "Completa: «Lo enviaron a Rusia para que se hiciera traductor».", en: "Complete: 'He was sent to Russia to become a translator'." },
+            sentenceRu: "Его послали в Россию, для того чтобы он ___ переводчиком.",
             sentence: { es: "Lo enviaron a Rusia para que se ___ traductor.", en: "He was sent to Russia so he'd ___ a translator." },
             options: ["стал", "стать", "становится", "станет"],
             answer: "стал",
@@ -1151,21 +1151,21 @@ export const B3L9_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-tr-f1",
-            ruTemplate: "___ спортсмен выступал хорошо, он получил очень низкую оценку. (aunque, aunque + indicativo)",
+            ruTemplate: "___ спортсмен выступал хорошо, он получил очень низкую оценку. (aunque)",
             answer: "Хотя",
             hint: { es: "«хотя + indicativo» = aunque (siempre indicativo): «хотя выступал хорошо, получил низкую оценку».", en: "«хотя + indicative» = although." },
             options: ["Хотя", "Несмотря на", "Потому что", "Поэтому"],
           },
           {
             kind: "fill", id: "ex-tr-f2",
-            ruTemplate: "Учёный хотел узнать секреты медицины, ___ отправился на Тибет. (por eso, consecuencia)",
+            ruTemplate: "Учёный хотел узнать секреты медицины, ___ отправился на Тибет. (por eso)",
             answer: "поэтому",
             hint: { es: "«поэтому» = por eso (CONSECUENCIA, DESPUÉS): «хотел узнать, поэтому отправился».", en: "«поэтому» = so (consequence)." },
             options: ["поэтому", "потому что", "так как", "хотя"],
           },
           {
             kind: "choice", id: "ex-tr-c3",
-            context: { es: "Posición ТРКИ-2: «entrenó mucho, y por eso actuó bien» → la causa abre la frase.", en: "ТРКИ-2 position: 'he trained a lot, so he performed well' → the cause opens the sentence." },
+            context: { es: "Completa: «Como el deportista entrenó mucho, actuó bien».", en: "Complete: 'Since the athlete trained a lot, he performed well'." },
             sentenceRu: "___ спортсмен много тренировался, он хорошо выступил.",
             sentence: { es: "___ el deportista entrenó mucho, actuó bien.", en: "___ the athlete trained a lot, he performed well." },
             options: ["Так как", "Потому что", "Поэтому", "Несмотря на"],

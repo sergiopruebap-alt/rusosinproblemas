@@ -449,10 +449,10 @@ export const L9_MODULE: DorogaModule = {
         {
           prompt: { es: "Completa con la hora.", en: "Complete with the time." },
           ru: "Я был там ___ (a las dos).",
-          options: ["в два часа", "в час", "два часа", "в два"],
+          options: ["в два часа", "в час", "в три часа", "два часа"],
           answer: "в два часа",
           explanation: { es: "Regla: la hora exacta se dice con «в» más el número más «часа»: «в два часа».\nAsí se ve: «Я был там в два часа.»", en: "Rule: the exact time is said with 'в' plus the number plus 'часа': 'в два часа'.\nLike this: 'Я был там в два часа.'" },
-          trap: { es: "Ojo: «в час» es «a la una», y «два часа» sin «в» no dice «a las». Hace falta «в»: «в два часа».", en: "Watch out: 'в час' is 'at one', and 'два часа' without 'в' does not say 'at'. 'в' is needed: 'в два часа'." },
+          trap: { es: "Ojo: «в час» es «a la una», «в три часа» es «a las tres» y «два часа» sin «в» no dice «a las». Hace falta «в» y la hora que es: «в два часа».", en: "Watch out: 'в час' is 'at one', 'в три часа' is 'at three' and 'два часа' without 'в' does not say 'at'. 'в' is needed, with the right hour: 'в два часа'." },
           point: 5,
         },
         {
@@ -932,7 +932,7 @@ export const L9_MODULE: DorogaModule = {
           {
             kind: "fill",
             id: "l9-p3",
-            ruTemplate: "Он ___ книгу. (читать)",
+            ruTemplate: "Вчера он ___ книгу. (читать)",
             answer: "читал",
             hint: { es: "Regla: el pasado se forma quitando -ть del infinitivo y añadiendo -л para un sujeto masculino: «читать» da «читал».\nAsí se ve: «Он читал книгу.»", en: "Rule: the past is formed by dropping -ть from the infinitive and adding -л for a masculine subject: 'читать' gives 'читал'.\nLike this: 'Он читал книгу.'" },
             options: ["читал", "читала", "читает", "читали"],
@@ -961,6 +961,7 @@ export const L9_MODULE: DorogaModule = {
             aRu: "Я читал книгу.",
             qGloss: { es: "¿Qué hiciste ayer?", en: "What did you do yesterday?" },
             aGloss: { es: "Leí un libro.", en: "I read a book." },
+            distractors: ["Я читала книгу.", "Я читать книгу.", "Я читал книга."],
           },
         ],
       },
@@ -1002,7 +1003,7 @@ export const L9_MODULE: DorogaModule = {
           {
             kind: "fill",
             id: "l9-m4",
-            ruTemplate: "Она ___ в Петербург. (ездить, pasado)",
+            ruTemplate: "Она ___ в Петербург. (en tren, y volvió)",
             answer: "ездила",
             hint: { es: "Regla: «ездить» en pasado, para una mujer, acaba en -ла: «ездила».\nAsí se ve: «Она ездила в Петербург.»", en: "Rule: 'ездить' in the past, for a woman, ends in -ла: 'ездила'.\nLike this: 'Она ездила в Петербург.'" },
             options: ["ездила", "ехала", "ходила", "шла"],
@@ -1064,7 +1065,7 @@ export const L9_MODULE: DorogaModule = {
           {
             kind: "fill",
             id: "l9-d4",
-            ruTemplate: "Она идёт ___ (выставка, Куда?).",
+            ruTemplate: "Она идёт ___ (выставка).",
             answer: "на выставку",
             hint: { es: "Regla: las exposiciones son eventos: llevan «на» y acusativo. «выставка» es femenino en -а, así que cambia a «выставку».\nAsí se ve: «Она идёт на выставку.»", en: "Rule: exhibitions are events: they take 'на' and the accusative. 'выставка' is feminine in -а, so it changes to 'выставку'.\nLike this: 'Она идёт на выставку.'" },
             options: ["на выставку", "на выставке", "в выставку", "в выставке"],
@@ -1115,8 +1116,8 @@ export const L9_MODULE: DorogaModule = {
             id: "l9-t3",
             ruTemplate: "Я был там ___ (a las dos).",
             answer: "в два часа",
-            hint: { es: "Regla: la hora exacta se dice con «в» más el número más «часа»: «в два часа».\nAsí se ve: «Я был там в два часа.»", en: "Rule: the exact time is said with 'в' plus the number plus 'часа': 'в два часа'.\nLike this: 'Я был там в два часа.'" },
-            options: ["в два часа", "в час", "два часа", "в два"],
+            hint: { es: "Regla: la hora exacta se dice con «в» más el número más «часа»: «в два часа». «в три часа» sería «a las tres» y «два часа» sin «в» no dice «a las».\nAsí se ve: «Я был там в два часа.»", en: "Rule: the exact time is said with 'в' plus the number plus 'часа': 'в два часа'. 'в три часа' would be 'at three', and 'два часа' without 'в' does not say 'at'.\nLike this: 'Я был там в два часа.'" },
+            options: ["в два часа", "в час", "в три часа", "два часа"],
           },
           {
             kind: "fill",
@@ -1260,6 +1261,7 @@ export const L9_MODULE: DorogaModule = {
             aRu: "Я ходил в кино.",
             qGloss: { es: "¿A dónde fuiste ayer (a pie, y volviste)?", en: "Where did you go yesterday (on foot, and back)?" },
             aGloss: { es: "Fui al cine.", en: "I went to the cinema." },
+            distractors: ["Я ходила в кино.", "Я ездил в кино.", "Я шёл в кино."],
           },
         ],
       },

@@ -148,7 +148,7 @@ export const B3L5_MODULE: DorogaModule = {
           trap: { es: "Trampa: «шли» sería ir en una dirección sin volver (no estaban aún en el concierto).", en: "Trap: «шли» would be going in one direction without returning." },
         },
         {
-          prompt: { es: "Pareja transitiva: «llevar los muebles a la дача en coche» →", en: "Transitive pair: «carry furniture to the dacha by car» →" },
+          prompt: { es: "Completa: «La familia lleva los muebles a la dacha en coche».", en: "Complete: 'The family is taking the furniture to the dacha by car'." },
           ru: "Семья ___ на машине вещи на дачу.",
           options: ["везёт", "несёт", "ведёт", "возит"],
           answer: "везёт",
@@ -233,7 +233,7 @@ export const B3L5_MODULE: DorogaModule = {
           trap: { es: "Trampa: la información paralela (duración, velocidad, acción simultánea) es el marcador del I grupo, NO del II.", en: "Trap: parallel info (duration, speed, simultaneous action) is the I group marker, not II." },
         },
         {
-          prompt: { es: "I grupo, velocidad: «El avión vuela a 800 km/h» →", en: "I group, speed: «The plane flies at 800 km/h» →" },
+          prompt: { es: "Completa: «El avión vuela a 800 km/h (ahora)».", en: "Complete: 'The plane is flying at 800 km/h now'." },
           ru: "Самолёт ___ со скоростью 800 км/час.",
           options: ["летит", "летает", "полетит", "летал"],
           answer: "летит",
@@ -303,7 +303,7 @@ export const B3L5_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Completa: «Ayer Oleg fue al mar (y volvió)».", en: "Complete: 'Yesterday Oleg went to the sea (and came back)'." },
+          prompt: { es: "Completa: «En verano Oleg fue al mar (y volvió)».", en: "Complete: 'In summer Oleg went to the sea (and came back)'." },
           ru: "Летом Олег ___ на море.",
           options: ["ездил", "ехал", "едет", "поедет"],
           answer: "ездил",
@@ -311,7 +311,7 @@ export const B3L5_MODULE: DorogaModule = {
           trap: { es: "Trampa: el español «fue al mar» no marca ida-vuelta; el ruso sí: «ездил» (= estuvo).", en: "Trap: Spanish «went to the sea» does not mark round-trip; Russian does: «ездил» (= was)." },
         },
         {
-          prompt: { es: "II grupo, dispersión: «Los niños corren por el parque» →", en: "II group, scattered: «Children run around the park» →" },
+          prompt: { es: "Completa: «Los niños corren por el parque (en todas direcciones)».", en: "Complete: 'The children are running around the park'." },
           ru: "Дети ___ по парку.",
           options: ["бегают", "бегут", "бежали", "побегут"],
           answer: "бегают",
@@ -319,7 +319,7 @@ export const B3L5_MODULE: DorogaModule = {
           trap: { es: "Trampa: «бегут» sería I группа (corren en una dirección hacia un destino), no dispersión.", en: "Trap: «бегут» would be I group (running in one direction toward a destination)." },
         },
         {
-          prompt: { es: "II grupo, habilidad: «El niño ya sabe caminar» →", en: "II group, ability: «The child can already walk» →" },
+          prompt: { es: "Completa: «El niño ya sabe caminar».", en: "Complete: 'The child can already walk'." },
           ru: "Ребёнок уже ___ (= умеет ходить).",
           options: ["ходит", "идёт", "пойдёт", "ходил"],
           answer: "ходит",
@@ -389,24 +389,24 @@ export const B3L5_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Aspecto de «приехать»: ¿СВ o НСВ?", en: "Aspect of «приехать»: perfective or imperfective?" },
+          prompt: { es: "¿El verbo «приехать» es perfectivo o imperfectivo?", en: "Is the verb «приехать» perfective or imperfective?" },
           ru: "приехать — это ___",
-          options: ["СВ (base I группа ехать)", "НСВ (base II группа ездить)", "ambos", "ninguno"],
-          answer: "СВ (base I группа ехать)",
-          explanation: { es: "приставка + I группа (ехать) = СВ: «приехать» = haber llegado en vehículo. La pareja НСВ es «приезжать» (base ездить).", en: "prefix + I group (ехать) = perfective: «приехать» = have arrived. The imperfective pair is «приезжать»." },
-          trap: { es: "Trampa: «приезжать» (НСВ) se forma sobre ездить (II), no sobre ехать (I).", en: "Trap: «приезжать» (imperfective) is formed on ездить (II), not ехать (I)." },
+          options: ["perfectivo", "imperfectivo", "los dos", "ninguno"],
+          answer: "perfectivo",
+          explanation: { es: "Regla: «приехать» se forma sobre «ехать» con el prefijo «при-», y un verbo de movimiento con prefijo sobre la base unidireccional es perfectivo: nombra la llegada como un hecho.\nAsí se ve: «Он приехал вчера.»", en: "Rule: «приехать» is formed on «ехать» with the prefix «при-», and a motion verb with a prefix on the one-way base is perfective: it names the arrival as a whole fact.\nLike this: 'Он приехал вчера.'" },
+          trap: { es: "Ojo: su pareja imperfectiva es «приезжать», formada sobre «ездить»; «приехать» a secas ya es perfectivo.", en: "Watch out: its imperfective partner is «приезжать», formed on «ездить»; «приехать» on its own is already perfective." },
         },
         {
           prompt: { es: "Completa con la pareja aspectual.", en: "Complete with the aspectual partner." },
-          ru: "выйти (СВ) / ___ (НСВ)",
+          ru: "выйти (salir a pie) / ___",
           options: ["выходить", "выезжать", "заходить", "выйдить"],
           answer: "выходить",
           explanation: { es: "выйти (СВ, base идти I) / выходить (НСВ, base ходить II). La приставка «вы-» se conserva; cambia la raíz I→II.", en: "выйти (perfective, base идти) / выходить (imperfective, base ходить). The prefix «вы-» is kept; the root changes I→II." },
           trap: { es: "Trampa: no es *«выйдить» (no existe); la НСВ se forma sobre ходить.", en: "Trap: not *«выйдить»; the imperfective is formed on ходить." },
         },
         {
-          prompt: { es: "¿Tiene pareja НСВ?", en: "Does it have an imperfective partner?" },
-          ru: "пойти (СВ) / ___ (НСВ)",
+          prompt: { es: "¿Tiene pareja aspectual?", en: "Does it have an aspectual partner?" },
+          ru: "пойти (empezar a ir) / ___",
           options: ["—", "походить", "поезжать", "поехать"],
           answer: "—",
           explanation: { es: "EXCEPCIÓN: «пойти» (по- + идти = inicio) NO tiene НСВ regular. El proceso se expresa con «идти» (base): «пошёл в магазин и шёл 20 минут».", en: "EXCEPTION: «пойти» (start) has NO regular imperfective. The process uses «идти»: «пошёл и шёл 20 минут»." },
@@ -853,7 +853,7 @@ export const B3L5_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-bp-c1",
-            context: { es: "«Antón va (ahora, a pie) a la universidad» — una dirección, en progreso.", en: "«Anton is going (now, on foot) to the university» — one direction, in progress." },
+            context: { es: "«Antón va (ahora, a pie) a la universidad»", en: "«Anton is going (now, on foot) to the university»" },
             sentenceRu: "Антон ___ в университет (сейчас).",
             sentence: { es: "Antón ___ a la universidad (ahora).", en: "Anton ___ to the university (now)." },
             options: ["идёт", "ходит", "пойдёт", "ходил"],
@@ -862,7 +862,7 @@ export const B3L5_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-bp-c2",
-            context: { es: "«Cada día Antón hace el recorrido ida-vuelta a la universidad» — rutina ida-vuelta.", en: "«Every day Anton makes the round-trip to the university» — round-trip routine." },
+            context: { es: "«Cada día Antón hace el recorrido ida-vuelta a la universidad»", en: "«Every day Anton makes the round-trip to the university»" },
             sentenceRu: "Каждый день Антон ___ в университет.",
             sentence: { es: "Cada día Antón ___ a la universidad.", en: "Every day Anton ___ to the university." },
             options: ["ходит", "идёт", "ходил", "пойдёт"],
@@ -871,7 +871,7 @@ export const B3L5_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-bp-f1",
-            ruTemplate: "Вчера друзья ___ на концерт (= были на концерте). (a pie, ida-vuelta pasado)",
+            ruTemplate: "Вчера друзья ___ на концерт (= были на концерте). (a pie, ida y vuelta)",
             answer: "ходили",
             hint: { es: "Ida-vuelta única en pasado (= были) → II grupo: «ходили».", en: "Single round-trip past (= were) → II group: «ходили»." },
             options: ["ходили", "шли", "идут", "ходят"],
@@ -915,7 +915,7 @@ export const B3L5_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-ig-c1",
-            context: { es: "«Esta noche vamos al teatro (= queremos ir)» — intención futura, presente.", en: "«Tonight we go to the theater (= want to go)» — intention." },
+            context: { es: "«Esta noche vamos al teatro (= queremos ir)»", en: "«Tonight we go to the theater (= want to go)»" },
             sentenceRu: "Сегодня вечером мы ___ в театр (= хотим пойти).",
             sentence: { es: "Esta noche ___ al teatro (= queremos ir).", en: "Tonight we ___ to the theater (= want to go)." },
             options: ["идём", "пойдём", "будем идти", "ходим"],
@@ -924,14 +924,14 @@ export const B3L5_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-ig-f1",
-            ruTemplate: "Поезд ___ со скоростью 60 км/час. (velocidad, I grupo)",
+            ruTemplate: "Поезд ___ со скоростью 60 км/час. (velocidad)",
             answer: "идёт",
             hint: { es: "Velocidad = movimiento unidireccional en progreso → I grupo: «идёт со скоростью».", en: "Speed = unidirectional in progress → I group: «идёт»." },
             options: ["идёт", "ходит", "ездит", "пойдёт"],
           },
           {
             kind: "choice", id: "ex-ig-c2",
-            context: { es: "«Sergéi iba a pie al instituto (durante) 10 minutos y pensaba» — duración + acción simultánea.", en: "«Sergei was going on foot to the institute 10 minutes and thinking» — duration + simultaneous." },
+            context: { es: "«Sergéi iba a pie al instituto (durante) 10 minutos y pensaba»", en: "«Sergei was going on foot to the institute 10 minutes and thinking»" },
             sentenceRu: "Сергей ___ в институт 10 минут и думал об экзаменах.",
             sentence: { es: "Sergéi ___ al instituto 10 minutos y pensaba en los exámenes.", en: "Sergei ___ to the institute 10 minutes and thought about exams." },
             options: ["шёл", "ходил", "идёт", "ехал"],
@@ -940,14 +940,14 @@ export const B3L5_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-ig-f2",
-            ruTemplate: "Каждое утро студенты ___ в университет. (repetido unidireccional, I grupo, en vehículo)",
+            ruTemplate: "Каждое утро студенты ___ в университет. (en vehículo)",
             answer: "едут",
             hint: { es: "Rutina unidireccional (cada mañana, en una dirección, en vehículo) → I grupo: «едут».", en: "Unidirectional routine → I group: «едут»." },
             options: ["едут", "ездят", "идут", "поедут"],
           },
           {
             kind: "choice", id: "ex-ig-c3",
-            context: { es: "«Cuando Sergéi iba al instituto, se encontró a un amigo» — subordinada temporal.", en: "«When Sergei was going to the institute, he met a friend» — temporal subordinate." },
+            context: { es: "«Cuando Sergéi iba al instituto, se encontró a un amigo»", en: "«When Sergei was going to the institute, he met a friend»" },
             sentenceRu: "Когда Сергей ___ в институт, он встретил друга.",
             sentence: { es: "Cuando Sergéi ___ al instituto, se encontró a un amigo.", en: "When Sergei ___ to the institute, he met a friend." },
             options: ["шёл", "ходил", "идёт", "походил"],
@@ -977,7 +977,7 @@ export const B3L5_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-iig-c1",
-            context: { es: "«En verano Oleg fue al mar (y volvió = estuvo)» — ida-vuelta única, pasado.", en: "«In summer Oleg went to the sea (and returned = was)»." },
+            context: { es: "«En verano Oleg fue al mar (y volvió = estuvo)»", en: "«In summer Oleg went to the sea (and returned = was)»." },
             sentenceRu: "Летом Олег ___ на море (= был на море).",
             sentence: { es: "En verano Oleg ___ al mar (= estuvo).", en: "In summer Oleg ___ to the sea (= was)." },
             options: ["ездил", "ехал", "едет", "поедет"],
@@ -986,14 +986,14 @@ export const B3L5_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-iig-f1",
-            ruTemplate: "Дети ___ по парку. (dispersión, varias direcciones)",
+            ruTemplate: "Дети ___ по парку. (en varias direcciones)",
             answer: "бегают",
             hint: { es: "Dispersión (varias direcciones, «по+Д.3») → II grupo: «бегают по парку».", en: "Scattering → II group: «бегают»." },
             options: ["бегают", "бегут", "бежали", "побегут"],
           },
           {
             kind: "choice", id: "ex-iig-c2",
-            context: { es: "«El niño ya sabe caminar» — habilidad.", en: "«The child can already walk» — ability." },
+            context: { es: "«El niño ya sabe caminar»", en: "«The child can already walk»" },
             sentenceRu: "Ребёнок уже ___ (= умеет ходить).",
             sentence: { es: "El niño ya ___ (= sabe caminar).", en: "The child already ___ (= can walk)." },
             options: ["ходит", "идёт", "пойдёт", "ходил"],
@@ -1002,7 +1002,7 @@ export const B3L5_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-iig-f2",
-            ruTemplate: "Каждую субботу друзья ___ за город. (rutina ida-vuelta, en vehículo)",
+            ruTemplate: "Каждую субботу друзья ___ за город. (en vehículo)",
             answer: "ездят",
             hint: { es: "Rutina ida-vuelta (cada sábado, en vehículo) → II grupo: «ездят».", en: "Round-trip routine → II group: «ездят»." },
             options: ["ездят", "едут", "ездил", "поедут"],
@@ -1039,24 +1039,24 @@ export const B3L5_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-pr-c1",
-            context: { es: "Aspecto de «приехать»: ¿СВ o НСВ? Base I grupo (ехать).", en: "Aspect of «приехать»: perfective or imperfective?" },
-            sentenceRu: "приехать — это ___. (base: ехать I группа)",
+            context: { es: "¿El verbo «приехать» es perfectivo o imperfectivo?", en: "Is the verb «приехать» perfective or imperfective?" },
+            sentenceRu: "приехать — это ___",
             sentence: { es: "«приехать» es ___.", en: "«приехать» is ___." },
-            options: ["СВ (base I группа ехать)", "НСВ (base II группа ездить)", "ambos", "ninguno"],
-            answer: "СВ (base I группа ехать)",
+            options: ["perfectivo", "imperfectivo", "los dos", "ninguno"],
+            answer: "perfectivo",
             explanation: { es: "приставка + I grupo (ехать) = СВ: «приехать» = haber llegado en vehículo.", en: "prefix + I group = perfective: «приехать»." },
           },
           {
             kind: "fill", id: "ex-pr-f1",
-            ruTemplate: "выйти (СВ) / ___ (НСВ, base ходить II). (pareja aspectual de salir)",
+            ruTemplate: "выйти (salir a pie) / ___",
             answer: "выходить",
             hint: { es: "Pareja НСВ de «выйти»: приставка «вы-» + II grupo «ходить» = «выходить».", en: "Imperfective pair of «выйти»: вы- + ходить = выходить." },
             options: ["выходить", "выезжать", "выйдить", "выходит"],
           },
           {
             kind: "choice", id: "ex-pr-c2",
-            context: { es: "Pareja НСВ de «привезти» (traer en vehículo, СВ):", en: "Imperfective pair of «привезти»:" },
-            sentenceRu: "привезти (СВ) / ___ (НСВ)",
+            context: { es: "Pareja aspectual de «привезти» (traer en vehículo)", en: "Aspectual partner of «привезти» (to bring by vehicle)" },
+            sentenceRu: "привезти / ___",
             sentence: { es: "«привезти» (СВ) / ___ (НСВ)", en: "«привезти» (perfective) / ___ (imperfective)" },
             options: ["привозить", "привезать", "привозит", "привезти"],
             answer: "привозить",
@@ -1064,15 +1064,15 @@ export const B3L5_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-pr-f2",
-            ruTemplate: "Я всегда ___ вовремя. (прийти, НСВ, solía llegar a pie)",
+            ruTemplate: "Я всегда ___ вовремя. (solía llegar a pie)",
             answer: "приходил",
             hint: { es: "Repetición/proceso (НСВ) → приставка sobre II grupo: «при-» + «ходить» = «приходил».", en: "Repetition (imperfective) → prefix on II group: «приходил»." },
             options: ["приходил", "пришёл", "приходит", "приезжал"],
           },
           {
             kind: "choice", id: "ex-pr-c3",
-            context: { es: "«пойти» (по- + идти = inicio): ¿tiene pareja НСВ regular?", en: "«пойти» (start): does it have a regular imperfective pair?" },
-            sentenceRu: "пойти (СВ) / ___ (НСВ)",
+            context: { es: "El verbo «пойти» (empezar a ir): ¿tiene pareja aspectual regular?", en: "The verb «пойти» (to start going): does it have a regular aspectual pair?" },
+            sentenceRu: "пойти (empezar a ir) / ___",
             sentence: { es: "«пойти» (СВ) / ___ (НСВ)", en: "«пойти» (perfective) / ___ (imperfective)" },
             options: ["—", "походить", "поезжать", "поехать"],
             answer: "—",
@@ -1101,7 +1101,7 @@ export const B3L5_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-pm-c1",
-            context: { es: "«Игорь salió de casa» — приставка вы- (salir de dentro a fuera). Complemento:", en: "«Игорь left home» — prefix вы-. Complement:" },
+            context: { es: "«Игорь salió de casa»", en: "«Игорь left home»" },
             sentenceRu: "Игорь вышел ___ дома.",
             sentence: { es: "Igor salió ___ casa.", en: "Igor left ___ home." },
             options: ["из", "в", "к", "от"],
@@ -1110,7 +1110,7 @@ export const B3L5_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-pm-c2",
-            context: { es: "«Игорь entró en el autobús» — приставка в- (entrar). Complemento:", en: "«Игорь entered the bus» — prefix в-. Complement:" },
+            context: { es: "«Игорь entró en el autobús»", en: "«Игорь entered the bus»" },
             sentenceRu: "Игорь вошёл ___ автобус.",
             sentence: { es: "Igor entró ___ el autobús.", en: "Igor entered ___ the bus." },
             options: ["в", "из", "к", "на"],
@@ -1119,22 +1119,22 @@ export const B3L5_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-pm-f1",
-            ruTemplate: "Игорь ___ к остановке автобуса. (acercarse a pie, под-)",
+            ruTemplate: "Игорь ___ к остановке автобуса. (acercarse)",
             answer: "подошёл",
             hint: { es: "«под-» = acercarse a pie → «подошёл» (+к+Д.3 «к остановке»); СВ (base I идти).", en: "«под-» = approach → «подошёл» (+к+dative 3)." },
             options: ["подошёл", "подъехал", "отошёл", "пришёл"],
           },
           {
             kind: "fill", id: "ex-pm-f2",
-            ruTemplate: "Игорь ___ улицу и поехал домой. (cruzar, пере-)",
+            ruTemplate: "Игорь ___ улицу и поехал домой. (cruzar)",
             answer: "перешёл",
             hint: { es: "«пере-» = cruzar al otro lado → «перешёл улицу» (a pie); «переехал» sería en vehículo.", en: "«пере-» = cross → «перешёл»." },
             options: ["перешёл", "прошёл", "обошёл", "переехал"],
           },
           {
             kind: "choice", id: "ex-pm-c3",
-            context: { es: "Приставка que significa «rodear / dar la vuelta»:", en: "Prefix meaning «go around»:" },
-            sentenceRu: "Игорь ___ весь зал. (rodear)",
+            context: { es: "Igor dio la vuelta a toda la sala", en: "Igor went around the whole hall" },
+            sentenceRu: "Игорь ___ весь зал.",
             sentence: { es: "Igor ___ toda la sala.", en: "Igor ___ the whole hall." },
             options: ["обошёл", "прошёл", "подошёл", "отошёл"],
             answer: "обошёл",

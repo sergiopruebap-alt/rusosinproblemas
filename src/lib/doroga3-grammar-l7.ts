@@ -164,7 +164,7 @@ export const B3L7_MODULE: DorogaModule = {
           trap: { es: "Trampa: no existe *«сорока» como forma única de И.; «сорок» es И./В., «сорока» los demás.", en: "Trap: «сорок» is nom./acc.; «сорока» is all others." },
         },
         {
-          prompt: { es: "Gobierno del sustantivo: «cinco estudiantes vinieron» →", en: "Noun government: «five students came» →" },
+          prompt: { es: "Completa: «Cinco estudiantes vinieron a la clase».", en: "Complete: 'Five students came to the lecture'." },
           ru: "___ студентов пришли.",
           options: ["пять", "пяти", "пятью", "о пяти"],
           answer: "пять",
@@ -256,18 +256,18 @@ export const B3L7_MODULE: DorogaModule = {
         {
           prompt: { es: "Completa: «media hora».", en: "Complete: 'half an hour'." },
           ru: "Я подождал ___ в кафе.",
-          options: ["полчаса", "половину часа", "полтора часа", "полчас"],
+          options: ["полчаса", "полтора часа", "полчас", "полчасов"],
           answer: "полчаса",
-          explanation: { es: "«пол- + Р.(2)» = «полчаса» (media hora). «половину часа» sería «la mitad de una hora» (В. de половина), también correcto pero menos idiomático para «media hora».", en: "«пол- + gen.» = «полчаса»." },
-          trap: { es: "Trampa: «полтора часа» = una hora y media (1,5), no media hora (0,5).", en: "Trap: «полтора часа» = 1.5 hours, not half." },
+          explanation: { es: "Regla: «пол-» se une al sustantivo en genitivo para decir «medio»: «полчаса» es media hora, como «полдня» o «полкило».\nAsí se ve: «Я подождал полчаса в кафе.»", en: "Rule: «пол-» joins the noun in the genitive to say «half»: «полчаса» is half an hour, like «полдня» or «полкило».\nLike this: 'Я подождал полчаса в кафе.'" },
+          trap: { es: "Ojo: «полтора часа» es hora y media (1,5), no media hora; y con «пол-» el sustantivo va en genitivo singular: «полчаса».", en: "Watch out: «полтора часа» is an hour and a half (1.5), not half an hour; and after «пол-» the noun stands in the singular genitive: «полчаса»." },
         },
         {
           prompt: { es: "Completa: «más de cien años».", en: "Complete: 'more than a hundred years'." },
           ru: "Это здание было построено ___ ста лет назад.",
-          options: ["более", "больше", "около", "менее"],
+          options: ["более", "около", "менее", "до"],
           answer: "более",
-          explanation: { es: "«более/больше + Р.(2)» = más de: «более ста лет» (gen. de «сто» = «ста»). «около» = alrededor de; «менее» = menos de.", en: "«более + gen.» = more than: «более ста лет»." },
-          trap: { es: "Trampa: «около ста лет» = alrededor de cien años (≈100); «более ста лет» = más de cien años (>100).", en: "Trap: «около» = about; «более» = more than." },
+          explanation: { es: "Regla: «более» significa «más de» y va seguido de genitivo: «более ста лет».\nAsí se ve: «Это здание было построено более ста лет назад.»", en: "Rule: «более» means «more than» and is followed by the genitive: «более ста лет».\nLike this: 'Это здание было построено более ста лет назад.'" },
+          trap: { es: "Ojo: «около» es «alrededor de», «менее» es «menos de» y «до» es «hasta»: las cuatro piden genitivo y se distinguen por el sentido.", en: "Watch out: «около» is «about», «менее» is «less than» and «до» is «up to»: all four take the genitive and differ in meaning." },
         },
       ],
     },
@@ -335,7 +335,7 @@ export const B3L7_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Ordinal de «пять»: «en el 5.º piso» →", en: "Ordinal of «пять»: «on the 5th floor» →" },
+          prompt: { es: "Completa: «Vivo en el quinto piso».", en: "Complete: 'I live on the fifth floor'." },
           ru: "Я живу на ___ этаже.",
           options: ["пятом", "пятый", "пяти", "пятью"],
           answer: "пятом",
@@ -512,20 +512,20 @@ export const B3L7_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Función del оборот: «изучая язык, мы узнаём = cuando изучаем, conocemos» →", en: "Function: «изучая язык, узнаём = when we study, we learn» →" },
-          ru: "Изучая иностранный язык, мы больше узнаём о стране. = ___ мы изучаем...",
+          prompt: { es: "Las dos frases dicen lo mismo: «Cuando estudiamos un idioma extranjero, conocemos más del país». Elige la palabra con la que empieza la segunda.", en: "The two sentences say the same: 'When we study a foreign language, we learn more about the country'. Choose the word the second one starts with." },
+          ru: "Изучая иностранный язык, мы больше узнаём о стране. = ___ мы изучаем иностранный язык, мы больше узнаём о стране.",
           options: ["Когда", "Если", "Хотя", "И"],
           answer: "Когда",
-          explanation: { es: "НСВ simultáneo → subordinada temporal con «когда»: «когда мы изучаем, мы узнаём».", en: "Imperfective simultaneous → temporal with «когда»." },
-          trap: { es: "Trampa: «если» sería condicional (si estudiáramos); aquí es temporal (mientras estudiamos) → «когда».", en: "Trap: «если» would be conditional; here temporal → «когда»." },
+          explanation: { es: "Regla: la frase con gerundio equivale a «cuando estudiamos el idioma, conocemos el país», y «cuando» es «когда».\nAsí se ve: «Изучая иностранный язык, мы узнаём о стране = когда мы изучаем язык, мы узнаём.»", en: "Rule: the gerund sentence means «when we study the language, we learn about the country», and «when» is «когда».\nLike this: 'Изучая иностранный язык, мы узнаём о стране = когда мы изучаем язык, мы узнаём.'" },
+          trap: { es: "Ojo: «если» es «si», «хотя» es «aunque» e «и» es «y»: aquí el español dice «cuando».", en: "Watch out: «если» is «if», «хотя» is «although» and «и» is «and»; here the Spanish says «when»." },
         },
         {
-          prompt: { es: "Función del оборота: «находясь за границей, не забывал = aunque estaba» →", en: "Function: «находясь за границей, не забывал» →" },
-          ru: "Находясь подолгу за границей, он старался не забывать родной язык. = ___ он находился...",
+          prompt: { es: "Las dos frases dicen lo mismo: «Aunque estaba en el extranjero, no olvidaba su lengua materna». Elige la palabra con la que empieza la segunda.", en: "The two sentences say the same: 'Although he was abroad, he did not forget his native language'. Choose the word the second one starts with." },
+          ru: "Находясь за границей, он не забывал родной язык. = ___ он находился за границей, он не забывал родной язык.",
           options: ["Хотя", "Когда", "Если", "И"],
           answer: "Хотя",
-          explanation: { es: "Concesiva: la acción del деепричастие no impide la principal → «хотя он находился, no olvidaba».", en: "Concessive: «although he was, he did not forget»." },
-          trap: { es: "Trampa: «когда» sería temporal (cuando estaba); aquí el sentido es «a pesar de estar» → «хотя».", en: "Trap: «когда» would be temporal; here «although»." },
+          explanation: { es: "Regla: aquí el gerundio expresa un contraste: la frase equivale a «aunque estaba en el extranjero, no olvidaba su lengua materna», y «aunque» es «хотя».\nAsí se ve: «Находясь за границей, он не забывал родной язык = хотя он находился за границей, он не забывал родной язык.»", en: "Rule: here the gerund expresses a contrast: the sentence means «although he was abroad, he did not forget his native language», and «although» is «хотя».\nLike this: 'Находясь за границей, он не забывал родной язык = хотя он находился за границей, он не забывал родной язык.'" },
+          trap: { es: "Ojo: «когда» sería «cuando»: cambia el sentido, porque la frase no habla de tiempo sino de un contraste.", en: "Watch out: «когда» would be «when»: it changes the meaning, because the sentence is not about time but about a contrast." },
         },
         {
           prompt: { es: "Valora esta frase.", en: "Judge this sentence." },
@@ -598,7 +598,7 @@ export const B3L7_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "¿«так» o «такой»?", en: "'так' or 'такой'?" },
+          prompt: { es: "Completa: «Kamchatka es un lugar tan asombroso que los turistas van allí».", en: "Complete: 'Kamchatka is such an amazing place that tourists come there'." },
           ru: "Камчатка — ___ удивительное место, что туда приезжают туристы.",
           options: ["такое", "так", "такая", "такому"],
           answer: "такое",
@@ -606,7 +606,7 @@ export const B3L7_MODULE: DorogaModule = {
           trap: { es: "Trampa: «так» (adv.) va con adverbio («так красиво»); con adjetivo → «такой» concordado.", en: "Trap: «так» goes with adverb; with adjective → agreeing «такой»." },
         },
         {
-          prompt: { es: "Conector: «tan enorme como si hubiera un mar» →", en: "Connector: «so huge as if there were a sea» →" },
+          prompt: { es: "Completa: «El Baikal parecía tan enorme como si delante de nosotros hubiera un mar».", en: "Complete: 'Lake Baikal seemed so enormous as if there were a sea in front of us'." },
           ru: "Байкал казался таким огромным, ___ перед нами было море.",
           options: ["как будто", "как", "что", "если"],
           answer: "как будто",
@@ -614,7 +614,7 @@ export const B3L7_MODULE: DorogaModule = {
           trap: { es: "Trampa: «как» sería igualdad (tan... como); «что» sería consecuencia (tan... que); «как будто» es hipotética.", en: "Trap: «как» = equality; «что» = consequence; «как будто» = hypothetical." },
         },
         {
-          prompt: { es: "Completa: «tan bonito que no queríamos irnos».", en: "Complete: 'so nice that we didn't want to leave'." },
+          prompt: { es: "Completa: «En el bosque se estaba tan bien que no nos queríamos ir».", en: "Complete: 'It was so nice in the forest that we did not want to leave'." },
           ru: "В лесу было ___ хорошо, ___ мы не хотели уходить.",
           options: ["так / что", "такой / что", "так / как", "такой / как будто"],
           answer: "так / что",
@@ -870,7 +870,7 @@ export const B3L7_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-ca-c1",
-            context: { es: "Gobierno del sustantivo: «cinco estudiantes vinieron» (5+ → Р.мн.).", en: "Noun government: «five students came»." },
+            context: { es: "Completa: «Cinco estudiantes vinieron a la clase».", en: "Complete: 'Five students came to the lecture'." },
             sentenceRu: "___ студентов пришли на лекцию.",
             sentence: { es: "___ estudiantes vinieron a la clase.", en: "___ students came to the lecture." },
             options: ["пять", "пяти", "пятью", "о пяти"],
@@ -879,7 +879,7 @@ export const B3L7_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-ca-c2",
-            context: { es: "40 tiene SOLO 2 formas. Genitivo: «no bastaron ___ minutos».", en: "40 has ONLY 2 forms. Genitive." },
+            context: { es: "Completa: «Cuarenta minutos no nos bastaron».", en: "Complete: 'Forty minutes were not enough for us'." },
             sentenceRu: "Нам не хватило ___ минут.",
             sentence: { es: "No nos bastaron ___ minutos.", en: "We were short ___ minutes." },
             options: ["сорока", "сорок", "сороки", "сороку"],
@@ -888,22 +888,22 @@ export const B3L7_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-ca-f1",
-            ruTemplate: "Дипломы выданы двумстам ___. (Д. de 200: ambas partes)",
+            ruTemplate: "Дипломы выданы двумстам ___.",
             answer: "студентам",
             hint: { es: "200 rige Д. del sustantivo: «двумстам студентам» (200 → Д. «двумстам» + Д. «студентам»); el sustantivo concuerda en caso.", en: "200 takes dative of noun: «двумстам студентам»." },
             options: ["студентам", "студентов", "студента", "студенты"],
           },
           {
             kind: "fill", id: "ex-ca-f2",
-            ruTemplate: "Вес чемодана равен двадцати ___ килограммам. (Д. compuesto: 26 kg)",
+            ruTemplate: "Вес чемодана равен двадцати ___ килограммам.",
             answer: "шести",
             hint: { es: "Compuesto en Д.: TODAS las partes se declinan. «двадцати шести килограммам» (Д. de «двадцать» = «двадцати» + Д. de «шесть» = «шести»).", en: "Compound in dative: ALL parts decline: «двадцати шести»." },
             options: ["шести", "шесть", "шестидесяти", "шестью"],
           },
           {
             kind: "choice", id: "ex-ca-c3",
-            context: { es: "Acusativo animado de 2-4: «veo a dos estudiantes» (anim. = Р.).", en: "Animate accusative of 2-4." },
-            sentenceRu: "Я ждал ___ студентов у входа. (anim., В. = Р.)",
+            context: { es: "Completa: «Esperé a dos estudiantes a la entrada».", en: "Complete: 'I waited for two students at the entrance'." },
+            sentenceRu: "Я ждал ___ студентов у входа.",
             sentence: { es: "Esperé a ___ estudiantes en la entrada.", en: "I waited for ___ students at the entrance." },
             options: ["двух", "два", "две", "двумя"],
             answer: "двух",
@@ -932,7 +932,7 @@ export const B3L7_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-fr-c1",
-            context: { es: "1,5 (uno y medio) con «час» (masculino): «una hora y media».", en: "1.5 with «час» (masculine)." },
+            context: { es: "Completa: «Hora y media son 1 hora y 30 minutos».", en: "Complete: 'An hour and a half is 1 hour 30 minutes'." },
             sentenceRu: "___ часа — это 1 час 30 минут.",
             sentence: { es: "___ hora = 1 hora 30 minutos.", en: "___ hour = 1h 30min." },
             options: ["полтора", "полторы", "половина", "полчаса"],
@@ -941,7 +941,7 @@ export const B3L7_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-fr-c2",
-            context: { es: "«media hora» (пол- + sustantivo).", en: "«half an hour»." },
+            context: { es: "Completa: «Esperé media hora en la cafetería».", en: "Complete: 'I waited half an hour at the café'." },
             sentenceRu: "Я подождал ___ в кафе.",
             sentence: { es: "Esperé ___ en la cafetería.", en: "I waited ___ at the café." },
             options: ["полчаса", "два часа", "полтора часа", "полчас"],
@@ -957,14 +957,14 @@ export const B3L7_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-fr-f2",
-            ruTemplate: "Он прошёл ___ двух километров. (más de, approx + Р.2)",
+            ruTemplate: "Он прошёл ___ двух километров. (más de)",
             answer: "более",
-            hint: { es: "«более/больше + Р.(2)» = más de: «более двух километров» (Р. de «два» = «двух»).", en: "«более + genitive» = more than." },
-            options: ["более", "около", "менее", "больше"],
+            hint: { es: "«более» significa «más de» y va seguido de genitivo: «более двух километров» (el genitivo de «два» es «двух»).", en: "«более» means «more than» and is followed by the genitive: «более двух километров» (the genitive of «два» is «двух»)." },
+            options: ["более", "около", "менее", "до"],
           },
           {
             kind: "choice", id: "ex-fr-c3",
-            context: { es: "«alrededor de cien años»: approx + Р.(2).", en: "«about a hundred years»." },
+            context: { es: "Completa: «Este edificio se construyó hace alrededor de cien años».", en: "Complete: 'This building was built about a hundred years ago'." },
             sentenceRu: "Это здание было построено ___ ста лет назад.",
             sentence: { es: "Este edificio se construyó ___ hace cien años.", en: "This building was built ___ a hundred years ago." },
             options: ["около", "более", "менее", "после"],
@@ -994,7 +994,7 @@ export const B3L7_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-or-c1",
-            context: { es: "Ordinal de «пять»: «en el 5.º piso» (П.).", en: "Ordinal of «пять»: «on the 5th floor»." },
+            context: { es: "Completa: «Vivo en el quinto piso».", en: "Complete: 'I live on the fifth floor'." },
             sentenceRu: "Я живу на ___ этаже.",
             sentence: { es: "Vivo en el ___ piso.", en: "I live on the ___ floor." },
             options: ["пятом", "пятый", "пяти", "пятью"],
@@ -1003,7 +1003,7 @@ export const B3L7_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-or-c2",
-            context: { es: "Año en preposicional: «en 1961» (в 1961 году).", en: "Year in prepositional: «in 1961»." },
+            context: { es: "Completa: «En 1961 Gagarin voló al espacio».", en: "Complete: 'In 1961 Gagarin flew into space'." },
             sentenceRu: "В ___ году Гагарин полетел в космос.",
             sentence: { es: "En ___ Gagarin voló al cosmos.", en: "In ___ Gagarin flew into space." },
             options: ["тысяча девятьсот шестьдесят первом", "тысяча девятьсот шестьдесят первый", "тысяче девятисот шестидесяти первом", "тысяча девятьсот шестьдесят один"],
@@ -1012,22 +1012,22 @@ export const B3L7_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-or-f1",
-            ruTemplate: "Директор познакомился с ___ учеником. (Т. compuesto: 21.º alumno)",
+            ruTemplate: "Директор познакомился с ___ учеником. (el alumno número 21)",
             answer: "двадцать первым",
             hint: { es: "Т. de ordinal compuesto: solo la última parte «первым» se declina; «двадцать» queda en nominativo: «с двадцать первым учеником».", en: "Inst. of compound ordinal: only last part declines." },
             options: ["двадцать первым", "двадцати первым", "двадцать первого", "двадцать первый"],
           },
           {
             kind: "fill", id: "ex-or-f2",
-            ruTemplate: "В ___ веке произошли большие изменения. (П.: siglo XX = двадцатый)",
+            ruTemplate: "В ___ веке произошли большие изменения. (el siglo veinte)",
             answer: "двадцатом",
             hint: { es: "Siglo XX = «двадцатый век»; П.: «в двадцатом веке» (ordinal como adjetivo).", en: "Century XX = «двадцатый век»; prepositional: «в двадцатом»." },
             options: ["двадцатом", "двадцати", "двадцать", "двадцатью"],
           },
           {
             kind: "choice", id: "ex-or-c3",
-            context: { es: "Forma irregular: ordinal de «три» (tercer).", en: "Irregular form: ordinal of «три»." },
-            sentenceRu: "Я учусь на ___ курсе. (3.º año universitario)",
+            context: { es: "Completa: «Estoy en el tercer curso de la universidad».", en: "Complete: 'I am in the third year at university'." },
+            sentenceRu: "Я учусь на ___ курсе.",
             sentence: { es: "Estudio en el ___ curso.", en: "I study in the ___ year." },
             options: ["третьем", "третьего", "трёх", "третьим"],
             answer: "третьем",
@@ -1056,7 +1056,7 @@ export const B3L7_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-ge-c1",
-            context: { es: "НСВ деепричастие de «говорить»: «hablando con el amigo» (simultáneo).", en: "Imperfective gerund of «говорить»." },
+            context: { es: "Completa: «Hablando con el amigo, se enteró de las noticias».", en: "Complete: 'Talking with his friend, he learned the news'." },
             sentenceRu: "___ с другом, он узнал новости.",
             sentence: { es: "___ con el amigo, se enteró de las noticias.", en: "___ with a friend, he learned the news." },
             options: ["говоря", "говорив", "говорая", "говоривши"],
@@ -1065,7 +1065,7 @@ export const B3L7_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-ge-c2",
-            context: { es: "СВ деепричастие de «прочитать»: «habiendo leído el libro» (anterior).", en: "Perfective gerund of «прочитать»." },
+            context: { es: "Completa: «Habiendo leído el libro, el estudiante respondió a las preguntas».", en: "Complete: 'Having read the book, the student answered the questions'." },
             sentenceRu: "___ книгу, студент ответил на вопросы.",
             sentence: { es: "___ el libro, el estudiante respondió.", en: "___ the book, the student answered." },
             options: ["прочитав", "читая", "прочитая", "прочитавший"],
@@ -1074,21 +1074,21 @@ export const B3L7_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-ge-f1",
-            ruTemplate: "___ домой, он позвонил матери. (СВ refl. de вернуться: habiendo vuelto)",
+            ruTemplate: "___ домой, он позвонил матери. (al volver a casa)",
             answer: "вернувшись",
             hint: { es: "СВ refl.: pasado «вернулся» → «вернувшись» (-вшись, -ся → -сь). Anterior.", en: "Perfective refl.: «вернулся» → «вернувшись»." },
             options: ["вернувшись", "возвращаясь", "вернувшися", "вернув"],
           },
           {
             kind: "fill", id: "ex-ge-f2",
-            ruTemplate: "___ за границей, он не забывал родной язык. (НСВ refl. de находиться: estando)",
+            ruTemplate: "___ за границей, он не забывал родной язык. (estando)",
             answer: "находясь",
             hint: { es: "НСВ refl.: 3.ª persona plural «находятся» → «находясь» (-ясь, -ся → -сь). Simultáneo.", en: "Imperfective refl.: «находятся» → «находясь»." },
             options: ["находясь", "находив", "находя", "находятся"],
           },
           {
             kind: "choice", id: "ex-ge-c3",
-            context: { es: "«habiendo llegado a Rusia»: gerundio de «приехать» (СВ)", en: "'having arrived in Russia': adverbial participle of «приехать» (perfective)" },
+            context: { es: "Completa: «Habiendo llegado a Rusia, los turistas visitaron Moscú».", en: "Complete: 'Having arrived in Russia, the tourists visited Moscow'." },
             sentenceRu: "___ в Россию, туристы побывали в Москве.",
             sentence: { es: "___ a Rusia, los turistas visitaron Moscú.", en: "___ to Russia, the tourists visited Moscow." },
             options: ["приехав", "приезжая", "приехать", "приехавши"],
@@ -1118,7 +1118,7 @@ export const B3L7_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-me-c1",
-            context: { es: "¿ТАК o ТАКОЙ? «tan bonito (lugar)» (adjetivo, neutro).", en: "ТАК or ТАКОЙ? «so beautiful (place)»." },
+            context: { es: "Completa: «Kamchatka es un lugar tan asombroso que los turistas van allí».", en: "Complete: 'Kamchatka is such an amazing place that tourists come there'." },
             sentenceRu: "Камчатка — ___ удивительное место, что туда приезжают туристы.",
             sentence: { es: "Kamchatka es ___ lugar asombroso que los turistas llegan.", en: "Kamchatka is ___ amazing place that tourists come." },
             options: ["такое", "так", "такая", "такому"],
@@ -1127,7 +1127,7 @@ export const B3L7_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-me-c2",
-            context: { es: "Conector: «tan enorme como si hubiera un mar» (hipotética).", en: "Connector: «so huge as if a sea»." },
+            context: { es: "Completa: «El Baikal parecía tan enorme como si delante de nosotros hubiera un mar».", en: "Complete: 'Lake Baikal seemed so enormous as if there were a sea in front of us'." },
             sentenceRu: "Байкал казался таким огромным, ___ перед нами было море.",
             sentence: { es: "El Baikal parecía tan enorme ___ hubiera un mar.", en: "Baikal seemed so huge ___ there were a sea." },
             options: ["как будто", "как", "что", "если"],
@@ -1136,21 +1136,21 @@ export const B3L7_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-me-f1",
-            ruTemplate: "В горах было ___ красиво, что мы решили сфотографироваться. (adverbio + ЧТО)",
+            ruTemplate: "В горах было ___ красиво, что мы решили сфотографироваться.",
             answer: "так",
             hint: { es: "«красиво» es adverbio → ТАК (invariable) + ЧТО: «так красиво, что...».", en: "«красиво» is adverb → ТАК + ЧТО." },
             options: ["так", "такое", "такая", "таким"],
           },
           {
             kind: "fill", id: "ex-me-f2",
-            ruTemplate: "Солнце светило так сильно, ___ бывает только летом. (igualdad con adverbio)",
+            ruTemplate: "Солнце светило так сильно, ___ бывает только летом.",
             answer: "как",
             hint: { es: "Comparación de igualdad con adverbio → ТАК + КАК: «так сильно, как бывает только летом».", en: "Equality with adverb → ТАК + КАК." },
             options: ["как", "что", "как будто", "если"],
           },
           {
             kind: "choice", id: "ex-me-c3",
-            context: { es: "Concordancia de ТАКОЙ: «el agua era tan fría» (femenino, Т. por «была» + predicado).", en: "Agreement of ТАКОЙ: feminine, instrumental." },
+            context: { es: "Completa: «El agua del río era tan fría que decidimos no bañarnos».", en: "Complete: 'The water in the river was so cold that we decided not to swim'." },
             sentenceRu: "Вода в реке была ___ холодной, что мы решили не купаться.",
             sentence: { es: "El agua del río era ___ fría que decidimos no bañarnos.", en: "The river water was ___ cold that we decided not to swim." },
             options: ["такой", "так", "такая", "такое"],

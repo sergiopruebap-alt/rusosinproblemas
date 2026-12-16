@@ -108,12 +108,12 @@ export const B3L2_MODULE: DorogaModule = {
           trap: { es: "Trampa: «любивший» es pasado; «любимый» es pasiva (страдательное); «любящийся» llevaría -ся (reflexivo).", en: "Trap: «любивший» is past; «любимый» is passive." },
         },
         {
-          prompt: { es: "Registro: ¿причастие o который en habla cotidiana?", en: "Register: participle or который in everyday speech?" },
-          ru: "___",
-          options: ["который", "причастие", "(indiferente)", "причастный оборот"],
+          prompt: { es: "En el habla cotidiana se prefiere una de estas formas para decir «que»; ¿cuál?", en: "In everyday speech one of these forms is preferred to say 'that'; which one?" },
+          ru: "В разговорной речи чаще говорят: ___.",
+          options: ["который", "причастие", "причастный оборот", "деепричастие"],
           answer: "который",
-          explanation: { es: "En habla rara vez se usa причастие; se prefiere «который».", en: "In speech «который» is preferred; participles are rare." },
-          trap: { es: "Trampa: la причастие es registro escrito (prensa, libros).", en: "Trap: the participle is a written register." },
+          explanation: { es: "Regla: el participio activo es propio de la lengua escrita (prensa, libros); en el habla se usa «который» con un verbo conjugado.\nAsí se ve: «студенты, изучающие русский язык = студенты, которые изучают русский язык»", en: "Rule: the active participle belongs to written language (press, books); in speech «который» with a conjugated verb is used.\nLike this: 'студенты, изучающие русский язык = студенты, которые изучают русский язык'" },
+          trap: { es: "Ojo: en la prensa y en los libros sí se leen «причастие» y «причастный оборот»: no son formas mal construidas, son de otro registro.", en: "Watch out: in the press and in books «причастие» and «причастный оборот» are indeed read: they are not badly built forms, they belong to another register." },
         },
         {
           prompt: { es: "¿La причастие es adjetivo o verbo?", en: "Is the participle an adjective or a verb?" },
@@ -347,19 +347,19 @@ export const B3L2_MODULE: DorogaModule = {
       microCheck: [
         {
           prompt: { es: "¿Cuántas comas lleva la frase y dónde?", en: "How many commas does the sentence take, and where?" },
-          ru: "Студенты, занимающиеся сейчас в библиотеке, завтра будут сдавать экзамен.",
-          options: ["2 (detrás, medial)", "1 (al final)", "0 (delante)", "3"],
-          answer: "2 (detrás, medial)",
-          explanation: { es: "Оборот detrás, entre sustantivo y verbo → 2 comas que aíslan.", en: "Phrase after, medial → 2 commas." },
-          trap: { es: "Trampa: si fuera al final sería 1; delante, 0.", en: "Trap: if final, 1; before, 0." },
+          ru: "Студенты занимающиеся сейчас в библиотеке завтра будут сдавать экзамен.",
+          options: ["2 comas: delante y detrás del participio", "1 coma: solo delante del participio", "1 coma: solo detrás del participio", "ninguna coma"],
+          answer: "2 comas: delante y detrás del participio",
+          explanation: { es: "Regla: el participio con palabras dependientes («занимающиеся сейчас в библиотеке») se separa con comas cuando va detrás del sustantivo.\nAsí se ve: «Студенты, занимающиеся сейчас в библиотеке, завтра будут сдавать экзамен.»", en: "Rule: a participle with dependent words («занимающиеся сейчас в библиотеке») is set off by commas when it follows the noun.\nLike this: «Студенты, занимающиеся сейчас в библиотеке, завтра будут сдавать экзамен.»" },
+          trap: { es: "Ojo: una coma sola dejaría la frase a medias: el grupo participial se abre y se cierra, delante y detrás.", en: "Watch out: a single comma would leave the phrase half open: the participial group opens and closes, before and after." },
         },
         {
-          prompt: { es: "Completa con el participio que corresponda.", en: "Complete with the matching participle." },
+          prompt: { es: "Completa: «Me gusta la actriz que está actuando ahora en la tele».", en: "Complete: 'I like the actress who is performing on TV now'." },
           ru: "___ по телевизору актриса мне нравится",
-          options: ["Выступающая сейчас", "выступающая сейчас,", "выступает", "выступавшая"],
+          options: ["Выступающая сейчас", "Выступающая", "Выступает сейчас", "Выступать сейчас"],
           answer: "Выступающая сейчас",
-          explanation: { es: "Оборот DELANTE del sustantivo «актриса» → sin comas, причастие наст.", en: "Phrase BEFORE the noun → no commas, present participle." },
-          trap: { es: "Trampa: delante no se aisla con coma; «выступает» es verbo finito, no причастие.", en: "Trap: before the noun no comma; «выступает» is a finite verb." },
+          explanation: { es: "Regla: quien hace la acción ahora se expresa con el participio activo de presente, que concuerda con el sustantivo: «выступающая актриса».\nAsí se ve: «Выступающая сейчас по телевизору актриса мне нравится.»", en: "Rule: whoever performs the action now is expressed with the present active participle, which agrees with the noun: «выступающая актриса».\nLike this: «Выступающая сейчас по телевизору актриса мне нравится.»" },
+          trap: { es: "Ojo: «Выступает сейчас» y «Выступать сейчас» son formas verbales y no pueden ir dentro del grupo del sustantivo; sin «сейчас» se pierde el «ahora».", en: "Watch out: «Выступает сейчас» and «Выступать сейчас» are verb forms and cannot sit inside the noun group; without «сейчас» the “now” is lost." },
         },
         {
           prompt: { es: "Completa con el participio activo de «приезжать».", en: "Complete with the active participle of 'приезжать' (to come)." },
@@ -430,15 +430,15 @@ export const B3L2_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Completa con el participio activo de «читать» (pasado).", en: "Complete with the active participle of 'читать' (past)." },
+          prompt: { es: "Completa: «El artista que leía poemas».", en: "Complete: 'The artist who read poems'." },
           ru: "артист, ___ стихи",
-          options: ["читавший", "читающий", "читавшийся", "читшый"],
+          options: ["читавший", "читающий", "читавшийся", "читала"],
           answer: "читавший",
-          explanation: { es: "-вш- del -л: «читал» → «читавший» (НСВ, proceso).", en: "-вш- from -л: «читал» → «читавший»." },
-          trap: { es: "Trampa: «читающий» es presente; «читавшийся» llevaría -ся (no lo lleva leer aquí).", en: "Trap: «читающий» is present." },
+          explanation: { es: "Regla: el participio activo de pasado del verbo imperfectivo se forma del pasado cambiando «-л» por «-вш-»: «читал» → «читавший».\nAsí se ve: «артист, читавший стихи»", en: "Rule: the past active participle of an imperfective verb is formed from the past by replacing «-л» with «-вш-»: «читал» → «читавший».\nLike this: «артист, читавший стихи»" },
+          trap: { es: "Ojo: «читающий» es presente, «читавшийся» es reflexivo y «читала» es un verbo conjugado: no puede acompañar al sustantivo.", en: "Watch out: «читающий» is present, «читавшийся» is reflexive and «читала» is a conjugated verb: it cannot modify the noun." },
         },
         {
-          prompt: { es: "Completa con el participio activo de «нести» (pasado).", en: "Complete with the active participle of 'нести' (to carry, past)." },
+          prompt: { es: "Completa: «La chica que llevaba un ramo de flores».", en: "Complete: 'The girl who was carrying a bouquet'." },
           ru: "девушка, ___ букет цветов",
           options: ["нёсшая", "несшая", "нёсший", "нёсшие"],
           answer: "нёсшая",
@@ -446,7 +446,7 @@ export const B3L2_MODULE: DorogaModule = {
           trap: { es: "Trampa: la concordancia f exige -ая (no -ий); la raíz conserva ё.", en: "Trap: f agreement needs -ая; the stem keeps ё." },
         },
         {
-          prompt: { es: "Completa con el participio activo de «окончить» (pasado).", en: "Complete with the active participle of 'окончить' (to graduate, past)." },
+          prompt: { es: "Completa: «Los estudiantes que terminaron la universidad».", en: "Complete: 'The students who finished university'." },
           ru: "студенты, ___ университет",
           options: ["окончившие", "окончивший", "оканчивающие", "окончившийся"],
           answer: "окончившие",
@@ -514,15 +514,15 @@ export const B3L2_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "Completa con la preposición causal.", en: "Complete with the causal preposition." },
+          prompt: { es: "Completa: «Gracias a la ayuda de Chéjov se construyeron bibliotecas».", en: "Complete: 'Libraries were built thanks to the help of Chekhov'." },
           ru: "___ помощи Чехова построили библиотеки",
-          options: ["Благодаря", "Из-за", "Спасибо", "От"],
+          options: ["Благодаря", "Из-за", "От", "По"],
           answer: "Благодаря",
-          explanation: { es: "Causa positiva → благодаря + Д.(3): «Благодаря помощи» (gracias a).", en: "Positive cause → благодаря + dat.(3)." },
-          trap: { es: "Trampa: «из-за» sería negativa; «от/спасибо» no rigen causa así.", en: "Trap: «из-за» is negative." },
+          explanation: { es: "Regla: «благодаря» (gracias a) expresa una causa positiva y va con dativo: «благодаря помощи».\nAsí se ve: «Благодаря помощи Чехова построили библиотеки.»", en: "Rule: «благодаря» (thanks to) expresses a positive cause and takes the dative: «благодаря помощи».\nLike this: «Благодаря помощи Чехова построили библиотеки.»" },
+          trap: { es: "Ojo: «из-за» es para causas desagradables, y «от» y «по» no expresan esa causa.", en: "Watch out: «из-за» is for unpleasant causes, and «от» and «по» do not express that cause." },
         },
         {
-          prompt: { es: "Completa con la preposición causal.", en: "Complete with the causal preposition." },
+          prompt: { es: "Completa: «Por culpa de la enfermedad Chéjov no vino».", en: "Complete: 'Because of his illness Chekhov did not come'." },
           ru: "___ болезни Чехов не приехал",
           options: ["Из-за", "Благодаря", "По", "За"],
           answer: "Из-за",
@@ -754,7 +754,7 @@ export const B3L2_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-pp-c1",
-            context: { es: "El amigo que vive en Kaluga (I спр, жить→живут).", en: "The friend living in Kaluga (1st conj.)." },
+            context: { es: "El amigo que vive en Kaluga.", en: "The friend living in Kaluga." },
             sentenceRu: "Мне часто звонит друг, ___ в Калуге.",
             sentence: { es: "A menudo me llama un amigo ___ en Kaluga.", en: "A friend ___ in Kaluga often calls me." },
             options: ["живущий", "живущийся", "живящий", "живший"],
@@ -763,7 +763,7 @@ export const B3L2_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-pp-c2",
-            context: { es: "Los estudiantes que estudian ruso (I спр, изучать→изучают).", en: "Students studying Russian (1st conj.)." },
+            context: { es: "Los estudiantes que estudian ruso.", en: "Students studying Russian." },
             sentenceRu: "В группе учатся студенты, ___ русский язык.",
             sentence: { es: "En el grupo estudian estudiantes ___ ruso.", en: "Students ___ Russian study in the group." },
             options: ["изучающие", "изучающий", "изучащие", "изучущие"],
@@ -772,7 +772,7 @@ export const B3L2_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-pp-c3",
-            context: { es: "Un patriota es uno que ama su patria (II спр, любить→любят).", en: "A patriot is one who loves their homeland (2nd conj.)." },
+            context: { es: "Un patriota es uno que ama su patria.", en: "A patriot is one who loves their homeland." },
             sentenceRu: "Патриот — это человек, ___ свою родину.",
             sentence: { es: "Un patriota es una persona ___ su patria.", en: "A patriot is a person ___ their homeland." },
             options: ["любящий", "любущий", "любющий", "любящийся"],
@@ -781,14 +781,14 @@ export const B3L2_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-pp-f1",
-            ruTemplate: "Фирме нужны переводчики, ___ на английском языке. (говорить, 3.ª pl говорят)",
+            ruTemplate: "Фирме нужны переводчики, ___ на английском языке. (говорить)",
             answer: "говорящие",
             hint: { es: "II спр -ят → -ящ-: «говорящие» (plural, -ие).", en: "2nd conj. -ят → -ящ-: «говорящие»." },
             options: ["говорящие", "говорящий", "говорящиеся", "говорувшие"],
           },
           {
             kind: "fill", id: "ex-pp-f2",
-            ruTemplate: "Рошаль — учёный, ___ созданием центра. (заниматься, 3.ª pl занимаются)",
+            ruTemplate: "Рошаль — учёный, ___ созданием центра. (заниматься)",
             answer: "занимающийся",
             hint: { es: "I спр -ются → -ющ-ся: «занимающийся» (-ся al final, masculino).", en: "1st conj. -ются → -ющ-ся: «занимающийся»." },
             options: ["занимающийся", "занимающий", "занимавшийся", "занимающайся"],
@@ -809,7 +809,7 @@ export const B3L2_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-pd-c1",
-            context: { es: "Нет + Р.(2): «нет друга, ___ в университете» (работать).", en: "нет + gen.(2): «нет друга, ___ в университете»." },
+            context: { es: "No tengo un amigo que trabaje en la universidad (trabajar)", en: "I have no friend who works at the university (to work)" },
             sentenceRu: "У меня нет друга, ___ в университете.",
             sentence: { es: "No tengo un amigo ___ en la universidad.", en: "I have no friend ___ at the university." },
             options: ["работающего", "работающий", "работающему", "работающим"],
@@ -818,21 +818,21 @@ export const B3L2_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-pd-f1",
-            ruTemplate: "Я позвонил другу, ___ в университете. (работать, Д.(3) m)",
+            ruTemplate: "Я позвонил другу, ___ в университете. (работать)",
             answer: "работающему",
             hint: { es: "Д.(3) masculino: «работающему» (-ему).", en: "Dat.(3) masculine: «работающему»." },
             options: ["работающему", "работающий", "работающего", "работающим"],
           },
           {
             kind: "fill", id: "ex-pd-f2",
-            ruTemplate: "Я говорил с другом, ___ в университете. (работать, Т.(5) m)",
+            ruTemplate: "Я говорил с другом, ___ в университете. (работать)",
             answer: "работающим",
             hint: { es: "Т.(5) masculino: «работающим» (-им).", en: "Instr.(5) masculine: «работающим»." },
             options: ["работающим", "работающем", "работающий", "работающему"],
           },
           {
             kind: "choice", id: "ex-pd-c2",
-            context: { es: "О + П.(6): «о друге, ___ в университете» (работать).", en: "о + prep.(6): «о друге, ___»." },
+            context: { es: "Te hablaré de un amigo que trabaja en la universidad (trabajar)", en: "I will tell you about a friend who works at the university (to work)" },
             sentenceRu: "Я расскажу о друге, ___ в университете.",
             sentence: { es: "Hablaré de un amigo ___ en la universidad.", en: "I will tell about a friend ___ at the university." },
             options: ["работающем", "работающим", "работающему", "работающего"],
@@ -841,7 +841,7 @@ export const B3L2_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-pd-f3",
-            ruTemplate: "Фотографии спортсмена, ___ на Олимпиаде. (победить, Р.(2) m прош.)",
+            ruTemplate: "Фотографии спортсмена, ___ на Олимпиаде. (победить)",
             answer: "победившего",
             hint: { es: "Р.(2) masculino прош.: победить→победил→победившего (-его).", en: "Gen.(2) masculine past: «победившего»." },
             options: ["победившего", "победивший", "победившему", "победившим"],
@@ -855,7 +855,7 @@ export const B3L2_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-past-c1",
-            context: { es: "El artista que leía poemas (читать, НСВ, читал).", en: "The artist who was reading poems (читать, imperfective)." },
+            context: { es: "El artista que leía poemas.", en: "The artist who was reading poems." },
             sentenceRu: "Мне понравился артист, ___ стихи на концерте.",
             sentence: { es: "Me gustó el artista ___ poemas en el concierto.", en: "I liked the artist ___ poems at the concert." },
             options: ["читавший", "читающий", "читавшийся", "читав"],
@@ -864,21 +864,21 @@ export const B3L2_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-past-f1",
-            ruTemplate: "Студенты, ___ наш университет, пришли на вечер. (окончить, СВ, окончил)",
+            ruTemplate: "Студенты, ___ наш университет, пришли на вечер. (окончить)",
             answer: "окончившие",
             hint: { es: "СВ -вш-: окончить→окончил→окончившие (plural, -ие).", en: "Perfective -вш-: «окончившие»." },
             options: ["окончившие", "оканчивающие", "окончивший", "окончившийся"],
           },
           {
             kind: "fill", id: "ex-past-f2",
-            ruTemplate: "Гиляровский — человек, ___ книги о Москве. (написать, СВ, написал)",
+            ruTemplate: "Гиляровский — человек, ___ книги о Москве. (написать)",
             answer: "написавший",
             hint: { es: "СВ -вш-: написать→написал→написавший (masculino, -ий).", en: "Perfective -вш-: «написавший»." },
             options: ["написавший", "написающий", "написавшийся", "напишущий"],
           },
           {
             kind: "choice", id: "ex-past-c2",
-            context: { es: "La chica que llevaba un ramo (нести, нёс, sin -л).", en: "The girl carrying a bouquet (нести, нёс, no -л)." },
+            context: { es: "La chica que llevaba un ramo.", en: "The girl carrying a bouquet." },
             sentenceRu: "Девушка, ___ букет цветов, прошла мимо.",
             sentence: { es: "La chica ___ un ramo de flores pasó por delante.", en: "The girl ___ a bouquet walked past." },
             options: ["нёсшая", "несшая", "нёсший", "несущая"],
@@ -913,13 +913,13 @@ export const B3L2_MODULE: DorogaModule = {
             context: { es: "¿Cuántas comas necesita la frase y dónde van?", en: "How many commas does the sentence need, and where?" },
             sentenceRu: "Студенты занимающиеся сейчас в библиотеке завтра будут сдавать экзамен.",
             sentence: { es: "Los estudiantes que estudian en la biblioteca mañana harán el examen.", en: "Students studying in the library will take the exam tomorrow." },
-            options: ["2 comas (detrás, medial)", "1 coma (al final)", "0 (delante)", "3"],
-            answer: "2 comas (detrás, medial)",
+            options: ["2 comas: delante y detrás del participio", "1 coma: solo delante del participio", "1 coma: solo detrás del participio", "ninguna coma"],
+            answer: "2 comas: delante y detrás del participio",
             explanation: { es: "Оборот detrás del sustantivo, entre sustantivo y verbo → 2 comas.", en: "Phrase after the noun, medial → 2 commas." },
           },
           {
             kind: "fill", id: "ex-ob-f1",
-            ruTemplate: "Люди, ___ спортом, редко болеют. (заниматься → которые занимаются, наст. pl)",
+            ruTemplate: "Люди, ___ спортом, редко болеют. (заниматься)",
             answer: "занимающиеся",
             hint: { es: "I спр -ются → -ющ-ся: «занимающиеся» (plural, -ие).", en: "1st conj. -ются → -ющ-ся: «занимающиеся»." },
             options: ["занимающиеся", "занимающий", "занимавшийся", "занимающайся"],
@@ -947,7 +947,7 @@ export const B3L2_MODULE: DorogaModule = {
         items: [
           {
             kind: "choice", id: "ex-ca-c1",
-            context: { es: "Gracias a la ayuda de Chéjov se construyeron bibliotecas (causa +).", en: "Thanks to Chekhov's help libraries were built (cause +)." },
+            context: { es: "Gracias a la ayuda de Chéjov se construyeron bibliotecas.", en: "Thanks to Chekhov's help libraries were built." },
             sentenceRu: "___ помощи Чехова в Мелихове были построены библиотеки.",
             sentence: { es: "___ la ayuda de Chéjov se construyeron bibliotecas.", en: "___ Chekhov's help libraries were built." },
             options: ["Благодаря", "Из-за", "Спасибо", "От"],
@@ -956,7 +956,7 @@ export const B3L2_MODULE: DorogaModule = {
           },
           {
             kind: "choice", id: "ex-ca-c2",
-            context: { es: "Por culpa de la enfermedad Chéjov no pudo venir (causa −).", en: "Because of illness Chekhov could not come (cause −)." },
+            context: { es: "Por culpa de la enfermedad Chéjov no pudo venir.", en: "Because of illness Chekhov could not come." },
             sentenceRu: "___ болезни Чехов не смог приехать в Москву.",
             sentence: { es: "___ la enfermedad Chéjov no pudo venir a Moscú.", en: "___ illness Chekhov could not come to Moscow." },
             options: ["Из-за", "Благодаря", "По", "За"],
@@ -965,14 +965,14 @@ export const B3L2_MODULE: DorogaModule = {
           },
           {
             kind: "fill", id: "ex-ca-f1",
-            ruTemplate: "Он ___ картину за 30 минут. (СВ, resultado: нарисовать)",
+            ruTemplate: "Он ___ картину за 30 минут. (нарисовать)",
             answer: "нарисовал",
             hint: { es: "СВ + за + В.(4): «нарисовал за 30 минут» (resultado).", en: "Perfective + за + accusative: «нарисовал за 30 минут»." },
             options: ["нарисовал", "рисовал", "рисует", "нарисовать"],
           },
           {
             kind: "choice", id: "ex-ca-c3",
-            context: { es: "Estuvo pintando el cuadro 30 minutos (proceso, НСВ).", en: "He was painting the picture for 30 minutes (process, imperfective)." },
+            context: { es: "Estuvo pintando el cuadro 30 minutos.", en: "He was painting the picture for 30 minutes." },
             sentenceRu: "Он ___ картину 30 минут.",
             sentence: { es: "___ el cuadro 30 minutos.", en: "He ___ the picture for 30 minutes." },
             options: ["рисовал", "нарисовал", "рисует", "нарисовать"],

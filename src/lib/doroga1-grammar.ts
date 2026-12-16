@@ -260,6 +260,10 @@ export interface MatchItem {
   nounRu: string;
   gender: "m" | "f" | "n" | "pl";
   gloss: Localized;
+  // Distractores propios (2 o 3: con la respuesta hacen tres o cuatro opciones): formas que a
+  // primera vista también completan la pareja. Sin ellos el renderer toma tres palabras al azar del
+  // pool de toda la lección.
+  distractors?: string[];
 }
 
 export interface OrderItem {
@@ -291,6 +295,10 @@ export interface QaMatchItem {
   aRu: string;
   qGloss: Localized;
   aGloss: Localized;
+  // Distractores propios (2 o 3: con la respuesta hacen tres o cuatro opciones): respuestas
+  // verosímiles a la pregunta, equivocadas en un detalle. Sin ellos el renderer toma tres respuestas
+  // al azar del pool de toda la lección.
+  distractors?: string[];
 }
 
 export type MixedExercise =
@@ -417,6 +425,10 @@ export interface TestQuestion {
   // orden CORRECTO. El renderer las muestra BARAJADAS (nunca en este orden),
   // para que el alumno deba reconstruir la frase en lugar de copiarla.
   words?: string[];
+  // Preguntas de elección (p. ej. el género): opciones por idioma, que el runner muestra
+  // barajadas. La opción elegida se guarda como texto y se corrige igual que una respuesta
+  // escrita: tiene que coincidir con `answer` o con alguna de `accept`.
+  options?: { es: string[]; en: string[] };
 }
 
 export interface LessonTest {
@@ -995,17 +1007,17 @@ export const L7_MODULE: DorogaModule = {
           point: 3,
         },
         {
-          prompt: { es: "Distingue «что» de «потому что».", en: "Tell 'что' from 'потому что'." },
+          prompt: { es: "Completa: «Veo que tienes razón».", en: "Complete: 'I see that you are right'." },
           ru: "Я вижу, ___ ты прав.",
-          options: ["что", "потому что"],
+          options: ["что", "потому что", "а", "но"],
           answer: "что",
           explanation: {
             es: "Regla: la subordinada añade qué ves (información), no por qué: la función completiva pide «что».\nAsí se ve: «Я вижу, что ты прав.»",
             en: "Rule: the clause adds what you see (information), not why: the completive function takes 'что'.\nLike this: 'Я вижу, что ты прав.'",
           },
           trap: {
-            es: "Ojo: «потому что» introduciría la causa de lo que ves; aquí solo añades información.",
-            en: "Watch out: 'потому что' would introduce the cause of what you see; here you only add information.",
+            es: "Ojo: «потому что» introduciría la causa de lo que ves, y «а» y «но» opondrían dos ideas: aquí solo añades información.",
+            en: "Watch out: 'потому что' would introduce the cause of what you see, and 'а' and 'но' would contrast two ideas: here you only add information.",
           },
           point: 1,
         },
@@ -1040,7 +1052,7 @@ export const L7_MODULE: DorogaModule = {
           point: 2,
         },
         {
-          prompt: { es: "Distingue «что» de «потому что».", en: "Tell 'что' from 'потому что'." },
+          prompt: { es: "Completa con el verbo en presente.", en: "Complete with the verb in the present." },
           ru: "Я думаю, что Анна ___ этот город.",
           options: ["любит", "люблю", "любишь", "любят"],
           answer: "любит",
@@ -1094,52 +1106,52 @@ export const L7_MODULE: DorogaModule = {
       ],
       microCheck: [
         {
-          prompt: { es: "¿«что» o «потому что»?", en: "'что' or 'потому что'?" },
+          prompt: { es: "Completa: «Me gusta este parque porque es mi parque».", en: "Complete: 'I like this park because it is my park'." },
           ru: "Мне нравится этот парк, ___ это мой родной парк.",
-          options: ["потому что", "что"],
+          options: ["потому что", "что", "а", "но"],
           answer: "потому что",
           explanation: {
             es: "Regla: «это мой родной парк» da la razón por la que te gusta: la función causal pide «потому что».\nAsí se ve: «Мне нравится этот парк, потому что это мой родной парк.»",
             en: "Rule: 'это мой родной парк' gives the reason you like it: the causal function takes 'потому что'.\nLike this: 'Мне нравится этот парк, потому что это мой родной парк.'",
           },
           trap: {
-            es: "Ojo: «что» añadiría información (qué te gusta), no la razón; si puedes decir «ya que», es causa.",
-            en: "Watch out: 'что' would add information (what you like), not the reason; if you can say 'since', it is a cause.",
+            es: "Ojo: «что» añadiría información (qué te gusta), no la razón; «а» y «но» oponen dos ideas, y aquí no hay oposición.",
+            en: "Watch out: 'что' would add information (what you like), not the reason; 'а' and 'но' contrast two ideas, and there is no contrast here.",
           },
           point: 1,
         },
         {
-          prompt: { es: "¿«что» o «потому что»?", en: "'что' or 'потому что'?" },
+          prompt: { es: "Completa: «Me gusta Moscú porque es mi ciudad natal».", en: "Complete: 'I like Moscow because it is my home city'." },
           ru: "Мне нравится Москва, ___ это мой родной город.",
-          options: ["потому что", "что"],
+          options: ["потому что", "что", "а", "но"],
           answer: "потому что",
           explanation: {
             es: "Regla: es la frase modelo del libro: «Мне нравится Москва, потому что это мой родной город»; la causa va detrás con «потому что».\nAsí se ve: «Мне нравится Москва, потому что это мой родной город.»",
             en: "Rule: it is the book's model sentence: 'Мне нравится Москва, потому что это мой родной город'; the cause goes after with 'потому что'.\nLike this: 'Мне нравится Москва, потому что это мой родной город.'",
           },
           trap: {
-            es: "Ojo: «что» no sirve: «это мой родной город» responde a por qué te gusta, no a qué te gusta.",
-            en: "Watch out: 'что' does not fit: 'это мой родной город' answers why you like it, not what you like.",
+            es: "Ojo: «что» no sirve: «es mi ciudad natal» responde a por qué te gusta, no a qué te gusta; «а» y «но» oponen dos ideas, y aquí no hay oposición.",
+            en: "Watch out: 'что' does not fit: 'it is my home city' answers why you like it, not what you like; 'а' and 'но' contrast two ideas, and there is no contrast here.",
           },
           point: 4,
         },
         {
-          prompt: { es: "¿«что» o «потому что»?", en: "'что' or 'потому что'?" },
+          prompt: { es: "Completa: «Sé que tienes razón».", en: "Complete: 'I know that you are right'." },
           ru: "Я знаю, ___ ты прав.",
-          options: ["что", "потому что"],
+          options: ["что", "потому что", "а", "но"],
           answer: "что",
           explanation: {
             es: "Regla: «ты прав» es lo que sabes (información): la función completiva pide «что», no la causal.\nAsí se ve: «Я знаю, что ты прав.»",
             en: "Rule: 'ты прав' is what you know (information): the completive function takes 'что', not the causal one.\nLike this: 'Я знаю, что ты прав.'",
           },
           trap: {
-            es: "Ojo: «потому что» diría por qué lo sabes («lo sé porque tienes razón»): otro sentido.",
-            en: "Watch out: 'потому что' would say why you know it ('I know it because you are right'): a different meaning.",
+            es: "Ojo: «потому что» diría por qué lo sabes («lo sé porque tienes razón»), otro sentido; «а» y «но» oponen dos ideas, y aquí no hay oposición.",
+            en: "Watch out: 'потому что' would say why you know it ('I know it because you are right'), a different meaning; 'а' and 'но' contrast two ideas, and there is no contrast here.",
           },
           point: 1,
         },
         {
-          prompt: { es: "Completa con la conjunción.", en: "Complete with the conjunction." },
+          prompt: { es: "Completa: «No me gustan estas gafas porque son caras».", en: "Complete: 'I don't like these glasses because they are expensive'." },
           ru: "Мне не нравятся эти очки, ___ они дорогие.",
           options: ["потому что", "что", "а", "но"],
           answer: "потому что",
@@ -1169,22 +1181,22 @@ export const L7_MODULE: DorogaModule = {
           point: 3,
         },
         {
-          prompt: { es: "Distingue información vs causa.", en: "Tell information from cause." },
+          prompt: { es: "Completa: «Pienso que Ana ama esta ciudad».", en: "Complete: 'I think Anna loves this city'." },
           ru: "Я думаю, ___ Анна любит этот город.",
-          options: ["что", "потому что"],
+          options: ["что", "потому что", "а", "но"],
           answer: "что",
           explanation: {
             es: "Regla: «Анна любит этот город» es lo que piensas (información): «что» añade qué piensas; «потому что» añadiría por qué.\nAsí se ve: «Я думаю, что Анна любит этот город.»",
             en: "Rule: 'Анна любит этот город' is what you think (information): 'что' adds what you think; 'потому что' would add why.\nLike this: 'Я думаю, что Анна любит этот город.'",
           },
           trap: {
-            es: "Ojo: «потому что» diría que piensas eso porque Ana ama la ciudad: otro sentido.",
-            en: "Watch out: 'потому что' would mean you think that because Anna loves the city: a different meaning.",
+            es: "Ojo: «потому что» diría que piensas eso porque Ana ama la ciudad, otro sentido; «а» y «но» oponen dos ideas, y aquí no hay oposición.",
+            en: "Watch out: 'потому что' would mean you think that because Anna loves the city, a different meaning; 'а' and 'но' contrast two ideas, and there is no contrast here.",
           },
           point: 1,
         },
         {
-          prompt: { es: "La causa va siempre tras la frase principal. Completa.", en: "The cause always goes after the main clause. Complete." },
+          prompt: { es: "Completa con la conjunción.", en: "Complete with the conjunction." },
           ru: "Я читаю, ___ я люблю книги.",
           options: ["потому что", "что", "а", "но"],
           answer: "потому что",
@@ -1572,7 +1584,7 @@ export const L7_MODULE: DorogaModule = {
           {
             kind: "choice",
             id: "l7-c1",
-            context: { es: "Género masculino", en: "Masculine gender" },
+            context: { es: "Elige el adjetivo que concuerda.", en: "Pick the adjective that agrees." },
             sentenceRu: "Это ___ словарь.",
             sentence: { es: "Este es un diccionario grande.", en: "This is a big dictionary." },
             options: ["большой", "большая", "большое", "большие"],
@@ -1582,7 +1594,7 @@ export const L7_MODULE: DorogaModule = {
           {
             kind: "choice",
             id: "l7-c2",
-            context: { es: "Género femenino", en: "Feminine gender" },
+            context: { es: "Elige el adjetivo que concuerda.", en: "Pick the adjective that agrees." },
             sentenceRu: "Это ___ гостиница.",
             sentence: { es: "Este es un hotel grande.", en: "This is a big hotel." },
             options: ["большая", "большой", "большое", "большие"],
@@ -1592,7 +1604,7 @@ export const L7_MODULE: DorogaModule = {
           {
             kind: "choice",
             id: "l7-c3",
-            context: { es: "Tras К/Ш (regla ortográfica)", en: "After К/Ш (spelling rule)" },
+            context: { es: "Elige el adjetivo que concuerda.", en: "Pick the adjective that agrees." },
             sentenceRu: "Это ___ журнал.",
             sentence: { es: "Esta es una revista buena.", en: "This is a good magazine." },
             options: ["хороший", "хорошый", "хорошая", "хорошие"],
@@ -1621,7 +1633,8 @@ export const L7_MODULE: DorogaModule = {
             adjRu: "красивый",
             nounRu: "парк",
             gender: "m",
-            gloss: { es: "parque bonito", en: "beautiful park" },
+            gloss: { es: "parque", en: "park" },
+            distractors: ["новая", "новое", "интересные"],
           },
           {
             kind: "match",
@@ -1629,12 +1642,13 @@ export const L7_MODULE: DorogaModule = {
             adjRu: "новое",
             nounRu: "окно",
             gender: "n",
-            gloss: { es: "ventana nueva", en: "new window" },
+            gloss: { es: "ventana", en: "window" },
+            distractors: ["красивый", "новая", "интересные"],
           },
           {
             kind: "choice",
             id: "l7-c10",
-            context: { es: "Género neutro", en: "Neuter gender" },
+            context: { es: "Elige el adjetivo que concuerda.", en: "Pick the adjective that agrees." },
             sentenceRu: "Это ___ пальто.",
             sentence: { es: "Este es un abrigo nuevo.", en: "This is a new coat." },
             options: ["новое", "новый", "новая", "новые"],
@@ -1661,9 +1675,9 @@ export const L7_MODULE: DorogaModule = {
           {
             kind: "choice",
             id: "l7-c4",
-            context: { es: "Demostrativo femenino", en: "Feminine demonstrative" },
+            context: { es: "Elige el demostrativo que concuerda.", en: "Pick the demonstrative that agrees." },
             sentenceRu: "Мне нравится ___ большая комната.",
-            sentence: { es: "Me gusta esta habitación grande.", en: "I like this big room." },
+            sentence: { es: "Me gusta ___ habitación grande.", en: "I like ___ big room." },
             options: ["эта", "этот", "это", "эти"],
             answer: "эта",
             explanation: { es: "Regla: «комната» es femenino singular: el demostrativo concuerda y va «эта».\nAsí se ve: «Мне нравится эта большая комната.»", en: "Rule: 'комната' is feminine singular: the demonstrative agrees and is 'эта'.\nLike this: 'Мне нравится эта большая комната.'" },
@@ -1720,9 +1734,9 @@ export const L7_MODULE: DorogaModule = {
           {
             kind: "choice",
             id: "l7-c5",
-            context: { es: "Gusto: una cosa", en: "Like: one thing" },
+            context: { es: "Completa con el verbo correcto.", en: "Complete with the correct verb." },
             sentenceRu: "Мне ___ этот журнал.",
-            sentence: { es: "Me gusta esta revista.", en: "I like this magazine." },
+            sentence: { es: "Me ___ esta revista.", en: "I ___ this magazine." },
             options: ["нравится", "нравятся"],
             answer: "нравится",
             explanation: { es: "Regla: el verbo mira a la cosa: «журнал» es una cosa singular, así que «нравится».\nAsí se ve: «Мне нравится этот журнал.»", en: "Rule: the verb looks at the thing: 'журнал' is one thing, singular, so 'нравится'.\nLike this: 'Мне нравится этот журнал.'" },
@@ -1730,9 +1744,9 @@ export const L7_MODULE: DorogaModule = {
           {
             kind: "choice",
             id: "l7-c6",
-            context: { es: "Gusto: varias cosas", en: "Like: several things" },
+            context: { es: "Completa con el verbo correcto.", en: "Complete with the correct verb." },
             sentenceRu: "Мне ___ эти цветы.",
-            sentence: { es: "Me gustan estas flores.", en: "I like these flowers." },
+            sentence: { es: "Me ___ estas flores.", en: "I ___ these flowers." },
             options: ["нравятся", "нравится"],
             answer: "нравятся",
             explanation: { es: "Regla: el verbo mira a la cosa: «цветы» es plural, así que «нравятся».\nAsí se ve: «Мне нравятся эти цветы.»", en: "Rule: the verb looks at the thing: 'цветы' is plural, so 'нравятся'.\nLike this: 'Мне нравятся эти цветы.'" },
@@ -1740,9 +1754,9 @@ export const L7_MODULE: DorogaModule = {
           {
             kind: "choice",
             id: "l7-c7",
-            context: { es: "Precio: varias cosas", en: "Price: several things" },
+            context: { es: "Completa con el verbo correcto.", en: "Complete with the correct verb." },
             sentenceRu: "Сколько ___ эти очки?",
-            sentence: { es: "¿Cuánto cuestan estas gafas?", en: "How much are these glasses?" },
+            sentence: { es: "¿Cuánto ___ estas gafas?", en: "How much ___ these glasses?" },
             options: ["стоят", "стоит"],
             answer: "стоят",
             explanation: { es: "Regla: «очки» es plural (solo existe en plural): en la pregunta del precio va «стоят».\nAsí se ve: «Сколько стоят эти очки.»", en: "Rule: 'очки' is plural (it only exists in the plural): the price question takes 'стоят'.\nLike this: 'Сколько стоят эти очки.'" },
@@ -1763,13 +1777,14 @@ export const L7_MODULE: DorogaModule = {
             aRu: "55 рублей.",
             qGloss: { es: "¿Cuánto cuesta este paraguas?", en: "How much is this umbrella?" },
             aGloss: { es: "55 rublos.", en: "55 rubles." },
+            distractors: ["20 рублей.", "100 рублей."],
           },
           {
             kind: "choice",
             id: "l7-c11",
-            context: { es: "Precio: una cosa", en: "Price: one thing" },
+            context: { es: "Completa con el verbo correcto.", en: "Complete with the correct verb." },
             sentenceRu: "Сколько ___ этот словарь?",
-            sentence: { es: "¿Cuánto cuesta este diccionario?", en: "How much is this dictionary?" },
+            sentence: { es: "¿Cuánto ___ este diccionario?", en: "How much ___ this dictionary?" },
             options: ["стоит", "стоят"],
             answer: "стоит",
             explanation: { es: "Regla: el verbo mira a la cosa: «словарь» es una sola cosa, singular, así que «стоит».\nAsí se ve: «Сколько стоит этот словарь?»", en: "Rule: the verb looks at the thing: 'словарь' is one thing, singular, so 'стоит'.\nLike this: 'Сколько стоит этот словарь?'" },
@@ -1794,9 +1809,9 @@ export const L7_MODULE: DorogaModule = {
           {
             kind: "choice",
             id: "l7-c8",
-            context: { es: "Conector causal", en: "Causal connector" },
+            context: { es: "Completa con la conjunción.", en: "Complete with the conjunction." },
             sentenceRu: "Мне нравится Москва, ___ это мой родной город.",
-            sentence: { es: "Me gusta Moscú porque es mi ciudad natal.", en: "I like Moscow because it's my home city." },
+            sentence: { es: "Me gusta Moscú ___ es mi ciudad natal.", en: "I like Moscow ___ it's my home city." },
             options: ["потому что", "что", "а", "но"],
             answer: "потому что",
             explanation: { es: "Regla: «это мой родной город» da la razón por la que te gusta Moscú: la causa pide «потому что».\nAsí se ve: «Мне нравится Москва, потому что это мой родной город.»", en: "Rule: 'это мой родной город' gives the reason you like Moscow: the cause takes 'потому что'.\nLike this: 'Мне нравится Москва, потому что это мой родной город.'" },
@@ -1804,9 +1819,9 @@ export const L7_MODULE: DorogaModule = {
           {
             kind: "choice",
             id: "l7-c9",
-            context: { es: "Conector completivo", en: "Completive connector" },
+            context: { es: "Completa con la conjunción.", en: "Complete with the conjunction." },
             sentenceRu: "Я знаю, ___ это Москва.",
-            sentence: { es: "Sé que esto es Moscú.", en: "I know that this is Moscow." },
+            sentence: { es: "Sé ___ esto es Moscú.", en: "I know ___ this is Moscow." },
             options: ["что", "потому что", "а", "но"],
             answer: "что",
             explanation: { es: "Regla: tras «знаю» va la subordinada completiva con «что»: añade qué sabes.\nAsí se ve: «Я знаю, что это Москва.»", en: "Rule: after 'знаю' comes the completive clause with 'что': it adds what you know.\nLike this: 'Я знаю, что это Москва.'" },
@@ -1826,9 +1841,9 @@ export const L7_MODULE: DorogaModule = {
           {
             kind: "choice",
             id: "l7-c12",
-            context: { es: "Conector completivo", en: "Completive connector" },
+            context: { es: "Completa con la conjunción.", en: "Complete with the conjunction." },
             sentenceRu: "Я знаю, ___ завтра экскурсия.",
-            sentence: { es: "Sé que mañana hay una excursión.", en: "I know that there is an excursion tomorrow." },
+            sentence: { es: "Sé ___ mañana hay una excursión.", en: "I know ___ there is an excursion tomorrow." },
             options: ["что", "потому что", "а", "но"],
             answer: "что",
             explanation: { es: "Regla: «завтра экскурсия» es lo que sabes: lo que sigue a «знать» va introducido por «что».\nAsí se ve: «Я знаю, что завтра экскурсия.»", en: "Rule: 'завтра экскурсия' is what you know: what follows 'знать' is introduced by 'что'.\nLike this: 'Я знаю, что завтра экскурсия.'" },
@@ -1836,9 +1851,9 @@ export const L7_MODULE: DorogaModule = {
           {
             kind: "choice",
             id: "l7-c13",
-            context: { es: "Conector causal", en: "Causal connector" },
+            context: { es: "Completa con la conjunción.", en: "Complete with the conjunction." },
             sentenceRu: "Мне нравятся эти стихи, ___ это красивые стихи.",
-            sentence: { es: "Me gustan estos poemas porque son poemas bonitos.", en: "I like these poems because they are beautiful poems." },
+            sentence: { es: "Me gustan estos poemas ___ son poemas bonitos.", en: "I like these poems ___ they are beautiful poems." },
             options: ["потому что", "что", "а", "но"],
             answer: "потому что",
             explanation: { es: "Regla: «это красивые стихи» da la razón del gusto: la causa va introducida por «потому что».\nAsí se ve: «Мне нравятся эти стихи, потому что это красивые стихи.»", en: "Rule: 'это красивые стихи' gives the reason for liking them: the cause is introduced by 'потому что'.\nLike this: 'Мне нравятся эти стихи, потому что это красивые стихи.'" },
@@ -1874,7 +1889,8 @@ export const L7_MODULE: DorogaModule = {
             adjRu: "новая",
             nounRu: "машина",
             gender: "f",
-            gloss: { es: "coche nuevo", en: "new car" },
+            gloss: { es: "coche", en: "car" },
+            distractors: ["красивый", "новое", "интересные"],
           },
           {
             kind: "match",
@@ -1882,7 +1898,8 @@ export const L7_MODULE: DorogaModule = {
             adjRu: "интересные",
             nounRu: "журналы",
             gender: "pl",
-            gloss: { es: "revistas interesantes", en: "interesting magazines" },
+            gloss: { es: "revistas", en: "magazines" },
+            distractors: ["красивый", "новое", "новая"],
           },
           {
             kind: "order",
@@ -1906,6 +1923,7 @@ export const L7_MODULE: DorogaModule = {
             aRu: "100 рублей.",
             qGloss: { es: "¿Cuánto cuestan estas matrioshkas?", en: "How much are these matryoshkas?" },
             aGloss: { es: "100 rublos.", en: "100 rubles." },
+            distractors: ["55 рублей.", "20 рублей."],
           },
           {
             kind: "translate",
