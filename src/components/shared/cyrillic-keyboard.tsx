@@ -19,13 +19,31 @@ const ROWS: string[][] = [
   ["я", "ч", "с", "м", "и", "т", "ь", "б", "ю"],
 ];
 
+// Signos de puntuación de las frases del curso, en una fila propia: el alumno ve así que la
+// frase los lleva (al corregir no cuentan: src/lib/doroga-answer.ts).
+const SIGNS: { char: string; name: string }[] = [
+  { char: "—", name: "тире" },
+  { char: ",", name: "запятая" },
+  { char: ".", name: "точка" },
+  { char: "?", name: "вопросительный знак" },
+  { char: "!", name: "восклицательный знак" },
+  { char: "-", name: "дефис" },
+  { char: "…", name: "многоточие" },
+];
+
+// Teclas de letra y de signo: mismas medidas y mismos estados en todas las filas.
+const KEY_BASE = "min-w-0 flex-1 rounded-lg px-0 py-2 text-sm font-serif font-medium transition-all border sm:min-w-[32px] sm:flex-none sm:px-2.5 md:min-w-[36px]";
+const KEY_ACTIVE = "btn-amber border-transparent scale-95";
+const KEY_IDLE = "bg-white/[0.03] text-zinc-200 border-white/[0.06] hover:bg-amber-500/[0.15] hover:text-amber-300 hover:border-amber-500/30 hover:shadow-[0_0_12px_-2px_rgba(245,158,11,0.4)]";
+
 export function CyrillicKeyboard({ onInput, onBackspace, onEnter, onClose, className }: CyrillicKeyboardProps) {
   const [shift, setShift] = useState(false);
   const [activeKey, setActiveKey] = useState<string | null>(null);
 
-  const handleKey = (char: string) => {
-    onInput(shift ? char.toUpperCase() : char);
-    if (shift) setShift(false);
+  // Un signo no gasta el ⇧ armado: en «— Привет» la raya va antes de la mayúscula.
+  const handleKey = (char: string, sign = false) => {
+    onInput(sign ? char : shift ? char.toUpperCase() : char);
+    if (shift && !sign) setShift(false);
     setActiveKey(char);
     setTimeout(() => setActiveKey((k) => (k === char ? null : k)), 180);
   };
@@ -93,10 +111,8 @@ export function CyrillicKeyboard({ onInput, onBackspace, onEnter, onClose, class
                   key={char}
                   onClick={() => handleKey(char)}
                   className={cn(
-                    "min-w-0 flex-1 rounded-lg px-0 py-2 text-sm font-serif font-medium transition-all border sm:min-w-[32px] sm:flex-none sm:px-2.5 md:min-w-[36px]",
-                    isActive
-                      ? "btn-amber border-transparent scale-95"
-                      : "bg-white/[0.03] text-zinc-200 border-white/[0.06] hover:bg-amber-500/[0.15] hover:text-amber-300 hover:border-amber-500/30 hover:shadow-[0_0_12px_-2px_rgba(245,158,11,0.4)]"
+                    KEY_BASE,
+                    isActive ? KEY_ACTIVE : KEY_IDLE
                   )}
                 >
                   {shift ? char.toUpperCase() : char}
@@ -113,6 +129,19 @@ export function CyrillicKeyboard({ onInput, onBackspace, onEnter, onClose, class
             )}
           </div>
         ))}
+        {/* Signos: en móvil se reparten el ancho igual que las letras. */}
+        <div className="flex gap-[2px] sm:gap-1.5 justify-center">
+          {SIGNS.map(({ char, name }) => (
+            <button
+              key={char}
+              onClick={() => handleKey(char, true)}
+              aria-label={name}
+              className={cn(KEY_BASE, activeKey === char ? KEY_ACTIVE : KEY_IDLE)}
+            >
+              {char}
+            </button>
+          ))}
+        </div>
         {/* Space + Enter */}
         <div className="flex gap-[2px] sm:gap-1.5 justify-center pt-1 sm:pt-1.5">
           <button

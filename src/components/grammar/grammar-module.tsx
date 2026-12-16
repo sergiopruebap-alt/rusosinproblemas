@@ -123,15 +123,6 @@ function shuffleDistinct(words: string[]): string[] {
   return shuffle(words);
 }
 
-/** Normaliza una respuesta rusa para comparar (minúsculas, sin puntuación). */
-function normalize(s: string): string {
-  return s
-    .trim()
-    .toLowerCase()
-    .replace(/[.,!?;:"«»()\u0301—–]/g, "")
-    .replace(/\s+/g, " ");
-}
-
 const FASE_LABEL: Record<string, { es: string; en: string }> = {
   I: { es: "Fase I · Fundamentos", en: "Phase I · Foundations" },
   II: { es: "Fase II · Descripción y tiempo", en: "Phase II · Description and time" },
@@ -1259,10 +1250,20 @@ const TEST_CATEGORY_CLS: Record<TestCategory, { labelEs: string; labelEn: string
   correlative:  { labelEs: "Чем...тем...", labelEn: "Чем...тем...", badge: "bg-purple-500/15 text-purple-200 border-purple-500/25" },
 };
 
-// La comparación de respuestas escritas (tolerancia a puntuación, AFI, ё/е) vive en
-// src/lib/doroga-answer.ts; la guarda check:grammar-exercises la prueba contra el banco.
+// La comparación de respuestas escritas (tolerancia a mayúsculas, espacios y puntuación,
+// AFI, ё/е) vive en src/lib/doroga-answer.ts y la usan el test y los ejercicios de traducir;
+// la guarda check:grammar-exercises la prueba contra el banco.
 function checkAnswer(userInput: string, q: TestQuestion): boolean {
   return answerMatches(userInput, [q.answer, ...(q.accept ?? [])]);
+}
+
+// En las preguntas de elección, la corrección muestra la opción correcta en el idioma del
+// alumno en vez de la clave interna (p. ej. «femenino» en vez de «ж»).
+function correctOption(q: TestQuestion, lang: "es" | "en"): string | undefined {
+  const options = q.options?.[lang];
+  if (!options) return undefined;
+  const keys = [q.answer, ...(q.accept ?? [])];
+  return options.find((opt) => answerMatches(opt, keys));
 }
 
 type TestPhase = "intro" | "running" | "results";
@@ -1310,6 +1311,8 @@ function LessonTestBlock({
   }, [phase, lessonNum]);
 
   const total = test.questions.length;
+  // Preguntas de elección (con `options`): el resto se responde escribiendo.
+  const hasOptions = test.questions.some((q) => q.options !== undefined);
   const easyCount = test.questions.filter((q) => q.difficulty === "easy").length;
   const medCount = test.questions.filter((q) => q.difficulty === "medium").length;
   const hardCount = test.questions.filter((q) => q.difficulty === "hard").length;
@@ -1361,7 +1364,7 @@ function LessonTestBlock({
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-semibold text-violet-200">
                 <Keyboard className="h-3.5 w-3.5" />
-                {lang === "es" ? "Solo escritura" : "Write-only"}
+                {lang === "es" ? (hasOptions ? "Escritura y opciones" : "Solo escritura") : (hasOptions ? "Writing and options" : "Write-only")}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3 py-1 text-xs font-semibold text-zinc-300">
                 <EyeOff className="h-3.5 w-3.5" />
@@ -1385,8 +1388,8 @@ function LessonTestBlock({
               <p className="flex items-start gap-1.5">
                 <Check className="h-3.5 w-3.5 mt-0.5 shrink-0 text-emerald-300" />
                 {lang === "es"
-                  ? "Tolerancia: no importan mayúsculas, espacios ni puntuación (comas, puntos, signos). «ё» y «е» valen igual."
-                  : "Tolerance: capitalization, spaces and punctuation (commas, periods, signs) don't matter. 'ё' and 'е' count as equal."}
+                  ? "Tolerancia: no importan mayúsculas, espacios ni puntuación (comas, puntos, signos, la raya de diálogo), y «ё» vale igual que «е». Las letras de cada palabra sí: una palabra mal escrita no cuenta."
+                  : "Tolerance: capitalization, spaces and punctuation (commas, periods, signs, the dialogue dash) don't matter, and 'ё' counts the same as 'е'. The letters of each word do: a misspelled word doesn't count."}
               </p>
             </div>
             <Button id={`focus-test-return-${lessonNum}`} onClick={start} className="gap-2 btn-amber border-transparent w-full sm:w-auto">
@@ -1528,6 +1531,9 @@ function TestRunner({
   const [orderWords] = useState<string[]>(
     () => (q.words && q.words.length > 1 ? shuffleDistinct(q.words) : []),
   );
+  // Opciones de las preguntas de elección, barajadas una sola vez por montaje: el orden del
+  // dato (la correcta primero en varios) nunca se ve, y no se rebarajan al elegir.
+  const [optionOrder] = useState<string[]>(() => (q.options ? shuffle(q.options[lang]) : []));
 
   // La tarjeta sigue el tema (`bg-background`): en tema claro el texto se reasigna a tonos
   // oscuros (globals.css), así que ahí no puede ser oscura como en el modo oscuro.
@@ -1592,28 +1598,56 @@ function TestRunner({
             </div>
           )}
         </div>
-        {/* Input de texto */}
+        {/* Respuesta: opciones (preguntas de elección) o texto escrito con el teclado cirílico */}
         <div className="space-y-1.5">
-          <input
-            ref={inputRef}
-            type="text"
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            onKeyDown={onKey}
-            autoComplete="off"
-            autoCorrect="off"
-            spellCheck={false}
-            placeholder={lang === "es" ? "Escribe tu respuesta en ruso…" : "Write your answer in Russian…"}
-            aria-label={lang === "es" ? "Escribe tu respuesta en ruso…" : "Write your answer in Russian…"}
-            className="w-full rounded-lg border border-white/20 bg-white/[0.04] px-3 py-2.5 font-serif text-base text-zinc-100 outline-none focus:border-amber-500/50 focus:bg-white/[0.06] transition-colors"
-          />
+          {optionOrder.length > 0 ? (
+            <div className="flex flex-wrap gap-2">
+              {optionOrder.map((opt) => {
+                const selected = value === opt;
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    // Volver a tocar la opción elegida la desmarca.
+                    onClick={() => onChange(selected ? "" : opt)}
+                    aria-pressed={selected}
+                    className={cn(
+                      "tap-area min-h-[40px] rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
+                      selected
+                        ? "border-amber-500/60 bg-amber-500/15 text-amber-100"
+                        : "border-white/15 bg-white/[0.04] text-zinc-200 hover:border-amber-500/40 hover:bg-amber-500/[0.08]"
+                    )}
+                  >
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <input
+              ref={inputRef}
+              type="text"
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+              onKeyDown={onKey}
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              placeholder={lang === "es" ? "Escribe tu respuesta en ruso…" : "Write your answer in Russian…"}
+              aria-label={lang === "es" ? "Escribe tu respuesta en ruso…" : "Write your answer in Russian…"}
+              className="w-full rounded-lg border border-white/20 bg-white/[0.04] px-3 py-2.5 font-serif text-base text-zinc-100 outline-none focus:border-amber-500/50 focus:bg-white/[0.06] transition-colors"
+            />
+          )}
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <p className="text-[10px] text-zinc-500">
-              {lang === "es"
-                ? "Enter para avanzar · sin feedback hasta el final"
-                : "Enter to advance · no feedback until the end"}
+              {optionOrder.length > 0
+                ? (lang === "es" ? "Elige una opción · sin feedback hasta el final" : "Pick an option · no feedback until the end")
+                : (lang === "es"
+                    ? "Enter para avanzar · sin feedback hasta el final"
+                    : "Enter to advance · no feedback until the end")}
             </p>
             {/* Toggle del teclado cirílico en pantalla */}
+            {optionOrder.length === 0 && (
             <button
               type="button"
               onClick={onToggleKb}
@@ -1628,12 +1662,13 @@ function TestRunner({
               <Keyboard className="h-3 w-3" />
               {lang === "es" ? "Teclado cirílico" : "Cyrillic keyboard"}
             </button>
+            )}
           </div>
         </div>
         {/* Teclado cirílico en pantalla (componente compartido de la app,
             para quien no tiene teclado ruso físico). API de callbacks:
             append-only + retroceso + Enter=avanzar + X=ocultar. */}
-        {kbOpen && (
+        {kbOpen && optionOrder.length === 0 && (
           <CyrillicKeyboard
             onInput={(ch) => onChange(value + ch)}
             onBackspace={() => onChange(value.slice(0, -1))}
@@ -1829,7 +1864,7 @@ function TestResults({
                       </p>
                       <p className="text-emerald-300">
                         <span className="text-zinc-500">{lang === "es" ? "Correcto: " : "Correct: "}</span>
-                        <span className="font-serif font-semibold">{c.q.answer}</span>
+                        <span className="font-serif font-semibold">{correctOption(c.q, lang) ?? c.q.answer}</span>
                       </p>
                     </div>
                     {c.q.trap && (
@@ -1933,7 +1968,7 @@ function ExerciseBlock({
       {theme && (
         <Card className="border-white/10 bg-white/[0.02]">
           <CardContent className="p-4">
-            <p className="text-xs text-zinc-400 mb-3">{loc(theme.desc)}</p>
+            <p className="text-xs text-zinc-400 mb-3 break-words">{loc(theme.desc)}</p>
             <ThemeRunner key={theme.id} items={theme.items} matchPool={matchPool} qaPool={qaPool} loc={loc} />
           </CardContent>
         </Card>
@@ -2200,7 +2235,9 @@ function MatchItemView({
 }) {
   const { lang } = useLang();
   const [opts] = useState(() => {
-    const distractors = shuffle(pool.filter((a) => a !== item.adjRu)).slice(0, 3);
+    // Distractores propios del ítem cuando los tiene (dos o tres); si no, el pool de toda la lección.
+    const source = item.distractors && item.distractors.length >= 2 ? item.distractors : pool;
+    const distractors = shuffle(Array.from(new Set(source.filter((a) => a !== item.adjRu)))).slice(0, 3);
     return shuffleOptions([item.adjRu, ...distractors]);
   });
   const [picked, setPicked] = useState<string | null>(null);
@@ -2345,7 +2382,7 @@ function TranslateItemView({
   const accept = [item.answer, ...(item.accept ?? [])];
   const submit = () => {
     if (answered) return;
-    const ok = accept.some((a) => normalize(input) === normalize(a));
+    const ok = answerMatches(input, accept);
     onAnswer(ok);
   };
   return (
@@ -2501,7 +2538,9 @@ function QaItemView({
   // Distractores genéricos (precios): solo tienen sentido si la respuesta es un precio.
   const generic = /рубл/.test(item.aRu) ? ["20 рублей", "200 рублей", "50 рублей", "10 рублей", "5 рублей", "500 рублей"] : [];
   const [opts] = useState(() => {
-    const distract = Array.from(new Set([...pool.filter((a) => a !== item.aRu), ...generic])).filter((a) => a !== item.aRu);
+    // Distractores propios del ítem cuando los tiene (dos o tres); si no, el pool de toda la lección.
+    const source = item.distractors && item.distractors.length >= 2 ? item.distractors : [...pool, ...generic];
+    const distract = Array.from(new Set(source.filter((a) => a !== item.aRu)));
     return shuffleOptions([item.aRu, ...shuffle(distract).slice(0, 3)]);
   });
   const [picked, setPicked] = useState<string | null>(null);
